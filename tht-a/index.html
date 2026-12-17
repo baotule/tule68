@@ -354,15 +354,16 @@
               <span>Vào soạn đề ngay</span>
               <svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
-            <a class="btn btn-lg" href="student/index.html" target="_blank" rel="noopener noreferrer">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
-              <span>Phòng làm bài</span>
-            </a>
             <button type="button" class="btn btn-lg" id="btnQuickGrade">
               <svg class="ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span>Vào chấm bài Python</span>
             </button>
           </div>
+
+          <div class="room-entry-row"><a class="btn room-entry" href="student/index.html" target="_blank" rel="noopener noreferrer">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
+              <span>Phòng làm bài cho học sinh</span>
+            </a></div>
 
           <div class="w-quick rise" style="animation-delay:.48s">
             <span>Soạn nhanh:</span>
@@ -587,7 +588,6 @@
             <div class="sub-note">Trình bày đúng mẫu đề thi Tin học trẻ Bảng A, sẵn sàng tải Word, in hoặc tải PDF. Trên iPad nên dùng <strong>Tải PDF</strong> rồi in từ tệp PDF để bản in không kèm đường dẫn web và ngày giờ.</div>
           </div>
           <div class="toolbar-group">
-            <a class="btn" href="student/index.html" target="_blank" rel="noopener noreferrer">Phòng làm bài</a>
             <button type="button" class="btn btn-pri" data-act="dl-exam-docx">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Tải Word (.docx)
@@ -600,13 +600,13 @@
               <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9 15 12 18 15 15"/></svg>
               Tải PDF (in từ iPad)
             </button>
-            <button type="button" class="btn" id="makeStudentRoom">Phát đề cho học sinh</button>
             <button type="button" class="btn" data-act="dl-tests-zip">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
               Tải bộ test (.zip)
             </button>
           </div>
         </div>
+        <div class="room-publish"><button type="button" class="btn" id="makeStudentRoom">Phát đề cho học sinh</button></div>
         <div class="paper-stage">
           <div id="examPaperContainer"></div>
         </div>
@@ -643,6 +643,22 @@
 
       <!-- TAB 4: CHẤM BÀI -->
       <section class="tab-pane" id="pane-grade">
+        <section class="card batch-grader" id="batchGrader" aria-labelledby="batchTitle">
+          <h2 class="card-title" id="batchTitle">Chấm bài Phòng làm bài</h2>
+          <p class="sub-note">Nạp các bài làm và tệp đề học sinh (.json). Mở đề tương ứng trước khi chấm. Bài và điểm chỉ giữ trong tab này; xuất kết quả trước khi đóng.</p>
+          <div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
+          <input id="batchFiles" type="file" multiple accept=".json,application/json" aria-label="Chọn bài làm và đề học sinh"></div>
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="batchHistory">Chọn đề trong Lịch sử</button>
+            <button type="button" class="btn btn-pri" id="batchRun">Chấm bài đã nạp</button>
+            <button type="button" class="btn" id="batchStop">Dừng chấm</button>
+            <button type="button" class="btn" id="batchCsv">Xuất CSV</button>
+            <button type="button" class="btn" id="batchPrint">In / Lưu PDF</button>
+            <button type="button" class="btn" id="batchClear">Xóa bài và kết quả</button>
+          </div>
+          <p id="batchStatus" class="sub-note" role="status"></p><div class="test-table-wrap" id="batchTable"></div>
+          <dialog id="batchDetail" aria-labelledby="batchDetailTitle"><h2 id="batchDetailTitle"></h2><div id="batchDetailBody"></div><form method="dialog"><button class="btn">Đóng</button></form></dialog>
+        </section>
         <div class="toolbar">
           <div class="toolbar-group">
             <div class="py-status" id="pyStatusBadge">
@@ -925,6 +941,7 @@
   <script src="js/print.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/grader.js"></script>
+  <script src="js/code-edit.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/exam.js"></script>
   <script src="data/de_mau_0312.js"></script>
@@ -945,6 +962,9 @@
   </dialog>
   <script src="js/app.js?v=shared-theme-1"></script>
   <script src="student/room.js"></script>
+  <script src="student/batch-format.js"></script>
+  <script src="student/batch-runner.js"></script>
   <script src="student/teacher-room.js"></script>
+  <script src="student/batch-ui.js"></script>
 </body>
 </html>

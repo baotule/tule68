@@ -1636,15 +1636,7 @@
     const ta = document.getElementById('studentCode');
     if (ta) {
       ta.addEventListener('input', updateEditorGutter);
-      ta.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab') {
-          e.preventDefault();
-          const s = ta.selectionStart, end = ta.selectionEnd;
-          ta.value = ta.value.substring(0, s) + '    ' + ta.value.substring(end);
-          ta.selectionStart = ta.selectionEnd = s + 4;
-          updateEditorGutter();
-        }
-      });
+      global.THTCodeEdit.bind(ta);
     }
     const btnStarter = document.getElementById('btnLoadStarter');
     if (btnStarter) btnStarter.addEventListener('click', loadStarterForCurrent);

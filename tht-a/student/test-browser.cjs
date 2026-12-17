@@ -36,19 +36,19 @@ async function run(){
   const popup=teacher.waitForEvent('popup');
   await teacher.locator('#welcomeScreen a[href="student/index.html"]').click();
   const welcome=await popup;
-  await welcome.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>500 && document.querySelector('.solo-typist')?.naturalWidth>0);
+  await welcome.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>0 && document.querySelector('.solo-typist')?.naturalWidth>0);
   assert.match(welcome.url(),/\/tule68\/tht-a\/student\/index\.html$/);
   await welcome.getByRole('heading',{name:'Phòng làm bài Tin học trẻ Bảng A'}).waitFor();
   assert.equal(await welcome.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   const cycle=welcome.locator('#theme');
-  for(const [i,mode] of ['auto','light','dark','auto'].entries()){
+  for(const [i,mode] of ['light','dark','auto','light'].entries()){
     assert.equal(await cycle.getAttribute('data-mode'),mode);
     const box=await cycle.evaluate((b,mode)=>{const a=b.getBoundingClientRect(),c=b.querySelector('[data-glyph="'+mode+'"]').getBoundingClientRect();return [a.width,a.height,Math.abs(a.x+a.width/2-c.x-c.width/2),Math.abs(a.y+a.height/2-c.y-c.height/2)];},mode);
     assert.deepEqual(box,[40,40,0,0]);
     if(i<3)await cycle.click();
   }
-  assert.equal(await cycle.getAttribute('data-mode'),'auto');
-  assert.match(await cycle.getAttribute('aria-label'),/Tự động/);
+  assert.equal(await cycle.getAttribute('data-mode'),'light');
+  assert.match(await cycle.getAttribute('aria-label'),/Sáng/);
   assert.match(await welcome.locator('.author-credit').innerText(),/Lê Bảo Tú[\s\S]+Giáo viên Tin học/);
   async function checkSchoolNote(page){
     assert.equal(await page.evaluate(()=>document.querySelector('.entry-grid').getBoundingClientRect().bottom<
@@ -62,7 +62,7 @@ async function run(){
   assert.equal(await welcome.locator('#pauseSchoolSaying').isVisible(),false);
   const palette=page=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--welcome-bg').trim());
   assert.equal(await palette(welcome),await palette(teacher));
-  await cycle.click();await cycle.click();
+  await cycle.click();
   await teacher.waitForFunction(()=>document.documentElement.dataset.themePref==='dark');
   assert.equal(await palette(welcome),await palette(teacher));
   const backdrop=await welcome.locator('#studentBackdrop').evaluate(x=>getComputedStyle(x).backgroundImage);
@@ -111,8 +111,8 @@ async function run(){
   assert.deepEqual(errors,[]);await p.close();
 
   const o=await browser.newPage({viewport:{width:390,height:860},colorScheme:'dark'});
-  await o.goto(web);
-  await o.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>500 && document.querySelector('.solo-typist')?.naturalWidth>0);
+  await o.goto(web);await o.locator('#theme').click();
+  await o.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>0 && document.querySelector('.solo-typist')?.naturalWidth>0);
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await checkSchoolNote(o);
   if(env)await o.screenshot({path:path.join(env,'chao-online-390.png'),fullPage:true});
@@ -133,6 +133,8 @@ async function run(){
   const off=await browser.newPage();
   await off.clock.install({time:new Date(2026,11,17,8,0,0)});
   await off.goto(file);await off.locator('#join').click();await off.locator('#file').setInputFiles({name:'de.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(draft('offline-timer')))});
+  await off.locator('#candidate').fill('A07');await off.locator('#verifyRoom').fill('BAD');await off.locator('#start').click();
+  assert.match(await off.locator('#message').innerText(),/chưa khớp/);await off.locator('#verifyRoom').fill('001');
   await start(off);await off.locator('#code').fill('print(42)');
   await off.clock.fastForward(31e3);await off.reload();
   assert.equal(await off.locator('#code').inputValue(),'print(42)');

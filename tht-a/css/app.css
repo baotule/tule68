@@ -1761,3 +1761,12 @@ label[for="externalExamFile"]:has(+input:focus-visible) {outline:2px solid #d99a
 #studentRoomDialog p { margin:10px 0; }
 
 #studentRoomDialog [hidden] { display:none!important; }
+
+/* Separate entries preserve the original pair and the exam toolbar order. */
+.room-entry-row{margin:12px 0}.room-entry-row .room-entry{text-decoration:none}
+.room-publish{margin:8px 0 12px}
+.batch-grader{margin:0 0 14px}.batch-grader .toolbar-group{flex-wrap:wrap;gap:8px}
+#batchDrop{padding:11px;margin:10px 0;border:1px dashed var(--line);border-radius:var(--r1);background:var(--soft);overflow-wrap:anywhere}
+#batchFiles{max-width:100%;margin:6px}.batch-grader #batchTable{margin-top:8px;max-width:100%;overflow:auto}
+.batch-grader #batchDetail{max-width:min(850px,calc(100vw - 26px));max-height:80vh;overflow:auto}
+.batch-code{max-width:100%;overflow:auto;background:var(--code-bg);padding:10px}
