@@ -37,6 +37,7 @@
       label: 'Cấp phường',
       duration: 90,
       scaleDesc: '2,5 × 4 = 10 điểm',
+      scaleDescEn: '2.5 × 4 = 10 points',
       totalPoints: 10,
       defaultMix: ['easy', 'easy', 'medium', 'hard'],
       weights: [2.5, 2.5, 2.5, 2.5]
@@ -46,6 +47,7 @@
       label: 'Cấp thành phố',
       duration: 100,
       scaleDesc: '2,5 × 4 = 10 điểm',
+      scaleDescEn: '2.5 × 4 = 10 points',
       totalPoints: 10,
       defaultMix: ['easy', 'medium', 'medium', 'hard'],
       weights: [2.5, 2.5, 2.5, 2.5]
@@ -55,6 +57,7 @@
       label: 'Cấp tỉnh',
       duration: 120,
       scaleDesc: '20 + 20 + 30 + 30 = 100 điểm',
+      scaleDescEn: '20 + 20 + 30 + 30 = 100 points',
       totalPoints: 100,
       defaultMix: ['easy', 'medium', 'hard', 'hard'],
       weights: [20, 20, 30, 30]

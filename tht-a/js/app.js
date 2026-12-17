@@ -5,8 +5,27 @@
   const U = global.THTUtils;
   const G = global.THTGrader;
   const M = global.THT_META;
+  const { t, label, paint: translate, toggle, locale } = global.THTI18n;
+  const X=global.THTExternal, XUI=global.THTExternalUI;
+  const sampleExam=X.sample(global.THT_SAMPLE_0312);
+  const external=exam=>exam?.source==='sample'||exam?.source==='external';
+  let importNotice=null;
+  const renderImportNotice=()=>{
+    const note=$('externalNotice');
+    note.hidden=!importNotice;
+    note.dataset.error=String(!!importNotice?.error);
+    note.textContent=importNotice?t(importNotice.message,...importNotice.args):'';
+  };
+  const showImportNotice=(message,error=false,args=[])=>{
+    importNotice={message,error,args};renderImportNotice();
+  };
+  const $ = id => document.getElementById(id);
+  let db, duplicateKey, generating = false;
+  const sync = global.THTSyncUI;
+  const failHistory = () => toast('Lỗi lưu lịch sử đề trên máy này.', true);
+  const examProblem = id => (!external(state.currentExam)&&state.currentExam?.items.find(it => it.problem.id === id)?.problem) || state.bankMap[id];
 
-  const LS_THEME = 'tht-a1-theme';
+  const appearance = global.THTAppearance;
   const LS_USED = 'tht-a1-used-ids';
   const LS_HIST = 'tht-a1-history';
   const LS_SETTINGS = 'tht-a1-settings';
@@ -69,6 +88,7 @@
     bankMap: {},
     usedIds: new Set(),
     history: [],
+    legacyHistory: [],
     settings: Object.assign({}, DEFAULT_SETTINGS),
     activeTab: 'compose',
     cfg: {
@@ -103,7 +123,7 @@
     } catch (_) {}
     try {
       const h = JSON.parse(localStorage.getItem(LS_HIST) || '[]');
-      if (Array.isArray(h)) state.history = h;
+      if (Array.isArray(h)) state.legacyHistory = h;
     } catch (_) {}
 
     let bank = global.THT_GET_DEFAULT_BANK();
@@ -153,40 +173,71 @@
   function saveUsed() {
     try { localStorage.setItem(LS_USED, JSON.stringify(Array.from(state.usedIds))); } catch (_) {}
   }
-  function saveHistory() {
-    try { localStorage.setItem(LS_HIST, JSON.stringify(state.history.slice(0, 60))); } catch (_) {}
-  }
   function saveSettings() {
     try { localStorage.setItem(LS_SETTINGS, JSON.stringify(state.settings)); } catch (_) {}
   }
 
   /* ===== THEME ===== */
-  function applyTheme(pref) {
-    if (pref !== 'light' && pref !== 'dark') pref = 'auto';
-    try { localStorage.setItem(LS_THEME, pref); } catch (_) {}
-    const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme-pref', pref);
-    document.querySelectorAll('[data-theme-seg] button').forEach(function (btn) {
-      const on = btn.getAttribute('data-theme-pref') === pref;
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const THEME_MODES = appearance.modes;
+  const THEME_NAMES = appearance.names;
+  let themeSwap = null;
+
+  function applyTheme(pref, animateIcon = false, persist = true) {
+    pref = appearance.paint(pref);
+    if (persist) appearance.save(pref);
+    const button = $('aTheme');
+    const index = THEME_MODES.indexOf(pref);
+    label(button, t('Giao diện: {0}. Bấm để chuyển sang {1}', t(THEME_NAMES[index]), t(THEME_NAMES[(index + 1) % 3])));
+    const glyph = appearance.glyph(pref);
+    if (button.dataset.mode !== glyph) {
+      button.toggleAttribute('data-animate-glyph', animateIcon);
+      button.dataset.previous = button.dataset.mode;
+      button.dataset.mode = glyph;
+    }
+  }
+
+  function switchTheme(pref, persist = true) {
+    const root = document.documentElement;
+    const canMove = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (themeSwap) {
+      themeSwap.transition.skipTransition();
+      themeSwap = null;
+      root.classList.remove('a-theme-crossfade');
+    }
+    // Chỉ trộn hai ảnh chụp nếu màu thực sự đổi; không chạy chuyển cảnh khi khởi động.
+    // Trình duyệt cũ vẫn đổi màu ngay và xoay biểu tượng bằng CSS.
+    if (!canMove || root.dataset.theme === appearance.resolve(pref) || !document.startViewTransition || document.hidden) {
+      applyTheme(pref, canMove, persist);
+      return;
+    }
+    root.classList.add('a-theme-crossfade');
+    const swap = { pref, transition: null };
+    themeSwap = swap;
+    swap.transition = document.startViewTransition(() => {
+      if (themeSwap === swap) applyTheme(pref, false, persist);
     });
+    // ready có thể bị từ chối khi người dùng bấm tiếp hoặc chuyển sang tab khác.
+    swap.transition.ready.catch(() => {});
+    const finish = () => {
+      if (themeSwap !== swap) return;
+      themeSwap = null;
+      root.classList.remove('a-theme-crossfade');
+    };
+    swap.transition.finished.then(finish, finish);
   }
 
   // Bám theo hệ thống khi đang ở chế độ Tự động: sự kiện change (kể cả Safari cũ dùng addListener),
   // khi quay lại tab / mở lại từ bộ nhớ đệm (pageshow, visibilitychange, focus) vì iPad có thể đổi sáng/tối lúc trang đang nền.
   function refreshAutoTheme() {
-    const pref = document.documentElement.getAttribute('data-theme-pref') || 'auto';
-    if (pref === 'auto') applyTheme('auto');
+    const root = document.documentElement;
+    const pref = themeSwap?.pref || root.dataset.themePref || 'auto';
+    if (pref === 'auto' && !themeSwap && root.dataset.theme !== appearance.resolve(pref)) switchTheme(pref);
   }
   function watchSystemTheme() {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    try {
-      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', refreshAutoTheme);
-      else if (typeof mq.addListener === 'function') mq.addListener(refreshAutoTheme);
-    } catch (_) {}
+    appearance.watch(pref => {
+      const current = themeSwap?.pref || document.documentElement.dataset.themePref;
+      if (pref !== current) switchTheme(pref, false);
+    }, refreshAutoTheme);
     window.addEventListener('pageshow', refreshAutoTheme);
     window.addEventListener('focus', refreshAutoTheme);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAutoTheme(); });
@@ -203,6 +254,7 @@
     el.className = 'toast' + (isError ? ' toast-err' : '');
     el.textContent = msg;
     wrap.appendChild(el);
+    translate(el);
     toastTimer = setTimeout(function () {
       el.style.opacity = '0';
       el.style.transition = 'opacity 0.25s';
@@ -211,26 +263,6 @@
   }
 
   /* ===== SCORING & EXAM GENERATION ===== */
-  function computePoints(levelId, count) {
-    const lv = M.levels[levelId] || M.levels.phuong;
-    if (count === 4) return lv.weights.slice();
-    if (lv.totalPoints === 10) {
-      const each = Math.round((10 / count) * 100) / 100;
-      const arr = Array(count).fill(each);
-      const sum = arr.slice(0, -1).reduce(function (a, b) { return a + b; }, 0);
-      arr[count - 1] = Math.round((10 - sum) * 100) / 100;
-      return arr;
-    }
-    // Provincial 100-point scale proportional weights
-    const raw = [];
-    for (let i = 0; i < count; i++) raw.push(i < Math.ceil(count / 2) ? 2 : 3);
-    const totalW = raw.reduce(function (a, b) { return a + b; }, 0);
-    const pts = raw.map(function (w) { return Math.round((w / totalW) * 100); });
-    const diff = 100 - pts.reduce(function (a, b) { return a + b; }, 0);
-    pts[pts.length - 1] += diff;
-    return pts;
-  }
-
   function getLevelDuration(levelId) {
     if (levelId === 'phuong') return Number(state.settings.durPhuong) || 90;
     if (levelId === 'thanhpho') return Number(state.settings.durThanhPho) || 100;
@@ -284,89 +316,96 @@
     return null;
   }
 
-  function generateExam(saveToHistoryFlag) {
-    const cfg = state.cfg;
-    const lv = M.levels[cfg.level] || M.levels.phuong;
-    const count = Math.max(1, Math.min(6, Number(cfg.count) || 4));
-    const points = computePoints(cfg.level, count);
-
-    const diffPlan = [];
-    for (let i = 0; i < count; i++) {
-      if (cfg.diff === 'mix') {
-        if (count === 4) diffPlan.push(lv.defaultMix[i]);
-        else if (i === 0) diffPlan.push('easy');
-        else if (i === count - 1) diffPlan.push('hard');
-        else diffPlan.push('medium');
-      } else {
-        diffPlan.push(cfg.diff);
-      }
-    }
-
-    const chosen = [];
-    const excludeIds = new Set();
-    const excludeCats = new Set();
-    let wrapped = false;
-
-    for (let i = 0; i < count; i++) {
-      const pick = pickOneProblem({
-        diff: diffPlan[i],
-        cats: cfg.cats,
-        excludeIds: excludeIds,
-        excludeCats: excludeCats
-      });
-      if (!pick) break;
-      if (pick.wrappedUsed) wrapped = true;
-      excludeIds.add(pick.problem.id);
-      excludeCats.add(pick.problem.category);
-      chosen.push({ problem: pick.problem, points: points[i] });
-    }
-
-    if (chosen.length === 0) {
-      toast('Không tìm thấy bài phù hợp trong ngân hàng.');
-      return;
-    }
-
-    chosen.forEach(function (it) { state.usedIds.add(it.problem.id); });
-    saveUsed();
-
-    const exam = {
-      id: 'DE-' + Date.now(),
-      createdAt: new Date().toISOString(),
-      level: cfg.level,
-      levelLabel: lv.label,
-      duration: getLevelDuration(cfg.level),
-      totalPoints: lv.totalPoints,
-      scaleDesc: lv.scaleDesc,
-      items: chosen
-    };
+  const openHistory = async () => {
+    db ||= await openExamHistory();
+    return db;
+  };
+  const codeAfter = code => /^\d{1,14}$/.test(code) ? String(Number(code) + 1).padStart(Math.max(3, code.length), '0') : '001';
+  const examSettings = () => state.currentExam ? { ...state.settings, schoolYear: state.currentExam.year, orgName: state.currentExam.orgName } : state.settings;
+  const examFilename = (prefix, ext) => prefix + '_' + U.slugAscii(state.currentExam.year) + '_' + U.slugAscii(state.currentExam.code) + ext;
+  const copy = object => JSON.parse(JSON.stringify(object));
+  function selectExam(exam, view) {
     state.currentExam = exam;
-    if (!state.graderProblemId || !state.bankMap[state.graderProblemId]) {
-      state.graderProblemId = chosen[0].problem.id;
-    }
-
-    if (saveToHistoryFlag !== false) {
-      state.history.unshift({
-        id: exam.id,
-        createdAt: exam.createdAt,
-        level: exam.level,
-        levelLabel: exam.levelLabel,
-        duration: exam.duration,
-        totalPoints: exam.totalPoints,
-        problemIds: chosen.map(function (it) { return it.problem.id; }),
-        points: chosen.map(function (it) { return it.points; })
-      });
-      saveHistory();
-    }
-
+    state.graderProblemId = external(exam)?null:exam.items[0]?.problem.id||null;
     renderAll();
-    if (wrapped) {
-      toast('Đã dùng hết bài mới trong nhóm đã chọn, hệ thống đã xoay vòng lại từ ngân hàng.');
-    } else {
-      toast('Đã soạn xong đề ' + lv.label + ' gồm ' + chosen.length + ' bài.');
+    if (view) switchTab('view');
+  }
+  async function reloadHistory() {
+    state.history = (await examStore.list(await openHistory())).filter(row => !row.deleted).sort((a,b) => b.createdAt-a.createdAt);
+    renderHistory(); renderCounters(); translate();
+  }
+  async function migrateHistory() {
+    if(!state.legacyHistory.length || await examStore.migrated(db))return;
+    // Một giao dịch: lưu các mục cũ và dấu đã chuyển cùng lúc, không sửa bản dự phòng.
+    const entries=[];
+    for(const [i,h] of state.legacyHistory.slice().sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt)).entries()){
+      const level = M.levels[h.level] ? h.level : 'phuong', lv = M.levels[level];
+      const year = typeof h.year==='string'&&h.year.trim()?h.year:state.settings.schoolYear;
+      const items = (h.problemIds || []).map((id,j)=>({problem:state.bankMap[id],points:h.points?.[j]??2.5})).filter(it=>it.problem);
+      const createdAt=new Date(h.createdAt).getTime()||Date.now();
+      let code = String(h.code || String(i+1).padStart(3,'0'));
+      let serial=i+1;
+      while(entries.some(e=>JSON.stringify(e.key)===JSON.stringify(examKey(year,code)))||await examStore.get(db,examKey(year,code))) code=String(++serial).padStart(3,'0');
+      const missing=(h.problemIds||[]).filter(id=>!state.bankMap[id]);
+      await global.THT_ENSURE_PROBLEMS_DETAIL(items.map(it=>it.problem));
+      entries.push({ key:examKey(year,code), year, code, orgName:state.settings.orgName,
+        id:String(h.id||'DE-'+createdAt), createdAt, updatedAt:createdAt, level, levelLabel:h.levelLabel||lv.label,
+        duration:h.duration||getLevelDuration(level), totalPoints:h.totalPoints||lv.totalPoints, scaleDesc:lv.scaleDesc, items:copy(items), ...(missing.length?{missingIds:missing,legacySource:h}:{}) });
+    }
+    await examStore.migrate(db,entries);
+    if(entries.some(e=>e.missingIds?.length))toast('Một số đề cũ thiếu bài trong ngân hàng. Bản dự phòng vẫn được giữ.',true);
+  }
+  async function generateExam(initial = false) {
+    if (generating || !isPinUnlocked()) return;
+    generating = true;
+    $('btnGenerateExam').disabled = true;
+    $('aDuplicate').hidden = true;
+    try {
+      await ready;
+      await openHistory();
+      const cfg = THTExam.config(state.cfg), year = state.settings.schoolYear;
+      const code = $('cfgExamCode').value.trim() || '001', key = examKey(year,code);
+      if (!/^[A-Za-z0-9_-]{1,24}$/.test(code) || /[|]/.test(year)) {
+        toast('Mã đề chỉ gồm chữ, số, gạch ngang hoặc gạch dưới.',true);return;
+      }
+      // Lỗi mạng không ghi đè đề đã lưu trên Drive: cần tra thành công hoặc chủ động tiếp tục ngoại tuyến.
+      if (!(await examStore.get(db,key)) && sync.configured() && navigator.onLine) {
+        const looked = await sync.run('get',key);
+        if (!looked) { toast('Không kiểm tra được mã đề trên Drive. Hãy thử lại hoặc soạn ngoại tuyến.',true); return; }
+      }
+      if (!isPinUnlocked()) return;
+      const existing = await examStore.get(db,key) || await examStore.get(db,X.internalKey(year,code));
+      if(existing){
+        if(initial && !state.currentExam && existing.items.length) { selectExam(existing,false); $('cfgExamCode').value=codeAfter(code); }
+        else { duplicateKey=existing.key; $('aDuplicate').hidden=false; }
+        return;
+      }
+      const items = THTExam.choose(state.bank,cfg,M.levels,year,code);
+      const lv=M.levels[cfg.level]||M.levels.phuong;
+      if(!items.length){toast('Không tìm thấy bài phù hợp trong ngân hàng.');return}
+      await global.THT_ENSURE_PROBLEMS_DETAIL(items.map(it=>it.problem));
+      if(!isPinUnlocked())return;
+      const now=Date.now();
+      const exam={ id:'DE-'+now, key, year, code, orgName:state.settings.orgName,
+        createdAt:now, updatedAt:now, level:cfg.level, levelLabel:lv.label, duration:getLevelDuration(cfg.level),
+        totalPoints:lv.totalPoints, scaleDesc:lv.scaleDesc, config:cfg, items:copy(items) };
+      try{await examStore.add(db,exam)}catch(error){
+        const clash=await examStore.get(db,key)||await examStore.get(db,X.internalKey(year,code));
+        if(!clash)throw error;
+        duplicateKey=clash.key; $('aDuplicate').hidden=false; return;
+      }
+      items.forEach(it=>state.usedIds.add(it.problem.id)); saveUsed();
+      $('cfgExamCode').value=codeAfter(code);
+      selectExam(exam,false); await reloadHistory();
+      toast(t('Đã soạn xong đề {0} gồm {1} bài.', code, items.length));
+      sync.run();
+    }catch{failHistory()}finally{
+      generating=false; $('btnGenerateExam').disabled=false;
     }
   }
 
-  function swapProblemAt(index) {
+  async function swapProblemAt(index) {
+    if(generating || !isPinUnlocked() || external(state.currentExam))return;
     if (!state.currentExam || !state.currentExam.items[index]) return;
     const oldItem = state.currentExam.items[index];
     const excludeIds = new Set(state.currentExam.items.map(function (it) { return it.problem.id; }));
@@ -384,16 +423,19 @@
       toast('Không còn bài khác để đổi.');
       return;
     }
-    state.currentExam.items[index] = { problem: pick.problem, points: oldItem.points };
-    state.usedIds.add(pick.problem.id);
-    saveUsed();
-    // Update latest history entry if matches
-    if (state.history[0] && state.history[0].id === state.currentExam.id) {
-      state.history[0].problemIds = state.currentExam.items.map(function (it) { return it.problem.id; });
-      saveHistory();
-    }
-    renderAll();
-    toast('Đã đổi Bài ' + (index + 1) + ' sang: ' + pick.problem.title);
+    const current=state.currentExam;
+    generating=true;
+    try{
+      await global.THT_ENSURE_PROBLEM_DETAIL(pick.problem);
+      if(!isPinUnlocked() || state.currentExam!==current)return;
+      const draft=copy(current);
+      draft.items[index]={problem:copy(pick.problem),points:oldItem.points};
+      await examStore.replace(db,draft,modified(current));
+      state.currentExam=draft;
+      state.usedIds.add(pick.problem.id); saveUsed(); renderAll(); await reloadHistory();
+      toast(t('Đã đổi Bài {0} sang: {1}', index+1,pick.problem.title));
+      sync.run();
+    }catch{failHistory()}finally{generating=false}
   }
 
   /* ===== RENDERING ===== */
@@ -404,16 +446,16 @@
 
     const topUsed = document.getElementById('topUsedText');
     const topBar = document.getElementById('topUsedBar');
-    if (topUsed) topUsed.textContent = 'Đã dùng ' + used + '/' + total + ' bài';
+    if (topUsed) topUsed.textContent = t('Đã dùng {0}/{1} bài',used,total);
     if (topBar) topBar.style.width = pct + '%';
 
     const builderUsed = document.getElementById('builderUsedText');
-    if (builderUsed) builderUsed.textContent = 'Đã dùng ' + used + '/' + total + ' bài';
+    if (builderUsed) builderUsed.textContent = t('Đã dùng {0}/{1} bài',used,total);
 
     const bankCount = document.getElementById('tabBankCnt');
     if (bankCount) bankCount.textContent = String(total);
     const histCount = document.getElementById('tabHistCnt');
-    if (histCount) histCount.textContent = String(state.history.length);
+    if (histCount) histCount.textContent = String(state.history.length+1);
 
     const wTotal = document.getElementById('wStatTotal');
     const wHardBig = document.getElementById('wStatHardBig');
@@ -456,8 +498,16 @@
       return;
     }
     const ex = state.currentExam;
+    if(external(ex)){
+      wrap.innerHTML='<div class="card"><strong data-no-i18n>'+U.esc(ex.title)+'</strong>'+
+        '<p class="sub-note">'+U.esc(t(ex.source==='sample'?'Đề mẫu chỉ đọc. Tạo bản sao để chỉnh sửa.':'Đề nhập được lưu trên máy.'))+'</p>'+
+        '<div class="toolbar-group"><button class="btn btn-sm btn-pri" data-goto-tab="view">'+U.esc(t('Xem tờ đề'))+'</button>'+
+        (ex.source==='sample'?'<button class="btn btn-sm" data-sample-copy>'+U.esc(t('Tạo bản sao'))+'</button>':'<button class="btn btn-sm" data-external-current-edit>'+U.esc(t('Sửa đề nhập'))+'</button>')+
+        '</div></div>';
+      return;
+    }
     let html = '<div class="toolbar">' +
-      '<div><strong>Đề ' + U.esc(ex.levelLabel) + '</strong> · <span class="sub-note">' + ex.items.length + ' bài · ' + ex.duration + ' phút · ' + U.esc(ex.scaleDesc) + '</span></div>' +
+      '<div><strong>' + U.esc(t('Mã đề: {0}',ex.code)) + '</strong> · ' + U.esc(t(ex.levelLabel)) + ' · <span class="sub-note">' + U.esc(t('{0} bài · {1} phút · {2}',ex.items.length,ex.duration,(locale().startsWith('en') ? (M.levels[ex.level]?.scaleDesc===ex.scaleDesc ? M.levels[ex.level].scaleDescEn : t(ex.scaleDesc)) : ex.scaleDesc))) + '</span></div>' +
       '<div class="toolbar-group">' +
       '<button class="btn btn-sm btn-pri" data-goto-tab="view">' + ICONS.view + ' Xem tờ đề</button>' +
       '<button class="btn btn-sm" data-act="dl-exam-docx">' + ICONS.download + ' Tải Word</button>' +
@@ -466,26 +516,26 @@
 
     ex.items.forEach(function (it, idx) {
       const p = it.problem;
-      const dm = M.diff[p.difficulty] || M.diff.easy;
+      const dm = Object.hasOwn(M.diff,p.difficulty) ? M.diff[p.difficulty] : M.diff.easy;
       html += '<article class="prob-card">' +
         '<div class="prob-card-top">' +
-        '<div><div class="prob-card-title">Bài ' + (idx + 1) + '. ' + U.esc(p.title.toUpperCase()) + ' <span class="prob-fname">' + U.esc(p.filename) + '</span></div></div>' +
+        '<div><div class="prob-card-title">' + U.esc(t('Bài {0}.',idx+1)) + ' ' + U.esc(p.title.toUpperCase()) + ' <span class="prob-fname">' + U.esc(p.filename) + '</span></div></div>' +
         '<div class="toolbar-group">' +
-        '<span class="tag tag-out">' + U.formatPoints(it.points) + ' điểm</span>' +
+        '<span class="tag tag-out">' + U.esc(t('{0} điểm',U.formatPoints(it.points))) + '</span>' +
         '<button class="btn btn-sm" data-swap-idx="' + idx + '">' + ICONS.refresh + ' Đổi bài</button>' +
         '<button class="btn btn-sm btn-mint" data-grade-id="' + U.esc(p.id) + '">' + ICONS.grade + ' Chấm bài</button>' +
         '</div></div>' +
         '<div class="prob-meta">' +
         '<span class="tag ' + dm.cls + '">' + dm.label + '</span>' +
-        '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
+        '<span class="tag tag-cat">' + U.esc(Object.hasOwn(M.catMap,p.category) ? M.catMap[p.category] : p.category) + '</span>' +
         '<span class="tag tag-out">' + U.esc(M.out[p.outputType] || p.outputType) + '</span>' +
         (p.largeLimit ? '<span class="tag tag-big">Giới hạn lớn &gt; 10^6</span>' : '') +
-        '<span class="tag tag-out">' + (p.testCount || (p.tests ? p.tests.length : 10)) + ' test</span>' +
+        '<span class="tag tag-out">' + (Number(p.testCount) || p.tests?.length || 10) + ' test</span>' +
         '</div>' +
-        '<p class="prob-story">' + U.esc(p.story) + '</p>' +
+        '<p class="prob-story" data-no-i18n>' + U.description(p.story) + '</p>' +
         '<div class="prob-mini-grid">' +
-        '<div><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</div>' +
-        '<div><strong>Ràng buộc:</strong> ' + U.esc(p.constraints) + '</div>' +
+        '<div><strong>Yêu cầu:</strong> ' + U.description(p.requirement) + '</div>' +
+        '<div><strong>Ràng buộc:</strong> ' + U.description(p.constraints) + '</div>' +
         '</div></article>';
     });
     html += '</div>';
@@ -500,7 +550,8 @@
       return;
     }
     const ex = state.currentExam;
-    const st = state.settings;
+    if(external(ex)){wrap.innerHTML=XUI.paper(ex);return}
+    const st = examSettings();
     let html = '<div class="exam-paper">' +
       '<div class="ep-header">' +
       '<div class="ep-left">' +
@@ -511,6 +562,7 @@
       '<div class="ep-right">' +
       '<div class="ep-exam-title">ĐỀ THI BẢNG A - KHỐI TIỂU HỌC</div>' +
       '<div class="ep-time">Thời gian làm bài: ' + ex.duration + ' phút (không kể thời gian giao đề)</div>' +
+      '<div class="ep-time"><strong>Mã đề: ' + U.esc(ex.code) + '</strong></div>' +
       '</div></div>' +
       '<h3 style="text-align:center;margin:8px 0 6px;font-size:13pt">TỔNG QUAN ĐỀ THI</h3>' +
       '<div class="ep-table-wrap"><table class="ep-table ep-overview"><thead><tr>' +
@@ -533,11 +585,11 @@
       const p = it.problem;
       html += '<section class="ep-prob">' +
         '<h3 class="ep-prob-h">Bài ' + (idx + 1) + '. ' + U.esc(p.title.toUpperCase()) + '</h3>' +
-        '<p>' + U.esc(p.story) + '</p>' +
-        '<p><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</p>' +
+        '<p>' + U.description(p.story) + '</p>' +
+        '<p><strong>Yêu cầu:</strong> ' + U.description(p.requirement) + '</p>' +
         '<p><strong>Dữ liệu vào:</strong> ' + U.esc(p.inputDesc) + '</p>' +
         '<p><strong>Kết quả:</strong> ' + U.esc(p.outputDesc) + '</p>' +
-        '<p><strong>Ràng buộc:</strong> ' + U.esc(p.constraints) + '</p>' +
+        '<p><strong>Ràng buộc:</strong> ' + U.description(p.constraints) + '</p>' +
         '<ul>' +
         '<li>Subtest 1 (40% số điểm): ' + U.esc(U.cleanSubtest(p.subtests[0])) + '</li>' +
         '<li>Subtest 2 (60% số điểm): ' + U.esc(U.cleanSubtest(p.subtests[1])) + '</li>' +
@@ -545,7 +597,7 @@
         '<p><strong>Ví dụ:</strong></p>' +
         '<div class="ep-table-wrap"><table class="ep-table"><thead><tr><th style="width:22%">Dữ liệu vào</th><th style="width:20%">Kết quả</th><th>Giải thích</th></tr></thead><tbody>';
       p.examples.forEach(function (e) {
-        html += '<tr><td><pre>' + U.esc(e.input) + '</pre></td><td><pre>' + U.esc(e.output) + '</pre></td><td>' + U.esc(e.explanation) + '</td></tr>';
+        html += '<tr><td><pre>' + U.esc(e.input) + '</pre></td><td><pre>' + U.esc(e.output) + '</pre></td><td>' + U.description(e.explanation) + '</td></tr>';
       });
       html += '</tbody></table></div></section>';
     });
@@ -564,7 +616,8 @@
       return;
     }
     const ex = state.currentExam;
-    const needDetail = ex.items.some(function (it) { return !it.problem._detailLoaded && !it.problem.solution; });
+    if(external(ex)){wrap.innerHTML=XUI.answers(ex);return}
+    const needDetail = ex.items.some(function (it) { return !it.problem._detailLoaded && !it.problem.solution && it.problem.batch; });
     if (needDetail && typeof global.THT_ENSURE_PROBLEMS_DETAIL === 'function') {
       wrap.innerHTML = '<div class="card"><p class="sub-note">Đang nạp lời giải mẫu và bộ test của đề hiện tại...</p></div>';
       global.THT_ENSURE_PROBLEMS_DETAIL(ex.items.map(function (it) { return it.problem; }))
@@ -590,8 +643,8 @@
         '<div class="card-title">Bài ' + (idx + 1) + '. ' + U.esc(p.title.toUpperCase()) + ' <span class="prob-fname">' + U.esc(p.filename) + '</span></div>' +
         '<div class="toolbar-group">' +
         '<span class="tag tag-out">' + U.formatPoints(it.points) + ' điểm</span>' +
-        '<button class="btn btn-sm" data-copy-sol="' + U.esc(p.id) + '">' + ICONS.copy + ' Sao chép mã</button>' +
-        '<button class="btn btn-sm btn-mint" data-grade-id="' + U.esc(p.id) + '">' + ICONS.grade + ' Mở chấm bài</button>' +
+        '<button class="btn btn-sm" data-copy-sol="' + U.esc(p.id) + '">' + ICONS.copy + ' ' + U.esc(t('Sao chép mã')) + '</button>' +
+        '<button class="btn btn-sm btn-mint" data-grade-id="' + U.esc(p.id) + '">' + ICONS.grade + ' ' + U.esc(t('Mở chấm bài')) + '</button>' +
         '</div></div>' +
         '<p class="sub-note" style="margin:0 0 10px"><strong>Hướng dẫn chấm:</strong> Subtest 1 (' + U.formatPoints(s1Pts) + ' điểm – 40%): ' + U.esc(U.cleanSubtest(p.subtests[0])) + ' (4 test đầu). Subtest 2 (' + U.formatPoints(s2Pts) + ' điểm – 60%): ' + U.esc(U.cleanSubtest(p.subtests[1])) + ' (6 test sau). ' + (p.testGeneratorNote ? '<em>' + U.esc(p.testGeneratorNote) + '</em>' : '') + '</p>' +
         stepsHtml +
@@ -606,7 +659,7 @@
             ? global.THTTestGen.previewInput(t.input)
             : (String(t.input).length > 180 ? String(t.input).slice(0, 180) + '...' : String(t.input));
           const out = t.output.length > 140 ? t.output.slice(0, 140) + '...' : t.output;
-          return '<tr><td>Test ' + String(ti + 1).padStart(2, '0') + '</td><td>Subtest ' + (t.subtest || (ti < 4 ? 1 : 2)) + '</td><td><pre style="margin:0;font-family:var(--font-mono);font-size:0.8rem">' + U.esc(inp) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono);font-size:0.8rem">' + U.esc(out) + '</pre></td></tr>';
+          return '<tr><td>Test ' + String(ti + 1).padStart(2, '0') + '</td><td>Subtest ' + (Number(t.subtest) || (ti < 4 ? 1 : 2)) + '</td><td><pre style="margin:0;font-family:var(--font-mono);font-size:0.8rem">' + U.esc(inp) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono);font-size:0.8rem">' + U.esc(out) + '</pre></td></tr>';
         }).join('') +
         '</tbody></table></div></details></article>';
     });
@@ -618,38 +671,39 @@
   function renderGraderSelector() {
     const sel = document.getElementById('graderProblemSelect');
     if (!sel) return;
-    const curId = state.graderProblemId || (state.currentExam && state.currentExam.items[0] ? state.currentExam.items[0].problem.id : (state.bank[0] ? state.bank[0].id : ''));
+    const curId = state.graderProblemId || (state.currentExam && !external(state.currentExam) && state.currentExam.items[0] ? state.currentExam.items[0].problem.id : (state.bank[0] ? state.bank[0].id : ''));
     state.graderProblemId = curId;
 
     let html = '';
-    if (state.currentExam) {
+    if (state.currentExam && !external(state.currentExam)) {
       html += '<optgroup label="Bài trong đề hiện tại">';
       state.currentExam.items.forEach(function (it, idx) {
         const p = it.problem;
-        html += '<option value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>Bài ' + (idx + 1) + ': ' + U.esc(p.title) + ' (' + U.esc(p.filename) + ')</option>';
+        html += '<option value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>' + U.esc(t('Bài {0}: {1}',idx+1,p.title)) + ' (' + U.esc(p.filename) + ')</option>';
       });
       html += '</optgroup>';
     }
-    html += '<optgroup label="Toàn bộ ngân hàng (' + state.bank.length + ' bài)">';
+    html += '<optgroup label="' + U.esc(t('Toàn bộ ngân hàng ({0} bài)',state.bank.length)) + '">';
     state.bank.forEach(function (p) {
       html += '<option value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>[' + U.esc(p.id) + '] ' + U.esc(p.title) + ' (' + U.esc(p.filename) + ')</option>';
     });
     html += '</optgroup>';
     sel.innerHTML = html;
+    translate(sel);
     renderGraderProblemSummary();
   }
 
   function renderGraderProblemSummary() {
     const box = document.getElementById('graderProblemInfo');
-    const p = state.bankMap[state.graderProblemId];
+    const p = examProblem(state.graderProblemId);
     if (!box || !p) return;
-    const dm = M.diff[p.difficulty] || M.diff.easy;
+    const dm = Object.hasOwn(M.diff,p.difficulty) ? M.diff[p.difficulty] : M.diff.easy;
     box.innerHTML = '<div class="prob-meta" style="margin-bottom:6px">' +
       '<span class="tag ' + dm.cls + '">' + dm.label + '</span>' +
-      '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
+      '<span class="tag tag-cat">' + U.esc(Object.hasOwn(M.catMap,p.category) ? M.catMap[p.category] : p.category) + '</span>' +
       '<span class="prob-fname">' + U.esc(p.filename) + '</span>' +
-      '<span class="tag tag-out">' + (p.testCount || (p.tests ? p.tests.length : 10)) + ' test (40% / 60%)</span></div>' +
-      '<p style="margin:4px 0;font-size:0.9rem"><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</p>' +
+      '<span class="tag tag-out">' + (Number(p.testCount) || p.tests?.length || 10) + ' test (40% / 60%)</span></div>' +
+      '<p style="margin:4px 0;font-size:0.9rem"><strong>Yêu cầu:</strong> ' + U.description(p.requirement) + '</p>' +
       '<p style="margin:4px 0;font-size:0.86rem;color:var(--muted)"><strong>Vào:</strong> ' + U.esc(p.inputDesc) + ' · <strong>Ra:</strong> ' + U.esc(p.outputDesc) + '</p>';
   }
 
@@ -664,7 +718,7 @@
   }
 
   async function loadStarterForCurrent() {
-    const p = state.bankMap[state.graderProblemId];
+    const p = examProblem(state.graderProblemId);
     const ta = document.getElementById('studentCode');
     if (!p || !ta) return;
     try {
@@ -681,7 +735,7 @@
 
   async function runGrading(onlyExamples) {
     if (state.gradingBusy) return;
-    const p = state.bankMap[state.graderProblemId];
+    const p = examProblem(state.graderProblemId);
     const ta = document.getElementById('studentCode');
     const resBox = document.getElementById('graderResults');
     if (!p || !ta || !resBox) return;
@@ -705,6 +759,7 @@
     if (btnEx) btnEx.disabled = true;
 
     resBox.innerHTML = '<div class="card"><p class="sub-note" id="gradeProgress">Đang chuẩn bị trình chấm Python...</p></div>';
+    translate(resBox);
     try {
       const report = await G.gradeProblem(p, code, {
         onlyExamples: onlyExamples,
@@ -712,7 +767,7 @@
         timeLimitMs: Number(state.settings.timeLimitMs) || 1500,
         onProgress: function (cur, tot) {
           const el = document.getElementById('gradeProgress');
-          if (el) el.textContent = 'Đang chấm ' + cur + '/' + tot + ' test...';
+          if (el) el.textContent = t('Đang chấm {0}/{1} test...',cur,tot);
         }
       });
 
@@ -743,6 +798,7 @@
     } catch (err) {
       resBox.innerHTML = '<div class="card"><p style="color:var(--red);margin:0"><strong>Lỗi hệ thống chấm:</strong> ' + U.esc(err && err.message ? err.message : String(err)) + '</p></div>';
     } finally {
+      translate(resBox);
       state.gradingBusy = false;
       if (btnRun) btnRun.disabled = false;
       if (btnEx) btnEx.disabled = false;
@@ -776,7 +832,7 @@
     const slice = list.slice((state.bankPage - 1) * perPage, state.bankPage * perPage);
 
     const summary = document.getElementById('bankSummaryText');
-    if (summary) summary.textContent = 'Hiển thị ' + slice.length + ' / ' + list.length + ' bài phù hợp (tổng ngân hàng: ' + state.bank.length + ' bài).';
+    if (summary) summary.textContent = t('Hiển thị {0} / {1} bài phù hợp (tổng ngân hàng: {2} bài).',slice.length,list.length,state.bank.length);
 
     const grid = document.getElementById('bankGrid');
     if (grid) {
@@ -784,7 +840,7 @@
         grid.innerHTML = '<div class="card"><p class="sub-note">Không có bài nào khớp bộ lọc.</p></div>';
       } else {
         grid.innerHTML = slice.map(function (p) {
-          const dm = M.diff[p.difficulty] || M.diff.easy;
+          const dm = Object.hasOwn(M.diff,p.difficulty) ? M.diff[p.difficulty] : M.diff.easy;
           const isUsed = state.usedIds.has(p.id);
           return '<article class="prob-card">' +
             '<div class="prob-card-top">' +
@@ -793,7 +849,7 @@
             '</div>' +
             '<div class="prob-meta">' +
             '<span class="tag ' + dm.cls + '">' + dm.label + '</span>' +
-            '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
+            '<span class="tag tag-cat">' + U.esc(Object.hasOwn(M.catMap,p.category) ? M.catMap[p.category] : p.category) + '</span>' +
             '<span class="tag tag-out">' + U.esc(M.out[p.outputType] || p.outputType) + '</span>' +
             (p.largeLimit ? '<span class="tag tag-big">&gt; 10^6</span>' : '') +
             '</div>' +
@@ -806,13 +862,15 @@
       }
     }
 
+    translate(document.getElementById('bankGrid'));
     const pager = document.getElementById('bankPager');
     if (pager) {
       if (totalPages <= 1) { pager.innerHTML = ''; return; }
       let html = '<button class="btn btn-sm" data-bank-page="' + Math.max(1, state.bankPage - 1) + '"' + (state.bankPage === 1 ? ' disabled' : '') + '>Trang trước</button>';
-      html += '<span class="sub-note">Trang ' + state.bankPage + ' / ' + totalPages + '</span>';
+      html += '<span class="sub-note">Trang ' + U.esc(t('Trang {0} / {1}',state.bankPage,totalPages)) + '</span>';
       html += '<button class="btn btn-sm" data-bank-page="' + Math.min(totalPages, state.bankPage + 1) + '"' + (state.bankPage === totalPages ? ' disabled' : '') + '>Trang sau</button>';
       pager.innerHTML = html;
+      translate(pager);
     }
   }
 
@@ -826,6 +884,7 @@
     titleEl.textContent = p.title + ' (' + p.filename + ')';
     bodyEl.innerHTML = '<p class="sub-note">Đang nạp chi tiết lời giải mẫu...</p>';
     bd.classList.remove('hidden');
+    translate(bd);
     try {
       if (typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function') {
         await global.THT_ENSURE_PROBLEM_DETAIL(p);
@@ -841,18 +900,18 @@
       : '';
     bodyEl.innerHTML = '<div class="prob-meta">' +
       '<span class="tag ' + (M.diff[p.difficulty] || M.diff.easy).cls + '">' + (M.diff[p.difficulty] || M.diff.easy).label + '</span>' +
-      '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
+      '<span class="tag tag-cat">' + U.esc(Object.hasOwn(M.catMap,p.category) ? M.catMap[p.category] : p.category) + '</span>' +
       '<span class="tag tag-out">' + U.esc(M.out[p.outputType] || p.outputType) + '</span>' +
       (p.largeLimit ? '<span class="tag tag-big">Giới hạn lớn &gt; 10^6</span>' : '') +
       '</div>' +
-      '<p style="margin:0">' + U.esc(p.story) + '</p>' +
-      '<p style="margin:0"><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</p>' +
+      '<p style="margin:0" data-no-i18n>' + U.description(p.story) + '</p>' +
+      '<p style="margin:0"><strong>Yêu cầu:</strong> ' + U.description(p.requirement) + '</p>' +
       '<p style="margin:0"><strong>Dữ liệu vào:</strong> ' + U.esc(p.inputDesc) + '</p>' +
       '<p style="margin:0"><strong>Kết quả:</strong> ' + U.esc(p.outputDesc) + '</p>' +
-      '<p style="margin:0"><strong>Ràng buộc:</strong> ' + U.esc(p.constraints) + ' · Subtest 1 (40%): ' + U.esc(U.cleanSubtest(p.subtests[0])) + ' · Subtest 2 (60%): ' + U.esc(U.cleanSubtest(p.subtests[1])) + '</p>' +
+      '<p style="margin:0"><strong>Ràng buộc:</strong> ' + U.description(p.constraints) + ' · Subtest 1 (40%): ' + U.esc(U.cleanSubtest(p.subtests[0])) + ' · Subtest 2 (60%): ' + U.esc(U.cleanSubtest(p.subtests[1])) + '</p>' +
       '<table class="data-table"><thead><tr><th>Ví dụ vào</th><th>Kết quả</th><th>Giải thích</th></tr></thead><tbody>' +
       p.examples.map(function (e) {
-        return '<tr><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.input) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.output) + '</pre></td><td>' + U.esc(e.explanation) + '</td></tr>';
+        return '<tr><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.input) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.output) + '</pre></td><td>' + U.description(e.explanation) + '</td></tr>';
       }).join('') +
       '</tbody></table>' +
       stepsHtml +
@@ -862,27 +921,96 @@
 
   /* ===== HISTORY TAB ===== */
   function renderHistory() {
-    const wrap = document.getElementById('historyList');
-    if (!wrap) return;
-    if (state.history.length === 0) {
-      wrap.innerHTML = '<div class="card"><p class="sub-note">Chưa có đề nào được lưu trong lịch sử.</p></div>';
-      return;
-    }
-    wrap.innerHTML = state.history.map(function (h, idx) {
-      const dt = new Date(h.createdAt);
-      const timeStr = dt.toLocaleString('vi-VN');
-      const titles = (h.problemIds || []).map(function (id, i) {
-        const p = state.bankMap[id];
-        return 'Bài ' + (i + 1) + ': ' + (p ? p.title : id);
-      }).join(' · ');
-      return '<div class="hist-item">' +
-        '<div><strong>Đề ' + U.esc(h.levelLabel) + '</strong> · <span class="sub-note">' + U.esc(timeStr) + ' · ' + h.duration + ' phút</span>' +
-        '<div class="sub-note" style="margin-top:4px">' + U.esc(titles) + '</div></div>' +
-        '<div class="toolbar-group">' +
-        '<button class="btn btn-sm btn-pri" data-open-hist="' + idx + '">' + ICONS.view + ' Mở lại đề</button>' +
-        '<button class="btn btn-sm btn-red" data-del-hist="' + idx + '">' + ICONS.trash + ' Xóa</button>' +
-        '</div></div>';
+    const query=$('aHistorySearch').value.trim().toUpperCase();
+    const normalized=examKey('',query)[1];
+    const matches=h=>!query||h.year.toUpperCase().includes(query)||h.code.toUpperCase().includes(query)||
+       examKey('',h.code)[1]===normalized||h.title?.toUpperCase().includes(query);
+    const rows=state.history.filter(matches);
+    $('btnClearHistory').disabled=!state.history.length;
+    const sample=matches(sampleExam)?'<div class="hist-item"><div><span class="a-example-badge">'+U.esc(t('Đề mẫu'))+'</span>'+
+      '<strong data-no-i18n>'+U.esc(sampleExam.title)+'</strong><div class="sub-note">'+U.esc(sampleExam.year)+' · '+
+      U.esc(t('Mã đề: {0}',sampleExam.code))+' · '+U.esc(sampleExam.scaleDesc)+'</div></div><div class="toolbar-group">'+
+      '<button class="btn btn-sm btn-pri" data-open-sample>'+ICONS.view+' '+U.esc(t('Mở đề mẫu'))+'</button>'+
+      '<button class="btn btn-sm" data-sample-copy>'+ICONS.copy+' '+U.esc(t('Tạo bản sao'))+'</button></div></div>':'';
+    const entries=rows.map(h=>{
+      const idx=state.history.indexOf(h), lv=h.localOnly?h.levelLabel:(M.levels[h.level]||M.levels.phuong).label;
+      return '<div class="hist-item"><div>'+(h.localOnly?'<span class="a-example-badge">'+U.esc(t('Đề nhập'))+'</span><strong data-no-i18n>'+
+        U.esc(h.title)+'</strong> · ':'')+'<strong>'+U.esc(t('Mã đề: {0}',h.code))+'</strong> · '+U.esc(h.year)+' · '+U.esc(t(lv))+
+        '<div class="sub-note">'+U.esc(new Date(h.createdAt).toLocaleString(locale()))+'</div>'+
+        '<div class="sub-note" data-no-i18n>'+U.esc([...h.titles,...(h.missingIds||[])].join(' · '))+'</div></div><div class="toolbar-group">'+
+        '<button class="btn btn-sm btn-pri" data-open-hist="'+idx+'">'+ICONS.view+' '+U.esc(t('Mở đề đã lưu'))+'</button>'+
+        (h.localOnly?'<button class="btn btn-sm" data-edit-external="'+idx+'">'+U.esc(t('Sửa đề nhập'))+'</button>':'')+
+        '<button class="btn btn-sm btn-red" data-del-hist="'+idx+'">'+ICONS.trash+' '+U.esc(t('Xóa'))+'</button></div></div>';
     }).join('');
+    $('historyList').innerHTML=sample+entries||'<div class="card"><p class="sub-note">'+U.esc(t('Không tìm thấy đề phù hợp.'))+'</p></div>';
+    renderImportNotice();
+  }
+
+  const externalDefaults=()=>({year:state.settings.schoolYear,orgName:state.settings.orgName});
+  async function saveExternal(draft,previous=null){
+    if(!isPinUnlocked())throw new Error('Mở khóa');
+    await ready;
+    if(!isPinUnlocked())throw new Error('Mở khóa');
+    const now=Date.now();
+    draft.id=previous?.id||'NHAP-'+now;
+    draft.createdAt=previous?.createdAt||now;
+    const result=await examStore.saveExternal(db,draft,previous);
+    if(result.state==='duplicate')throw new Error('Mã đề đã tồn tại trong năm học này. Hãy đổi mã đề.');
+    if(result.state==='stale')throw new Error('Đề đã thay đổi ở thẻ khác. Hãy mở lại trước khi sửa.');
+    const active=previous&&state.currentExam?.id===previous.id;
+    if(active)state.currentExam=draft;
+    await reloadHistory();
+    if(active)renderAll();
+    showImportNotice(previous?'Đã lưu thay đổi đề nhập.':'Đã nhập đề vào Lịch sử đề.');
+    toast(previous?'Đã lưu thay đổi đề nhập.':'Đã nhập đề vào Lịch sử đề.');
+  }
+  async function importExternal(file){
+    if(!file||!isPinUnlocked())return;
+    try{
+      if(file.size>X.MAX_BYTES)throw new Error('Tệp quá lớn (tối đa 2 MB).');
+      const exam=X.parse(await file.text(),externalDefaults());
+      if(!isPinUnlocked())return;
+      try{await saveExternal(exam)}
+      catch(error){
+        if(error.message==='Mã đề đã tồn tại trong năm học này. Hãy đổi mã đề.')XUI.editor(exam,{onSave:saveExternal,initialError:error.message});
+        else throw error;
+      }
+    }catch(error){
+      showImportNotice(error.message,true,error.args||[]);
+    }
+  }
+  function copySample(){
+    if(!isPinUnlocked())return;
+    const draft=X.copy(sampleExam);
+    draft.code='0312-SAO';
+    XUI.editor(draft,{onSave:saveExternal});
+  }
+  async function editExternal(row){
+    if(!row?.localOnly||!isPinUnlocked())return;
+    try{
+      const exam=await examStore.get(db,row.key);
+      if(exam&&isPinUnlocked())XUI.editor(exam,{existing:exam,onSave:saveExternal});
+    }catch{failHistory()}
+  }
+
+  async function openSaved(key) {
+    if(!key||!isPinUnlocked())return;
+    try{
+      const exam=await examStore.get(db,key);
+      if(!exam){await reloadHistory();return}
+      if(!isPinUnlocked())return;
+      $('aDuplicate').hidden=true;
+      if(exam.missingIds?.length){toast(t('Mã đề {0} thiếu một số bài từ ngân hàng cũ.',exam.code),true);if(!exam.items.length)return}
+      selectExam(exam,true); toast('Đã mở lại đề từ lịch sử.');
+    }catch{failHistory()}
+  }
+  async function deleteSaved(key) {
+    if(!isPinUnlocked() || !confirm(t(key?'Xóa đề đã lưu này?':'Xóa toàn bộ lịch sử đề đã soạn?')))return;
+    try{
+      await examStore.remove(db,key);
+      if(state.currentExam && state.currentExam.source!=='sample' && (!key || JSON.stringify(state.currentExam.key)===JSON.stringify(key)))state.currentExam=null;
+      await reloadHistory();renderAll();sync.run();
+    }catch{failHistory()}
   }
 
   /* ===== SETTINGS TAB ===== */
@@ -911,6 +1039,7 @@
     renderBank();
     renderHistory();
     renderSettings();
+    translate();
   }
 
   /* ===== SHA-256 & KHÓA MÃ PIN (hỗ trợ cả crypto.subtle lẫn file:// fallback) ===== */
@@ -1060,12 +1189,15 @@
 
   function updateLockUI() {
     const btn = document.getElementById('btnLockPin');
-    if (btn) btn.classList.toggle('hidden', !isPinUnlocked());
+    if (btn) label(btn,t(isPinUnlocked()?'Khóa lại':'Mở khóa'));
+    if(!isPinUnlocked())sync.stop();
   }
 
   function returnToWelcome() {
     const w = document.getElementById('welcomeScreen');
     const a = document.getElementById('appShell');
+    w.querySelector('[data-tools-slot]').append($('aTools'));
+    if($('externalEditor').open)$('externalEditor').close();
     if (w) w.classList.remove('hidden');
     if (a) a.classList.add('hidden');
   }
@@ -1087,7 +1219,7 @@
     const btn = document.getElementById('btnPinUnlock');
     if (rem > 0) {
       if (msg) {
-        msg.textContent = 'Đang tạm khóa do nhập sai 5 lần liên tiếp. Vui lòng thử lại sau ' + rem + ' giây.';
+        msg.textContent = t('Đang tạm khóa do nhập sai 5 lần liên tiếp. Vui lòng thử lại sau {0} giây.',rem);
         msg.classList.remove('hidden');
       }
       if (inp) inp.disabled = true;
@@ -1110,6 +1242,7 @@
     const inp = document.getElementById('pinInput');
     if (inp) inp.value = '';
     if (bd) bd.classList.remove('hidden');
+    translate(bd);
     const locked = refreshPinLockBanner();
     if (locked) {
       if (pinLockTimer) clearInterval(pinLockTimer);
@@ -1143,6 +1276,8 @@
     if (tabId === 'answer') {
       renderAnswerKey();
     }
+    if (tabId === 'history') reloadHistory().catch(failHistory);
+    translate();
     if (tabId === 'grade') {
       updateEditorGutter();
     }
@@ -1158,15 +1293,17 @@
     }
     const w = document.getElementById('welcomeScreen');
     const a = document.getElementById('appShell');
+    a.querySelector('[data-tools-slot]').append($('aTools'));
     if (w) w.classList.add('hidden');
     if (a) a.classList.remove('hidden');
     if (opts.level) {
       state.cfg.level = opts.level;
-      generateExam(true);
-    } else if (!state.currentExam && state.bank.length > 0) {
+      generateExam();
+    } else if (!state.currentExam) {
       generateExam(true);
     }
     switchTab(targetTab);
+    ready.then(()=>sync.run()).catch(failHistory);
     updateLockUI();
     renderAll();
   }
@@ -1177,7 +1314,7 @@
       p.classList.toggle('print-target', p.id === paneId);
     });
     if (!global.THTPrint) return 0;
-    if (paneId === 'pane-answer') return global.THTPrint.build('answer', { settings: state.settings, exam: state.currentExam });
+    if (paneId === 'pane-answer') return global.THTPrint.build('answer', { settings: examSettings(), exam: state.currentExam });
     if (paneId === 'pane-view') return global.THTPrint.build('exam');
     global.THTPrint.clear();
     return 0;
@@ -1207,14 +1344,24 @@
   }
 
   function bindEvents() {
-    // Theme buttons
+    $('aTheme').addEventListener('click',()=>{
+      const pref = themeSwap?.pref || document.documentElement.dataset.themePref;
+      switchTheme(THEME_MODES[(THEME_MODES.indexOf(pref) + 1) % 3]);
+    });
+    $('aLanguage').addEventListener('click',()=>{
+      toggle();applyTheme(document.documentElement.dataset.themePref);updateLockUI();
+      renderAll(); sync.paint();
+    });
+    $('aHistorySearch').addEventListener('input',()=>{renderHistory();translate()});
+    $('aOpenDuplicate').addEventListener('click',()=>openSaved(duplicateKey));
+    $('externalExamFile').addEventListener('change',event=>{
+      const file=event.target.files[0];event.target.value='';importExternal(file);
+    });
+    $('externalTemplate').addEventListener('click',()=>{
+      if(isPinUnlocked())U.downloadBlob(new Blob([JSON.stringify(global.THT_SAMPLE_0312,null,2)],{type:'application/json'}),'de-mau-0312.json');
+    });
+    for(const id of ['cfgSchoolYear','cfgExamCode'])$(id).addEventListener('input',()=>{$('aDuplicate').hidden=true});
     document.addEventListener('click', function (ev) {
-      const tb = ev.target.closest('[data-theme-seg] button');
-      if (tb) {
-        applyTheme(tb.getAttribute('data-theme-pref'));
-        return;
-      }
-
       const tabBtn = ev.target.closest('.tab-btn');
       if (tabBtn) {
         switchTab(tabBtn.getAttribute('data-tab'));
@@ -1272,7 +1419,7 @@
 
       const copyBtn = ev.target.closest('[data-copy-sol]');
       if (copyBtn) {
-        const p = state.bankMap[copyBtn.getAttribute('data-copy-sol')];
+        const p = examProblem(copyBtn.getAttribute('data-copy-sol'));
         if (p) {
           Promise.resolve(typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function' ? global.THT_ENSURE_PROBLEM_DETAIL(p) : p)
             .then(function () {
@@ -1298,46 +1445,22 @@
         return;
       }
 
+      if(ev.target.closest('[data-open-sample]')){if(isPinUnlocked())selectExam(X.copy(sampleExam),true);return}
+      if(ev.target.closest('[data-sample-copy]')){copySample();return}
+      const edit=ev.target.closest('[data-edit-external]');
+      if(edit){editExternal(state.history[Number(edit.dataset.editExternal)]);return}
+      if(ev.target.closest('[data-external-current-edit]')){editExternal(state.currentExam);return}
       const openHist = ev.target.closest('[data-open-hist]');
-      if (openHist) {
-        const histIdx = Number(openHist.getAttribute('data-open-hist'));
-        requirePinThen(function () {
-          const h = state.history[histIdx];
-          if (!h) return;
-          const items = [];
-          (h.problemIds || []).forEach(function (id, i) {
-            const p = state.bankMap[id];
-            if (p) items.push({ problem: p, points: (h.points && h.points[i]) || 2.5 });
-          });
-          if (!items.length) { toast('Không tìm thấy bài của đề này.'); return; }
-          const lv = M.levels[h.level] || M.levels.phuong;
-          state.currentExam = {
-            id: h.id, createdAt: h.createdAt, level: h.level, levelLabel: h.levelLabel || lv.label,
-            duration: h.duration || lv.duration, totalPoints: h.totalPoints || lv.totalPoints,
-            scaleDesc: lv.scaleDesc, items: items
-          };
-          renderAll();
-          switchTab('view');
-          toast('Đã mở lại đề từ lịch sử.');
-        });
-        return;
-      }
-
+      if(openHist){openSaved(state.history[Number(openHist.dataset.openHist)]?.key);return}
       const delHist = ev.target.closest('[data-del-hist]');
-      if (delHist) {
-        state.history.splice(Number(delHist.getAttribute('data-del-hist')), 1);
-        saveHistory();
-        renderAll();
-        toast('Đã xóa một mục lịch sử.');
-        return;
-      }
+      if(delHist){const row=state.history[Number(delHist.dataset.delHist)];if(row)deleteSaved(row.key);return}
 
       const act = ev.target.closest('[data-act]');
-      if (act) {
+      if (act && isPinUnlocked()) {
         const a = act.getAttribute('data-act');
         if (a === 'dl-exam-docx' && state.currentExam) {
-          const blob = U.buildExamDocx(state.currentExam, state.settings);
-          U.downloadBlob(blob, 'De_THT_BangA_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
+          const blob = U.buildExamDocx(state.currentExam, examSettings());
+          U.downloadBlob(blob, examFilename('De_THT_BangA','.docx'));
           toast('Đã tạo và tải tệp Word đề thi (.docx).');
         } else if (a === 'dl-ans-docx' && state.currentExam) {
           Promise.resolve(
@@ -1345,8 +1468,8 @@
               ? global.THT_ENSURE_PROBLEMS_DETAIL(state.currentExam.items.map(function (it) { return it.problem; }))
               : null
           ).then(function () {
-            const blob = U.buildAnswerDocx(state.currentExam, state.settings);
-            U.downloadBlob(blob, 'DapAn_HDC_THT_BangA_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
+            const blob = U.buildAnswerDocx(state.currentExam, examSettings());
+            U.downloadBlob(blob, examFilename('DapAn_HDC_THT_BangA','.docx'));
             toast('Đã tạo và tải tệp Word đáp án và hướng dẫn chấm (.docx).');
           }).catch(function (err) {
             toast('Lỗi xuất Word đáp án: ' + (err.message || String(err)), true);
@@ -1370,11 +1493,11 @@
             : null
           ).then(function () {
             if (isAns) renderAnswerKey();
-            return global.THTPrint.makePdf(isAns ? 'answer' : 'exam', { settings: state.settings, exam: state.currentExam }, function (i, n) {
-              toast('Đang tạo PDF: trang ' + i + '/' + n + '...');
+            return global.THTPrint.makePdf(isAns ? 'answer' : 'exam', { settings: examSettings(), exam: state.currentExam }, function (i, n) {
+              toast(t('Đang tạo PDF: trang {0}/{1}...',i,n));
             });
           }).then(function (blob) {
-            U.downloadBlob(blob, (isAns ? 'DapAn_HDC_THT_BangA_' : 'De_THT_BangA_') + U.slugAscii(state.currentExam.levelLabel) + '.pdf');
+            U.downloadBlob(blob, examFilename(isAns?'DapAn_HDC_THT_BangA':'De_THT_BangA','.pdf'));
             toast('Đã tải tệp PDF.');
           }).catch(function (err) {
             toast('Không tạo được PDF: ' + (err && err.message ? err.message : err), true);
@@ -1409,6 +1532,7 @@
     const btnLockPin = document.getElementById('btnLockPin');
     if (btnLockPin) {
       btnLockPin.addEventListener('click', function () {
+        if(!isPinUnlocked()){requirePinThen(()=>enterApp());return}
         setPinUnlocked(false);
         returnToWelcome();
         toast('Đã khóa lại khu vực soạn đề.');
@@ -1478,7 +1602,7 @@
             toast('Mã PIN không đúng. Đã sai 5 lần liên tiếp, tạm khóa 60 giây.', true);
           } else {
             setPinFails(fails);
-            toast('Mã PIN không đúng (sai ' + fails + '/' + PIN_MAX_FAILS + ' lần).', true);
+            toast(t('Mã PIN không đúng (sai {0}/{1} lần).',fails,PIN_MAX_FAILS), true);
           }
         }
       });
@@ -1489,7 +1613,7 @@
     if (cfgCount) cfgCount.addEventListener('change', function () { state.cfg.count = Number(this.value) || 4; });
 
     const btnGen = document.getElementById('btnGenerateExam');
-    if (btnGen) btnGen.addEventListener('click', function () { generateExam(true); });
+    if (btnGen) btnGen.addEventListener('click', function () { generateExam(); });
 
     const btnResetUsed = document.getElementById('btnResetUsed');
     if (btnResetUsed) {
@@ -1564,7 +1688,7 @@
     if (btnExpJson) {
       btnExpJson.addEventListener('click', async function () {
         try {
-          toast('Đang nạp đầy đủ dữ liệu ' + state.bank.length + ' bài để xuất JSON...');
+          toast(t('Đang nạp đầy đủ dữ liệu {0} bài để xuất JSON...',state.bank.length));
           if (typeof global.THT_ENSURE_PROBLEMS_DETAIL === 'function') {
             await global.THT_ENSURE_PROBLEMS_DETAIL(state.bank);
           }
@@ -1577,7 +1701,7 @@
           };
           const blob = new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8' });
           U.downloadBlob(blob, 'ngan_hang_tht_bang_a_' + state.bank.length + '_bai.json');
-          toast('Đã xuất ngân hàng ' + state.bank.length + ' bài (.json).');
+          toast(t('Đã xuất ngân hàng {0} bài (.json).',state.bank.length));
         } catch (err) {
           toast('Lỗi xuất ngân hàng JSON: ' + (err && err.message ? err.message : String(err)), true);
         }
@@ -1615,7 +1739,7 @@
             valid.forEach(function (p) { map.set(p.id, p); });
             setBank(Array.from(map.values()));
             renderAll();
-            toast('Đã nhập và lưu bền ' + valid.length + ' bài vào IndexedDB.');
+            toast(t('Đã nhập và lưu bền {0} bài vào IndexedDB.',valid.length));
           } catch (err) {
             toast('Lỗi nhập/lưu JSON: ' + (err && err.message ? err.message : String(err)), true);
           }
@@ -1633,16 +1757,7 @@
       modalBd.addEventListener('click', function (e) { if (e.target === modalBd) modalBd.classList.add('hidden'); });
     }
 
-    // History clear
-    const btnClearHist = document.getElementById('btnClearHistory');
-    if (btnClearHist) {
-      btnClearHist.addEventListener('click', function () {
-        state.history = [];
-        saveHistory();
-        renderAll();
-        toast('Đã xóa toàn bộ lịch sử đề đã soạn.');
-      });
-    }
+    $('btnClearHistory').addEventListener('click',()=>deleteSaved());
 
     // Ô Năm học ở tab Soạn đề: sửa một chỗ, lưu localStorage, cập nhật đề đang xem
     const cfgYear = document.getElementById('cfgSchoolYear');
@@ -1697,6 +1812,7 @@
 
     // In từ menu trình duyệt (Safari: Chia sẻ > In, Ctrl/Cmd+P): dàn trang ngay trước khi in
     window.addEventListener('beforeprint', function () {
+      if (!isPinUnlocked()) return;
       if (lastPrintPane) { lastPrintPane = null; return; }
       const active = document.querySelector('.tab-pane.on');
       const id = active && active.id === 'pane-answer' ? 'pane-answer' : (state.currentExam ? 'pane-view' : null);
@@ -1709,14 +1825,25 @@
       const txt = document.getElementById('pyStatusText');
       if (!badge || !txt) return;
       badge.className = 'py-status' + (st === 'ready' ? ' ready' : (st === 'error' ? ' err' : ''));
-      txt.textContent = msg;
+      txt.textContent = t(msg);
+      translate(txt);
     });
   }
 
+  let ready;
   document.addEventListener('DOMContentLoaded', function () {
-    const savedTheme = (function () { try { return localStorage.getItem(LS_THEME) || 'auto'; } catch (_) { return 'auto'; } })();
-    applyTheme(savedTheme);
-    loadStorage();
+    applyTheme(appearance.load(), false, false);
+    ready=loadStorage().then(openHistory).then(migrateHistory).then(reloadHistory);
+    ready.catch(failHistory);
+    sync.init({ db:()=>db, active:isPinUnlocked, update:async()=>{
+      await reloadHistory();
+      const current=state.currentExam;
+      if(!current||external(current))return;
+      const saved=await examStore.get(db,current.key);
+      if(state.currentExam===current && (!saved || modified(saved)>modified(current))){
+        state.currentExam=saved||null; renderAll();
+      }
+    }});
     initBankCatFilter();
     bindEvents();
     updateLockUI();

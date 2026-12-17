@@ -7,17 +7,9 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Lê Bảo Tú">
   <link rel="icon" href="assets/logo-truong.png">
-  <script>
-    (function () {
-      var t = 'auto';
-      try { t = localStorage.getItem('tht-a1-theme') || 'auto'; } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'auto';
-      var d = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme-pref', t);
-    })();
-  </script>
-  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css?v=shared-theme-1">
 </head>
 <body>
 
@@ -37,71 +29,285 @@
       </a>
       <div class="sp"></div>
       <div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
-      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
+      <div class="a-tools-slot" data-tools-slot>
+        <div class="a-tools" id="aTools">
+          <button type="button" class="btn round language" id="aLanguage"><span>VI</span></button>
+          <button type="button" class="btn round theme" id="aTheme" data-mode="auto" aria-label="Chế độ màu">
+            <span class="a-theme-glyph" aria-hidden="true">
+              <svg class="ic" data-glyph="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+              <svg class="ic" data-glyph="light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3l1.8 1.8m9.8 9.8 1.8 1.8M5.3 18.7l1.8-1.8m9.8-9.8 1.8-1.8"/></svg>
+              <svg class="ic" data-glyph="dark" viewBox="0 0 24 24"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
+            </span>
+          </button>
+          <button type="button" class="btn round" id="btnLockPin" aria-label="Mở khóa">
+            <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <div class="w-inner">
       <!-- Cảnh động dải trên (màn hình ngang rộng): học sinh gõ máy, máy chiếu hiện mã Python -->
       <div class="w-scene rise" style="animation-delay:.16s" aria-hidden="true">
-        <svg class="ws-kid" viewBox="0 0 330 210" focusable="false">
+        <svg class="ws-kid" viewBox="16 0 518 356" focusable="false" stroke-linecap="round" stroke-linejoin="round">
           <defs>
-            <linearGradient id="wsGlow" x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0%" stop-color="#8bb5fa" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#8bb5fa" stop-opacity="0"/>
+            <linearGradient id="ws-skin" x2="0" y2="1">
+              <stop stop-color="var(--ws-tan)"/><stop offset=".55" stop-color="var(--ws-skin)"/><stop offset="1" stop-color="var(--ws-peach)"/>
             </linearGradient>
+            <linearGradient id="ws-chestnut" x2=".18" y2="1">
+              <stop stop-color="#9d4d32"/><stop offset=".65" stop-color="#6a3226"/><stop offset="1" stop-color="#41212a"/>
+            </linearGradient>
+            <linearGradient id="ws-ink" x2=".2" y2="1">
+              <stop stop-color="#414056"/><stop offset="1" stop-color="#19182b"/>
+            </linearGradient>
+            <linearGradient id="ws-iris" x2="0" y2="1">
+              <stop offset=".44" stop-color="#311822"/><stop offset="1" stop-color="#ab5123"/>
+            </linearGradient>
+            <linearGradient id="ws-navy" x2=".4" y2="1">
+              <stop stop-color="#172951"/><stop offset="1" stop-color="#344d89"/>
+            </linearGradient>
+            <radialGradient id="ws-pink">
+              <stop stop-color="#ff807b"/><stop offset="1" stop-color="#ff897e" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Shared features. Local origin at the bridge of the nose. -->
+            <g id="ws-ear">
+              <path fill="#ffc18f" stroke="#853d31" stroke-width="2.4" d="M56 14C65 -1 80 5 78 21C76 35 64 40 54 34"/>
+              <path fill="#f68c6c" d="M62 21Q71 5 74 18Q68 16 68 25L61 29Z"/>
+            </g>
+            <g id="ws-face">
+              <use href="#ws-ear"/><use href="#ws-ear" transform="scale(-1 1)"/>
+              <path fill="url(#ws-skin)" stroke="#7d3c30" stroke-width="2.4" d="M-61 9Q-67 -60 0 -61Q66 -61 61 9L59 28C56 52 30 66 0 66S-56 51 -59 28Z"/>
+              <g fill="url(#ws-pink)">
+                <ellipse cx="-41" cy="33" rx="19" ry="12"/><ellipse cx="41" cy="33" rx="19" ry="12"/>
+              </g>
+              <path stroke="#ffb9a8" stroke-width="2.5" d="M-44 31l-1 3m7 -3 -1 3m80 -3 -1 3m7 -3 -1 3"/>
+              <ellipse fill="#f2936d" cy="28" rx="2.5" ry="1.8"/>
+              <path fill="#842336" stroke="#832637" stroke-width="2" d="M-15 37Q0 42 15 37C13 61 -12 61 -15 37Z"/>
+              <path fill="#ff6c75" d="M-11 47Q0 39 11 47Q0 60 -11 47"/>
+              <path fill="var(--ws-white)" d="M-12 39Q0 42 12 39Q10 42 7 42H-7Q-10 42 -12 39"/>
+            </g>
+            <g id="ws-eye">
+              <ellipse fill="var(--ws-white)" rx="14.5" ry="16"/>
+              <ellipse fill="url(#ws-iris)" cx="1" cy="1" rx="11" ry="14"/>
+              <ellipse fill="#231521" cx="1" cy="-1" rx="7.7" ry="10.7"/>
+              <path fill="#f49e43" d="M-6 9Q0 14 7 9Q1 18 -6 9"/>
+              <path fill="#311824" d="M-15 4C-21 -22 16 -26 15 0C10 -17 -11 -17 -15 4"/>
+              <circle fill="var(--ws-white)" cx="-4" cy="-6" r="4.2"/><circle fill="var(--ws-white)" cx="6" cy="5" r="2"/>
+            </g>
+            <path id="ws-lids" fill="none" stroke="#351e2b" stroke-width="4" d="M-39 16Q-29 5 -16 15M16 15Q28 5 39 16"/>
+            <g id="ws-eyes">
+              <use href="#ws-eye" x="-27" y="13"/><use href="#ws-eye" x="27" y="13"/>
+            </g>
+            <g id="ws-shirt">
+              <path fill="var(--ws-white)" stroke="#29395b" stroke-width="2.6" d="M-36 75Q0 60 36 75L40 116L45 143Q45 154 0 153T-45 143L-40 117Z"/>
+              <path fill="var(--ws-fold)" d="M-35 78L-31 113L-39 136Q-20 149 28 149Q-44 157 -44 142L-39 116ZM34 76L38 117L43 143L32 129Z"/>
+              <path fill="none" stroke="#c5d5ec" stroke-width="2" d="M0 124v19M-30 131l15 8m50 -7 -11 5"/>
+              <circle fill="#89a7ca" cy="135" r="2.5"/>
+              <path fill="#ffac7d" stroke="#893d37" stroke-width="2" d="M-13 54V76L0 89L13 76V54Z"/>
+            </g>
+            <g id="ws-scarf">
+              <path fill="#eff6ff" stroke="#5a7297" stroke-width="2" d="M-14 66L0 87L-20 97L-26 75ZM14 66L0 87L20 97L26 75Z"/>
+              <path fill="var(--ws-red)" stroke="#991c34" stroke-width="2.2" d="M-19 80L0 89L19 80L12 91L4 95Q20 107 17 132Q5 124 0 104Q-3 123 -20 133Q-19 109 -5 95L-13 91Z"/>
+              <path fill="#cc1737" d="M-13 122Q-8 108 -1 99L-7 98ZM13 122L6 97L1 98Z"/>
+              <path fill="#f52a37" stroke="#9f1432" stroke-width="2" d="M-7 95Q-9 86 0 86T7 95Q6 100 0 100T-7 95Z"/>
+              <path fill="none" stroke="#ff9390" stroke-width="2.6" d="M-4 92q0 -3 4 -3"/>
+            </g>
+
+            <!-- Socks and trainers. Mirror each leg at its own ankle. -->
+            <g id="ws-leg">
+              <path fill="url(#ws-skin)" stroke="#833d32" stroke-width="2.2" d="M-14 175H14L11 253H-11Z"/>
+              <path fill="#f3936c" d="M-12 185H12V201Q0 204 -12 200Z"/>
+              <path fill="var(--ws-white)" stroke="#344065" stroke-width="2.2" d="M-12 232Q0 235 12 232V253H-12Z"/>
+              <path stroke="#a9c7e7" stroke-width="2" d="M-10 238Q0 241 10 238"/>
+            </g>
+            <g id="ws-shoe" stroke="#2a304c" stroke-width="2.3">
+              <path fill="currentColor" d="M-14 253L-13 232Q-12 229 -8 232Q-5 234 0 231Q3 225 11 228Q17 230 19 238Q34 239 36 252Q16 264 -14 253Z"/>
+              <path fill="var(--ws-white)" stroke-width="1.6" d="M6 254C9 234 33 235 36 251Z"/>
+              <path fill="none" stroke="var(--laces,white)" stroke-width="3.4" d="M1 237Q8 233 14 234M4 242Q9 238 17 239"/>
+              <path fill="#f8fcff" d="M-14 247Q11 254 36 249L36 256Q13 265 -14 255Z"/>
+              <path fill="#c8daef" stroke="none" d="M-12 250Q1 254 28 253Q6 258 -12 254Z"/>
+            </g>
+            <g id="ws-pigtail">
+              <path fill="url(#ws-ink)" stroke="#19182b" stroke-width="3" d="M54 -42C72 -82 116 -60 103 -11Q95 18 110 10Q108 24 93 21Q95 26 103 25C72 44 69 -5 75 -24Q78 -40 64 -38Z"/>
+              <path fill="#1e1b2e" d="M77 -40Q94 -29 89 -4Q84 19 98 19Q76 18 81 -11Q84 -30 77 -40Z"/>
+              <path fill="#65627a" d="M73 -53Q95 -58 100 -28L92 -36L91 -32L84 -44L82 -42Z"/>
+              <path fill="#ffbd24" stroke="#a95621" stroke-width="2.5" d="M53 -55Q60 -68 70 -52Q82 -34 71 -28Q65 -24 61 -34Z"/>
+              <path fill="none" stroke="#ffeb91" stroke-width="4" d="M61 -55Q67 -53 69 -45"/>
+            </g>
+            <linearGradient id="ws-wash" x2=".9" y2="1">
+              <stop stop-color="var(--ws-sky)"/><stop offset="1" stop-color="var(--ws-floor)"/>
+            </linearGradient>
+            <linearGradient id="ws-beam">
+              <stop stop-color="#66cfff" stop-opacity="0"/><stop offset="1" stop-color="#66cfff" stop-opacity=".29"/>
+            </linearGradient>
+            <g id="ws-typing">
+              <path fill="url(#ws-skin)" stroke="#813e34" stroke-width="3" d="M-9 -5Q-10 8 0 10L39 8Q48 11 56 8Q62 7 58 1Q51 -8 39 -7L9 -10L8 -19L-8 -17Z"/>
+              <path stroke="#ab553f" stroke-width="2" fill="none" d="M52 8L49 3M44 8L42 4"/>
+            </g>
           </defs>
-          <ellipse class="ws-shadow" cx="170" cy="203" rx="150" ry="6"/>
-          <g transform="translate(24 0)">
-            <!-- ghế -->
-            <rect class="ws-chair" x="46" y="90" width="10" height="70" rx="5"/>
-            <rect class="ws-chair" x="44" y="150" width="70" height="10" rx="5"/>
-            <rect class="ws-chair" x="52" y="160" width="7" height="40" rx="3"/>
-            <rect class="ws-chair" x="98" y="160" width="7" height="40" rx="3"/>
-            <!-- chân -->
-            <rect x="68" y="140" width="64" height="16" rx="8" fill="#1d4aa8"/>
-            <rect x="118" y="146" width="15" height="48" rx="7" fill="#1d4aa8"/>
-            <rect x="114" y="190" width="28" height="9" rx="4.5" fill="#16244a"/>
-            <!-- thân: áo trắng, khăn quàng đỏ -->
-            <rect class="ws-shirt" x="56" y="98" width="52" height="56" rx="18"/>
-            <path d="M84 100 L106 100 L98 122 Z" fill="#d4445a"/>
-            <path d="M92 101 L101 101 L86 128 L82 124 Z" fill="#b8384c"/>
-            <!-- đầu -->
-            <g class="ws-head">
-              <circle cx="88" cy="68" r="30" fill="#f7d4b3"/>
-              <path d="M58 66 C56 40 78 30 96 34 C108 36 116 44 117 54 C108 50 98 50 92 46 C88 54 76 58 66 58 C64 64 62 70 60 76 Z" fill="#2b2f45"/>
-              <circle cx="72" cy="72" r="6" fill="#f0c19c"/>
-              <g class="ws-eye"><ellipse cx="104" cy="66" rx="3.3" ry="4.3" fill="#16244a"/><circle cx="105.2" cy="64.6" r="1.1" fill="#fff"/></g>
-              <path d="M99 57 Q104 54 109 57" stroke="#2b2f45" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <circle cx="104" cy="79" r="4.5" fill="#f4a0a8" opacity="0.55"/>
-              <path d="M108 80 Q113 84 116 78" stroke="#a5414f" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <path fill="url(#ws-wash)" d="M48 300C-23 202 39 34 172 42C265 52 291 4 394 28C519 57 535 207 463 289C414 344 340 330 258 325S95 365 48 300Z"/>
+          <ellipse cx="259" cy="338" rx="236" ry="13" fill="var(--ws-shadow)"/>
+          <g fill="var(--ws-gold)">
+            <path d="M42 60Q44 75 58 77Q44 79 42 94Q40 79 26 77Q40 75 42 60ZM307 38Q309 49 319 51Q309 53 307 64Q305 53 295 51Q305 49 307 38Z"/>
+            <circle cx="466" cy="227" r="6"/>
+          </g>
+          <g transform="translate(233 83) rotate(-9)" fill="none" stroke="var(--ws-accent)" stroke-width="7">
+            <path d="M-19 -12L-33 0L-19 12M19 -12L33 0L19 12M6 -19L-6 19"/>
+          </g>
+
+          <!-- Ghế và chân ngồi, phía sau bàn -->
+          <g stroke="#24345f" stroke-width="4">
+            <path d="M60 257L47 334M118 257L126 334" stroke-width="11"/>
+            <path fill="#42999e" d="M33 148Q46 138 54 150L72 243H145Q161 244 157 259Q155 266 147 266H57Q46 266 45 252L26 163Q23 152 33 148Z"/>
+            <path fill="none" stroke="#82d8cf" d="M33 158L51 248H146"/>
+          </g>
+          <g color="#ef3648">
+            <g transform="translate(180 52) scale(.95 1)">
+              <use href="#ws-leg"/><use href="#ws-shoe" y="16"/>
+            </g>
+            <g transform="translate(143 64)">
+              <use href="#ws-leg"/><use href="#ws-shoe" y="16"/>
             </g>
           </g>
-          <!-- bàn -->
-          <rect class="ws-desk" x="140" y="148" width="180" height="10" rx="4"/>
-          <rect class="ws-desk2" x="152" y="158" width="8" height="42" rx="3"/>
-          <rect class="ws-desk2" x="298" y="158" width="8" height="42" rx="3"/>
-          <!-- ánh sáng màn hình hắt lên mặt -->
-          <polygon points="252,86 252,140 150,98 150,62" fill="url(#wsGlow)" class="ws-glowbeam"/>
-          <!-- máy tính xách tay (nhìn nghiêng) -->
-          <rect x="176" y="141" width="86" height="7" rx="3" fill="#5a6989"/>
-          <rect x="182" y="139" width="64" height="3" rx="1.5" fill="#93a2c2"/>
-          <polygon points="254,144 262,144 278,80 270,80" fill="#31426b"/>
-          <polygon points="256,142 260,142 274,84 270,84" fill="#8bb5fa"/>
-          <!-- tay: cánh tay trên ngắn, cẳng tay ngắn, bàn tay đặt sát bàn phím -->
-          <g class="ws-arm"><path d="M118 114 L126 138 L158 138" class="ws-arm-edge" stroke="#bfcbe4" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path class="ws-arm-in" d="M118 114 L126 138 L158 138" stroke="#ffffff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <path d="M146 138 L162 138" stroke="#f7d4b3" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <ellipse class="ws-hand h1" cx="170" cy="137" rx="6.5" ry="5" fill="#f7d4b3"/>
-          <ellipse class="ws-hand h2" cx="184" cy="137" rx="6" ry="4.6" fill="#f0c19c"/>
-          <!-- hiệu ứng phím bấm -->
-          <rect class="ws-key k1" x="176" y="128" width="6" height="6" rx="2" fill="#2f6ad9"/>
-          <rect class="ws-key k2" x="198" y="128" width="6" height="6" rx="2" fill="#d99a1e"/>
-          <rect class="ws-key k3" x="218" y="128" width="6" height="6" rx="2" fill="#0f9f7b"/>
-          <rect class="ws-key k4" x="188" y="128" width="6" height="6" rx="2" fill="#d4445a"/>
+          <path fill="url(#ws-navy)" stroke="#182443" stroke-width="3" d="M66 222L169 213Q199 212 197 241V259H161V247H158V272H124L122 256H82Q58 256 66 222Z"/>
+          <path stroke="#5979bb" stroke-width="4" d="M128 265H154M166 253H192"/>
+
+          <!-- Mặt bàn và đế máy cùng hướng phối cảnh. -->
+          <path d="M226 250L224 335M294 227L299 335" stroke="var(--ws-wood)" stroke-width="14"/>
+          <path d="M226 264L294 236" stroke="#9b592c" stroke-width="12"/>
+          <path fill="var(--ws-wood)" stroke="#844832" stroke-width="3" d="M98 242L161 211H312V223L249 254H98Z"/>
+          <path fill="#ffcb76" d="M102 241L162 212H308L248 241Z"/>
+          <path fill="#a65e37" d="M250 244L310 215V222L250 251Z"/>
+
+          <!-- Bạn nam gõ phím -->
+          <g transform="translate(104 88)">
+            <path fill="var(--ws-white)" stroke="#29395b" stroke-width="3" d="M31 74Q54 79 65 105L43 118L28 97Z"/>
+            <use href="#ws-shirt"/>
+            <use href="#ws-scarf" x="12"/>
+            <g transform="translate(9 15) scale(.77) rotate(6 0 62)">
+              <g class="ws-head">
+                <path fill="#43212a" d="M-61 17Q-96 -39 -52 -68Q5 -102 56 -60Q87 -33 61 20Z"/>
+                <use href="#ws-face"/>
+                <path fill="#53251e" d="M-45 -10Q-39 -22 -22 -17Q-17 -13 -24 -13Q-35 -15 -45 -10ZM19 -17Q19 -22 31 -22Q41 -21 46 -11Q34 -17 23 -15Z"/>
+                <use class="ws-lids" x="6" y="2" href="#ws-lids" opacity="0"/>
+                <use class="ws-eye" x="6" y="2" href="#ws-eyes"/>
+                <!-- Side swept fringe -->
+                <path fill="#f09a6a" d="M-59 -32L-52 5L-47 -17Q-32 -16 -15 -26L-19 -19Q12 -22 29 -44Q49 -35 58 8L58 -53L-35 -57Z"/>
+                <path fill="url(#ws-chestnut)" stroke="#3c1d24" stroke-width="3" d="M-57 12Q-73 -3 -69 -23L-78 -13Q-81 -31 -72 -40Q-87 -42 -86 -55C-68 -44 -63 -65 -47 -71Q-60 -78 -55 -92C-42 -77 -23 -96 2 -90L-7 -98Q18 -99 29 -82Q30 -91 25 -97Q40 -92 39 -76Q67 -74 76 -42L66 -51Q78 -23 58 12Q60 -33 29 -50Q13 -23 -22 -21Q-13 -28 -10 -37Q-32 -20 -54 -24Q-58 -8 -57 12Z"/>
+                <path fill="#512326" d="M-71 -40Q-57 -39 -32 -60Q-48 -39 -64 -33L-74 -23ZM-51 -25Q-31 -28 -5 -54Q-15 -36 -32 -29ZM-17 -24Q10 -38 29 -64L28 -51Q8 -25 -17 -24ZM38 -63Q60 -51 65 -22Q57 -39 38 -51Z"/>
+                <path fill="#bb6947" d="M-51 -80Q-26 -76 0 -85Q-28 -67 -51 -80ZM-52 -51Q-25 -79 12 -74L-9 -67L-2 -67Q-25 -57 -39 -50L-34 -59ZM42 -69Q55 -67 64 -53L52 -59L55 -54Z"/>
+                <path fill="#e59462" d="M-32 -65Q-21 -75 1 -74L-13 -70L-11 -68L-28 -62L-24 -67ZM-4 -47L7 -62L6 -56L20 -64Q16 -55 4 -49L5 -53Z"/>
+                <path fill="none" stroke="#db8152" stroke-width="3" d="M-78 -49Q-71 -46 -64 -51M6 -94Q17 -91 20 -87M61 -48l3 6"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Laptop mở 105°. Cạnh sau của đế và chân nắp dùng chung trục bản lề. -->
+          <g stroke="#192e54" stroke-width="2.6">
+            <path fill="#526988" d="M104 231H208L277 202V210L208 239H110Q104 239 104 231Z"/>
+            <path fill="var(--ws-case)" d="M104 231L173 202H277L208 231Z"/>
+            <path fill="none" stroke="#bad9f7" stroke-width="2" d="M112 234H202"/>
+            <!-- Bàn rê và các hàng phím trên cùng một mặt phẳng -->
+            <g transform="matrix(1 0 -.69 .29 182 202)">
+              <rect x="-5" y="53" width="25" height="38" rx="3" fill="#91a9cb" stroke="#557397" stroke-width="1.8"/>
+              <rect x="24" y="5" width="65" height="90" rx="4" fill="#637ea1" stroke="none"/>
+              <path stroke-width="8" stroke-dasharray="7 5" stroke-linecap="butt" d="M31 10V93M43 10V93M55 10V93M67 10V93M79 10V93"/>
+              <path stroke-width="7" d="M31 37V63"/>
+            </g>
+            <path fill="#243d6e" d="M208 231L230 149Q231 145 236 143L294 119Q301 117 299 125L277 202Z"/>
+            <path fill="#537bc1" stroke="#92b5eb" stroke-width="2" d="M215 224L235 150Q235 148 239 147L294 124L273 199Z"/>
+            <path stroke="#b0e6ff" stroke-width="3" d="M210 218L228 152"/>
+            <path fill="#c0eaff" stroke="none" d="M255 163Q253 175 264 172Q252 180 250 191Q249 180 240 183Q251 176 255 163Z"/>
+            <path fill="none" stroke-width="7" d="M211 230L225 224M260 209L274 203"/>
+            <path fill="none" stroke="#829ec7" stroke-width="2" d="M211 228L224 223M260 207L273 202"/>
+          </g>
+          <path class="ws-glowbeam" fill="url(#ws-beam)" d="M229 149L209 220L118 155L135 89Z"/>
+
+          <!-- Hai cổ tay chạm hai phía của vùng phím -->
+          <g transform="translate(104 88)">
+            <g transform="translate(53 116) rotate(3) scale(.88 .92)">
+              <g class="ws-hand h2"><use href="#ws-typing"/></g>
+            </g>
+            <g transform="translate(-18 121) rotate(2) scale(1.36 .94)">
+              <g class="ws-hand"><use href="#ws-typing"/></g>
+            </g>
+            <path fill="var(--ws-white)" stroke="#29395b" stroke-width="3" d="M-28 74Q-51 78 -40 117L-11 111Q-8 90 -18 85"/>
+            <path fill="var(--ws-fold)" d="M-40 103L-38 115L-13 110L-14 103Q-29 109 -40 103Z"/>
+          </g>
+          <g transform="translate(12 0)">
+            <rect class="ws-key k1" x="159" y="199" width="8" height="8" rx="2" fill="#2f6ad9"/>
+            <rect class="ws-key k2" x="176" y="196" width="8" height="8" rx="2" fill="var(--ws-gold)"/>
+            <rect class="ws-key k3" x="189" y="202" width="8" height="8" rx="2" fill="#0f9f7b"/>
+            <rect class="ws-key k4" x="165" y="194" width="8" height="8" rx="2" fill="#d4445a"/>
+          </g>
+
+          <!-- Bạn nữ chỉ màn chiếu rồi giơ ngón cái -->
+          <g class="ws-girl" transform="translate(389 62)">
+            <g color="var(--ws-white)" style="--laces:#92acd2">
+              <g transform="translate(-17)">
+                <use href="#ws-leg"/><use href="#ws-shoe" transform="translate(0 16) scale(-1 1)"/>
+              </g>
+              <g transform="translate(17)">
+                <use href="#ws-leg"/><use href="#ws-shoe" y="16"/>
+              </g>
+            </g>
+            <path fill="url(#ws-navy)" stroke="#172343" stroke-width="3" d="M-36 137Q-51 155 -66 185Q-59 191 -50 191L-50 194Q-41 198 -29 197L-28 199Q-15 202 0 199Q14 202 28 199L29 197Q41 198 50 194L50 191Q59 191 66 185Q51 155 36 137Z"/>
+            <path fill="#182750" d="M-32 148L-53 191L-48 193ZM-17 149L-32 196L-26 198ZM0 151L-3 199H3ZM17 149L26 198L32 196ZM32 148L48 193L53 191Z"/>
+            <path stroke="#5476b6" stroke-width="2.6" fill="none" d="M-44 189l10 2m12 2 15 1m15 0 14 -1m12 -2 10 -2"/>
+            <path fill="#132449" d="M-41 146Q0 167 41 146L35 137H-35Z"/>
+            <path fill="#ffbc8e" stroke="#883e34" stroke-width="2.5" d="M37 92L61 112Q72 121 79 107L74 95L51 81Z"/>
+            <g transform="rotate(34 68 105)">
+              <g class="ws-point">
+                <path fill="url(#ws-skin)" stroke="#833d32" stroke-width="2.5" d="M59 102L80 69L98 76L78 110Q72 119 63 114"/>
+                <path fill="#f39b76" d="M81 72L94 77L77 109Q72 116 66 114Q74 111 86 80Z"/>
+                <g class="ws-index">
+                  <g transform="translate(2 36) scale(.71)">
+                    <path fill="url(#ws-skin)" stroke="#833d32" stroke-width="3" d="M112 58Q100 39 113 26L125 -10C128 -19 140 -15 137 -5L129 22Q137 21 139 29Q146 31 144 40Q149 51 128 60Q119 68 112 58Z"/>
+                  <path fill="none" stroke="#963e31" stroke-width="2.2" d="M139 29Q137 28 130 37Q126 43 132 45Q136 47 144 40M133 46Q133 54 142 47"/>
+                  <path fill="#ffcea3" stroke="#843c31" stroke-width="2.2" d="M113 26Q121 20 130 24Q138 29 132 34Q129 36 122 34Q126 41 120 46"/>
+                  </g>
+                </g>
+                <g class="ws-thumb" stroke="#833d32" stroke-width="2.5">
+                  <path fill="url(#ws-skin)" d="M81 72Q77 66 80 57L87 43Q91 40 93 46L92 55L105 57Q112 59 108 65Q109 70 105 72Q105 78 97 79L88 77Z"/>
+                  <path fill="none" d="M108 65L99 63M105 72L97 70"/>
+                </g>
+              </g>
+            </g>
+            <path fill="var(--ws-white)" stroke="#29395b" stroke-width="2.6" d="M26 72Q41 68 52 79L60 86Q56 100 43 108L32 103Z"/>
+            <path fill="var(--ws-fold)" d="M38 78L46 101L54 94L43 106L37 102Z"/>
+            <g transform="scale(-1 1)">
+              <path fill="url(#ws-skin)" stroke="#833d32" stroke-width="2.6" d="M55 89Q82 108 73 122L54 150L36 140L52 115L39 110Z"/>
+              <path fill="#f19a71" d="M62 97L67 103L50 117L43 106Z"/>
+              <path fill="var(--ws-white)" stroke="#29395b" stroke-width="2.6" d="M31 73Q43 72 66 97Q56 111 42 117L30 99Z"/>
+              <path fill="#dae7fa" d="M39 87L48 110L42 115L37 108Z"/>
+            </g>
+            <use href="#ws-shirt"/>
+            <use href="#ws-scarf"/>
+            <g transform="scale(-1 1)">
+              <path fill="#ffcea4" stroke="#833d32" stroke-width="2.4" d="M56 141Q53 134 45 134C38 128 24 141 32 145Q27 151 35 152Q34 157 41 156Q47 161 55 150L59 144"/>
+              <path fill="none" stroke="#c66b4f" stroke-width="1.9" d="M32 145l7 -5m-4 12 8 -7m-2 11 7 -7"/>
+            </g>
+            <g transform="translate(0 16) scale(.75) rotate(3 0 62)">
+              <g class="ws-tilt">
+                <use href="#ws-pigtail" transform="translate(23 -17) scale(.62 .74)"/><use href="#ws-pigtail" transform="translate(-13 -11) scale(-.8 .84)"/>
+                <path fill="url(#ws-ink)" stroke="#19182b" stroke-width="3" d="M-58 20C-95 -20 -63 -91 -3 -85C36 -94 91 -47 59 16Z"/>
+                <use href="#ws-face"/>
+                <path fill="#342231" d="M-44 -9Q-38 -21 -23 -16Q-20 -13 -25 -13Q-35 -15 -44 -9ZM19 -16Q18 -22 31 -22Q41 -21 46 -12Q35 -18 22 -15Z"/>
+                <use class="ws-lids" href="#ws-lids" x="3" opacity="0"/>
+                <g class="ws-eye">
+                  <use href="#ws-eyes" x="3" y="-1"/>
+                  <path fill="#2f1c2f" d="M-36 7L-44 3Q-44 9 -38 12ZM42 7L50 2Q51 8 44 12Z"/>
+                </g>
+                <path fill="#f4a172" d="M-59 -36L-51 8L-48 -14Q-26 -20 -14 -30L-24 -15Q-4 -19 9 -35L6 -24Q22 -32 23 -53L57 -12L54 -52L-13 -67Z"/>
+                <path fill="url(#ws-ink)" stroke="#19182b" stroke-width="2.7" d="M-55 13Q-79 -34 -46 -65Q-27 -84 0 -82Q34 -88 58 -52Q73 -28 57 11Q54 -32 19 -59Q23 -40 7 -28L9 -44Q2 -27 -23 -20Q-13 -29 -12 -42Q-21 -29 -51 -20Z"/>
+                <path fill="#222035" d="M-60 -26Q-36 -37 -21 -61Q-24 -46 -39 -35L-25 -42L-52 -21L-54 -2ZM14 -67Q19 -59 19 -49L12 -37Q16 -51 14 -67ZM26 -65Q56 -47 60 -19L52 -27Q43 -48 26 -65Z"/>
+                <path fill="#63627b" d="M-53 -41Q-43 -66 -16 -70L-23 -64L-8 -69Q-16 -55 -29 -51L-27 -58L-44 -45L-42 -52ZM-3 -55L3 -71Q14 -67 7 -53L3 -60ZM30 -69Q50 -63 54 -43L44 -51L46 -45L36 -58L38 -54Z"/>
+                <path fill="none" stroke="#9390aa" stroke-width="3" d="M-42 -56l6 -5M32 -74l7 4"/>
+              </g>
+            </g>
+          </g>
         </svg>
         <div class="ws-link">
           <svg viewBox="0 0 120 40" focusable="false"><path class="ws-dash" d="M4 30 C40 4 80 4 116 22"/><circle class="ws-dot" cx="116" cy="22" r="4"/></svg>
@@ -148,6 +354,10 @@
               <span>Vào soạn đề ngay</span>
               <svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
+            <a class="btn btn-lg" href="student/index.html" target="_blank" rel="noopener noreferrer">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
+              <span>Phòng làm bài</span>
+            </a>
             <button type="button" class="btn btn-lg" id="btnQuickGrade">
               <svg class="ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span>Vào chấm bài Python</span>
@@ -248,22 +458,15 @@
       <div class="topbar-sep" aria-hidden="true"></div>
       <div class="topbar-title">
         <strong>Soạn Đề Tin Học Trẻ Bảng A</strong>
-        <span>Python Tiểu học · Tác giả: Lê Bảo Tú</span>
+        <span>Tác giả: Lê Bảo Tú</span><span>Chức vụ: Giáo viên Tin học</span>
       </div>
       <div class="sp"></div>
-      <div class="used-chip" title="Số bài đã dùng trong ngân hàng (chống lặp)">
+      <div class="used-chip" title="Số bài đã dùng trong ngân hàng">
         <span id="topUsedText">Đã dùng 0/0 bài</span>
         <span class="bar"><i id="topUsedBar" style="width:0%"></i></span>
       </div>
-      <button type="button" class="btn btn-sm btn-lock hidden" id="btnLockPin" title="Khóa lại ứng dụng bằng mã PIN" aria-label="Khóa lại">
-        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Khóa lại</span>
-      </button>
-      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-      </div>
+
+      <div class="a-tools-slot" data-tools-slot></div>
     </header>
 
     <nav class="nav-wrap" aria-label="Chức năng chính">
@@ -291,7 +494,7 @@
         </button>
         <button type="button" class="tab-btn" data-tab="history" role="tab">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-          <span>Lịch sử</span>
+          <span>Lịch sử đề</span>
           <span class="cnt" id="tabHistCnt">0</span>
         </button>
         <button type="button" class="tab-btn" data-tab="settings" role="tab">
@@ -349,9 +552,11 @@
               </select>
             </div>
 
-            <div class="field" style="margin-bottom:14px">
+            <div class="a-code-grid"><div class="field">
               <label for="cfgSchoolYear">Năm học</label>
               <input type="text" id="cfgSchoolYear" class="input" inputmode="text" maxlength="20" placeholder="2026-2027" autocomplete="off">
+              </div>
+              <div class="field"><label for="cfgExamCode">Mã đề</label><input type="text" class="input" id="cfgExamCode" value="001" maxlength="24" autocomplete="off" spellcheck="false"></div>
             </div>
 
             <div class="field" style="margin-bottom:16px">
@@ -362,7 +567,7 @@
             <button type="button" class="btn btn-pri btn-lg" id="btnGenerateExam" style="width:100%;margin-bottom:12px">
               <svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               <span>Soạn đề mới</span>
-            </button>
+            </button><div id="aDuplicate" class="a-duplicate" hidden><p role="status">Mã đề này đã được lưu trong năm học đã nhập.</p><button type="button" id="aOpenDuplicate" class="btn btn-sm">Mở đề đã lưu</button></div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
               <span class="sub-note" id="builderUsedText">Đã dùng 0/0 bài</span>
@@ -382,6 +587,7 @@
             <div class="sub-note">Trình bày đúng mẫu đề thi Tin học trẻ Bảng A, sẵn sàng tải Word, in hoặc tải PDF. Trên iPad nên dùng <strong>Tải PDF</strong> rồi in từ tệp PDF để bản in không kèm đường dẫn web và ngày giờ.</div>
           </div>
           <div class="toolbar-group">
+            <a class="btn" href="student/index.html" target="_blank" rel="noopener noreferrer">Phòng làm bài</a>
             <button type="button" class="btn btn-pri" data-act="dl-exam-docx">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Tải Word (.docx)
@@ -394,6 +600,7 @@
               <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9 15 12 18 15 15"/></svg>
               Tải PDF (in từ iPad)
             </button>
+            <button type="button" class="btn" id="makeStudentRoom">Phát đề cho học sinh</button>
             <button type="button" class="btn" data-act="dl-tests-zip">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
               Tải bộ test (.zip)
@@ -540,12 +747,36 @@
 
       <!-- TAB 6: LỊCH SỬ -->
       <section class="tab-pane" id="pane-history">
-        <div class="toolbar">
-          <div>
-            <strong>Lịch sử các đề đã soạn</strong>
-            <div class="sub-note">Lưu trên máy (localStorage), mở lại hoặc tải Word bất cứ lúc nào.</div>
+        <section class="card" id="syncCard" aria-labelledby="syncTitle">
+        <div class="bar"><h2 id="syncTitle"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg> Đồng bộ Google Drive</h2>
+        <span id="syncStatus" role="status"></span></div>
+        <div class="sync-fields">
+        <label>Địa chỉ đồng bộ<input class="input" id="syncUrl" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <div><label for="syncKey">Mã kết nối</label>
+        <div class="sync-secret"><input class="input" id="syncKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="button" id="syncEye" aria-label="Hiện mã kết nối"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18"/></svg></button></div></div>
+        </div>
+        <small>Giữ riêng địa chỉ và mã kết nối, không chia sẻ cho người khác.</small>
+        <p class="sub-note">Cần cập nhật Apps Script lên Code.gs phiên bản 2 trước khi đồng bộ Bảng A.</p>
+        <div class="row"><button type="button" class="btn" id="syncSave">Lưu</button><button type="button" class="btn" id="syncTest">Kiểm tra kết nối</button><button type="button" class="btn btn-pri" id="syncNow">Đồng bộ ngay</button><button type="button" class="btn btn-red" id="syncOff">Ngắt đồng bộ</button><button type="button" class="btn" id="syncCollapse" hidden>Thu gọn</button></div>
+        <div class="sync-compact" id="syncCompact" hidden>
+        <div class="sync-compact-info"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg><div class="sync-compact-text"><strong id="syncCompactTitle">Đã kết nối Google Drive</strong><span id="syncCompactStatus" role="status"></span></div></div>
+        <div class="sync-compact-actions"><button type="button" id="syncCompactNow" class="btn btn-pri">Đồng bộ ngay</button><button type="button" id="syncSettings" class="btn">Cài đặt</button></div>
+        </div>
+        </section>
+        <div class="card">
+          <div class="toolbar-group a-external-actions">
+            <label class="btn btn-sm btn-pri" for="externalExamFile">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></svg>
+              <span>Nhập đề từ file</span>
+            </label>
+            <input class="a-file-input" type="file" id="externalExamFile" accept=".json,application/json">
+            <button type="button" id="externalTemplate" class="btn btn-sm">Tải tệp mẫu định dạng</button>
           </div>
-          <button type="button" class="btn btn-sm btn-red" id="btnClearHistory">Xóa toàn bộ lịch sử</button>
+          <p class="sub-note" id="externalNotice" role="status" hidden></p>
+          <div class="toolbar"><h2 class="card-title">Lịch sử đề</h2><button type="button" class="btn btn-sm btn-red" id="btnClearHistory">Xóa toàn bộ lịch sử</button></div>
+          <label for="aHistorySearch">Tìm mã đề hoặc năm học</label>
+          <input class="input" type="search" id="aHistorySearch">
         </div>
         <div class="hist-list" id="historyList"></div>
       </section>
@@ -590,13 +821,6 @@
           <div class="card">
             <div class="card-head"><h2 class="card-title">Giao diện &amp; Dữ liệu cục bộ</h2></div>
             <p class="sub-note" style="margin:0 0 12px">Chế độ màu mặc định theo hệ thống (Tự động) và được ghi nhớ riêng trên trình duyệt này.</p>
-            <div style="margin-bottom:16px">
-              <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-                <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-                <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-                <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-              </div>
-            </div>
             <div style="padding:12px;border-radius:var(--r1);background:var(--soft2);border:1px solid var(--line);margin-bottom:14px">
               <strong style="display:block;margin-bottom:4px">Cấu trúc dữ liệu mở rộng</strong>
               <span class="sub-note">Ngôn ngữ hiện kích hoạt: <strong>Python (Bảng A)</strong>. Mỗi bài đều gắn trường <code>language: "python"</code>, sẵn sàng mở rộng thêm ngôn ngữ khác về sau mà không phá vỡ định dạng.</span>
@@ -608,10 +832,21 @@
     </main>
 
     <footer class="app-foot">
-      Trường Tiểu học Huỳnh Ngọc Huệ · Soạn Đề Tin Học Trẻ Bảng A (Python) · Tác giả: Lê Bảo Tú – Giáo viên Tin học
+      <div>Tác giả: Lê Bảo Tú</div><div>Chức vụ: Giáo viên Tin học</div>
     </footer>
   </div>
 
+  <dialog class="a-external-editor" id="externalEditor" aria-labelledby="externalEditorTitle">
+    <form id="externalForm">
+      <div class="toolbar"><h2 class="card-title" id="externalEditorTitle">Sửa đề nhập</h2></div>
+      <div id="externalEditorFields"></div>
+      <p id="externalEditorError" class="sub-note" role="alert" hidden></p>
+      <div class="toolbar-group a-external-actions">
+        <button type="button" id="externalCancel" class="btn">Hủy</button>
+        <button type="submit" id="externalSave" class="btn btn-pri">Lưu đề nhập</button>
+      </div>
+    </form>
+  </dialog>
   <!-- MODAL CHI TIẾT BÀI -->
   <div class="modal-backdrop hidden" id="probModalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
@@ -677,6 +912,11 @@
   <script src="data/meta/meta_17.js"></script>
   <script src="data/meta/meta_18.js"></script>
   <script src="data/meta/meta_19.js"></script>
+  <script src="data/meta/meta_20.js"></script>
+  <script src="data/meta/meta_21.js"></script>
+  <script src="data/meta/meta_22.js"></script>
+  <script src="data/meta/meta_23.js"></script>
+  <script src="data/meta/meta_24.js"></script>
   <!-- BANK_BATCHES_END -->
   <script src="js/qr_data.js"></script>
   <script src="js/testgen.js"></script>
@@ -685,6 +925,26 @@
   <script src="js/print.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/grader.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="data/de_mau_0312.js"></script>
+  <script src="js/external-exam.js"></script>
+  <script src="js/external-ui.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/sync-ui.js"></script>
+  <dialog id="studentRoomDialog" aria-labelledby="studentRoomTitle">
+    <div class="toolbar"><h2 id="studentRoomTitle">Phát đề cho học sinh</h2><form method="dialog"><button class="btn" aria-label="Đóng">Đóng</button></form></div>
+    <p>Xuất phần đề và ví dụ được công khai. Không xuất lời giải, test chấm cuối hay thông tin đồng bộ.</p>
+    <p><label for="roomMode">Chế độ</label> <select id="roomMode"><option value="practice">Luyện tập</option><option value="exam">Vào thi</option></select></p>
+    <p id="roomTiming" hidden><label for="roomMinutes">Số phút</label> <input type="number" id="roomMinutes" min="1" max="240" value="60" style="width:5rem"> <label for="roomStarts">Giờ mở đề (giờ máy thầy)</label> <input type="datetime-local" id="roomStarts"></p>
+    <p><label for="roomKey">Mã phiên</label> <input id="roomKey" readonly> <button type="button" class="btn" id="roomNewKey">Đổi mã phiên</button></p>
+    <p><button type="button" class="btn btn-pri" id="roomDownload">Tải tệp đề học sinh</button> <button type="button" class="btn" id="roomMakeLink">Tạo link làm bài</button></p>
+    <p><label for="roomLink">Link làm bài</label> <input id="roomLink" readonly style="width:min(100%,32rem)" placeholder="Chưa tạo link"></p>
+    <p class="sub-note" id="roomNote" role="status"></p>
+  </dialog>
+  <script src="js/app.js?v=shared-theme-1"></script>
+  <script src="student/room.js"></script>
+  <script src="student/teacher-room.js"></script>
 </body>
 </html>
