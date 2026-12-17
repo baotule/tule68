@@ -46,11 +46,11 @@
     $('gateTitle').textContent=r.title;
     $('gateFacts').replaceChildren();
     for(const label of [r.tasks.length+' bài',r.code?'Mã đề '+r.code:'',r.mode==='exam'?r.minutes+' phút':'Không tính giờ'])if(label)append($('gateFacts'),'span',label,'tag');
-    $('gateInfo').textContent=r.starts===null?(r.mode==='exam'?'Đồng hồ bắt đầu chạy khi em bấm Bắt đầu làm bài.':'Nhập mã học sinh để lưu bài trên máy này.')
+    $('gateInfo').textContent=r.starts===null?(r.mode==='exam'?'Đồng hồ bắt đầu chạy khi em bấm Bắt đầu làm bài.':'Bài luyện tập không tính giờ.')
       :'Mở lúc '+dt(r.starts)+'; chốt lúc '+dt(r.starts+r.minutes*60000)+'. Vào muộn không được cộng thêm giờ.';
     $('candidateLabel').hidden=!!person;$('namedCandidate').hidden=!person;
     $('namedCandidate').textContent=person?person.name+' · Lớp '+person.className:'';
-    $('candidate').value=person?.id||attempt.candidate;setView('gate');
+    $('candidate').value=person?.id||attempt.candidate;$('gateName').value=$('joinName').value;$('gateClass').value=$('joinClass').value;setView('gate');
     tick();timer=setInterval(tick,250);
   }
   function clockText(ms){
@@ -171,12 +171,24 @@
       tick();if(room!==current||attempt.closed||selected!==active)return;
       const passed=results.filter(x=>x.verdict==='AC').length;
       $('result').textContent=passed+'/'+results.length+' ví dụ đúng · Không phải điểm chấm cuối';
-      const label={AC:'Đúng',WA:'Sai kết quả',TLE:'Quá thời gian (TLE)',RE:'Lỗi khi chạy'};
+      const label={AC:'Đúng',WA:'Chưa đúng',TLE:'Quá thời gian (TLE)',RE:'Lỗi Python'};
       results.forEach((x,i)=>{
         const c=append($('cases'),'details',undefined,'case '+(x.verdict==='AC'?'pass':'fail'));
-        append(c,'summary','Ví dụ '+(i+1)+' · '+(label[x.verdict]||'Không xác định'));
-        append(c,'pre','Kết quả mong đợi:\n'+p.examples[i].output+'\n\nKết quả của em:\n'+String(x.actual||'').slice(0,3500));
-        if(x.error)append(c,'pre',String(x.error).slice(0,2300));
+        c.open=x.verdict!=='AC'||i===0;
+        const badge=append(append(c,'summary','Ví dụ '+(i+1)+' · '),'span',undefined,'run-badge');
+        if(x.verdict==='AC')badge.innerHTML=Ink.check;
+        badge.append(label[x.verdict]||'Không xác định');
+        const got=String(x.actual??'').slice(0,3500)||'(không có kết quả)';
+        if(x.verdict==='WA'){
+          const row=append(c,'div',undefined,'run-compare');
+          for(const [title,data] of [['Kết quả mong đợi',p.examples[i].output],['Kết quả của em',got]]){
+            const col=append(row,'div');append(col,'strong',title);append(col,'pre',data);
+          }
+        }else if(x.verdict==='AC'||x.actual)append(c,'pre',got,'run-output');
+        if(x.error){
+          if(x.verdict!=='TLE')append(c,'p',Ink.hint(x.error,code),'run-hint');
+          append(c,'pre',String(x.error).slice(0,2300),'run-hint');
+        }
       });
     }catch(e){if(room===current&&!attempt.closed)$('result').textContent=e.message;}
     finally{if(room===current){busy=false;$('run').disabled=attempt.closed||!room.tasks[active].examples.length;}}
@@ -187,18 +199,35 @@
     $('finishHeading').textContent=attempt.reason==='expired'?'Đã hết giờ làm bài':'Đã chốt bài';
     setView('finished');$('exportFinal').focus();
   }
-  $('start').onclick=()=>{
+  async function studentIdentity(name,className,code=''){
+    name=name.trim().replace(/\s+/g,' ');className=className.trim();code=code.trim();
+    if(!/^[\p{L}\p{M} .'-]{2,60}$/u.test(name)||!/^[\p{L}\p{M}0-9 ._-]{1,15}$/u.test(className))throw Error('Em kiểm tra lại họ tên và lớp nhé.');
+    if(code&&!/^[A-Za-z0-9_-]{1,24}$/.test(code))throw Error('Mã học sinh dùng tối đa 24 chữ không dấu, số, gạch ngang hoặc gạch dưới.');
+    const identity=new TextEncoder().encode(name.normalize('NFC').toLocaleLowerCase('vi')+'|'+className.normalize('NFC').toUpperCase());
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',identity))).slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+    return {name,className,id:'HS-'+hash,code:code||'HS-'+hash};
+  }
+  $('start').onclick=async()=>{
     tick();if(!room||attempt.closed||$('start').disabled)return;
-    const s=$('candidate').value.trim();if(!/^[A-Za-z0-9_-]{1,24}$/.test(s)){err('Nhập mã học sinh 1–24 ký tự, chỉ dùng chữ không dấu, số, gạch ngang hoặc gạch dưới.');return;}
+    const current=room;
     if(verifyFile){
       const typed=$('verifyRoom').value.trim().toUpperCase();
       if(!typed||![room.id,room.code].filter(Boolean).some(x=>x.toUpperCase()===typed)){
         err('Mã chưa khớp. Em nhập mã đề hoặc mã phiên thầy đã ghi trên phiếu.');$('verifyRoom').focus();return;
       }
-      verifyFile=false;
-      try{localStorage.setItem(resumeKey,JSON.stringify(room));}catch{}
     }
-    attempt.candidate=s;attempt.started=Date.now();persist();err('');workspace();$('code').focus();
+    if(!person){
+      try{
+        const who=await studentIdentity($('gateName').value,$('gateClass').value,$('candidate').value);
+        if(room!==current||!attempt||attempt.started||attempt.closed)return;
+        person=who;
+        let prior;try{prior=JSON.parse(localStorage.getItem(key())||'null');}catch{}
+        if(prior&&Array.isArray(prior.drafts)){load(room,false,person);if(attempt.started||attempt.closed)return;}
+      }catch(e){err(e.message);return;}
+    }
+    verifyFile=false;
+    try{localStorage.setItem(resumeKey,JSON.stringify(room));localStorage.setItem(resumeKey+':person',JSON.stringify(person));}catch{}
+    attempt.candidate=person.code||person.id;attempt.started=Date.now();persist();err('');workspace();$('code').focus();
   };
   const goBack=()=>{
     stopTimer();stopEngine();room=null;attempt=null;person=null;
@@ -224,13 +253,10 @@
     const btn=$('shortJoinButton');btn.disabled=true;
     try{
       const recipe=compact.decode($('joinCode').value);
-      const name=$('joinName').value.trim().replace(/\s+/g,' '), className=$('joinClass').value.trim();
-      if(!/^[\p{L}\p{M} .'-]{2,60}$/u.test(name)||!/^[\p{L}0-9 ._-]{1,15}$/u.test(className))throw Error('Em kiểm tra lại họ tên và lớp nhé.');
-      const code=new TextEncoder().encode(name.normalize('NFC').toLocaleLowerCase('vi')+'|'+className.toUpperCase());
-      const id='HS-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',code))).slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+      const who=await studentIdentity($('joinName').value,$('joinClass').value);
       const r=await window.THTPublicRoom.load(recipe);
       history.replaceState(null,'',location.href.split('#')[0]);
-      load(r,false,{name,className,id});
+      load(r,false,who);
     }catch(e){$('shortJoinError').textContent=e.message||'Chưa mở được phòng.';}
     finally{btn.disabled=false;}
   };
@@ -267,7 +293,7 @@
     b.addEventListener('pointerdown',e=>e.preventDefault());
     b.onclick=()=>{tick();if(!attempt?.closed)edit(b.dataset.edit);};
   }
-  let font=14;
+  let font=16;
   for(const [id,d] of [['fontMinus',-1],['fontPlus',1]])$(id).onclick=()=>{
     font=Math.max(12,Math.min(24,font+d));document.querySelector('.editor').style.setProperty('--editor-font',font+'px');syncEditorScroll();
   };
@@ -292,15 +318,15 @@
     const glyph=appTheme.glyph(appearance);
     if(btn.dataset.mode!==glyph){btn.dataset.previous=btn.dataset.mode;btn.dataset.mode=glyph;}
     const en=document.documentElement.lang==='en', labels=en?['Auto','Light','Dark']:names;
-    const label=(en?'Theme: ':'Giao diện: ')+labels[i]+(en?'. Switch to ':'. Bấm để chuyển sang ')+labels[(i+1)%3];
+    const label=(en?'Theme: ':'Giao diện: ')+labels[i];
     btn.setAttribute('aria-label',label);btn.title=label;
   }
-  $('theme').onclick=()=>{
+  appTheme.menu($('theme'),mode=>{
     $('theme').classList.add('theme-moving');
-    appearance=modes[(modes.indexOf(appearance)+1)%modes.length];
+    appearance=mode;
     appTheme.save(appearance);
     renderTheme();
-  };
+  });
   appTheme.watch(pref=>{if(appearance!==pref){appearance=pref;renderTheme();}},renderTheme);
   renderTheme();
 

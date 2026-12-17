@@ -9,6 +9,7 @@ const {chromium} = require('playwright');
 
 const url = dir => pathToFileURL(path.join(path.resolve(dir), 'index.html')).href;
 const selector = '#aTheme';
+const pick = (p,mode)=>p.locator(selector).evaluate((el,m)=>{el.click();document.querySelector('[data-mode-choice='+m+']').click();},mode);
 const output = process.env.TEST_OUTPUT;
 const widths = [390, 1280];
 const attr = (p, name) => p.locator('html').getAttribute('data-theme' + name);
@@ -66,14 +67,14 @@ async function run(){
       await done(p,'auto');
       const initial = await palette(p);
       for(const mode of ['auto','light','dark']) {
-        if(mode!=='auto') await p.locator(selector).click();
+        if(mode!=='auto') await pick(p,mode);
         await done(p, mode);
         await p.mouse.move(0,260);
-        await p.waitForFunction(() => Math.abs(document.querySelector('#aTheme').getBoundingClientRect().width-38)<0.05);
+        await p.waitForFunction(() => document.querySelector('#aTheme').getBoundingClientRect().width===parseInt(getComputedStyle(document.documentElement).getPropertyValue('--round-size'),10));
         const metrics = await center(p);
         assert(metrics.dx < 0.5 && metrics.dy < 0.5, JSON.stringify(metrics));
         assert(metrics.drawingX < 0.6 && metrics.drawingY < 0.6, JSON.stringify(metrics));
-        assert.deepEqual(metrics.rect.map(Math.round),[21,21]);
+        assert.deepEqual(metrics.rect.map(Math.round),[20,20]);
         assert.equal(metrics.opacity,'1');
         assert.equal(metrics.shown,1);
         assert.equal(metrics.overflow,false);
@@ -82,7 +83,7 @@ async function run(){
       assert.notEqual((await palette(p))[0],initial[0]);
       assert.notEqual((await palette(p))[1],initial[1]);
       assert.equal(await attr(p,''),'dark');
-      assert.match(await p.locator(selector).getAttribute('aria-label'),/Tối.*Tự động/);
+      assert.match(await p.locator(selector).getAttribute('aria-label'),/Tối/);
       await p.reload();
       await done(p,'dark');
       assert.equal(await attr(p,''),'dark');
@@ -96,7 +97,7 @@ async function run(){
     await done(p,'auto');
     const theme = p.locator(selector);
     // Không đổi màu khi Tự động (hệ sáng) → Sáng: hai SVG tự xoay và đổi độ mờ.
-    await theme.evaluate(el => el.click());
+    await pick(p,'light');
     const active = await p.evaluate(() => {
       const el = document.querySelector('#aTheme');
       return el.getAnimations({subtree:true}).map(a=>[a.transitionProperty,a.effect.getTiming().duration]);
@@ -106,7 +107,7 @@ async function run(){
     await done(p,'light');
 
     // Với đổi bảng màu, chốt đúng giữa hiệu ứng để xác minh cả 3 lớp.
-    await theme.evaluate(el => el.click());
+    await pick(p,'dark');
     await p.waitForFunction(() => document.getAnimations().some(a=>a.animationName==='a-theme-page-out'));
     const mid = await p.evaluate(() => {
       const root = document.documentElement;
@@ -125,16 +126,14 @@ async function run(){
     await p.evaluate(() => document.getAnimations().filter(a=>a.animationName?.startsWith('a-theme-')).forEach(a=>a.play()));
     await done(p,'dark');
 
-    // Giữ đúng số lần bấm, kể cả khi callback chụp khung chưa chạy.
-    await theme.evaluate(el=>{el.click();el.click();el.click();el.click();el.click();});
-    await done(p,'light');
-    await theme.evaluate(el=>{el.click();el.click();});
+    // Đổi liên tiếp trong lúc chuyển cảnh: lựa chọn cuối phải thắng.
+    await theme.evaluate(el=>{for(const m of ['auto','dark','light','auto']){el.click();document.querySelector('[data-mode-choice='+m+']').click();}});
     await done(p,'auto');
     await p.emulateMedia({colorScheme:'dark'});
     await p.waitForFunction(() => document.documentElement.dataset.theme==='dark');
     await done(p,'auto');
     await p.emulateMedia({reducedMotion:'reduce'});
-    await theme.evaluate(el=>el.click());
+    await pick(p,'light');
     assert.equal(await attr(p,'-pref'),'light');
     assert.equal(await p.evaluate(()=>document.documentElement.classList.contains('a-theme-crossfade') || !!document.querySelector('#aTheme').getAnimations({subtree:true}).length),false);
     console.log('PASS · 350 ms; xoay/mờ cả hai chiều, nền/chữ mờ dần, bấm nhanh, Tự động theo hệ thống và giảm chuyển động');
@@ -143,7 +142,7 @@ async function run(){
     const legacy = await page(browser,390,{reducedMotion:'no-preference'});
     await legacy.addInitScript(()=>{document.startViewTransition=undefined;});
     await legacy.goto(url(__dirname));
-    await legacy.locator(selector).evaluate(el=>{el.click();el.click();});
+    await pick(legacy,'dark');
     assert.equal(await attr(legacy,''),'dark');
     await done(legacy,'dark');
     assert.equal((await center(legacy)).opacity,'1');

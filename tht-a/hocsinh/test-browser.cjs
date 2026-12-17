@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{
 function draft(name){return R.normalize({format:R.FORMAT,version:1,id:name,title:'Đề thử tính giờ',code:'001',minutes:1,mode:'exam',starts:null,
  tasks:[{title:'Tổng hai số',story:'Tính tổng hai số.',points:10,filename:'tong.py',examples:[{input:'1 2',output:'3'}]}]});}
 async function start(p){
- await p.locator('#candidate').fill('A07');await p.locator('#start').click();await p.locator('#workspace').waitFor();
+ await p.locator('#gateName').fill('Nguyễn An');await p.locator('#gateClass').fill('5A');await p.locator('#candidate').fill('A07');await p.locator('#start').click();await p.locator('#workspace').waitFor();
 }
 async function expectRun(p,code,needle){
  await p.locator('#code').fill(code);await p.locator('#run').click();
@@ -41,14 +41,14 @@ async function run(){
   await welcome.getByRole('heading',{name:'Phòng làm bài Tin học trẻ Bảng A'}).waitFor();
   assert.equal(await welcome.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   const cycle=welcome.locator('#theme');
-  for(const [i,mode] of ['light','dark','auto','light'].entries()){
+  for(const [i,mode] of ['auto','light','dark','auto'].entries()){
     assert.equal(await cycle.getAttribute('data-mode'),mode);
     const box=await cycle.evaluate((b,mode)=>{const a=b.getBoundingClientRect(),c=b.querySelector('[data-glyph="'+mode+'"]').getBoundingClientRect();return [a.width,a.height,Math.abs(a.x+a.width/2-c.x-c.width/2),Math.abs(a.y+a.height/2-c.y-c.height/2)];},mode);
     assert.deepEqual(box,[40,40,0,0]);
-    if(i<3)await cycle.click();
+    if(i<3){await cycle.click();await welcome.locator('[data-mode-choice='+['light','dark','auto'][i]+']').click();}
   }
-  assert.equal(await cycle.getAttribute('data-mode'),'light');
-  assert.match(await cycle.getAttribute('aria-label'),/Sáng/);
+  assert.equal(await cycle.getAttribute('data-mode'),'auto');
+  assert.match(await cycle.getAttribute('aria-label'),/Tự động/);
   assert.match(await welcome.locator('.author-credit').innerText(),/Lê Bảo Tú[\s\S]+Giáo viên Tin học/);
   async function checkSchoolNote(page){
     assert.equal(await page.evaluate(()=>document.querySelector('.entry-grid').getBoundingClientRect().bottom<
@@ -62,12 +62,12 @@ async function run(){
   assert.equal(await welcome.locator('#pauseSchoolSaying').isVisible(),false);
   const palette=page=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--welcome-bg').trim());
   assert.equal(await palette(welcome),await palette(teacher));
-  await cycle.click();
+  await cycle.click();await welcome.locator('[data-mode-choice=dark]').click();
   await teacher.waitForFunction(()=>document.documentElement.dataset.themePref==='dark');
   assert.equal(await palette(welcome),await palette(teacher));
-  const backdrop=await welcome.locator('#studentBackdrop').evaluate(x=>getComputedStyle(x).backgroundImage);
+  const backdrop=await welcome.locator('body').evaluate(x=>getComputedStyle(x).backgroundImage);
   assert.equal(backdrop,await teacher.locator('#welcomeScreen').evaluate(x=>getComputedStyle(x).backgroundImage));
-  await teacher.locator('#aTheme').click();
+  await teacher.locator('#aTheme').click();await teacher.locator('[data-mode-choice=auto]').click();
   await welcome.waitForFunction(()=>document.documentElement.dataset.themePref==='auto');
   assert.equal(await palette(welcome),await palette(teacher));
 
@@ -96,7 +96,7 @@ async function run(){
   assert.match(await p.locator('#codeInk .py-string').textContent(),/<span>/);
   await expectRun(p,'def tong(a, b):\n    if b < 0:  # Số âm\n        return a - abs(b)\n    return a + b\na, b = map(int, input().split())\nprint(tong(a, b))','Đúng');
   if(env)await p.screenshot({path:path.join(env,'phong-1280.png')});
-  await expectRun(p,'print(0)','Sai kết quả');
+  await expectRun(p,'print(0)','Chưa đúng');
   await expectRun(p,'while True:\n    pass','Quá thời gian');
   await expectRun(p,'a, b = map(int, input().split())\nprint(a + b)','Đúng');
   await p.locator('#tasks button').nth(1).click();await p.locator('#code').fill('print(3)');
@@ -111,7 +111,7 @@ async function run(){
   assert.deepEqual(errors,[]);await p.close();
 
   const o=await browser.newPage({viewport:{width:390,height:860},colorScheme:'dark'});
-  await o.goto(web);await o.locator('#theme').click();
+  await o.goto(web);
   await o.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>0 && document.querySelector('.solo-typist')?.naturalWidth>0);
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await checkSchoolNote(o);
