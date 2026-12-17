@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app.css?v=shared-theme-1">
 </head>
-<body>
+<body class="a-grid">
 
   <!-- ===== MÀN CHÀO ===== -->
-  <section class="welcome" id="welcomeScreen" aria-label="Màn chào">
+  <section class="welcome a-grid" id="welcomeScreen" aria-label="Màn chào">
     <div class="aurora a1" aria-hidden="true"></div>
     <div class="aurora a2" aria-hidden="true"></div>
     <div class="aurora a3" aria-hidden="true"></div>
@@ -39,6 +39,7 @@
               <svg class="ic" data-glyph="dark" viewBox="0 0 24 24"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
             </span>
           </button>
+          <a class="btn round guide-link" href="huong-dan/Huong-dan-Phong-lam-bai-Bang-A.pdf" target="_blank" rel="noopener" aria-label="Hướng dẫn" title="Hướng dẫn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg></a>
           <button type="button" class="btn round" id="btnLockPin" aria-label="Mở khóa">
             <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           </button>
@@ -360,7 +361,7 @@
             </button>
           </div>
 
-          <div class="room-entry-row"><a class="btn room-entry" href="student/index.html" target="_blank" rel="noopener noreferrer">
+          <div class="room-entry-row"><a class="btn room-entry" href="hocsinh/index.html" target="_blank" rel="noopener noreferrer">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
               <span>Phòng làm bài cho học sinh</span>
             </a></div>
@@ -950,21 +951,34 @@
   <script src="js/history.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/sync-ui.js"></script>
-  <dialog id="studentRoomDialog" aria-labelledby="studentRoomTitle">
-    <div class="toolbar"><h2 id="studentRoomTitle">Phát đề cho học sinh</h2><form method="dialog"><button class="btn" aria-label="Đóng">Đóng</button></form></div>
-    <p>Xuất phần đề và ví dụ được công khai. Không xuất lời giải, test chấm cuối hay thông tin đồng bộ.</p>
-    <p><label for="roomMode">Chế độ</label> <select id="roomMode"><option value="practice">Luyện tập</option><option value="exam">Vào thi</option></select></p>
-    <p id="roomTiming" hidden><label for="roomMinutes">Số phút</label> <input type="number" id="roomMinutes" min="1" max="240" value="60" style="width:5rem"> <label for="roomStarts">Giờ mở đề (giờ máy thầy)</label> <input type="datetime-local" id="roomStarts"></p>
-    <p><label for="roomKey">Mã phiên</label> <input id="roomKey" readonly> <button type="button" class="btn" id="roomNewKey">Đổi mã phiên</button></p>
-    <p><button type="button" class="btn btn-pri" id="roomDownload">Tải tệp đề học sinh</button> <button type="button" class="btn" id="roomMakeLink">Tạo link làm bài</button></p>
-    <p><label for="roomLink">Link làm bài</label> <input id="roomLink" readonly style="width:min(100%,32rem)" placeholder="Chưa tạo link"></p>
+  <dialog id="studentRoomDialog" class="product-dialog" aria-labelledby="studentRoomTitle">
+    <header class="dialog-head"><h2 id="studentRoomTitle">Phát đề cho học sinh</h2><form method="dialog"><button class="btn round" aria-label="Đóng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></header>
+    <p class="sub-note">Chỉ phát đề và ví dụ. Không phát lời giải, bộ test chấm cuối hay thông tin đồng bộ.</p>
+    <div class="room-fields">
+      <label>Chế độ<select id="roomMode" class="select"><option value="practice">Luyện tập</option><option value="exam">Vào thi</option></select></label>
+      <div id="roomTiming" class="room-fields" hidden><label>Số phút<input class="input" type="number" id="roomMinutes" min="1" max="240" value="60"></label><label>Giờ mở đề (chỉ dùng cho tệp JSON)<input class="input" type="datetime-local" id="roomStarts"></label></div>
+      <label>Mã phiên của tệp JSON<input class="input" id="roomKey" readonly></label>
+    </div>
+    <div class="room-controls"><button type="button" class="btn btn-pri" id="roomMakeLink">Tạo mã phòng</button><button type="button" class="btn" id="roomDownload">Tải tệp đề học sinh</button><button type="button" class="btn" id="roomNewKey">Đổi mã phiên JSON</button></div>
+    <div id="roomResult" class="room-result card" hidden>
+      <div><small>MÃ PHÒNG</small><strong id="roomDisplayCode"></strong><a id="roomShort"></a><div class="room-controls"><button type="button" class="btn btn-pri" id="roomProject">Chiếu lên màn hình</button><a class="btn" id="roomLink" target="_blank" rel="noopener">Mở phòng</a></div></div>
+      <svg id="roomQr" role="img" aria-label="Mã QR vào phòng làm bài"></svg>
+    </div>
     <p class="sub-note" id="roomNote" role="status"></p>
   </dialog>
+  <dialog id="roomProjector" class="product-dialog projector-dialog" aria-labelledby="projectTitle">
+    <header class="dialog-head"><h2 id="projectTitle">Vào Phòng làm bài Bảng A</h2><form method="dialog"><button class="btn round" aria-label="Đóng màn chiếu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></header>
+    <div class="projector-content"><p>Gõ địa chỉ ngắn rồi nhập mã phòng</p><p id="projectShort"></p><strong id="projectCode"></strong><svg id="projectQr" role="img" aria-label="Mã QR vào phòng"></svg></div>
+  </dialog>
   <script src="js/app.js?v=shared-theme-1"></script>
-  <script src="student/room.js"></script>
-  <script src="student/batch-format.js"></script>
-  <script src="student/batch-runner.js"></script>
-  <script src="student/teacher-room.js"></script>
-  <script src="student/batch-ui.js"></script>
+  <script src="hocsinh/room.js"></script>
+  <script src="hocsinh/short-room.js"></script>
+  <script src="hocsinh/public-room.js"></script>
+  <script src="js/vendor/qrcode-generator.js"></script>
+  <script src="hocsinh/batch-format.js"></script>
+  <script src="hocsinh/batch-runner.js"></script>
+  <script src="hocsinh/teacher-room.js"></script>
+  <script src="hocsinh/batch-ui.js"></script>
+  <script src="js/select-bank.js"></script>
 </body>
 </html>

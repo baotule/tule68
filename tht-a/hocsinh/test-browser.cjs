@@ -1,4 +1,4 @@
-/* NODE_PATH=... BROWSER_PATH=... STUDENT_ZIP_DIR=... node student/test-browser.cjs */
+/* NODE_PATH=... BROWSER_PATH=... STUDENT_ZIP_DIR=... node hocsinh/test-browser.cjs */
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
@@ -28,16 +28,16 @@ async function expectRun(p,code,needle){
 async function run(){
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
  const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined});
- const file=pathToFileURL(path.join(dir,'student/index.html')).href, web='http://127.0.0.1:'+server.address().port+BASE+'/student/';
+ const file=pathToFileURL(path.join(dir,'hocsinh/index.html')).href, web='http://127.0.0.1:'+server.address().port+BASE+'/hocsinh/';
  const env=process.env.TEST_OUTPUT;
  try{
   const teacher=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
   await teacher.goto(new URL('../',web).href);
   const popup=teacher.waitForEvent('popup');
-  await teacher.locator('#welcomeScreen a[href="student/index.html"]').click();
+  await teacher.locator('#welcomeScreen a[href="hocsinh/index.html"]').click();
   const welcome=await popup;
   await welcome.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>0 && document.querySelector('.solo-typist')?.naturalWidth>0);
-  assert.match(welcome.url(),/\/tule68\/tht-a\/student\/index\.html$/);
+  assert.match(welcome.url(),/\/tule68\/tht-a\/hocsinh\/index\.html$/);
   await welcome.getByRole('heading',{name:'Phòng làm bài Tin học trẻ Bảng A'}).waitFor();
   assert.equal(await welcome.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   const cycle=welcome.locator('#theme');
@@ -150,7 +150,7 @@ async function run(){
   await timed.clock.pauseAt(new Date(begins-30000));
   const published={...draft('web-timer'),starts:begins};
   await timed.goto(web);await timed.locator('#join').click();
-  await timed.locator('#joinLink').fill('https://example.invalid/student/#room='+R.encode(published));
+  await timed.locator('#joinLink').fill('https://example.invalid/hocsinh/#room='+R.encode(published));
   await timed.locator('#joinOpen').click();
   assert.match(await timed.locator('#message').innerText(),/đúng link/);
   await timed.locator('#joinLink').fill(web+'#room='+R.encode(published));

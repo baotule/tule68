@@ -4,9 +4,9 @@
   const fromFile=location.protocol==='file:';
   const runtimeUrl=new URL('../pyodide/pyodide-offline.js',location.href);
   const q=new URLSearchParams(location.hash.slice(1));
-  let room=null, attempt=null, active=0, runId=0, busy=false, timer=null, engine=null, storeFailed=false, verifyFile=false, noticeLevel=0, lastSaved=0;
+  let room=null, attempt=null, active=0, runId=0, busy=false, timer=null, engine=null, storeFailed=false, verifyFile=false, noticeLevel=0, lastSaved=0, person=null;
   const newAttempt=()=>({started:0,closed:0,reason:'',candidate:'',drafts:[]});
-  const key=()=> 'tht-a-student:v1:'+room.id;
+  const key=()=> 'tht-a-student:v1:'+room.id+(person?':'+person.id:'');
   const resumeKey='tht-a-student:resume:v1';
   const err=m=>{$('message').textContent=m||'';};
   const dt=n=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(n)+' (giờ Việt Nam)';
@@ -15,6 +15,7 @@
     const entry=id==='lobby'||id==='gate';
     $('entryStage').hidden=!entry;
     $('schoolNote').hidden=!entry;
+    $('insideCredit').hidden=entry;
     $('studentBackdrop').hidden=!entry;
     syncSchoolCycle();
   }
@@ -24,11 +25,12 @@
     catch{storeFailed=true;$('saveStatus').textContent='Không lưu được bản nháp. Hãy tải tệp bài.';}
   }
   const savedLabel=()=>lastSaved?'Đã lưu lúc '+new Intl.DateTimeFormat('vi-VN',{timeStyle:'medium'}).format(lastSaved):'Lưu bản nháp trên máy';
-  function load(r,checkFile=false){
+  function load(r,checkFile=false,who=null){
+    person=who;
     room=r;verifyFile=checkFile;noticeLevel=0;lastSaved=0;$('clockNotice').hidden=true;$('verifyRoom').value='';$('verifyRoomLabel').hidden=!verifyFile;active=0;busy=false;stopTimer();stopEngine();err('');storeFailed=false;
     attempt=newAttempt();
     try{
-      if(!verifyFile)localStorage.setItem(resumeKey,JSON.stringify(r));
+      if(!verifyFile){localStorage.setItem(resumeKey,JSON.stringify(r));if(person)localStorage.setItem(resumeKey+':person',JSON.stringify(person));else localStorage.removeItem(resumeKey+':person');}
       const data=JSON.parse(localStorage.getItem(key())||'null');
       if(data&&Array.isArray(data.drafts)){
         lastSaved=Number(data.saved)||0;
@@ -46,7 +48,9 @@
     for(const label of [r.tasks.length+' bài',r.code?'Mã đề '+r.code:'',r.mode==='exam'?r.minutes+' phút':'Không tính giờ'])if(label)append($('gateFacts'),'span',label,'tag');
     $('gateInfo').textContent=r.starts===null?(r.mode==='exam'?'Đồng hồ bắt đầu chạy khi em bấm Bắt đầu làm bài.':'Nhập mã học sinh để lưu bài trên máy này.')
       :'Mở lúc '+dt(r.starts)+'; chốt lúc '+dt(r.starts+r.minutes*60000)+'. Vào muộn không được cộng thêm giờ.';
-    $('candidate').value=attempt.candidate;setView('gate');
+    $('candidateLabel').hidden=!!person;$('namedCandidate').hidden=!person;
+    $('namedCandidate').textContent=person?person.name+' · Lớp '+person.className:'';
+    $('candidate').value=person?.id||attempt.candidate;setView('gate');
     tick();timer=setInterval(tick,250);
   }
   function clockText(ms){
@@ -70,7 +74,7 @@
   function workspace(){
     $('roomTitle').textContent=room.title;
     $('mode').textContent=room.mode==='exam'?'VÀO THI · '+room.minutes+' PHÚT':'LUYỆN TẬP';
-    $('roomMeta').textContent=[room.code&&'Mã đề '+room.code,'Học sinh '+attempt.candidate,room.tasks.length+' bài'].filter(Boolean).join(' · ');
+    $('roomMeta').textContent=[room.code&&'Mã đề '+room.code,person?person.name+' · '+person.className:'Học sinh '+attempt.candidate,room.tasks.length+' bài'].filter(Boolean).join(' · ');
     setView('workspace');renderTask();tick();stopTimer();if(!attempt.closed)timer=setInterval(tick,250);
   }
   function append(p,tag,text,cl){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cl)el.className=cl;p.append(el);return el;}
@@ -197,8 +201,8 @@
     attempt.candidate=s;attempt.started=Date.now();persist();err('');workspace();$('code').focus();
   };
   const goBack=()=>{
-    stopTimer();stopEngine();room=null;attempt=null;
-    try{localStorage.removeItem(resumeKey);}catch{}
+    stopTimer();stopEngine();room=null;attempt=null;person=null;
+    try{localStorage.removeItem(resumeKey);localStorage.removeItem(resumeKey+':person');}catch{}
     try{history.replaceState(null,'',location.href.split('#')[0]);}catch{}
     setView('lobby');err('');
   };
@@ -209,13 +213,36 @@
     $('joinPanel').hidden=!on;$('join').setAttribute('aria-expanded',String(on));err('');
     if(on)$('joinLink').focus();
   };
+  const shortForm=$('shortJoin'), compact=window.THTShortRoom;
+  shortForm.hidden=fromFile;
+  $('joinCode').addEventListener('input',()=>{
+    $('shortJoinError').textContent='';
+    if(compact.normalize($('joinCode').value).length===8)try{compact.decode($('joinCode').value);}catch(e){$('shortJoinError').textContent=e.message;}
+  });
+  shortForm.onsubmit=async e=>{
+    e.preventDefault();$('shortJoinError').textContent='';
+    const btn=$('shortJoinButton');btn.disabled=true;
+    try{
+      const recipe=compact.decode($('joinCode').value);
+      const name=$('joinName').value.trim().replace(/\s+/g,' '), className=$('joinClass').value.trim();
+      if(!/^[\p{L}\p{M} .'-]{2,60}$/u.test(name)||!/^[\p{L}0-9 ._-]{1,15}$/u.test(className))throw Error('Em kiểm tra lại họ tên và lớp nhé.');
+      const code=new TextEncoder().encode(name.normalize('NFC').toLocaleLowerCase('vi')+'|'+className.toUpperCase());
+      const id='HS-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',code))).slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+      const r=await window.THTPublicRoom.load(recipe);
+      history.replaceState(null,'',location.href.split('#')[0]);
+      load(r,false,{name,className,id});
+    }catch(e){$('shortJoinError').textContent=e.message||'Chưa mở được phòng.';}
+    finally{btn.disabled=false;}
+  };
   $('joinOpen').onclick=()=>{
     try {
       const u=new URL($('joinLink').value.trim(),location.href);
       const here=new URL('./',location.href), other=new URL('./',u);
-      const data=new URLSearchParams(u.hash.slice(1)).get('room');
-      if(u.origin!==location.origin||other.pathname!==here.pathname||!data)throw Error('Dùng đúng link Phòng làm bài Bảng A do giáo viên gửi.');
-      const selected=R.decode(data);history.replaceState(null,'',u.href);load(selected);
+      const h=new URLSearchParams(u.hash.slice(1)), data=h.get('room'), ma=h.get('ma');
+      const valid=[here.pathname,new URL('../student/',location.href).pathname,new URL('../hs/',location.href).pathname].includes(other.pathname);
+      if(u.origin===location.origin&&valid&&ma){$('joinCode').value=ma;$('joinName').focus();return;}
+      if(u.origin!==location.origin||!valid||!data)throw Error('Dùng đúng link Phòng làm bài Bảng A do giáo viên gửi.');
+      const selected=R.decode(data);history.replaceState(null,'',location.pathname+u.search+u.hash);load(selected);
     }catch(e){err(e.message||'Không đọc được link phòng thi.');}
   };
   $('joinLink').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinOpen').click();});
@@ -247,6 +274,7 @@
   $('downloadPy').onclick=()=>{tick();if(attempt.closed)return;syncDraft();saveBlob(attempt.drafts[active]||'',room.tasks[active].filename,'text/x-python');};
   $('exportFinal').onclick=()=>{
     const data={format:'tht-a-bai-lam',version:1,roomId:room.id,examCode:room.code,candidate:attempt.candidate||'A',
+      ...(person?{studentName:person.name,className:person.className}:{}),
       started:attempt.started||null,finished:attempt.closed,reason:attempt.reason,authority:'client',
       answers:room.tasks.map((t,i)=>({task:i+1,filename:t.filename,code:attempt.drafts[i]||''}))};
     saveBlob(JSON.stringify(data,null,2),'bai-lam-'+room.id.slice(0,30)+'-'+data.candidate+'.json','application/json');
@@ -339,6 +367,7 @@
   },78);
   $('teacherLink').hidden=fromFile;
   window.THTStudentWords.setup($('studentLang'),()=>{caretInfo();renderTheme();});
-  if(q.has('room')){try{load(R.decode(q.get('room')));}catch(e){err(e.message);}}
-  else {try{const last=localStorage.getItem(resumeKey);if(last)load(R.parse(last));}catch{}}
+  if(q.has('ma')&&!fromFile){$('joinCode').value=q.get('ma');$('joinName').focus();}
+  else if(q.has('room')){try{load(R.decode(q.get('room')));}catch(e){err(e.message);}}
+  else {try{const last=localStorage.getItem(resumeKey);if(last)load(R.parse(last),false,JSON.parse(localStorage.getItem(resumeKey+':person')||'null'));}catch{}}
 })();

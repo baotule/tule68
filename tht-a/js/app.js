@@ -685,7 +685,7 @@
     }
     html += '<optgroup label="' + U.esc(t('Toàn bộ ngân hàng ({0} bài)',state.bank.length)) + '">';
     state.bank.forEach(function (p) {
-      html += '<option value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>[' + U.esc(p.id) + '] ' + U.esc(p.title) + ' (' + U.esc(p.filename) + ')</option>';
+      html += '<option data-topic= + U.esc(M.catMap[p.category]||p.category) +  value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>[' + U.esc(p.id) + '] ' + U.esc(p.title) + ' (' + U.esc(p.filename) + ')</option>';
     });
     html += '</optgroup>';
     sel.innerHTML = html;
