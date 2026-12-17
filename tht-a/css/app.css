@@ -1770,3 +1770,47 @@ label[for="externalExamFile"]:has(+input:focus-visible) {outline:2px solid #d99a
 #batchFiles{max-width:100%;margin:6px}.batch-grader #batchTable{margin-top:8px;max-width:100%;overflow:auto}
 .batch-grader #batchDetail{max-width:min(850px,calc(100vw - 26px));max-height:80vh;overflow:auto}
 .batch-code{max-width:100%;overflow:auto;background:var(--code-bg);padding:10px}
+
+
+/* Shared squared-paper shell; exam/print paper deliberately remains clean. */
+body.a-grid .app,body.a-grid .app-body,body.a-grid .tab-pane{background:transparent}
+@font-face{font-family:Baloo;src:url('../assets/fonts/baloo-2.vi.ttf') format('truetype');font-weight:400 800;font-display:swap}
+.brand .hnh1,.brand .hnh2{font-family:Baloo,var(--font-head)}
+@media(min-width:1000px){.topbar .brand img,.w-head .brand img{width:104px;height:104px}}
+.guide-link{text-decoration:none}
+.bank-combobox{position:relative;max-width:100%;min-width:0}
+.bank-combo-button{width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:36px;cursor:pointer}
+.bank-combo-panel{position:absolute;inset-inline:0;top:calc(100% + 5px);z-index:12;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:8px;box-shadow:var(--sh2)}
+.bank-combo-list{max-height:235px;overflow:auto;overscroll-behavior:contain;margin:5px 0;scrollbar-width:thin}
+.bank-combo-panel .input{width:100%}
+.bank-combo-label{padding:8px 8px 4px;font-weight:700;color:var(--muted);font-size:.75rem}
+.bank-combo-option{padding:9px 8px;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+.bank-combo-option.active,.bank-combo-option:hover{outline:1px solid var(--pri);outline-offset:-1px}
+.bank-combo-option[aria-selected="true"]{background:var(--soft);color:var(--pri);font-weight:700}
+.bank-combo-hint{color:var(--muted);display:block}
+.product-dialog{width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;border:1px solid var(--line2);border-radius:20px;padding:clamp(13px,3vw,25px);background:var(--card);color:var(--ink);box-shadow:var(--sh2)}
+.product-dialog::backdrop{background:#101b36aa}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-head h2{font-family:var(--font-head);font-size:clamp(1.15rem,3vw,1.65rem)}
+.dialog-head .round{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%}
+.room-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:10px 0}
+.room-fields label{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:.87rem;font-weight:700}
+.room-fields input,.room-fields select{width:100%;min-width:0}
+#roomTiming{grid-column:1/-1;margin:0}
+.room-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.room-controls a{text-decoration:none}
+.room-result{display:grid;grid-template-columns:minmax(0,1fr) 135px;gap:10px;align-items:center;margin-top:12px}
+.room-result small,.room-result strong,.room-result #roomShort{display:block;overflow-wrap:anywhere}
+.room-result strong{font-size:clamp(1.9rem,6vw,3.2rem);font-weight:800;letter-spacing:.06em;color:var(--pri)}
+.room-result svg,#projectQr{width:100%;background:white;border-radius:8px;padding:2px;box-sizing:border-box}
+.projector-dialog{width:min(1060px,calc(100vw - 20px));min-height:min(660px,calc(100dvh - 20px))}
+.projector-dialog:fullscreen{width:100%;height:100%;max-width:none;max-height:none;padding:clamp(12px,3vw,50px)}
+.projector-content{text-align:center;display:grid;justify-items:center;margin:16px auto}
+.projector-content p{font-size:clamp(1rem,3vw,2rem);margin:3px;overflow-wrap:anywhere}
+#projectCode{font:800 clamp(2.4rem,13vw,8.5rem)/1.22 var(--font-head);color:var(--pri);letter-spacing:.02em;overflow-wrap:anywhere;max-width:100%}
+#projectQr{width:clamp(115px,27vmin,260px)}
+@media(max-width:520px){.room-fields{grid-template-columns:minmax(0,1fr)}.room-result{grid-template-columns:minmax(0,1fr)}.room-result svg{width:105px}.bank-combo-option{min-height:44px}.w-head .a-tools{gap:3px}.a-tools .round{min-width:32px}}
+@media print{body.a-grid{background:#fff}}
+.grader-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.grader-grid .card,.grader-grid .field{min-width:0}
+@media(max-width:1060px){.grader-grid{grid-template-columns:minmax(0,1fr)}}

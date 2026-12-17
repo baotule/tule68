@@ -37,7 +37,7 @@ fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a
   await p.waitForFunction(()=>/Đã chấm|Không chấm được/.test(document.querySelector('#batchStatus').textContent),null,{timeout:120000});
   assert.match(await p.locator('#batchStatus').innerText(),/Đã chấm 1\/2/,await p.locator('#batchTable').innerText());
   const row=await p.locator('#batchTable tbody tr').first().locator('td').allTextContents();
-  assert.deepEqual(row.slice(3,8),['2','0','0','0','2 / 10']);
+  assert.deepEqual(row.slice(5,10),['2','0','0','0','2 / 10']);
   await p.getByRole('button',{name:'A07',exact:true}).click();await p.locator('#batchDetail').waitFor();
   assert.match(await p.locator('#batchDetail').innerText(),/Test 01 · Subtest 1 · AC/);
   await p.locator('#batchDetail button').click();
@@ -46,7 +46,7 @@ fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a
   if(process.env.TEST_OUTPUT)await p.screenshot({path:path.join(process.env.TEST_OUTPUT,'batch-1280.png')});
   await p.locator('#batchClear').click();assert.equal(await p.locator('#batchTable tbody tr').count(),0);
   const s=await b.newPage({hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
-  s.on('pageerror',e=>errors.push(e.message));await s.goto(pathToFileURL(path.join(app,'student/index.html')).href);
+  s.on('pageerror',e=>errors.push(e.message));await s.goto(pathToFileURL(path.join(app,'hocsinh/index.html')).href);
   await s.locator('#studentLang').click();await s.getByRole('button',{name:'Open sample practice'}).waitFor();
   await s.locator('#studentLang').click();await s.locator('#demo').click();await s.locator('#candidate').fill('T01');await s.locator('#start').click();
   const ed=s.locator('#code');await ed.fill('if a:  # comment');await ed.press('End');await ed.press('Enter');

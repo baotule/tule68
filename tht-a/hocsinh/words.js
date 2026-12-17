@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const words={
+'Vào phòng làm bài':'Join a coding room','Mã phòng':'Room code','Họ tên':'Full name','Lớp':'Class','Vào phòng':'Join room','Hướng dẫn':'Guide','Mở tệp hoặc link cũ':'Open a file or older link','Dùng tệp đề hoặc link cũ do giáo viên phát.':'Use an exam file or an older link from your teacher.',
 'Đến nội dung':'Skip to content',
 'HỘI THI TIN HỌC TRẺ · BẢNG A':'YOUTH INFORMATICS CONTEST · DIVISION A',
 'Phòng làm bài':'Coding room','Tin học trẻ Bảng A':'Youth Informatics · Division A',

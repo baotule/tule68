@@ -9,11 +9,11 @@ function node(p,t,s){const n=document.createElement(t);if(s!=null)n.textContent=
 function duration(row){return row.started?String(Math.floor((row.finished-row.started)/60000))+' phút '+Math.floor((row.finished-row.started)%60000/1000)+' giây':'Chưa bắt đầu';}
 const note=row=>rows.filter(r=>r.roomId===row.roomId&&r.candidate.toUpperCase()===row.candidate.toUpperCase()).length>1?'Trùng mã học sinh':'';
 const stage=row=>row.reason==='submitted'?'Đã chốt':'Hết giờ';
-function columns(){return ['Mã học sinh','Mã đề','Mã phiên',...Array.from({length:count},(_,i)=>'Bài '+(i+1)),'Tổng','Thời gian','Trạng thái','Ghi chú'];}
+function columns(){return ['Mã học sinh','Họ tên','Lớp','Mã đề','Mã phiên',...Array.from({length:count},(_,i)=>'Bài '+(i+1)),'Tổng','Thời gian','Trạng thái','Ghi chú'];}
 function cells(row,format=false){
   const points=Array.from({length:count},(_,i)=>row.report?.[i]?.score??'');
   const total=row.report?Math.round(row.report.reduce((n,r)=>n+r.score,0)*100)/100:'';
-  return [row.candidate,row.examCode,row.roomId,...points,format&&total!==''?total+' / '+max:total,duration(row),stage(row),[note(row),row.error].filter(Boolean).join(' · ')];
+  return [row.candidate,row.studentName,row.className,row.examCode,row.roomId,...points,format&&total!==''?total+' / '+max:total,duration(row),stage(row),[note(row),row.error].filter(Boolean).join(' · ')];
 }
 function render(){
   out.replaceChildren();const has=rows.length>0;

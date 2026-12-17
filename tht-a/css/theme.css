@@ -109,7 +109,8 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
-.welcome::before {
+.a-grid,body.a-grid {background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg,var(--grid-line) 1px, transparent 1px),var(--welcome-bg);background-size:36px 36px,36px 36px,100% 100%;background-attachment:fixed;}
+.welcome.a-grid::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -136,3 +137,13 @@ html[data-theme="dark"] {
 }
 
 @media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+
+
+/* Native short controls share the palette and remain keyboard and touch friendly. */
+:root{--a-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4aa8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+:root[data-theme=dark]{--a-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238bb5fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+body select.select,body .product-dialog select,body input[type=number],body input[type=datetime-local],body input[type=date],body input[type=time]{
+ min-width:0;border:1px solid var(--line);border-radius:10px;background-color:var(--card);color:var(--ink);font-family:var(--font-body);padding:8px 10px;min-height:39px;
+}
+body select.select,body .product-dialog select,.bank-combo-button{appearance:none;background-image:var(--a-chevron);background-repeat:no-repeat;background-position:right 10px center;background-size:17px;padding-right:34px}
+body select:focus,body input:focus,.bank-combo-button:focus-visible{border-color:var(--pri);outline:2px solid var(--pri);outline-offset:1px}

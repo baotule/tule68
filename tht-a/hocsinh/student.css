@@ -206,3 +206,19 @@ body{font-family:var(--font-body)}
 @font-face{font-family:Lexend;src:url(../assets/fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 #teacherLink svg{opacity:1;transform:none}
+
+
+.clock{font-family:var(--font-body);font-variant-numeric:tabular-nums}
+.short-join{display:grid;gap:8px;padding:16px 18px;margin:0 0 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--sh1)}
+.short-join h2{font-size:clamp(1.2rem,2.6vw,1.62rem);margin:0 0 4px}
+.short-join label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+.short-join input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);background:var(--surface);font:inherit}
+.short-join .short-code{font:750 clamp(1.3rem,4vw,2rem)/1.35 var(--font-head);letter-spacing:.09em;text-transform:uppercase}
+.identity-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.room-privacy,.room-error{font-size:.76rem;margin:0}
+.room-error:empty{display:none}
+.room-error{color:var(--ink);border-left:3px solid var(--red);padding:5px 8px}
+.short-join .primary{justify-self:start}
+#namedCandidate{font-weight:700;color:var(--ink)}
+.head-tools .guide-link svg{opacity:1;transform:none}
+@media(max-width:620px){.head-tools{gap:4px}.head-tools .theme-round{width:32px;height:32px;min-height:32px}.head-inner .brand img{width:48px;height:48px}.brand b{font-size:.9rem}}

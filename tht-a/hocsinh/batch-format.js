@@ -16,7 +16,7 @@ function parse(text){
       !bounded(a.filename,80)||!/^[A-Za-z0-9_-]+\.py$/.test(a.filename)||!bounded(a.code,32000))throw Error('Bài làm có số thứ tự, tên tệp hoặc mã Python không hợp lệ.');
     seen.add(a.task);return {task:a.task,filename:a.filename,code:a.code};
   }).sort((a,b)=>a.task-b.task);
-  return {roomId:x.roomId,candidate:x.candidate,examCode:x.examCode,started:x.started,finished:x.finished,reason:x.reason,answers};
+  return {studentName:bounded(x.studentName,60)?x.studentName:'',className:bounded(x.className,15)?x.className:'',roomId:x.roomId,candidate:x.candidate,examCode:x.examCode,started:x.started,finished:x.finished,reason:x.reason,answers};
 }
 function roomMatch(room,exam,Room){
   if(!exam||!room||room.code!==String(exam.code))return false;
