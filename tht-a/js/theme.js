@@ -9,8 +9,9 @@
   const normalize=value=>modes.includes(value)?value:'auto';
   const resolve=value=>normalize(value)==='auto'?(media?.matches?'dark':'light'):normalize(value);
   function load(){
-    try{return normalize(root.localStorage.getItem(key)??root.localStorage.getItem(legacyKey));}
-    catch{return 'auto';}
+    const fallback=document.documentElement.hasAttribute('data-tht-student')?'light':'auto';
+    try{return normalize(root.localStorage.getItem(key)??root.localStorage.getItem(legacyKey)??fallback);}
+    catch{return fallback;}
   }
   function save(value){try{root.localStorage.setItem(key,normalize(value));}catch{/* Theme still works for this page. */}}
   function paint(value){

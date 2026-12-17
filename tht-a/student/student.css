@@ -180,3 +180,29 @@ footer.school-note {
 .quote-pause .play-glyph,.quote-pause[data-paused=true] .pause-glyph{display:none;}
 .quote-pause[data-paused=true] .play-glyph{display:block;}
 @media(max-width:510px){footer.school-note{gap:4px;padding:7px 5px 7px 8px;}.school-quote{gap:5px;}}
+
+/* Shared Bảng A colors; the projector deliberately stays a dark display. */
+body{font-family:var(--font-body)}
+.intro h1,.tile h2{font-family:var(--font-head)}
+.head-inner .brand img{width:104px;height:104px;object-fit:contain}
+.head-inner .brand{min-width:0}.head-tools .theme-round{display:grid;place-items:center;text-decoration:none}
+.head-tools .theme-round[hidden]{display:none}
+.head-tools .theme-round>svg,.edit-tools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.author-credit{display:flex;gap:10px 20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:9px 12px;width:fit-content;background:var(--card)}
+.editor{--editor-font:14px;font-size:var(--editor-font);background:var(--code-bg);color:var(--ink)}
+.editor #lines{background:var(--soft);color:var(--muted);border-color:var(--line)}
+:root[data-theme="light"] .editor .code-stack{--py-fg:#16244a;--py-keyword:#75257d;--py-function:#075c56;--py-variable:#254478;--py-string:#8b4a07;--py-number:#883c35;--py-comment:#506286;--py-operator:#355987}
+.editor #codeInk{background:var(--code-bg)}
+.editor .code-stack.ink-ready textarea::selection{background:#6a8fc577;color:transparent}
+.edit-tools{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:.8rem;flex-wrap:wrap}
+.edit-touch,.edit-zoom{display:flex;gap:4px}.edit-touch{display:none}
+.edit-tools button{padding:0;min-height:36px;width:36px}
+@media(pointer:coarse),(any-pointer:coarse){.edit-tools .edit-touch{display:flex}.edit-tools button{min-height:44px;width:44px}}
+@media(max-width:620px){.head-inner .brand img{width:58px;height:58px}.head-tools .theme-round{width:36px;height:36px;min-height:36px}.head-tools{gap:5px}}
+
+@font-face{font-family:"Be Vietnam Pro";src:url(../assets/fonts/bvp-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(../assets/fonts/bvp-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url(../assets/fonts/bvp-700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:Lexend;src:url(../assets/fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+#teacherLink svg{opacity:1;transform:none}

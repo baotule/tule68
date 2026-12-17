@@ -1,10 +1,7 @@
 /* ===== Bộ chấm Python tự động bằng Pyodide (chạy cả file:// lẫn GitHub Pages) ===== */
 (function (root, install) {
-  if (document.documentElement.hasAttribute('data-tht-student')) {
-    root.THT_GRADER_SOURCE = '(' + install.toString() + ')(window);';
-  } else {
-    install(root);
-  }
+  root.THT_GRADER_SOURCE = '(' + install.toString() + ')(window);';
+  if (!document.documentElement.hasAttribute('data-tht-student')) install(root);
 })(window, function (global) {
   'use strict';
 
@@ -421,7 +418,7 @@
       if (typeof opts.onProgress === 'function') {
         opts.onProgress(i + 1, tests.length);
       }
-      const r = await THTGrader.runOne(code, t.input + '\n', timeLimitMs);
+      const r = await (opts.run || THTGrader.runOne)(code, t.input + '\n', timeLimitMs);
       let verdict = r.status;
       if (verdict === 'OK') {
         const got = THTGrader.normalizeOutput(r.stdout);

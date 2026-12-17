@@ -32,9 +32,11 @@
       if(online){
         const u=new URL('student/',location.href);u.hash='room='+window.THTRoom.encode(r);
         if(u.href.length>8000)throw Error('Đề dài quá giới hạn link. Dùng tệp JSON để học sinh mở trên trang Phòng làm bài.');
+        window.THTBatchFormat?.register(r);
         $('roomLink').value=u.href;$('roomLink').focus();$('roomLink').select();
         note.textContent='Sao chép link bên dưới. Chỉ chia sẻ khi sẵn sàng phát đề; link không chứa lời giải hoặc bộ test chấm cuối.';
       }else{
+        window.THTBatchFormat?.register(r);
         const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
         a.href=url;a.download='de-hoc-sinh-'+r.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
         note.textContent='Đã xuất tệp đề học sinh. Các em dùng nút Mở tệp đề JSON trong Phòng làm bài.';

@@ -8,3 +8,14 @@
 Tạo ZIP từ repo: `python3 tht-a/student/pack.py Phong-lam-bai-Bang-A.zip`.
 
 **Giao diện dùng chung:** Màu, nền và tiêu đề nằm ở `tht-a/css/theme.css`; lựa chọn và danh sách chế độ nằm ở `tht-a/js/theme.js`. Hai trang online cùng địa chỉ web dùng chung lựa chọn trên trình duyệt; bản mở từ tệp chỉ tùy cách trình duyệt lưu cài đặt cho từng tệp.
+
+## Thao tác cho học sinh
+- Với tệp đề JSON, nhập mã đề hoặc mã phiên ghi trên phiếu giáo viên trước khi bắt đầu. Khi dùng link phòng, link đã mang mã phiên.
+- Enter tự giữ lề, thêm một mức sau dấu hai chấm; Tab và Shift+Tab thụt vào/lùi lề. Nhấn Escape rồi Tab để rời ô mã. Trên màn hình cảm ứng có ba nút thụt vào, lùi lề và chèn dấu hai chấm.
+- Thanh dưới ô mã hiện giờ lưu nháp; thanh trên hiện dòng/cột và nút đổi cỡ chữ. Có nhắc ở mốc 5 phút, 1 phút và báo số bài để trống trước khi chốt.
+
+## Chấm tệp của học sinh trên máy giáo viên
+1. Mở đúng đề từ **Lịch sử đề** (hoặc đề đang soạn). Vào **Chấm bài → Chấm bài Phòng làm bài**.
+2. Chọn hoặc kéo các tệp bài làm JSON vào vùng nạp. Nếu chấm trên máy khác, nạp thêm tệp đề học sinh JSON đúng mã phiên; mỗi tệp bài phải khớp mã đề, mã phiên, thứ tự và tên tệp của đề đang mở.
+3. Bấm **Chấm bài đã nạp**. Các bài có bộ test được chấm cục bộ bằng Python, dùng tỉ lệ Subtest hiện có. Bài bỏ trống nhận 0 điểm; đề không có bộ test chấm cuối sẽ báo lỗi thay vì cho 0 điểm. Bấm mã học sinh để xem mã và kết quả từng test.
+4. Xuất CSV hoặc chọn **In / Lưu PDF** trước khi đóng tab. Bài làm và bảng kết quả chỉ nằm trong tab giáo viên, không gửi Drive. Không dùng dấu thời gian trong tệp như biên nhận nộp bài chính thức.
