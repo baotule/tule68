@@ -1,0 +1,138 @@
+/* Màu và nền dùng chung cho Bảng A và Phòng làm bài. */
+:root {
+  --ink: #16244a;
+  --ink2: #31426b;
+  --muted: #5a6989;
+  --bg: #f2f5fb;
+  --card: #ffffff;
+  --soft: #eaf0fc;
+  --soft2: #f6f8fd;
+  --line: #dfe5f1;
+  --line2: #cad4e8;
+  --pri: #1d4aa8;
+  --pri2: #2f6ad9;
+  --pri3: #5b8cf0;
+  --gold: #d99a1e;
+  --gold2: #b9780a;
+  --gold-soft: #fff5db;
+  --mint: #0f9f7b;
+  --mint-soft: #e4f7f1;
+  --red: #d4445a;
+  --red-soft: #fde8ec;
+  --grad: linear-gradient(115deg, #1d4aa8, #2f6ad9);
+  --grad-gold: linear-gradient(115deg, #e7a928, #f2c357);
+  --r1: 10px;
+  --r2: 14px;
+  --r3: 20px;
+  --sh1: 0 1px 2px rgba(22, 36, 74, 0.05), 0 3px 10px rgba(22, 36, 74, 0.05);
+  --sh2: 0 4px 12px rgba(22, 36, 74, 0.06), 0 12px 28px rgba(22, 36, 74, 0.09);
+  --sh3: 0 18px 46px rgba(22, 36, 74, 0.14);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-head: 'Lexend', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'HNH Serif', 'Times New Roman', Georgia, serif;
+  --font-exam: 'Times New Roman', Times, Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --topbar-h: 80px;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.90);
+  --hnh1: #1d4aa8;
+  --hnh2: #16244a;
+  --body-bg: radial-gradient(1100px 500px at 6% -6%, rgba(47, 106, 217, 0.10), transparent 60%),
+             radial-gradient(900px 460px at 100% 0%, rgba(217, 154, 30, 0.08), transparent 60%),
+             var(--bg);
+  --welcome-title: linear-gradient(105deg, #1d4aa8 0%, #2f6ad9 52%, #d99a1e 100%);
+  --welcome-bg: linear-gradient(160deg, #f8f4e8 0%, #eaf0fd 52%, #fdf3dc 100%);
+  --aur1: rgba(47, 106, 217, 0.28);
+  --aur2: rgba(217, 154, 30, 0.25);
+  --aur3: rgba(15, 159, 123, 0.22);
+  --grid-line: rgba(29, 74, 168, 0.055);
+  --code-bg: #f6f8fd;
+  --code-border: #dce4f4;
+  --syn-kw: #1d4aa8;
+  --syn-fn: #0f7c61;
+  --syn-str: #b45309;
+  --syn-num: #b91c4e;
+  --syn-cmt: #6c7c9d;
+  --syn-op: #4a5a80;
+  --paper-bg: #ffffff;
+  --paper-ink: #111827;
+  --paper-line: #374151;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --ink: #e8eef9;
+  --ink2: #c5d1ea;
+  --muted: #93a2c2;
+  --bg: #0f1729;
+  --card: #17223a;
+  --soft: #1f2e4d;
+  --soft2: #131c31;
+  --line: #29385d;
+  --line2: #394b75;
+  --pri: #6ea0f5;
+  --pri2: #8bb5fa;
+  --pri3: #a8c7ff;
+  --gold: #eab950;
+  --gold2: #f4cc72;
+  --gold-soft: #362c14;
+  --mint: #38c99f;
+  --mint-soft: #14362d;
+  --red: #f06e82;
+  --red-soft: #3a1d26;
+  --grad: linear-gradient(115deg, #2558c4, #3b76e6);
+  --sh1: 0 1px 2px rgba(0, 0, 0, 0.26), 0 3px 10px rgba(0, 0, 0, 0.20);
+  --sh2: 0 4px 14px rgba(0, 0, 0, 0.26), 0 14px 32px rgba(0, 0, 0, 0.36);
+  --sh3: 0 18px 46px rgba(0, 0, 0, 0.48);
+  --surface: #1b2742;
+  --surface-glass: rgba(15, 23, 41, 0.90);
+  --hnh1: #bdd4ff;
+  --hnh2: #eab950;
+  --body-bg: radial-gradient(1100px 500px at 6% -6%, rgba(60, 108, 210, 0.18), transparent 60%),
+             radial-gradient(900px 460px at 100% 0%, rgba(217, 154, 30, 0.11), transparent 60%),
+             var(--bg);
+  --welcome-title: linear-gradient(105deg, #8bb5fa 0%, #6ea0f5 52%, #eab950 100%);
+  --welcome-bg: linear-gradient(160deg, #111827 0%, #0f1729 52%, #192135 100%);
+  --aur1: rgba(65, 115, 220, 0.26);
+  --aur2: rgba(217, 154, 30, 0.18);
+  --aur3: rgba(15, 159, 123, 0.18);
+  --grid-line: rgba(145, 175, 235, 0.065);
+  --code-bg: #10192c;
+  --code-border: #2a3a60;
+  --syn-kw: #8ab4ff;
+  --syn-fn: #52deb4;
+  --syn-str: #f3c46b;
+  --syn-num: #f48ca0;
+  --syn-cmt: #7e8fb3;
+  --syn-op: #a5b4d4;
+  color-scheme: dark;
+}
+
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+
+  pointer-events: none;
+  opacity: 0.8;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.aurora.a1 { width: 420px; height: 420px; background: radial-gradient(closest-side,var(--aur1),transparent); top: -110px; left: -90px; }
+.aurora.a2 { width: 380px; height: 380px; background: radial-gradient(closest-side,var(--aur2),transparent); top: 20%; right: -100px; animation-delay: -5s; }
+.aurora.a3 { width: 340px; height: 340px; background: radial-gradient(closest-side,var(--aur3),transparent); bottom: -100px; left: 32%; animation-delay: -10s; }
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(28px, 18px) scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }

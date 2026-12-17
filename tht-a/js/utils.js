@@ -11,6 +11,11 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   };
+  THTUtils.description = function (text) {
+    return THTUtils.esc(text).replace(/\b([A-Za-z])_(?:\{([A-Za-z0-9+−-]+)\}|([A-Za-z0-9]+))(?![\w{])/g,
+      (_, symbol, expr, simple) => '<i>' + symbol + '</i><sub>' + (expr || simple) + '</sub>');
+  };
+
 
   THTUtils.xmlEsc = function (s) {
     return String(s == null ? '' : s)
@@ -228,7 +233,9 @@
     if (opts.italic) rPr += '<w:i/>';
     if (opts.underline) rPr += '<w:u w:val="single"/>';
     if (opts.color) rPr += '<w:color w:val="' + opts.color + '"/>';
-    rPr += '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>';
+    rPr += '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/>';
+    if (opts.subscript) rPr += '<w:vertAlign w:val="subscript"/>';
+    rPr += '</w:rPr>';
     const lines = String(text == null ? '' : text).split('\n');
     return lines.map(function (ln, idx) {
       return '<w:r>' + rPr + (idx > 0 ? '<w:br/>' : '') + '<w:t xml:space="preserve">' + THTUtils.xmlEsc(ln) + '</w:t></w:r>';
@@ -363,7 +370,59 @@
     return new Blob([zipBlob], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   }
 
+  // Tận dụng cùng bộ OOXML, riêng bố cục đề ngoài và hướng dẫn chấm từng test.
+  function originalRuns(text,opts={pt:12}){
+    const pattern=/\b([A-Za-z])_(?:\{([A-Za-z0-9+−-]+)\}|([A-Za-z0-9]+))(?![\w{])/g;
+    let out='',at=0;
+    for(const m of text.matchAll(pattern)){
+      out+=wRun(text.slice(at,m.index),opts)+wRun(m[1],{...opts,italic:true})+wRun(m[2]||m[3],{...opts,subscript:true});
+      at=m.index+m[0].length;
+    }
+    return out+wRun(text.slice(at),opts);
+  }
+  function externalTable(columns,values,widths){
+    return wTable([{header:true,cells:columns.map(x=>wPara(wRun(x,{bold:true,pt:11}),{align:'center',after:35}))},
+      ...values.map(row=>({header:false,cells:row.map((x,i)=>wPara(x?.prose?originalRuns(x.text):wRun(x,{pt:11}),{align:i===0?'center':undefined,after:35}))}))],widths,false);
+  }
+  function writeExternal(exam, answer){
+    const X=global.THTExternal, p=[];
+    const title=(text,opts={})=>wPara(wRun(text,{bold:true,pt:12.5}),{keepNext:true,...opts});
+    if(answer){
+      p.push(title('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM',{align:'center'}),title(exam.title,{align:'center'}),
+        wPara(wRun('Mã đề: '+exam.code+' · Năm học: '+exam.year,{pt:11}),{align:'center'}));
+    }else{
+      const header=lines=>lines.map(line=>title(line,{align:'center',after:20})).join('');
+      p.push(wTable([{header:false,cells:[header(exam.headerLeft),header(exam.headerRight)]}],[4600,5050],true));
+      p.push(title(exam.overviewTitle,{align:'center'}),
+        externalTable(exam.overviewColumns,exam.overview.map(r=>[r.no,r.title,r.resultFile,X.formatPoints(r.points)]),[850,4400,2850,1550]),
+        title('Thang điểm: '+exam.scaleDesc,{align:'center'}));
+      if(exam.generalRequirements.length)p.push(title(exam.generalRequirementsTitle),
+        ...exam.generalRequirements.map(x=>wPara(wRun('- '+x,{pt:12}),{indent:180})));
+    }
+    for(const [i,item] of exam.items.entries()){
+      const b=item.problem;
+      p.push(title(answer?b.title+' · '+X.formatPoints(item.points)+' điểm':X.heading(item,i)));
+      if(answer){
+        if(b.solution)p.push(title('Lời giải Python mẫu'),wPara(wRun(b.solution,{mono:true,pt:10.5}),{shading:'F4F6FA'}));
+        else p.push(wPara(wRun('Chưa có lời giải mẫu.',{pt:12})));
+        if(b.tests.length)p.push(externalTable(['Test','Dữ liệu vào','Kết quả'],b.tests.map((test,j)=>[j+1,test.input,test.output]),[1100,4300,4250]));
+        else p.push(wPara(wRun('Chưa có bộ test.',{pt:12})));
+      }else{
+        const paragraph=(label,value,prose=false)=>{if(value)p.push(wPara((label?wRun(label+' ',{bold:true,pt:12}):'')+(prose?originalRuns(value):wRun(value,{pt:12}))))};
+        paragraph('',b.story,true);paragraph('Yêu cầu:',b.requirement,true);
+        paragraph('Dữ liệu vào:',b.inputDesc);paragraph('Kết quả:',b.outputDesc);
+        if(exam.source!=='sample'&&!X.omitConstraints(b))paragraph('Ràng buộc:',b.constraints,true);
+        b.subtests.forEach((row,j)=>paragraph('Subtest '+(j+1)+':',row));
+        if(b.examples.length)p.push(title('Ví dụ minh họa:'),externalTable(['DỮ LIỆU VÀO','KẾT QUẢ','GIẢI THÍCH'],
+          b.examples.map(x=>[x.input,x.output,{text:x.explanation,prose:true}]),[2050,2250,5350]));
+      }
+    }
+    if(!answer)p.push(title(exam.endLine,{align:'center',keepNext:false}));
+    return wrapDocx(p.join(''));
+  }
+
   THTUtils.buildExamDocx = function (exam, settings) {
+    if(exam.source==='sample'||exam.source==='external')return writeExternal(exam,false);
     const parts = [];
     const orgLine1 = String(settings.orgName || 'TRƯỜNG TH HUỲNH NGỌC HUỆ').toUpperCase();
     const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2026-2027');
@@ -382,7 +441,8 @@
           orgCellXml,
           wPara('', { before: 0, after: 0 }),
           wPara(wRun('ĐỀ THI BẢNG A - KHỐI TIỂU HỌC', { bold: true, pt: 12.5 }), { align: 'center', before: 20, after: 40 }) +
-          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 10.5 }), { align: 'center', before: 0, after: 0 })
+          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 10.5 }), { align: 'center', before: 0, after: 0 }) +
+          (exam.code ? wPara(wRun('Mã đề: ' + exam.code, { bold: true, pt: 11 }), { align: 'center', before: 20, after: 0 }) : '')
         ]
       }
     ], [4200, 200, 5238], true));
@@ -458,10 +518,13 @@
   };
 
   THTUtils.buildAnswerDocx = function (exam, settings) {
+    if(exam.source==='sample'||exam.source==='external')return writeExternal(exam,true);
     const parts = [];
     const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
     parts.push(wPara(wRun(orgLine1, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
     parts.push(wPara(wRun('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A (' + exam.levelLabel.toUpperCase() + ')', { bold: true, pt: 13.5 }), { align: 'center', before: 40, after: 140 }));
+
+    if (exam.code) parts.push(wPara(wRun('Mã đề: ' + exam.code + ' · Năm học: ' + exam.year, { bold: true, pt: 11 }), { align: 'center' }));
 
     exam.items.forEach(function (item, idx) {
       const p = item.problem;
@@ -522,7 +585,11 @@
       if (typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function') {
         await global.THT_ENSURE_PROBLEM_DETAIL(p);
       }
-      const base = p.filename.replace(/\.py$/i, '');
+      const fromFile=exam.source==='external'||exam.source==='sample';
+      const base=fromFile
+        ? (p.filename.replace(/\.(?:py|\*)$/i,'').replace(/[^\w-]/g,'_').slice(0,72)||'bai'+(idx+1))
+        : p.filename.replace(/\.py$/i, '');
+      const sourceName=fromFile?base+'.py':p.filename;
       const folder = 'Bai' + (idx + 1) + '_' + base;
       const rawTests = Array.isArray(p.tests) ? p.tests : [];
       const matTests = (global.THTTestGen && typeof global.THTTestGen.materializeTests === 'function')
@@ -534,7 +601,7 @@
         entries.push({ name: folder + '/Test' + num + '/' + base + '.inp', data: t.input + '\n' });
         entries.push({ name: folder + '/Test' + num + '/' + base + '.out', data: t.output + '\n' });
       }
-      entries.push({ name: folder + '/' + p.filename, data: (p.solution || '') + '\n' });
+      entries.push({ name: folder + '/' + sourceName, data: (p.solution || '') + '\n' });
     }
     return THTUtils.buildZip(entries);
   };

@@ -134,7 +134,7 @@
           const cls = 'ep-prob pp-frag' + (first ? ' pp-first' : '');
           first = false;
           const isHead = el.classList.contains('ep-prob-h');
-          const isVd = el.tagName === 'P' && /^\s*Ví dụ:\s*$/.test(el.textContent);
+          const isVd = el.tagName === 'P' && /^\s*Ví dụ(?: minh họa)?:\s*$/.test(el.textContent);
           const isTable = el.classList.contains('ep-table-wrap');
           const isList = el.tagName === 'UL' || el.tagName === 'OL';
           out.push(blk(wrapFrag(el, cls), {
@@ -156,8 +156,17 @@
     const out = [];
     const h = document.createElement('div');
     h.className = 'pp-ans-title';
+    const original=exam?.source==='external'||exam?.source==='sample';
     h.innerHTML = '<div class="pp-ans-org">' + esc(String((settings && settings.orgName) || 'TRƯỜNG TH HUỲNH NGỌC HUỆ').toUpperCase()) + '</div>' +
       '<div class="pp-ans-h">ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A' + (exam && exam.levelLabel ? ' (' + esc(String(exam.levelLabel).toUpperCase()) + ')' : '') + '</div>';
+    if(original){
+      const sub=document.createElement('div');sub.textContent=exam.title;h.append(sub);
+    }
+    if(exam?.code){
+      const info=document.createElement('div');
+      info.textContent='Mã đề: '+exam.code+' · Năm học: '+exam.year;
+      h.append(info);
+    }
     out.push(blk(h, { keepNext: true }));
     Array.prototype.forEach.call(container.querySelectorAll('article.card'), function (card) {
       const t = card.querySelector('.card-title');
@@ -176,6 +185,12 @@
       if (steps) out.push(blk(steps.cloneNode(true), { split: splitList }));
       const code = card.querySelector('.code-box');
       if (code) out.push(blk(code.cloneNode(true), { split: splitPre }));
+      if(original){
+        const tests=card.querySelector('.a-print-table');
+        if(tests)out.push(blk(tests.cloneNode(true),{split:splitTable}));
+        const notes=card.querySelectorAll(':scope > .sub-note');
+        for(const extra of Array.from(notes).slice(1))out.push(blk(extra.cloneNode(true)));
+      }
     });
     return out;
   }
