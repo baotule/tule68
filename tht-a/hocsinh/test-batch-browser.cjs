@@ -47,8 +47,8 @@ fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a
   await p.locator('#batchClear').click();assert.equal(await p.locator('#batchTable tbody tr').count(),0);
   const s=await b.newPage({hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
   s.on('pageerror',e=>errors.push(e.message));await s.goto(pathToFileURL(path.join(app,'hocsinh/index.html')).href);
-  await s.locator('#studentLang').click();await s.getByRole('button',{name:'Open sample practice'}).waitFor();
-  await s.locator('#studentLang').click();await s.locator('#demo').click();await s.locator('#candidate').fill('T01');await s.locator('#start').click();
+  await s.locator('#studentLang').click();await s.getByRole('button',{name:'Open sample'}).waitFor();
+  await s.locator('#studentLang').click();await s.locator('#demo').click();await s.locator('#gateName').fill('Hà An');await s.locator('#gateClass').fill('5B');await s.locator('#candidate').fill('T01');await s.locator('#start').click();
   const ed=s.locator('#code');await ed.fill('if a:  # comment');await ed.press('End');await ed.press('Enter');
   assert.equal(await ed.inputValue(),'if a:  # comment\n    ');
   await ed.press('Control+z');assert.equal(await ed.inputValue(),'if a:  # comment');

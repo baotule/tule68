@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>Phòng làm bài - Tin học trẻ Bảng A</title>
-<script src="../js/theme.js"></script><link rel="stylesheet" href="../css/theme.css">
-<link rel="icon" href="../assets/logo-truong.png"><link rel="stylesheet" href="student.css?v=editor-1">
-<script defer src="../js/code-edit.js"></script><script defer src="room.js"></script><script defer src="../js/exam.js"></script><script defer src="short-room.js"></script><script defer src="public-room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js"></script><script defer src="words.js"></script><script defer src="student.js?v=editor-1"></script>
+<script src="../js/theme.js?v=dot-3"></script><link rel="stylesheet" href="../css/theme.css?v=dot-3">
+<link rel="icon" href="../assets/logo-truong.png"><link rel="stylesheet" href="student.css?v=dot-3">
+<script defer src="../js/code-edit.js"></script><script defer src="room.js"></script><script defer src="../js/exam.js"></script><script defer src="short-room.js"></script><script defer src="public-room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js?v=dot-3"></script><script defer src="words.js"></script><script defer src="student.js?v=dot-3"></script>
 </head>
 <body class="a-grid">
 <div id="studentBackdrop" class="welcome a-grid a-student-backdrop" aria-hidden="true">
   <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
 </div>
 <a class="skip" href="#main">Đến nội dung</a>
-<header class="site-head"><div class="shell head-inner">
+<header class="site-head a-head"><div class="shell head-inner">
   <div class="brand"><img src="../assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ" width="104" height="104"><div><small>TRƯỜNG TIỂU HỌC</small><b>HUỲNH NGỌC HUỆ</b></div></div>
-  <div class="head-tools"><a class="theme-round guide-link" href="../huong-dan/Huong-dan-Phong-lam-bai-Bang-A.pdf" target="_blank" rel="noopener" aria-label="Hướng dẫn" title="Hướng dẫn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg></a><a id="teacherLink" class="theme-round" href="../" aria-label="Về trang Bảng A" title="Về trang Bảng A" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a><button id="studentLang" class="theme-round" type="button" aria-label="Đổi ngôn ngữ / Change language">VI</button><button type="button" class="theme-round" id="theme" data-mode="auto" aria-label="Giao diện: Tự động. Bấm để chuyển sang Sáng">
+  <div class="head-tools a-controls"><a class="theme-round guide-link" href="../huong-dan/Huong-dan-Phong-lam-bai-Bang-A.pdf" target="_blank" rel="noopener" aria-label="Hướng dẫn" title="Hướng dẫn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg></a><button id="studentLang" class="theme-round" type="button" aria-label="Đổi ngôn ngữ / Change language">VI</button><button type="button" class="theme-round" id="theme" data-mode="auto" aria-label="Giao diện: Tự động">
             <span class="a-theme-glyph" aria-hidden="true">
               <svg class="ic" data-glyph="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
               <svg class="ic" data-glyph="light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3l1.8 1.8m9.8 9.8 1.8 1.8M5.3 18.7l1.8-1.8m9.8-9.8 1.8-1.8"/></svg>
               <svg class="ic" data-glyph="dark" viewBox="0 0 24 24"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
             </span>
-          </button></div>
+          </button><a id="teacherLink" class="theme-round" href="../" aria-label="Về trang Bảng A" title="Về trang Bảng A" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a></div>
 </div></header>
 <main id="main" class="shell">
   <div id="entryStage" class="entry-stage">
@@ -43,8 +43,8 @@
           <button class="primary" id="shortJoinButton" type="submit">Vào phòng</button><p class="room-error" id="shortJoinError" role="alert"></p>
         </form>
         <div class="entry-grid">
-          <article class="tile"><span class="index">01 / KHÔNG TÍNH GIỜ</span><h2>Luyện tập</h2><p>Làm đề mẫu, chạy ví dụ và tự sửa bài.</p><button id="demo" class="primary">Mở đề luyện mẫu <span aria-hidden="true">›</span></button></article>
-          <article class="tile"><span class="index">02 / ĐỀ GIÁO VIÊN PHÁT</span><h2>Vào thi</h2><p>Dùng tệp đề hoặc link cũ do giáo viên phát.</p><button id="join" class="soft" aria-expanded="false" aria-controls="joinPanel">Mở tệp hoặc link cũ</button></article>
+          <article class="tile"><span class="index">01 / KHÔNG TÍNH GIỜ</span><h2>Luyện tập</h2><p>Làm đề mẫu, chạy ví dụ và tự sửa bài.</p><button id="demo" class="primary">Mở đề mẫu <span aria-hidden="true">›</span></button></article>
+          <article class="tile"><span class="index">02 / ĐỀ GIÁO VIÊN PHÁT</span><h2>Vào thi</h2><p>Dùng tệp đề hoặc đường dẫn thầy gửi.</p><button id="join" class="soft" aria-expanded="false" aria-controls="joinPanel">Mở tệp đề</button></article>
         </div>
         <section id="joinPanel" class="join-panel tile" hidden aria-label="Mở link phòng thi">
           <label for="joinLink">Dán link phòng thi của thầy</label>
@@ -60,7 +60,11 @@
         <div class="eyebrow" id="gateMode"></div><h1 id="gateTitle"></h1>
         <div class="exam-facts" id="gateFacts"></div>
         <p id="gateInfo"></p>
-        <p id="namedCandidate" hidden></p><label class="candidate" id="candidateLabel">Mã học sinh <span>(không nhập họ tên)</span><input id="candidate" maxlength="24" autocomplete="off" placeholder="Ví dụ: A07"></label>
+        <p id="namedCandidate" hidden></p><div id="candidateLabel">
+          <div class="identity-fields"><label class="candidate">Họ tên<input id="gateName" maxlength="60" autocomplete="off" placeholder="Ví dụ: Nguyễn An"></label><label class="candidate">Lớp<input id="gateClass" maxlength="15" autocomplete="off" placeholder="Ví dụ: 5A"></label></div>
+          <label class="candidate">Mã học sinh <span>(không bắt buộc)</span><input id="candidate" maxlength="24" autocomplete="off" placeholder="Ví dụ: A07"></label>
+          <p class="muted room-privacy">Họ tên và lớp chỉ lưu trên máy này và trong tệp bài em tải xuống để gửi thầy.</p>
+        </div>
         <label class="candidate" id="verifyRoomLabel" hidden>Mã đề hoặc mã phiên trên phiếu thầy phát<input id="verifyRoom" maxlength="64" autocomplete="off" spellcheck="false"></label>
         <div class="actions"><button id="start" class="primary">Bắt đầu làm bài</button><button id="back" class="soft">Chọn đề khác</button></div>
       </section>

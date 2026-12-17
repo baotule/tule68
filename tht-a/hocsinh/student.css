@@ -107,7 +107,7 @@ footer{padding:14px 0 24px;border-top:1px solid var(--line);display:flex;justify
 .author-credit svg { flex:none;width:29px;height:29px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--pri);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
 
 /* Dùng cùng bảng màu cho màn chiếu và toàn bộ ô gõ thật. */
-.projector-screen,.code-stack {
+.projector-screen {
  --py-fg:#e1ecff;--py-keyword:#f6a7ef;--py-function:#8bf0d2;--py-variable:#a7c9ff;
  --py-number:#ffd59b;--py-string:#f4d58a;--py-comment:#9eb3cf;--py-operator:#d3e2fa;
 }
@@ -191,7 +191,6 @@ body{font-family:var(--font-body)}
 .author-credit{display:flex;gap:10px 20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:9px 12px;width:fit-content;background:var(--card)}
 .editor{--editor-font:14px;font-size:var(--editor-font);background:var(--code-bg);color:var(--ink)}
 .editor #lines{background:var(--soft);color:var(--muted);border-color:var(--line)}
-:root[data-theme="light"] .editor .code-stack{--py-fg:#16244a;--py-keyword:#75257d;--py-function:#075c56;--py-variable:#254478;--py-string:#8b4a07;--py-number:#883c35;--py-comment:#506286;--py-operator:#355987}
 .editor #codeInk{background:var(--code-bg)}
 .editor .code-stack.ink-ready textarea::selection{background:#6a8fc577;color:transparent}
 .edit-tools{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 12px;border-bottom:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:.8rem;flex-wrap:wrap}
@@ -222,3 +221,37 @@ body{font-family:var(--font-body)}
 #namedCandidate{font-weight:700;color:var(--ink)}
 .head-tools .guide-link svg{opacity:1;transform:none}
 @media(max-width:620px){.head-tools{gap:4px}.head-tools .theme-round{width:32px;height:32px;min-height:32px}.head-inner .brand img{width:48px;height:48px}.brand b{font-size:.9rem}}
+
+.site-head {position:sticky;top:0;z-index:20}
+.head-inner,.head-inner .brand{flex-wrap:nowrap}
+.head-inner .brand img{width:64px;height:64px}
+.head-inner .brand small,.head-inner .brand b{line-height:1.05;white-space:nowrap}
+.head-inner .brand small{margin:0 0 4px}
+.head-tools.a-controls{gap:var(--round-gap)}
+.head-tools.a-controls .theme-round{width:var(--round-size);height:var(--round-size);min-width:var(--round-size);min-height:var(--round-size);background:var(--card);border:1px solid var(--pri);box-shadow:none;color:var(--pri)}
+.head-tools.a-controls .theme-round svg{width:20px;height:20px}
+@media(max-width:580px){
+ .head-inner{gap:6px}.head-inner .brand{gap:6px}.head-inner .brand img{width:44px;height:44px}
+ .head-inner .brand small{font-size:.65rem;letter-spacing:.035em}.head-inner .brand b{font-size:.86rem}
+}
+@media(max-width:350px){.head-inner .brand small{font-size:.56rem}.head-inner .brand b{font-size:.73rem}}
+.entry-grid .tile button{width:100%;white-space:nowrap}
+.editor{--editor-font:16px;font:500 var(--editor-font)/1.6 var(--code-font);font-variant-ligatures:none}
+.editor .code-stack,.editor #lines{font:inherit}
+.editor .code-stack pre,.editor .code-stack textarea{font-variant-ligatures:none}
+.editor .code-stack pre{color:var(--ink)}
+.editor .code-stack textarea{caret-color:var(--ink)}
+.projector-screen .py-builtin{color:#8fbdff}
+.projector-screen .py-keyword{font-weight:600}
+#result{color:var(--muted)}
+.case summary .run-badge{margin-left:5px}
+.case pre{overflow-wrap:anywhere}
+.case.pass pre,.case .run-compare pre{color:var(--result-ok)}
+body{padding-bottom:max(32px,env(safe-area-inset-bottom))}
+.candidate{min-width:0;margin:10px 0}
+.candidate input{font-size:16px}
+#candidateLabel{margin-bottom:16px}
+.case.pass summary{color:var(--result-ok)}
+.case.fail summary{color:var(--result-warn)}
+#insideCredit{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.short-join input::placeholder,.candidate input::placeholder{color:var(--muted);opacity:1}

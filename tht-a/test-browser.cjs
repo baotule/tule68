@@ -84,7 +84,8 @@ async function run(){
   for(const width of [390,1280]){
    await p.setViewportSize({width,height:900});
    for(const theme of ['light','dark']){
-    while(await p.locator('html').getAttribute('data-theme-pref')!==theme)await p.locator('#aTheme').click();
+    await p.locator('#aTheme').click();await p.locator('[data-mode-choice='+theme+']').click();
+    await p.waitForFunction(m=>document.documentElement.dataset.themePref===m,theme);
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await image(p,'de-mau-'+width+'-'+theme);
    }

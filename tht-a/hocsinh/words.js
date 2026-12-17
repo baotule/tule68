@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const words={
-'Vào phòng làm bài':'Join a coding room','Mã phòng':'Room code','Họ tên':'Full name','Lớp':'Class','Vào phòng':'Join room','Hướng dẫn':'Guide','Mở tệp hoặc link cũ':'Open a file or older link','Dùng tệp đề hoặc link cũ do giáo viên phát.':'Use an exam file or an older link from your teacher.',
+'Vào phòng làm bài':'Join a coding room','Mã phòng':'Room code','Họ tên':'Full name','Lớp':'Class','Vào phòng':'Join room','Hướng dẫn':'Guide','Mở tệp đề':'Open exam file','Dùng tệp đề hoặc đường dẫn thầy gửi.':'Use the exam file or link from your teacher.',
 'Đến nội dung':'Skip to content',
 'HỘI THI TIN HỌC TRẺ · BẢNG A':'YOUTH INFORMATICS CONTEST · DIVISION A',
 'Phòng làm bài':'Coding room','Tin học trẻ Bảng A':'Youth Informatics · Division A',
@@ -9,10 +9,10 @@ const words={
 '01 / KHÔNG TÍNH GIỜ':'01 / UNTIMED','02 / ĐỀ GIÁO VIÊN PHÁT':'02 / FROM YOUR TEACHER',
 'Luyện tập':'Practice','Vào thi':'Join a contest','Làm đề mẫu, chạy ví dụ và tự sửa bài.':'Try a sample problem, run the examples and revise your code.',
 'Mở link thầy gửi để vào đúng phòng thi.':'Open the link from your teacher to enter the right room.',
-'Mở đề luyện mẫu':'Open sample practice','Em đã có link':'I have a link','Dán link phòng thi của thầy':'Paste your teacher’s room link',
+'Mở đề mẫu':'Open sample','Em đã có link':'I have a link','Dán link phòng thi của thầy':'Paste your teacher’s room link',
 'Mở phòng thi':'Open room','Hoặc':'Or','mở tệp đề JSON thầy phát':'open the JSON exam file from your teacher',
 'Tác giả:':'Author:','Chức vụ:':'Role:','Giáo viên Tin học':'Informatics teacher','Mã học sinh':'Student code',
-'(không nhập họ tên)':'(do not enter your name)','Mã đề hoặc mã phiên trên phiếu thầy phát':'Exam or room code from your teacher’s sheet',
+'(không bắt buộc)':'(optional)','Bài luyện tập không tính giờ.':'Practice is untimed.','Chưa đúng':'Not quite','Đúng':'Correct','Lỗi Python':'Python error','Kết quả mong đợi':'Expected output','Kết quả của em':'Your output','Họ tên và lớp chỉ lưu trên máy này và trong tệp bài em tải xuống để gửi thầy.':'Your name and class stay on this device and in the file you download for your teacher.','Mã đề hoặc mã phiên trên phiếu thầy phát':'Exam or room code from your teacher’s sheet',
 'Bắt đầu làm bài':'Start coding','Chọn đề khác':'Choose another set','01 Đọc đề':'01 Read','02 Viết mã':'02 Code','03 Chạy thử':'03 Test',
 '01 / ĐỀ BÀI':'01 / PROBLEM','02 / TRÌNH SOẠN PYTHON':'02 / PYTHON EDITOR','03 / KẾT QUẢ CHẠY':'03 / RESULTS',
 'Tải .py':'Download .py','Chạy ví dụ':'Run examples','Chốt bài':'Submit','Chốt bài làm?':'Submit your work?',
