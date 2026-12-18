@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .t-body { animation: tBounce 5.8s ease-in-out infinite; }
+      .t-head { transform-origin: 120px 124px; animation: tTilt 7.6s ease-in-out infinite; }
+      .t-wave { transform-origin: 64px 168px; animation: tWave 5.2s cubic-bezier(.42,0,.32,1) infinite; }
+      .t-eyes { transform-origin: 0px 15px; animation: tBlink 4.6s ease-in-out infinite; }
+      .t-lids { animation: tClose 4.6s ease-in-out infinite; }
+    }
+    @keyframes tBounce {
+      0%, 40%, 100% { transform: translateY(0); }
+      14% { transform: translateY(-3px); }
+      28% { transform: translateY(1.5px); }
+    }
+    @keyframes tTilt {
+      0%, 8%, 34%, 100% { transform: rotate(0deg); }
+      16%, 24% { transform: rotate(-3deg); }
+      29% { transform: rotate(1.2deg); }
+    }
+    @keyframes tWave {
+      0%, 42%, 100% { transform: rotate(0deg); }
+      8% { transform: rotate(5deg); }
+      16%, 28% { transform: rotate(-12deg); }
+      22% { transform: rotate(2deg); }
+      35% { transform: rotate(3deg); }
+    }
+    @keyframes tBlink {
+      0%, 91%, 95%, 100% { transform: scaleY(1); }
+      92.5%, 93.5% { transform: scaleY(.05); opacity: 0; }
+      92%, 94% { opacity: 1; }
+    }
+    @keyframes tClose {
+      0%, 92%, 94%, 100% { opacity: 0; }
+      92.5%, 93.5% { opacity: 1; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="tg-skin" x2="0" y2="1">
+      <stop stop-color="#ffb782"/>
+      <stop offset=".55" stop-color="#ffdbb4"/>
+      <stop offset="1" stop-color="#ffcca1"/>
+    </linearGradient>
+    <linearGradient id="tg-hair" x2=".2" y2="1">
+      <stop stop-color="#414056"/>
+      <stop offset=".68" stop-color="#27263d"/>
+      <stop offset="1" stop-color="#19182b"/>
+    </linearGradient>
+    <linearGradient id="tg-iris" x2="0" y2="1">
+      <stop offset=".44" stop-color="#311822"/>
+      <stop offset="1" stop-color="#ab5123"/>
+    </linearGradient>
+    <linearGradient id="tg-tie" x2="0" y2="1">
+      <stop stop-color="#ffbf35"/>
+      <stop offset=".55" stop-color="#d99a1e"/>
+      <stop offset="1" stop-color="#b47206"/>
+    </linearGradient>
+    <radialGradient id="tg-pink">
+      <stop stop-color="#ff807b"/>
+      <stop offset="1" stop-color="#ff897e" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="tg-ear">
+      <path fill="#ffc18f" stroke="#853d31" stroke-width="2.4" d="M56 14C65 -1 80 5 78 21C76 35 64 40 54 34"/>
+      <path fill="#f68c6c" d="M62 21Q71 5 74 18Q68 16 68 25L61 29Z"/>
+    </g>
+    <g id="tg-eye">
+      <ellipse fill="#ffffff" rx="14.2" ry="15.5"/>
+      <ellipse fill="url(#tg-iris)" cx="1" cy="1" rx="10.8" ry="13.5"/>
+      <ellipse fill="#231521" cx="1" cy="-1" rx="7.5" ry="10.3"/>
+      <path fill="#f49e43" d="M-6 9Q0 14 7 9Q1 17 -6 9"/>
+      <path fill="#311824" d="M-15 4C-20 -21 16 -25 15 0C10 -16 -11 -16 -15 4"/>
+      <circle fill="#ffffff" cx="-4" cy="-6" r="4.1"/>
+      <circle fill="#ffffff" cx="6" cy="5" r="2"/>
+    </g>
+    <path id="tg-lids" fill="none" stroke="#351e2b" stroke-width="4" stroke-linecap="round" d="M-39 16Q-29 5 -16 15M16 15Q28 5 39 16"/>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bóng nền nhẹ dưới nhân vật -->
+    <ellipse cx="122" cy="227" rx="64" ry="8" fill="#172649" opacity=".18"/>
+
+    <g class="t-body">
+      <!-- Tay phải vẫy chào (tỉ lệ & nét viền khớp tht-m1/scene.svg) -->
+      <g class="t-wave">
+        <path fill="url(#tg-skin)" stroke="#833d32" stroke-width="2.6" d="M68 164L42 132L28 139Q44 176 64 178Z"/>
+        <path fill="#ef9268" d="M40 148L51 141L46 135L33 141Z"/>
+        <!-- Bàn tay vẫy thân thiện -->
+        <path fill="url(#tg-skin)" stroke="#803a30" stroke-width="2.5" d="M30 140Q21 136 22 126Q19 119 25 117Q24 108 31 108Q36 104 41 112L44 122Q52 122 50 132Q46 142 30 140Z"/>
+        <path fill="none" stroke="#c66b4f" stroke-width="1.8" d="M29 118l4 8M35 115l3 8"/>
+      </g>
+      <!-- Tay áo phải -->
+      <path fill="#ffffff" stroke="#29395b" stroke-width="2.6" d="M84 146Q70 146 53 158Q57 172 64 184L86 179Z"/>
+      <path fill="#d6e5fa" d="M58 168Q70 171 83 166L84 178L64 182Z"/>
+
+      <!-- Thân áo sơ mi trắng thầy giáo -->
+      <path fill="#ffffff" stroke="#29395b" stroke-width="2.6" d="M84 144Q120 130 156 144L162 188L167 215Q166 226 120 225T73 215L78 188Z"/>
+      <path fill="#d6e5fa" d="M85 147L89 184L81 208Q100 221 146 221Q74 228 74 214L79 188ZM154 146L158 188L164 214L151 198Z"/>
+      <path fill="none" stroke="#c5d5ec" stroke-width="2" d="M120 198v20M92 204l14 7m46 -6 -11 5"/>
+      <!-- Cổ áo & cổ -->
+      <path fill="#ffac7d" stroke="#893d37" stroke-width="2.1" d="M107 124V146L120 159L133 146V124Z"/>
+      <path fill="#eff6ff" stroke="#5a7297" stroke-width="2.1" d="M106 136L120 157L100 167L94 145ZM134 136L120 157L140 167L146 145Z"/>
+      <!-- Cà vạt vàng cam Bảng D1 -->
+      <path fill="url(#tg-tie)" stroke="#9a5c04" stroke-width="2.1" d="M114 159H126L131 206L120 218L109 206Z"/>
+      <path fill="#ffdc7a" opacity=".55" d="M117 166h4v36l-4 -3Z"/>
+      <path fill="#f5b935" stroke="#9a5c04" stroke-width="2" d="M112 153Q120 148 128 153L125 162H115Z"/>
+      <!-- Bút cài túi áo -->
+      <path fill="#eff6ff" stroke="#5a7297" stroke-width="1.8" d="M134 176h19v16q0 6 -9.5 6t-9.5 -6Z"/>
+      <path stroke="#2f6ad9" stroke-width="2.6" d="M140 176v-7"/>
+
+      <!-- Tay áo trái & cánh tay cầm máy tính bảng -->
+      <path fill="#ffffff" stroke="#29395b" stroke-width="2.6" d="M154 145Q168 147 183 166Q176 179 164 185L154 168Z"/>
+      <path fill="#d6e5fa" d="M161 157L170 178L164 183L158 175Z"/>
+
+      <!-- Máy tính bảng cầm tay hiển thị 3 khối lệnh chuẩn màu Scratch 3 -->
+      <g transform="translate(174 186) rotate(-7)">
+        <rect x="-34" y="-25" width="68" height="48" rx="8" fill="#1e2d52" stroke="#141e38" stroke-width="2.4"/>
+        <rect x="-29" y="-20" width="58" height="38" rx="4.5" fill="#f4f8ff"/>
+        <!-- 3 khối chuẩn Scratch 3: #FFBF00 (Sự kiện), #4C97FF (Chuyển động), #FF8C1A (Biến số) -->
+        <rect x="-24" y="-15" width="38" height="7.5" rx="3.5" fill="#FFBF00"/>
+        <rect x="-20" y="-4" width="44" height="7.5" rx="3" fill="#4C97FF"/>
+        <rect x="-16" y="7" width="40" height="7.5" rx="3" fill="#FF8C1A"/>
+        <circle cx="31.5" cy="-1" r="1.8" fill="#6b7fa8"/>
+      </g>
+      <!-- Bàn tay trái đỡ cạnh máy tính bảng -->
+      <path fill="url(#tg-skin)" stroke="#833d32" stroke-width="2.3" d="M144 184Q138 184 139 191Q139 198 147 198H154Q158 190 153 184Z"/>
+      <path fill="url(#tg-skin)" stroke="#833d32" stroke-width="2.3" d="M203 175Q211 174 211 182Q211 190 202 190H197Q194 182 198 175Z"/>
+
+      <!-- Đầu & khuôn mặt chuẩn phong cách tht-a / tht-m1 (tỉ lệ 0.72) -->
+      <g class="t-head">
+        <g transform="translate(120 79) scale(.72)">
+          <!-- Lớp tóc nền phía sau -->
+          <path fill="#232136" d="M-63 14Q-92 -42 -48 -72Q4 -102 56 -66Q89 -36 63 16Z"/>
+          <!-- Tai hai bên -->
+          <use href="#tg-ear"/>
+          <use href="#tg-ear" transform="scale(-1 1)"/>
+          <!-- Khuôn mặt bo tròn -->
+          <path fill="url(#tg-skin)" stroke="#7d3c30" stroke-width="2.5" d="M-61 9Q-67 -60 0 -61Q66 -61 61 9L59 28C56 52 30 66 0 66S-56 51 -59 28Z"/>
+          <!-- Má hồng & nét ửng đặc trưng của tht-a / tht-m1 -->
+          <g fill="url(#tg-pink)">
+            <ellipse cx="-41" cy="34" rx="19" ry="12"/>
+            <ellipse cx="41" cy="34" rx="19" ry="12"/>
+          </g>
+          <path stroke="#ffb9a8" stroke-width="2.5" d="M-44 32l-1 3m7 -3 -1 3m80 -3 -1 3m7 -3 -1 3"/>
+          <!-- Mũi & miệng cười rạng rỡ -->
+          <ellipse fill="#f2936d" cy="29" rx="2.6" ry="1.8"/>
+          <path fill="#842336" stroke="#832637" stroke-width="2" d="M-16 38Q0 43 16 38C13 61 -13 61 -16 38Z"/>
+          <path fill="#ff6c75" d="M-11 48Q0 40 11 48Q0 60 -11 48"/>
+          <path fill="#ffffff" d="M-12 40Q0 43 12 40Q10 43 7 43H-7Q-10 43 -12 40"/>
+
+          <!-- Chân mày thân thiện -->
+          <path fill="#2c283e" d="M-45 -11Q-37 -21 -19 -17Q-15 -13 -22 -13Q-34 -15 -45 -11ZM19 -17Q20 -21 32 -21Q42 -20 46 -11Q34 -16 22 -14Z"/>
+          <!-- Mắt anime sáng & mi chớp -->
+          <use class="t-lids" href="#tg-lids" opacity="0"/>
+          <g class="t-eyes">
+            <use href="#tg-eye" x="-27" y="13"/>
+            <use href="#tg-eye" x="27" y="13"/>
+          </g>
+
+          <!-- Kính cận gọng tròn thanh lịch của thầy giáo -->
+          <g>
+            <rect x="-47" y="-6" width="40" height="36" rx="12" fill="#e6f4ff" fill-opacity=".26" stroke="#1e3361" stroke-width="4.2"/>
+            <rect x="7" y="-6" width="40" height="36" rx="12" fill="#e6f4ff" fill-opacity=".26" stroke="#1e3361" stroke-width="4.2"/>
+            <path fill="none" stroke="#1e3361" stroke-width="4.2" d="M-7 11Q0 7 7 11M-47 9L-60 6M47 9L60 6"/>
+            <path fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="3" d="M-40 3l7 -5M14 3l7 -5"/>
+          </g>
+
+          <!-- Bóng tóc trên trán -->
+          <path fill="#f09a6a" opacity=".55" d="M-57 -30L-51 -3L-43 -22Q-26 -19 -10 -30L-15 -22Q10 -24 27 -44Q46 -35 55 -2L56 -48L-36 -55Z"/>
+          <!-- Mái tóc nam gọn gàng theo đúng đường nét tht-m1 -->
+          <path fill="url(#tg-hair)" stroke="#19182b" stroke-width="3" d="M-57 10Q-72 -6 -68 -28Q-73 -55 -48 -72Q-24 -90 8 -87Q44 -85 64 -54Q75 -30 58 10Q58 -31 30 -47Q13 -22 -18 -21Q-10 -29 -7 -37Q-29 -22 -52 -24Q-56 -8 -57 10Z"/>
+          <!-- Điểm sáng trên tóc -->
+          <path fill="#63627b" d="M-48 -52Q-22 -77 14 -72L-8 -65L-1 -65Q-23 -56 -36 -49L-32 -58ZM32 -66Q52 -60 58 -42L47 -49L50 -44Z"/>
+          <path fill="none" stroke="#8e8ca8" stroke-width="3" d="M-38 -59l8 -5M22 -73l9 4"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
