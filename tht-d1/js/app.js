@@ -6,6 +6,8 @@
 
   const LS_THEME = 'tht-d1-theme';
   const $ = function (id) { return document.getElementById(id); };
+  const T = function (key) { return global.D1I18n ? global.D1I18n.t.apply(null, arguments) : key; };
+  const isEn = function () { return !!(global.D1I18n && global.D1I18n.getLang() === 'en'); };
 
   const ALT_BACKDROPS = [
     { name: 'Khu vườn hoa lá', assetKey: 'garden' },
@@ -60,7 +62,7 @@
   }
 
   const QUOTES = [
-    ['Không thầy đố mày làm nên.', 'Tục ngữ'],
+    ['Thầy cô là người thắp sáng ước mơ cho học trò.', 'Châm ngôn'],
     ['Muốn sang thì bắc cầu Kiều, muốn con hay chữ thì yêu lấy thầy.', 'Ca dao'],
     ['Nhất tự vi sư, bán tự vi sư.', 'Châm ngôn'],
     ['Một chữ cũng là thầy, nửa chữ cũng là thầy.', 'Tục ngữ'],
@@ -82,7 +84,7 @@
     ['Học ăn, học nói, học gói, học mở.', 'Tục ngữ'],
     ['Đi một ngày đàng, học một sàng khôn.', 'Tục ngữ'],
     ['Muốn biết phải hỏi, muốn giỏi phải học.', 'Tục ngữ'],
-    ['Dốt đến đâu học lâu cũng biết.', 'Tục ngữ'],
+    ['Chăm học mỗi ngày, tiến bộ từng ngày.', 'Châm ngôn'],
     ['Gần mực thì đen, gần đèn thì rạng.', 'Tục ngữ'],
     ['Một kho vàng không bằng một nang chữ.', 'Tục ngữ'],
     ['Ăn vóc, học hay.', 'Thành ngữ'],
@@ -349,6 +351,17 @@
       lvSel.value = prevLv;
     }
 
+    const cfgLvSel = $('cfgLevel');
+    if (cfgLvSel) {
+      const prevCfg = cfgLvSel.value || 'all';
+      cfgLvSel.innerHTML =
+        '<option value="all">' + T('allLevels') + '</option>' +
+        '<option value="easy">' + T('levelEasy') + '</option>' +
+        '<option value="medium">' + T('levelMedium') + '</option>' +
+        '<option value="hard">' + T('levelHard') + '</option>';
+      cfgLvSel.value = prevCfg;
+    }
+
     const fmtSel = $('bankFormatFilter');
     if (fmtSel) {
       const prevFmt = fmtSel.value || 'all';
@@ -391,16 +404,16 @@
     });
 
     const badge = $('bankCountBadge');
-    if (badge) badge.textContent = items.length + ' / ' + bank().length + ' đề';
+    if (badge) badge.textContent = items.length + ' / ' + bank().length + ' ' + T('bankUnit');
 
     if (!items.length) {
-      listEl.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted)">Không tìm thấy đề phù hợp với bộ lọc hiện tại.</p></div>';
+      listEl.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted)">' + T('bankEmpty') + '</p></div>';
       return;
     }
 
     listEl.innerHTML = items.map(function (item) {
       const spNames = (item.sprites || []).map(function (s) { return s.name; }).join(', ');
-      const longBadge = item.format === 'long' ? '<span class="pill pill-long">Đề dài 2–4 trang</span>' : '';
+      const longBadge = item.format === 'long' ? '<span class="pill pill-long">' + T('longBadge') + '</span>' : '';
       const topicTxt = global.D1I18n && global.D1I18n.topicLabel ? global.D1I18n.topicLabel(item.topic) : item.topic;
       const lvTxt = global.D1I18n && global.D1I18n.levelLabel ? global.D1I18n.levelLabel(item.level) : item.levelLabel;
       return '<article class="bank-item">' +
@@ -414,10 +427,10 @@
         '<p class="story-snippet">' + item.story + '</p>' +
         '<div style="font-size:0.8rem;color:var(--muted)"><b>Nhân vật:</b> ' + spNames + '</div>' +
         '<div class="bank-item-foot">' +
-          '<span style="font-size:0.8rem;color:var(--muted)">60 phút · 10,0 điểm</span>' +
+          '<span style="font-size:0.8rem;color:var(--muted)"">' + T('bankMeta') + '</span>' +
           '<div class="row">' +
-            '<button type="button" class="btn-sm" data-act="view-sample" data-code="' + item.code + '">Xem đề mẫu</button>' +
-            '<button type="button" class="btn-primary btn-sm" data-act="edit-compose" data-code="' + item.code + '">Soạn / Biên tập</button>' +
+            '<button type="button" class="btn-sm" data-act="view-sample" data-code="' + item.code + '"">' + T('btnViewSample') + '</button>' +
+            '<button type="button" class="btn-primary btn-sm" data-act="edit-compose" data-code="' + item.code + '"">' + T('btnEditCompose') + '</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -449,7 +462,7 @@
       return '<div class="rubric-editor-row" data-ridx="' + idx + '">' +
         '<input type="text" class="rub-text" value="' + String(r.criteria || '').replace(/"/g, '&quot;') + '">' +
         '<input type="number" class="rub-pts" min="0.25" max="10" step="0.25" value="' + Number(r.maxPoints || 0) + '">' +
-        '<button type="button" class="btn-danger btn-sm rub-del" title="Xóa dòng" style="padding:6px 0">×</button>' +
+        '<button type="button" class="btn-danger btn-sm rub-del" title="' + T('rubricDeleteTitle') + '" style="padding:6px 0">×</button>' +
       '</div>';
     }).join('');
     updateRubricSum();
@@ -461,7 +474,7 @@
     const total = global.D1Export.sumRubric(state.currentExam);
     const ok = Math.abs(total - 10) < 1e-6;
     badge.className = 'sum-badge ' + (ok ? 'sum-ok' : 'sum-bad');
-    badge.textContent = 'Tổng: ' + global.D1Export.fmtPt(total) + ' / 10,0 điểm' + (ok ? '' : ' (cần đúng 10,0)');
+    badge.textContent = T(ok ? 'rubricSum' : 'rubricSumBad', global.D1Export.fmtPt(total));
   }
 
   function updateSimilarityBanner() {
@@ -470,7 +483,7 @@
     const res = global.D1History.checkSimilarity(state.currentExam);
     if (res.similar) {
       el.hidden = false;
-      el.innerHTML = '<b>Cảnh báo trùng lặp với lịch sử:</b> ' + res.reason + ' Thầy có thể bấm "Tạo đề ngẫu nhiên theo mức" hoặc biên tập lại nội dung.';
+      el.innerHTML = T('similarityWarn', res.reason);
     } else {
       el.hidden = true;
       el.textContent = '';
@@ -557,7 +570,7 @@
     const total = global.D1Export.sumRubric(state.currentExam);
     const diff = Math.round((10 - total) * 4) / 4;
     if (Math.abs(diff) < 1e-6) {
-      showToast('Tổng điểm đã đúng 10,0 điểm.');
+      showToast(T('toastRubricOk'));
       return;
     }
     const target = list[0];
@@ -568,7 +581,7 @@
       list[list.length - 1].maxPoints = Math.max(0.25, Math.round((list[list.length - 1].maxPoints + remain) * 4) / 4);
     }
     renderRubricEditor();
-    showToast('Đã cân bằng thang điểm về đúng 10,0 điểm.');
+    showToast(T('toastRubricBalanced'));
   }
 
   function shuffleFlavor() {
@@ -590,7 +603,7 @@
       }
     }
     loadExamIntoForm(ex);
-    showToast('Đã đổi nhân vật chính và phông nền mới.');
+    showToast(T('toastShuffle'));
   }
 
   /* ===== XEM ĐỀ & ĐÁP ÁN ===== */
@@ -602,7 +615,7 @@
     }
     const hdr = $('previewHeaderTitle');
     if (hdr && state.currentExam) {
-      hdr.textContent = 'Đề thi: ' + state.currentExam.title + ' (' + state.currentExam.code + ')';
+      hdr.textContent = T('previewHeader', state.currentExam.title, state.currentExam.code);
     }
   }
 
@@ -625,20 +638,22 @@
       return hay.indexOf(q) >= 0;
     });
     if (!list.length) {
-      box.innerHTML = '<div class="notice-box">Chưa có đề nào trong lịch sử. Thầy hãy bấm "Lưu lịch sử" ở mục Soạn đề sau khi hoàn thiện đề thi.</div>';
+      box.innerHTML = '<div class="notice-box">' + T('historyEmpty') + '</div>';
       return;
     }
     box.innerHTML = list.map(function (item) {
-      const dt = item.savedAt ? new Date(item.savedAt).toLocaleString('vi-VN') : '';
+      const dt = item.savedAt ? new Date(item.savedAt).toLocaleString(isEn() ? 'en-GB' : 'vi-VN') : '';
+      const lvMap = { 'Dễ': T('levelEasy'), 'Trung bình': T('levelMedium'), 'Nâng cao': T('levelHard') };
+      const lvTxt = lvMap[item.levelLabel] || item.levelLabel;
       return '<div class="history-row">' +
         '<div>' +
           '<strong>' + item.code + ' · ' + item.title + '</strong>' +
-          '<div style="font-size:0.82rem;color:var(--muted)">Mức: ' + item.levelLabel + ' · Năm học: ' + item.year + ' · Lưu lúc: ' + dt + '</div>' +
+          '<div style="font-size:0.82rem;color:var(--muted)">' + T('historyMeta', lvTxt, item.year, dt) + '</div>' +
         '</div>' +
         '<div class="row">' +
-          '<button type="button" class="btn-sm" data-hact="open-preview" data-hid="' + item.id + '">Xem đề</button>' +
-          '<button type="button" class="btn-primary btn-sm" data-hact="open-compose" data-hid="' + item.id + '">Mở biên tập</button>' +
-          '<button type="button" class="btn-danger btn-sm" data-hact="delete" data-hid="' + item.id + '">Xóa</button>' +
+          '<button type="button" class="btn-sm" data-hact="open-preview" data-hid="' + item.id + '"">' + T('btnViewExam') + '</button>' +
+          '<button type="button" class="btn-primary btn-sm" data-hact="open-compose" data-hid="' + item.id + '"">' + T('btnOpenEdit') + '</button>' +
+          '<button type="button" class="btn-danger btn-sm" data-hact="delete" data-hid="' + item.id + '"">' + T('btnDelete') + '</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -694,7 +709,7 @@
       const totalIll = bank().reduce(function (acc, item) {
         return acc + ((item.illustrations && item.illustrations.mid) ? 3 : 2);
       }, 0);
-      illCountEl.textContent = String(totalIll);
+      illCountEl.textContent = totalIll.toLocaleString(isEn() ? 'en-US' : 'vi-VN');
     }
 
     startQuotes();
@@ -726,6 +741,15 @@
           populateTopicSelects();
           refreshScenarioSelect();
           renderBankList();
+          renderHistoryList();
+          renderRubricEditor();
+          updateSimilarityBanner();
+          const illEl = $('statIllustCount');
+          if (illEl && bank().length) {
+            const totIll = bank().reduce(function (acc, item) { return acc + ((item.illustrations && item.illustrations.mid) ? 3 : 2); }, 0);
+            illEl.textContent = totIll.toLocaleString(isEn() ? 'en-US' : 'vi-VN');
+          }
+          if (state.activeTab === 'preview') renderPreviewPaper();
         }
         if (prefersReducedMotion()) {
           if (global.D1I18n) global.D1I18n.toggleLang();
@@ -753,11 +777,11 @@
               window.history.replaceState(null, '', '#welcome');
             }
           } catch (_) {}
-          showToast('Đã khóa chế độ giáo viên.');
+          showToast(T('toastLocked'));
         } else {
           requirePin(function () {
             updateLockUI();
-            showToast('Đã mở khóa chế độ giáo viên.');
+            showToast(T('toastUnlocked'));
           });
         }
       });
@@ -782,7 +806,7 @@
           if ($('cfgLevel')) $('cfgLevel').value = lv;
           loadExamIntoForm(pickRandomExam(lv, 'all'));
           openApp('compose');
-          showToast('Đã chọn ngẫu nhiên đề ' + state.currentExam.title + '.');
+          showToast(T('toastRandomPicked', state.currentExam.title));
         });
       });
     });
@@ -893,7 +917,7 @@
         const picked = pickRandomExam(lv, tp);
         loadExamIntoForm(picked);
         refreshScenarioSelect();
-        showToast('Đã tạo đề ngẫu nhiên: ' + picked.title);
+        showToast(T('toastRandomCreated', picked.title));
       });
     }
     if ($('btnShuffleFlavor')) $('btnShuffleFlavor').addEventListener('click', shuffleFlavor);
@@ -901,7 +925,7 @@
       $('btnResetScenario').addEventListener('click', function () {
         const sc = state.currentExam && state.currentExam.sourceCode;
         const orig = bank().find(function (x) { return x.code === sc; }) || bank()[0];
-        if (orig) { loadExamIntoForm(orig); showToast('Đã khôi phục nội dung kịch bản gốc.'); }
+        if (orig) { loadExamIntoForm(orig); showToast(T('toastReset')); }
       });
     }
 
@@ -914,7 +938,7 @@
         const row = del.closest('.rubric-editor-row');
         const idx = Number(row.getAttribute('data-ridx'));
         if (state.currentExam.rubric.length <= 1) {
-          showToast('Cần giữ lại ít nhất 1 tiêu chí chấm.');
+          showToast(T('toastKeepRubric'));
           return;
         }
         state.currentExam.rubric.splice(idx, 1);
@@ -924,7 +948,7 @@
     if ($('btnAddRubric')) {
       $('btnAddRubric').addEventListener('click', function () {
         syncFormToCurrentExam();
-        state.currentExam.rubric.push({ criteria: 'Tiêu chí đánh giá bổ sung', maxPoints: 0.5 });
+        state.currentExam.rubric.push({ criteria: T('newRubricCriteria'), maxPoints: 0.5 });
         renderRubricEditor();
       });
     }
@@ -939,7 +963,7 @@
         syncFormToCurrentExam();
         const total = global.D1Export.sumRubric(state.currentExam);
         if (Math.abs(total - 10) > 1e-6) {
-          showToast('Tổng điểm thang chấm phải đúng 10,0 điểm (hiện là ' + global.D1Export.fmtPt(total) + ').');
+          showToast(T('toastRubricMust10', global.D1Export.fmtPt(total)));
           return;
         }
         switchTab('preview');
@@ -950,12 +974,12 @@
         syncFormToCurrentExam();
         const total = global.D1Export.sumRubric(state.currentExam);
         if (Math.abs(total - 10) > 1e-6) {
-          showToast('Vui lòng cân bằng thang điểm đúng 10,0 điểm trước khi lưu.');
+          showToast(T('toastBalanceBeforeSave'));
           return;
         }
         global.D1History.save(state.currentExam);
         updateSimilarityBanner();
-        showToast('Đã lưu đề ' + state.currentExam.code + ' vào lịch sử trên máy.');
+        showToast(T('toastSavedHistory', state.currentExam.code));
       });
     }
 
@@ -965,10 +989,10 @@
       $('btnDlExamDocx').addEventListener('click', function () {
         requirePin(async function () {
           const slug = global.D1Export.slugFile(state.currentExam.code);
-          setStatus('exportStatusBar', 'Đang tạo tệp Word kèm hình minh họa…');
+          setStatus('exportStatusBar', T('statusWordMaking') + T('examContentNote'));
           const blob = await global.D1Export.buildExamDocxAsync(state.currentExam);
           global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.docx');
-          setStatus('exportStatusBar', 'Đã tải tệp Word đề thi kèm hình minh họa: De-thi-D1-' + slug + '.docx');
+          setStatus('exportStatusBar', T('statusWordDone', 'De-thi-D1-' + slug + '.docx') + T('examContentNote'));
         });
       });
     }
@@ -976,13 +1000,13 @@
       $('btnDlExamPdf').addEventListener('click', function () {
         requirePin(async function () {
           try {
-            setStatus('exportStatusBar', 'Đang tạo tệp PDF khổ A4…');
+            setStatus('exportStatusBar', T('statusPdfMaking') + T('examContentNote'));
             const slug = global.D1Export.slugFile(state.currentExam.code);
             const blob = await global.D1Export.renderElementToPdfBlob($('examPaperSheet'));
             global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.pdf');
-            setStatus('exportStatusBar', 'Đã tải PDF đề thi A4: De-thi-D1-' + slug + '.pdf');
+            setStatus('exportStatusBar', T('statusPdfDone', 'De-thi-D1-' + slug + '.pdf') + T('examContentNote'));
           } catch (err) {
-            setStatus('exportStatusBar', 'Không tạo được PDF tự động. Thầy có thể bấm "In đề" và chọn Lưu dưới dạng PDF.', true);
+            setStatus('exportStatusBar', T('statusPdfFail'), true);
           }
         });
       });
@@ -992,7 +1016,7 @@
         requirePin(function () {
           const slug = global.D1Export.slugFile(state.currentExam.code);
           global.D1Zip.downloadBlob(global.D1ScratchGen.buildStarterSb3(state.currentExam), slug + '_khoi_dau.sb3');
-          setStatus('exportStatusBar', 'Đã tải tệp Scratch 3 khởi đầu: ' + slug + '_khoi_dau.sb3');
+          setStatus('exportStatusBar', T('statusSb3Done', slug + '_khoi_dau.sb3') + T('examContentNote'));
         });
       });
     }
@@ -1005,11 +1029,11 @@
             const sp = sp3List[0];
             const fn = global.D1Export.slugFile(sp.name) + '.sprite3';
             global.D1Zip.downloadBlob(global.D1ScratchGen.buildSprite3(sp), fn);
-            setStatus('exportStatusBar', 'Đã tải tệp nhân vật: ' + fn);
+            setStatus('exportStatusBar', T('statusSpriteDone', fn) + T('examContentNote'));
           } else {
             const bytes = global.D1Export.buildSpritesZipBytes(state.currentExam);
             global.D1Zip.downloadBlob(new Blob([bytes], { type: 'application/zip' }), slug + '_nhan_vat_sprite3.zip');
-            setStatus('exportStatusBar', 'Đã tải gói các tệp nhân vật .sprite3: ' + slug + '_nhan_vat_sprite3.zip');
+            setStatus('exportStatusBar', T('statusSpritesDone', slug + '_nhan_vat_sprite3.zip') + T('examContentNote'));
           }
         });
       });
@@ -1019,11 +1043,11 @@
         requirePin(async function () {
           const unlocked = isUnlocked();
           const slug = global.D1Export.slugFile(state.currentExam.code);
-          setStatus('exportStatusBar', 'Đang đóng gói trọn bộ đề thi, hình minh họa và tệp Scratch…');
+          setStatus('exportStatusBar', T('statusZipMaking') + T('examContentNote'));
           const blob = await global.D1Export.buildFullPackageZipAsync(state.currentExam, unlocked);
           const fn = 'Tron-bo-D1-' + slug + (unlocked ? '-GV' : '-HS') + '.zip';
           global.D1Zip.downloadBlob(blob, fn);
-          setStatus('exportStatusBar', 'Đã tải trọn bộ giáo viên (Đề Word kèm hình + .sb3 khởi đầu + .sprite3 + Minh họa SVG + Đáp án Word + .sb3 đáp án): ' + fn);
+          setStatus('exportStatusBar', T('statusZipDone', fn) + T('examContentNote'));
         });
       });
     }
@@ -1035,7 +1059,7 @@
         requirePin(function () {
           const slug = global.D1Export.slugFile(state.currentExam.code);
           global.D1Zip.downloadBlob(global.D1Export.buildAnswerDocx(state.currentExam), 'Dap-an-D1-' + slug + '.docx');
-          setStatus('answerStatusBar', 'Đã tải tệp Word đáp án & hướng dẫn chấm: Dap-an-D1-' + slug + '.docx');
+          setStatus('answerStatusBar', T('statusAnsWordDone', 'Dap-an-D1-' + slug + '.docx') + T('examContentNote'));
         });
       });
     }
@@ -1043,13 +1067,13 @@
       $('btnDlAnsPdf').addEventListener('click', function () {
         requirePin(async function () {
           try {
-            setStatus('answerStatusBar', 'Đang tạo tệp PDF đáp án khổ A4…');
+            setStatus('answerStatusBar', T('statusAnsPdfMaking') + T('examContentNote'));
             const slug = global.D1Export.slugFile(state.currentExam.code);
             const blob = await global.D1Export.renderElementToPdfBlob($('answerPaperSheet'));
             global.D1Zip.downloadBlob(blob, 'Dap-an-D1-' + slug + '.pdf');
-            setStatus('answerStatusBar', 'Đã tải PDF đáp án A4: Dap-an-D1-' + slug + '.pdf');
+            setStatus('answerStatusBar', T('statusAnsPdfDone', 'Dap-an-D1-' + slug + '.pdf') + T('examContentNote'));
           } catch (err) {
-            setStatus('answerStatusBar', 'Không tạo được PDF tự động. Thầy có thể bấm "In đáp án" và chọn Lưu PDF.', true);
+            setStatus('answerStatusBar', T('statusAnsPdfFail'), true);
           }
         });
       });
@@ -1059,7 +1083,7 @@
         requirePin(function () {
           const slug = global.D1Export.slugFile(state.currentExam.code);
           global.D1Zip.downloadBlob(global.D1ScratchGen.buildAnswerSb3(state.currentExam), slug + '_dap_an.sb3');
-          setStatus('answerStatusBar', 'Đã tải tệp Scratch 3 đáp án mẫu: ' + slug + '_dap_an.sb3');
+          setStatus('answerStatusBar', T('statusAnsSb3Done', slug + '_dap_an.sb3') + T('examContentNote'));
         });
       });
     }
@@ -1076,7 +1100,7 @@
         if (act === 'delete') {
           global.D1History.remove(id);
           renderHistoryList();
-          showToast('Đã xóa mục khỏi lịch sử.');
+          showToast(T('toastHistoryDeleted'));
         } else if (found && act === 'open-preview') {
           loadExamIntoForm(found.exam);
           switchTab('preview');
@@ -1090,7 +1114,7 @@
       $('btnExportHistory').addEventListener('click', function () {
         const json = global.D1History.exportJson();
         global.D1Zip.downloadBlob(new Blob([json], { type: 'application/json' }), 'lich-su-de-D1.json');
-        showToast('Đã xuất lịch sử đề ra tệp JSON.');
+        showToast(T('toastHistoryExported'));
       });
     }
     if ($('btnImportHistory') && $('importHistoryFile')) {
@@ -1103,9 +1127,9 @@
           try {
             const res = global.D1History.importJson(reader.result);
             renderHistoryList();
-            showToast('Đã nhập thêm ' + res.added + ' đề vào lịch sử (tổng ' + res.total + ' đề).');
+            showToast(T('toastHistoryImported', res.added, res.total));
           } catch (err) {
-            showToast('Tệp JSON không hợp lệ: ' + err.message);
+            showToast(T('toastHistoryInvalid', err.message));
           }
           $('importHistoryFile').value = '';
         };
@@ -1116,7 +1140,7 @@
       $('btnClearHistory').addEventListener('click', function () {
         global.D1History.clear();
         renderHistoryList();
-        showToast('Đã xóa toàn bộ lịch sử đề trên máy.');
+        showToast(T('toastHistoryCleared'));
       });
     }
   }

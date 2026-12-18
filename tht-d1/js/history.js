@@ -3,6 +3,7 @@
   'use strict';
 
   const LS_KEY = 'tht-d1-history-v1';
+  const T = function (key) { return global.D1I18n ? global.D1I18n.t.apply(null, arguments) : key; };
 
   function loadAll() {
     try {
@@ -67,7 +68,7 @@
           similar: true,
           score: 1,
           matched: item,
-          reason: 'Trùng tên đề với đề đã lưu (' + (old.code || item.id) + ' – ' + old.title + ').'
+          reason: T('simSameTitle', old.code || item.id, old.title)
         };
       }
       if (exam.sourceCode && old.sourceCode && exam.sourceCode === old.sourceCode) {
@@ -77,7 +78,7 @@
             similar: true,
             score: sim,
             matched: item,
-            reason: 'Cùng kịch bản gốc với đề đã ra (' + (old.code || item.id) + ' – ' + old.title + ', độ tương đồng ' + Math.round(sim * 100) + '%).'
+            reason: T('simSameSource', old.code || item.id, old.title, Math.round(sim * 100))
           };
         }
         continue;
@@ -88,7 +89,7 @@
           similar: true,
           score: sim,
           matched: item,
-          reason: 'Nội dung khá giống đề đã ra (' + (old.code || item.id) + ' – ' + old.title + ', độ tương đồng ' + Math.round(sim * 100) + '%).'
+          reason: T('simSimilar', old.code || item.id, old.title, Math.round(sim * 100))
         };
       }
     }
@@ -135,7 +136,7 @@
   function importJson(text) {
     const parsed = JSON.parse(String(text || '{}'));
     const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
-    if (!incoming) throw new Error('Tệp JSON lịch sử không đúng định dạng.');
+    if (!incoming) throw new Error(T('historyJsonInvalid'));
     const valid = incoming.filter(function (x) { return x && x.exam && x.exam.title; });
     const existing = loadAll();
     const seen = new Set(existing.map(function (x) { return x.id; }));

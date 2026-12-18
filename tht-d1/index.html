@@ -22,10 +22,10 @@
 <body>
 
   <!-- ===== MÀN HÌNH CHÀO ===== -->
-  <section class="welcome" id="welcomeScreen" aria-label="Màn hình chào">
+  <section class="welcome" id="welcomeScreen" aria-label="Màn hình chào" data-i18n-aria="welcomeAria">
     <header class="w-head rise">
-      <a class="brand brand-hero" href="../index.html" title="Về trang mục lục">
-        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
+      <a class="brand brand-hero" href="../index.html" title="Về trang mục lục" data-i18n-title="backIndexTitle">
+        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ" data-i18n-alt="logoAlt">
         <div class="hnh" lang="vi">
           <span class="hnh1">TRƯỜNG TIỂU HỌC</span>
           <span class="hnh2">HUỲNH NGỌC HUỆ</span>
@@ -37,15 +37,15 @@
         <span data-i18n="offlinePill">Chạy hoàn toàn trên máy, không cần mạng</span>
       </div>
       <div class="tools-group">
-        <button type="button" class="round btn-lang" aria-label="Đổi ngôn ngữ VI/EN">
+        <button type="button" class="round btn-lang" aria-label="Đổi ngôn ngữ VI/EN" data-i18n-aria="langAria">
           <span class="btn-lang-code">VI</span>
         </button>
-        <button type="button" class="round theme-btn" data-mode="auto" aria-label="Chế độ giao diện">
+        <button type="button" class="round theme-btn" data-mode="auto" aria-label="Chế độ giao diện" data-i18n-aria="themeAria">
           <svg class="ic" data-glyph="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
           <svg class="ic" data-glyph="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3l1.8 1.8m9.8 9.8 1.8 1.8M5.3 18.7l1.8-1.8m9.8-9.8 1.8-1.8"/></svg>
           <svg class="ic" data-glyph="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
         </button>
-        <button type="button" class="round btn-lock" aria-label="Mở khóa mã PIN">
+        <button type="button" class="round btn-lock" aria-label="Mở khóa mã PIN" data-i18n-aria="lockAria">
           <svg class="ic lock-svg" viewBox="0 0 24 24" aria-hidden="true">
             <path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/>
             <rect class="lock-body" x="4" y="11" width="16" height="10" rx="2"/>
@@ -103,12 +103,12 @@
         </div>
 
         <div class="w-hero-box rise">
-          <div class="d1-stage-card" aria-label="Sân khấu minh họa thầy giáo hướng dẫn lập trình">
+          <div class="d1-stage-card" aria-label="Sân khấu minh họa thầy giáo hướng dẫn lập trình" data-i18n-aria="stageAria">
             <div class="d1-stage-bar">
               <div class="d1-flag-group">
                 <span class="d1-flag-badge">
                   <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"/></svg>
-                  <span>Sân khấu D1</span>
+                  <span data-i18n="stageBadge">Sân khấu D1</span>
                 </span>
               </div>
               <span>480 × 360 · D1.sb3</span>
@@ -123,30 +123,30 @@
                   <!-- 1. Khối Sự kiện (#FFBF00 - vàng chuẩn Scratch 3, dáng hat block có mấu nối đáy) -->
                   <path fill="#FFBF00" stroke="#CC9900" stroke-width="1.6" stroke-linejoin="round"
                     d="M4 16 C28 1, 78 1, 102 16 H182 A5 5 0 0 1 187 21 V39 A5 5 0 0 1 182 44 H44 L40 48 H24 L20 44 H9 A5 5 0 0 1 4 39 Z"/>
-                  <text x="14" y="34" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Khi bấm lá cờ xanh</text>
+                  <text x="14" y="34" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff" data-i18n="blockFlag">Khi bấm lá cờ xanh</text>
                   <!-- 2. Khối Chuyển động (#4C97FF - xanh dương chuẩn Scratch 3, có hõm trên & mấu đáy) -->
                   <path fill="#4C97FF" stroke="#3373CC" stroke-width="1.6" stroke-linejoin="round"
                     d="M9 45 H20 L24 49 H40 L44 45 H182 A5 5 0 0 1 187 50 V73 A5 5 0 0 1 182 78 H44 L40 82 H24 L20 78 H9 A5 5 0 0 1 4 73 V50 A5 5 0 0 1 9 45 Z"/>
-                  <text x="14" y="66" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Di chuyển 10 bước</text>
+                  <text x="14" y="66" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff" data-i18n="blockMove">Di chuyển 10 bước</text>
                   <!-- 3. Khối Biến số (#FF8C1A - cam chuẩn Scratch 3, có hõm trên & mấu đáy) -->
                   <path fill="#FF8C1A" stroke="#DB6E00" stroke-width="1.6" stroke-linejoin="round"
                     d="M9 79 H20 L24 83 H40 L44 79 H197 A5 5 0 0 1 202 84 V107 A5 5 0 0 1 197 112 H44 L40 116 H24 L20 112 H9 A5 5 0 0 1 4 107 V84 A5 5 0 0 1 9 79 Z"/>
-                  <text x="14" y="100" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Thay đổi Điểm thêm 1</text>
+                  <text x="14" y="100" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff" data-i18n="blockScore">Thay đổi Điểm thêm 1</text>
                 </svg>
               </div>
               <svg class="d1-star-prop" viewBox="0 0 36 36" aria-hidden="true">
                 <polygon fill="currentColor" stroke="#b47206" stroke-width="2" points="18 3 22.4 12.2 32.5 13.6 25.1 20.6 26.9 30.6 18 25.8 9.1 30.6 10.9 20.6 3.5 13.6 13.6 12.2 18 3"/>
               </svg>
-              <div class="d1-cat-speech">Cùng sáng tạo bài thi nhé!</div>
+              <div class="d1-cat-speech" data-i18n="stageSpeech">Cùng sáng tạo bài thi nhé!</div>
               <div class="d1-cat-wrap">
-                <img src="assets/thay-giao-d1.svg" alt="Thầy giáo Tin học hoạt hình cầm máy tính bảng">
+                <img src="assets/thay-giao-d1.svg" alt="Thầy giáo Tin học hoạt hình cầm máy tính bảng" data-i18n-alt="teacherAlt">
               </div>
             </div>
           </div>
 
           <div class="w-stats">
             <div class="w-stat"><b id="statBankCount">500</b><span data-i18n="statBank">Kịch bản D1</span></div>
-            <div class="w-stat"><b id="statIllustCount">1116</b><span data-i18n="statLevels">Hình minh họa</span></div>
+            <div class="w-stat"><b id="statIllustCount">1.116</b><span data-i18n="statLevels">Hình minh họa</span></div>
             <div class="w-stat"><b>100%</b><span data-i18n="statOffline">Chạy ngoại tuyến</span></div>
           </div>
         </div>
@@ -156,8 +156,8 @@
       <figure class="w-quote rise" aria-live="polite">
         <svg class="wq-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.3C7.6 14.9 8.3 13.6 8.4 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.3c1.4-.8 2.1-2.1 2.2-3.7H15z"/></svg>
         <div class="wq-body" id="wqBody">
-          <blockquote class="wq-text" id="wqText">Không thầy đố mày làm nên.</blockquote>
-          <figcaption class="wq-src" id="wqSrc">Tục ngữ</figcaption>
+          <blockquote class="wq-text" id="wqText">Thầy cô là người thắp sáng ước mơ cho học trò.</blockquote>
+          <figcaption class="wq-src" id="wqSrc">Châm ngôn</figcaption>
         </div>
       </figure>
     </div>
@@ -169,8 +169,8 @@
   <!-- ===== KHUNG ỨNG DỤNG CHÍNH ===== -->
   <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
-      <a class="brand" href="#welcome" id="btnBackWelcome" title="Về màn hình chào">
-        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
+      <a class="brand" href="#welcome" id="btnBackWelcome" title="Về màn hình chào" data-i18n-title="backWelcomeTitle">
+        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ" data-i18n-alt="logoAlt">
         <div class="hnh" lang="vi">
           <span class="hnh1">TRƯỜNG TIỂU HỌC</span>
           <span class="hnh2">HUỲNH NGỌC HUỆ</span>
@@ -183,15 +183,15 @@
       </div>
       <div class="sp"></div>
       <div class="tools-group">
-        <button type="button" class="round btn-lang" aria-label="Đổi ngôn ngữ VI/EN">
+        <button type="button" class="round btn-lang" aria-label="Đổi ngôn ngữ VI/EN" data-i18n-aria="langAria">
           <span class="btn-lang-code">VI</span>
         </button>
-        <button type="button" class="round theme-btn" data-mode="auto" aria-label="Chế độ giao diện">
+        <button type="button" class="round theme-btn" data-mode="auto" aria-label="Chế độ giao diện" data-i18n-aria="themeAria">
           <svg class="ic" data-glyph="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
           <svg class="ic" data-glyph="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3l1.8 1.8m9.8 9.8 1.8 1.8M5.3 18.7l1.8-1.8m9.8-9.8 1.8-1.8"/></svg>
           <svg class="ic" data-glyph="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
         </button>
-        <button type="button" class="round btn-lock" aria-label="Mở khóa mã PIN">
+        <button type="button" class="round btn-lock" aria-label="Mở khóa mã PIN" data-i18n-aria="lockAria">
           <svg class="ic lock-svg" viewBox="0 0 24 24" aria-hidden="true">
             <path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/>
             <rect class="lock-body" x="4" y="11" width="16" height="10" rx="2"/>
@@ -200,7 +200,7 @@
       </div>
     </header>
 
-    <nav class="nav-wrap" aria-label="Chức năng chính">
+    <nav class="nav-wrap" aria-label="Chức năng chính" data-i18n-aria="mainNavAria">
       <div class="nav-tabs" id="navTabs">
         <button type="button" data-tab="compose" data-pin="true">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -235,14 +235,14 @@
         <div class="compose-layout">
           <div class="card card-hero">
             <div class="bar" style="margin-bottom:12px">
-              <h2>Chọn nhanh &amp; Thiết lập</h2>
+              <h2 data-i18n="composeQuickTitle">Chọn nhanh &amp; Thiết lập</h2>
               <button type="button" class="btn-primary btn-sm" id="btnRandomExam">
                 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-                <span>Tạo đề ngẫu nhiên theo mức</span>
+                <span data-i18n="btnRandomByLevel">Tạo đề ngẫu nhiên theo mức</span>
               </button>
             </div>
             <div class="grid-2" style="margin-bottom:12px">
-              <label class="fld">Mức độ
+              <label class="fld"><span data-i18n="fldLevel">Mức độ</span>
                 <select id="cfgLevel">
                   <option value="all">Tất cả mức độ</option>
                   <option value="easy">Dễ</option>
@@ -250,78 +250,78 @@
                   <option value="hard">Nâng cao</option>
                 </select>
               </label>
-              <label class="fld">Chủ đề
+              <label class="fld"><span data-i18n="fldTopic">Chủ đề</span>
                 <select id="cfgTopic">
                   <option value="all">Tất cả chủ đề</option>
                 </select>
               </label>
             </div>
-            <label class="fld" style="margin-bottom:12px">Chọn kịch bản gốc từ ngân hàng
+            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldScenario">Chọn kịch bản gốc từ ngân hàng</span>
               <select id="cfgScenario"></select>
             </label>
             <div class="grid-2" style="margin-bottom:12px">
-              <label class="fld">Mã đề
+              <label class="fld"><span data-i18n="fldCode">Mã đề</span>
                 <input id="edCode" maxlength="16" value="D1-001">
               </label>
-              <label class="fld">Năm học
+              <label class="fld"><span data-i18n="fldYear">Năm học</span>
                 <input id="edYear" maxlength="12" value="2026-2027">
               </label>
             </div>
             <div class="grid-2" style="margin-bottom:12px">
-              <label class="fld">Thời gian (phút)
+              <label class="fld"><span data-i18n="fldDuration">Thời gian (phút)</span>
                 <input id="edDuration" type="number" min="30" max="180" value="60">
               </label>
-              <label class="fld">Tên tệp nộp bài
+              <label class="fld"><span data-i18n="fldSubmitFile">Tên tệp nộp bài</span>
                 <input id="edSubmitFile" maxlength="32" value="D1.sb3">
               </label>
             </div>
-            <label class="fld" style="margin-bottom:12px">Tên kỳ thi trên tiêu đề đề
+            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldContestName">Tên kỳ thi trên tiêu đề đề</span>
               <input id="edContestName" value="HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG">
             </label>
             <div id="similarityWarning" class="notice-box notice-warn" hidden></div>
             <div class="row" style="margin-top:14px">
-              <button type="button" class="btn-primary" id="btnApplyCompose" style="flex:1">Xem đề &amp; Xuất tệp</button>
-              <button type="button" id="btnSaveHistory">Lưu lịch sử</button>
+              <button type="button" class="btn-primary" id="btnApplyCompose" style="flex:1" data-i18n="btnApplyCompose">Xem đề &amp; Xuất tệp</button>
+              <button type="button" id="btnSaveHistory" data-i18n="btnSaveHistory">Lưu lịch sử</button>
             </div>
           </div>
 
           <div class="card card-hero">
             <div class="bar" style="margin-bottom:12px">
-              <h2>Biên tập nội dung kịch bản</h2>
+              <h2 data-i18n="editTitle">Biên tập nội dung kịch bản</h2>
               <div class="row">
-                <button type="button" class="btn-sm" id="btnShuffleFlavor">Đổi nhân vật &amp; phông nền</button>
-                <button type="button" class="btn-sm" id="btnResetScenario">Khôi phục gốc</button>
+                <button type="button" class="btn-sm" id="btnShuffleFlavor" data-i18n="btnShuffle">Đổi nhân vật &amp; phông nền</button>
+                <button type="button" class="btn-sm" id="btnResetScenario" data-i18n="btnReset">Khôi phục gốc</button>
               </div>
             </div>
             <div class="grid-2" style="margin-bottom:12px">
-              <label class="fld">Tên đề (2–5 từ, IN HOA)
+              <label class="fld"><span data-i18n="fldExamTitle">Tên đề (2–5 từ, IN HOA)</span>
                 <input id="edTitle" maxlength="60">
               </label>
-              <label class="fld">Phông nền sân khấu
-                <input id="edBackdrops" placeholder="Ví dụ: Bầu trời xanh, Sân trường">
+              <label class="fld"><span data-i18n="fldBackdrops">Phông nền sân khấu</span>
+                <input id="edBackdrops" placeholder="Ví dụ: Bầu trời xanh, Sân trường" data-i18n-placeholder="phBackdrops">
               </label>
             </div>
-            <label class="fld" style="margin-bottom:12px">Danh sách nhân vật (cách nhau bởi dấu phẩy)
-              <input id="edSprites" placeholder="Ví dụ: Mèo Scratch, Quả táo, Ngôi sao">
+            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldSprites">Danh sách nhân vật (cách nhau bởi dấu phẩy)</span>
+              <input id="edSprites" placeholder="Ví dụ: Mèo Scratch, Quả táo, Ngôi sao" data-i18n-placeholder="phSprites">
             </label>
-            <label class="fld" style="margin-bottom:12px">Câu chuyện mở đầu
+            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldStory">Câu chuyện mở đầu</span>
               <textarea id="edStory" rows="3"></textarea>
             </label>
-            <label class="fld" style="margin-bottom:12px">Phần 1 – Kịch bản cơ bản (mỗi dòng 1 yêu cầu)
+            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldPart1">Phần 1 – Kịch bản cơ bản (mỗi dòng 1 yêu cầu)</span>
               <textarea id="edPart1" rows="5"></textarea>
             </label>
-            <label class="fld" style="margin-bottom:14px">Phần 2 – Mở rộng sáng tạo (mỗi dòng 1 gợi ý)
+            <label class="fld" style="margin-bottom:14px"><span data-i18n="fldPart2">Phần 2 – Mở rộng sáng tạo (mỗi dòng 1 gợi ý)</span>
               <textarea id="edPart2" rows="4"></textarea>
             </label>
 
             <div class="bar" style="margin-bottom:8px">
-              <h3 style="font-size:0.98rem">Thang điểm chi tiết (tổng đúng 10,0 điểm)</h3>
-              <span id="rubricSumBadge" class="sum-badge sum-ok">Tổng: 10,0 / 10 điểm</span>
+              <h3 style="font-size:0.98rem" data-i18n="rubricTitle">Thang điểm chi tiết (tổng đúng 10,0 điểm)</h3>
+              <span id="rubricSumBadge" class="sum-badge sum-ok" data-i18n="rubricSumInit">Tổng: 10,0 / 10 điểm</span>
             </div>
             <div id="rubricEditor"></div>
             <div class="row" style="margin-top:8px">
-              <button type="button" class="btn-sm" id="btnAddRubric">+ Thêm tiêu chí</button>
-              <button type="button" class="btn-sm" id="btnBalanceRubric">Cân bằng về 10,0 điểm</button>
+              <button type="button" class="btn-sm" id="btnAddRubric" data-i18n="btnAddRubric">+ Thêm tiêu chí</button>
+              <button type="button" class="btn-sm" id="btnBalanceRubric" data-i18n="btnBalance">Cân bằng về 10,0 điểm</button>
             </div>
           </div>
         </div>
@@ -331,14 +331,14 @@
       <section class="tab-pane" id="pane-bank" hidden>
         <div class="card card-hero">
           <div class="bar" style="margin-bottom:12px">
-            <h2>Ngân hàng kịch bản Tin học trẻ Bảng D1</h2>
-            <span id="bankCountBadge" class="pill pill-medium">500 đề</span>
+            <h2 data-i18n="bankTitle">Ngân hàng kịch bản Tin học trẻ Bảng D1</h2>
+            <span id="bankCountBadge" class="pill pill-medium" data-i18n="bankCountInit">500 đề</span>
           </div>
           <div class="grid-4">
-            <label class="fld">Tìm kiếm
-              <input type="search" id="bankSearch" placeholder="Tên đề, mã đề, nhân vật, chủ đề…">
+            <label class="fld"><span data-i18n="fldSearch">Tìm kiếm</span>
+              <input type="search" id="bankSearch" placeholder="Tên đề, mã đề, nhân vật, chủ đề…" data-i18n-placeholder="phBankSearch">
             </label>
-            <label class="fld">Lọc theo mức độ
+            <label class="fld"><span data-i18n="fldFilterLevel">Lọc theo mức độ</span>
               <select id="bankLevelFilter">
                 <option value="all">Tất cả mức độ</option>
                 <option value="easy">Dễ (167 đề)</option>
@@ -346,14 +346,14 @@
                 <option value="hard">Nâng cao (166 đề)</option>
               </select>
             </label>
-            <label class="fld">Lọc theo dạng đề
+            <label class="fld"><span data-i18n="fldFilterFormat">Lọc theo dạng đề</span>
               <select id="bankFormatFilter">
                 <option value="all">Tất cả dạng đề (500)</option>
                 <option value="long">Đề dài (2 đến 4 trang · 350)</option>
                 <option value="standard">Đề chuẩn gọn (150)</option>
               </select>
             </label>
-            <label class="fld">Lọc theo chủ đề
+            <label class="fld"><span data-i18n="fldFilterTopic">Lọc theo chủ đề</span>
               <select id="bankTopicFilter">
                 <option value="all">Tất cả chủ đề</option>
               </select>
@@ -368,19 +368,19 @@
         <div class="card no-print">
           <div class="paper-toolbar">
             <div>
-              <h2 id="previewHeaderTitle">Xem trước đề thi chuẩn in A4</h2>
-              <p style="margin:2px 0 0;font-size:0.84rem;color:var(--muted)">Khổ giấy A4, không chữ gradient hay bóng mờ, sẵn sàng in trực tiếp hoặc xuất Word/PDF/Scratch.</p>
+              <h2 id="previewHeaderTitle" data-i18n="previewTitle">Xem trước đề thi chuẩn in A4</h2>
+              <p style="margin:2px 0 0;font-size:0.84rem;color:var(--muted)" data-i18n="previewDesc">Khổ giấy A4, không chữ gradient hay bóng mờ, sẵn sàng in trực tiếp hoặc xuất Word/PDF/Scratch.</p>
             </div>
             <div class="row">
               <button type="button" id="btnPrintExam">
                 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>In đề</span>
+                <span data-i18n="btnPrintExam">In đề</span>
               </button>
-              <button type="button" id="btnDlExamDocx">Tải Word (.docx)</button>
-              <button type="button" class="btn-blue" id="btnDlExamPdf">Tải PDF (.pdf)</button>
-              <button type="button" class="btn-mint" id="btnDlStarterSb3">Tải tệp khởi đầu (.sb3)</button>
-              <button type="button" id="btnDlSprites">Tải nhân vật (.sprite3)</button>
-              <button type="button" class="btn-primary" id="btnDlFullZip">Tải trọn bộ (.zip)</button>
+              <button type="button" id="btnDlExamDocx" data-i18n="btnDlDocx">Tải Word (.docx)</button>
+              <button type="button" class="btn-blue" id="btnDlExamPdf" data-i18n="btnDlPdf">Tải PDF (.pdf)</button>
+              <button type="button" class="btn-mint" id="btnDlStarterSb3" data-i18n="btnDlSb3">Tải tệp khởi đầu (.sb3)</button>
+              <button type="button" id="btnDlSprites" data-i18n="btnDlSprites">Tải nhân vật (.sprite3)</button>
+              <button type="button" class="btn-primary" id="btnDlFullZip" data-i18n="btnDlZip">Tải trọn bộ (.zip)</button>
             </div>
           </div>
           <div id="exportStatusBar" class="notice-box" hidden></div>
@@ -395,14 +395,14 @@
         <div class="card no-print">
           <div class="paper-toolbar">
             <div>
-              <h2>Đáp án mẫu &amp; Hướng dẫn chấm điểm</h2>
-              <p style="margin:2px 0 0;font-size:0.84rem;color:var(--muted)">Tệp riêng dành cho giáo viên: bảng tiêu chí 10 điểm, tiêu chí sáng tạo, kịch bản khối lệnh và tệp đáp án mẫu .sb3.</p>
+              <h2 data-i18n="answerTitle">Đáp án mẫu &amp; Hướng dẫn chấm điểm</h2>
+              <p style="margin:2px 0 0;font-size:0.84rem;color:var(--muted)" data-i18n="answerDesc">Tệp riêng dành cho giáo viên: bảng tiêu chí 10 điểm, tiêu chí sáng tạo, kịch bản khối lệnh và tệp đáp án mẫu .sb3.</p>
             </div>
             <div class="row">
-              <button type="button" id="btnPrintAnswer">In đáp án</button>
-              <button type="button" id="btnDlAnsDocx">Tải Đáp án Word (.docx)</button>
-              <button type="button" class="btn-blue" id="btnDlAnsPdf">Tải Đáp án PDF (.pdf)</button>
-              <button type="button" class="btn-primary" id="btnDlAnswerSb3">Tải đáp án mẫu (.sb3)</button>
+              <button type="button" id="btnPrintAnswer" data-i18n="btnPrintAnswer">In đáp án</button>
+              <button type="button" id="btnDlAnsDocx" data-i18n="btnDlAnsDocx">Tải Đáp án Word (.docx)</button>
+              <button type="button" class="btn-blue" id="btnDlAnsPdf" data-i18n="btnDlAnsPdf">Tải Đáp án PDF (.pdf)</button>
+              <button type="button" class="btn-primary" id="btnDlAnswerSb3" data-i18n="btnDlAnsSb3">Tải đáp án mẫu (.sb3)</button>
             </div>
           </div>
           <div id="answerStatusBar" class="notice-box" hidden></div>
@@ -416,17 +416,17 @@
       <section class="tab-pane" id="pane-history" hidden>
         <div class="card card-hero">
           <div class="bar" style="margin-bottom:10px">
-            <h2>Lịch sử đề đã ra</h2>
+            <h2 data-i18n="historyTitle">Lịch sử đề đã ra</h2>
             <div class="row">
-              <button type="button" id="btnExportHistory">Xuất JSON</button>
-              <button type="button" id="btnImportHistory">Nhập JSON</button>
+              <button type="button" id="btnExportHistory" data-i18n="btnExportJson">Xuất JSON</button>
+              <button type="button" id="btnImportHistory" data-i18n="btnImportJson">Nhập JSON</button>
               <input type="file" id="importHistoryFile" accept=".json" hidden>
-              <button type="button" class="btn-danger" id="btnClearHistory">Xóa lịch sử</button>
+              <button type="button" class="btn-danger" id="btnClearHistory" data-i18n="btnClearHistory">Xóa lịch sử</button>
             </div>
           </div>
-          <p style="font-size:0.88rem;color:var(--muted)">Lưu trên trình duyệt (localStorage). Ứng dụng tự động cảnh báo nếu đề thầy đang soạn trùng tên hoặc quá giống một đề đã ra trước đó.</p>
-          <label class="fld" style="max-width:380px;margin:10px 0 12px">Tìm theo mã đề, tên đề hoặc năm học
-            <input type="search" id="historySearch" placeholder="Nhập từ khóa…">
+          <p style="font-size:0.88rem;color:var(--muted)" data-i18n="historyDesc">Lưu trên trình duyệt (localStorage). Ứng dụng tự động cảnh báo nếu đề thầy đang soạn trùng tên hoặc quá giống một đề đã ra trước đó.</p>
+          <label class="fld" style="max-width:380px;margin:10px 0 12px"><span data-i18n="fldHistorySearch">Tìm theo mã đề, tên đề hoặc năm học</span>
+            <input type="search" id="historySearch" placeholder="Nhập từ khóa…" data-i18n-placeholder="phHistorySearch">
           </label>
           <div id="historyList"></div>
         </div>
@@ -436,36 +436,36 @@
       <section class="tab-pane" id="pane-about" hidden>
         <div class="card card-hero">
           <h2 data-i18n="aboutTitle" style="margin-bottom:10px">Giới thiệu &amp; Giấy phép và ghi công</h2>
-          <p><strong>Soạn Đề Tin Học Trẻ Bảng D1</strong> là công cụ hỗ trợ giáo viên Tiểu học biên soạn đề thi thực hành sản phẩm sáng tạo 60 phút theo chuẩn Hội thi Tin học trẻ Bảng D1, chạy hoàn toàn ngoại tuyến ngay trên máy tính phòng Tin.</p>
+          <p data-i18n-html="aboutIntro"><strong>Soạn Đề Tin Học Trẻ Bảng D1</strong> là công cụ hỗ trợ giáo viên Tiểu học biên soạn đề thi thực hành sản phẩm sáng tạo 60 phút theo chuẩn Hội thi Tin học trẻ Bảng D1, chạy hoàn toàn ngoại tuyến ngay trên máy tính phòng Tin.</p>
 
           <div class="credit-box" style="margin:14px 0">
-            <h3 style="font-size:0.96rem;margin-bottom:8px">Giấy phép và ghi công</h3>
+            <h3 style="font-size:0.96rem;margin-bottom:8px" data-i18n="licenseHeading">Giấy phép và ghi công</h3>
             <ul class="license-list" style="margin-top:4px;font-weight:400">
-              <li>Nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ. Dùng miễn phí cho mục đích giáo dục, không thương mại.</li>
-              <li>Scratch là dự án của Scratch Foundation (scratch.mit.edu). Ứng dụng này không liên kết và không được Scratch Foundation bảo trợ. Tên Scratch, logo Scratch và mèo Scratch là nhãn hiệu của Scratch Foundation.</li>
-              <li>Nhân vật, phông nền và âm thanh lấy từ thư viện Scratch theo giấy phép CC BY-SA 2.0. Danh sách tài nguyên thư viện Scratch đã dùng trong tệp đề: nhân vật <em>Cat</em> (cat-a, cat-b), <em>Bowl</em> (bowl-a), <em>Ball</em> (ball-a, ball-b, ball-c), <em>Pencil</em> (pencil-a), <em>Cloud</em> (cloud), <em>Penguin</em> (penguin-a), <em>City Bus</em> (bus-a); phông nền <em>Blue Sky</em>; âm thanh <em>pop.wav</em>. Các nhân vật, phông nền còn lại và linh vật thầy giáo màn chào do tác giả tự vẽ SVG.</li>
-              <li>Phông chữ Be Vietnam Pro, Lexend, Baloo 2 theo giấy phép SIL Open Font License.</li>
-              <li>Đề được biên soạn mới dựa trên các dạng bài phổ biến của Hội thi Tin học trẻ, không sao chép nguyên văn đề của đơn vị nào.</li>
+              <li data-i18n-html="lic1">Nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ. Dùng miễn phí cho mục đích giáo dục, không thương mại.</li>
+              <li data-i18n-html="lic2">Scratch là dự án của Scratch Foundation (scratch.mit.edu). Ứng dụng này không liên kết và không được Scratch Foundation bảo trợ. Tên Scratch, logo Scratch và mèo Scratch là nhãn hiệu của Scratch Foundation.</li>
+              <li data-i18n-html="lic3">Nhân vật, phông nền và âm thanh lấy từ thư viện Scratch theo giấy phép CC BY-SA 2.0. Danh sách tài nguyên thư viện Scratch đã dùng trong tệp đề: nhân vật <em>Cat</em> (cat-a, cat-b), <em>Bowl</em> (bowl-a), <em>Ball</em> (ball-a, ball-b, ball-c), <em>Pencil</em> (pencil-a), <em>Cloud</em> (cloud), <em>Penguin</em> (penguin-a), <em>City Bus</em> (bus-a); phông nền <em>Blue Sky</em>; âm thanh <em>pop.wav</em>. Các nhân vật, phông nền còn lại và linh vật thầy giáo màn chào do tác giả tự vẽ SVG.</li>
+              <li data-i18n-html="lic4">Phông chữ Be Vietnam Pro, Lexend, Baloo 2 theo giấy phép SIL Open Font License.</li>
+              <li data-i18n-html="lic5">Đề được biên soạn mới dựa trên các dạng bài phổ biến của Hội thi Tin học trẻ, không sao chép nguyên văn đề của đơn vị nào.</li>
             </ul>
           </div>
 
           <div class="about-grid" style="margin-top:16px">
             <div class="card" style="margin-bottom:0">
-              <h3 style="font-size:0.96rem;margin-bottom:8px">Tính năng chính</h3>
+              <h3 style="font-size:0.96rem;margin-bottom:8px" data-i18n="featuresHeading">Tính năng chính</h3>
               <ul style="margin:0;padding-left:18px;color:var(--ink2);font-size:0.9rem">
-                <li>Ngân hàng 150 kịch bản chia đều 3 mức: Dễ (50), Trung bình (50), Nâng cao (50), mỗi đề có đủ 2 hình minh họa SVG.</li>
-                <li>Tùy biến nhân vật, phông nền, yêu cầu và thang điểm tự kiểm soát tổng đúng 10,0 điểm.</li>
-                <li>Sinh trực tiếp tệp khởi đầu <code>.sb3</code>, nhân vật <code>.sprite3</code> và tệp đáp án mẫu <code>.sb3</code> mở được trên Scratch 3.</li>
-                <li>Xuất đề thi kèm hình minh họa và đáp án riêng ra Word (<code>.docx</code>), PDF (<code>.pdf</code>) khổ A4 và gói trọn bộ <code>.zip</code>.</li>
-                <li>Lưu lịch sử đề trên máy kèm cảnh báo chống trùng lặp và sao lưu JSON.</li>
+                <li data-i18n-html="feat1">Ngân hàng 500 kịch bản theo 3 mức: Dễ (167), Trung bình (167), Nâng cao (166), tổng 1.116 hình minh họa SVG (2–3 hình mỗi đề tùy mức độ).</li>
+                <li data-i18n-html="feat2">Tùy biến nhân vật, phông nền, yêu cầu và thang điểm tự kiểm soát tổng đúng 10,0 điểm.</li>
+                <li data-i18n-html="feat3">Sinh trực tiếp tệp khởi đầu <code>.sb3</code>, nhân vật <code>.sprite3</code> và tệp đáp án mẫu <code>.sb3</code> mở được trên Scratch 3.</li>
+                <li data-i18n-html="feat4">Xuất đề thi kèm hình minh họa và đáp án riêng ra Word (<code>.docx</code>), PDF (<code>.pdf</code>) khổ A4 và gói trọn bộ <code>.zip</code>.</li>
+                <li data-i18n-html="feat5">Lưu lịch sử đề trên máy kèm cảnh báo chống trùng lặp và sao lưu JSON.</li>
               </ul>
             </div>
             <div class="card" style="margin-bottom:0">
-              <h3 style="font-size:0.96rem;margin-bottom:8px">Thông tin tác giả</h3>
-              <p style="font-size:0.9rem;color:var(--ink2)"><strong>Tác giả:</strong> Lê Bảo Tú</p>
-              <p style="font-size:0.9rem;color:var(--ink2)"><strong>Chức vụ:</strong> Giáo viên Tin học</p>
-              <p style="font-size:0.9rem;color:var(--ink2)"><strong>Đơn vị:</strong> Trường Tiểu học Huỳnh Ngọc Huệ</p>
-              <p style="font-size:0.86rem;color:var(--muted);margin-bottom:0">Biểu trưng ứng dụng sử dụng logo Trường Tiểu học Huỳnh Ngọc Huệ, không sử dụng logo Scratch hay logo Ban tổ chức Hội thi.</p>
+              <h3 style="font-size:0.96rem;margin-bottom:8px" data-i18n="authorHeading">Thông tin tác giả</h3>
+              <p style="font-size:0.9rem;color:var(--ink2)" data-i18n-html="authorLine"><strong>Tác giả:</strong> Lê Bảo Tú</p>
+              <p style="font-size:0.9rem;color:var(--ink2)" data-i18n-html="roleLine"><strong>Chức vụ:</strong> Giáo viên Tin học</p>
+              <p style="font-size:0.9rem;color:var(--ink2)" data-i18n-html="unitLine"><strong>Đơn vị:</strong> Trường Tiểu học Huỳnh Ngọc Huệ</p>
+              <p style="font-size:0.86rem;color:var(--muted);margin-bottom:0" data-i18n="logoNote">Biểu trưng ứng dụng sử dụng logo Trường Tiểu học Huỳnh Ngọc Huệ, không sử dụng logo Scratch hay logo Ban tổ chức Hội thi.</p>
             </div>
           </div>
         </div>
@@ -473,7 +473,7 @@
     </main>
 
     <footer class="app-foot">
-      Tác giả: <b>Lê Bảo Tú</b> · Chức vụ: <b>Giáo viên Tin học</b> ·
+      <span data-i18n="footAuthor">Tác giả:</span> <b>Lê Bảo Tú</b> · <span data-i18n="footRole">Chức vụ:</span> <b data-i18n="roleName">Giáo viên Tin học</b> ·
       <button type="button" class="foot-link-btn btn-open-license" data-i18n="licenseBtn">Giấy phép và ghi công</button>
     </footer>
   </div>
@@ -481,15 +481,15 @@
   <!-- ===== HỘP THOẠI GIẤY PHÉP VÀ GHI CÔNG ===== -->
   <dialog id="licenseDialog" aria-labelledby="licenseTitle">
     <div class="bar" style="margin-bottom:10px">
-      <h2 id="licenseTitle">Giấy phép và ghi công</h2>
-      <button type="button" class="btn-sm" id="licenseClose">Đóng</button>
+      <h2 id="licenseTitle" data-i18n="licenseHeading">Giấy phép và ghi công</h2>
+      <button type="button" class="btn-sm" id="licenseClose" data-i18n="btnClose">Đóng</button>
     </div>
     <ul class="license-list">
-      <li><strong>Bản quyền sản phẩm:</strong> Nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ. Dùng miễn phí cho mục đích giáo dục, không thương mại.</li>
-      <li><strong>Tuyên bố độc lập:</strong> Scratch là dự án của Scratch Foundation (scratch.mit.edu). Ứng dụng này không liên kết và không được Scratch Foundation bảo trợ. Tên Scratch, logo Scratch và mèo Scratch là nhãn hiệu của Scratch Foundation.</li>
-      <li><strong>Tài nguyên thư viện Scratch (CC BY-SA 2.0):</strong> Nhân vật, phông nền và âm thanh lấy từ thư viện Scratch theo giấy phép CC BY-SA 2.0 gồm: <em>Cat</em> (cat-a, cat-b), <em>Bowl</em> (bowl-a), <em>Ball</em> (ball-a, ball-b, ball-c), <em>Pencil</em> (pencil-a), <em>Cloud</em> (cloud), <em>Penguin</em> (penguin-a), <em>City Bus</em> (bus-a); phông nền <em>Blue Sky</em>; âm thanh <em>pop.wav</em>. Các hình ảnh còn lại và linh vật thầy giáo do tác giả tự vẽ SVG.</li>
-      <li><strong>Phông chữ:</strong> Phông chữ Be Vietnam Pro, Lexend, Baloo 2 theo giấy phép SIL Open Font License.</li>
-      <li><strong>Nguồn gốc đề thi:</strong> Đề được biên soạn mới dựa trên các dạng bài phổ biến của Hội thi Tin học trẻ, không sao chép nguyên văn đề của đơn vị nào.</li>
+      <li data-i18n-html="dlgLic1"><strong>Bản quyền sản phẩm:</strong> Nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ. Dùng miễn phí cho mục đích giáo dục, không thương mại.</li>
+      <li data-i18n-html="dlgLic2"><strong>Tuyên bố độc lập:</strong> Scratch là dự án của Scratch Foundation (scratch.mit.edu). Ứng dụng này không liên kết và không được Scratch Foundation bảo trợ. Tên Scratch, logo Scratch và mèo Scratch là nhãn hiệu của Scratch Foundation.</li>
+      <li data-i18n-html="dlgLic3"><strong>Tài nguyên thư viện Scratch (CC BY-SA 2.0):</strong> Nhân vật, phông nền và âm thanh lấy từ thư viện Scratch theo giấy phép CC BY-SA 2.0 gồm: <em>Cat</em> (cat-a, cat-b), <em>Bowl</em> (bowl-a), <em>Ball</em> (ball-a, ball-b, ball-c), <em>Pencil</em> (pencil-a), <em>Cloud</em> (cloud), <em>Penguin</em> (penguin-a), <em>City Bus</em> (bus-a); phông nền <em>Blue Sky</em>; âm thanh <em>pop.wav</em>. Các hình ảnh còn lại và linh vật thầy giáo do tác giả tự vẽ SVG.</li>
+      <li data-i18n-html="dlgLic4"><strong>Phông chữ:</strong> Phông chữ Be Vietnam Pro, Lexend, Baloo 2 theo giấy phép SIL Open Font License.</li>
+      <li data-i18n-html="dlgLic5"><strong>Nguồn gốc đề thi:</strong> Đề được biên soạn mới dựa trên các dạng bài phổ biến của Hội thi Tin học trẻ, không sao chép nguyên văn đề của đơn vị nào.</li>
     </ul>
   </dialog>
 
