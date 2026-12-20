@@ -12,27 +12,40 @@ html[data-theme="dark"] .card.d .d1-lab {
 .d1-lab .d1-block{font-size:16px;font-weight:770}
 .d1-lab .d1-flag,.d1-lab .d1-hello{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
- .d1-lab.d1-play .d1-first{animation:d1-snap .42s .08s both}
- .d1-lab.d1-play .d1-second{animation:d1-snap .48s .60s both}
- .d1-lab.d1-play .d1-third{animation:d1-snap .48s 1.15s both}
- .d1-lab.d1-play .d1-flag{animation:d1-press .35s 1.90s both}
- .d1-lab.d1-play .d1-character{animation:d1-walk .62s 2.12s both}
- .d1-lab.d1-play .d1-hello{animation:d1-hello .42s 2.72s both}
+ .d1-lab.d1-play .d1-first{animation:d1-snap-first 7.2s ease infinite}
+ .d1-lab.d1-play .d1-second{animation:d1-snap-second 7.2s ease infinite}
+ .d1-lab.d1-play .d1-third{animation:d1-snap-third 7.2s ease infinite}
+ .d1-lab.d1-play .d1-flag{animation:d1-press 7.2s ease infinite}
+ .d1-lab.d1-play .d1-character{animation:d1-walk 7.2s ease infinite}
+ .d1-lab.d1-play .d1-hello{animation:d1-hello 7.2s ease infinite}
 }
-@keyframes d1-snap{
- from{opacity:.18;transform:translate(13px,-7px)}
- 75%{opacity:1;transform:translateY(1px)}
- to{opacity:1;transform:none}
+@keyframes d1-snap-first{
+ 0%,1.1%{opacity:.18;transform:translate(13px,-7px)}
+ 5.5%{opacity:1;transform:translateY(1px)}
+ 7%,100%{opacity:1;transform:none}
 }
-@keyframes d1-press{50%{transform:scale(.92)}}
+@keyframes d1-snap-second{
+ 0%,8.3%{opacity:.18;transform:translate(13px,-7px)}
+ 13.3%{opacity:1;transform:translateY(1px)}
+ 15%,100%{opacity:1;transform:none}
+}
+@keyframes d1-snap-third{
+ 0%,16%{opacity:.18;transform:translate(13px,-7px)}
+ 21%{opacity:1;transform:translateY(1px)}
+ 22.7%,100%{opacity:1;transform:none}
+}
+@keyframes d1-press{
+ 0%,26.4%,31.3%,100%{transform:none}
+ 28.8%{transform:scale(.92)}
+}
 @keyframes d1-walk{
- 0%{transform:translateX(-39px)}
- 37%{transform:translate(-25px,-6px)}
- 57%{transform:translateX(-17px)}
- 76%{transform:translate(-9px,-5px)}
- 100%{transform:none}
+ 0%,29.4%{transform:translateX(-39px)}
+ 32.6%{transform:translate(-25px,-6px)}
+ 34.4%{transform:translateX(-17px)}
+ 36%{transform:translate(-9px,-5px)}
+ 38.1%,100%{transform:none}
 }
 @keyframes d1-hello{
- from{opacity:0;transform:translateY(6px) scale(.94)}
- to{opacity:1;transform:none}
+ 0%,37.8%{opacity:0;transform:translateY(6px) scale(.94)}
+ 43.6%,100%{opacity:1;transform:none}
 }

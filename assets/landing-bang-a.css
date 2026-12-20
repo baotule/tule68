@@ -8,14 +8,14 @@ html[data-theme="dark"] .card.a .art .a-python-scene{
   --a-py-halo-one:#2a4b72;--a-py-halo-two:#25615e;--a-py-orbit:#628eae;
   --a-py-shadow:#09162870;--a-py-edge:#7596bd;
 }
-.a-py-playing .a-py-code-1{animation:aPyLine1 7.2s both}
-.a-py-playing .a-py-code-2{animation:aPyLine2 7.2s both}
-.a-py-playing .a-py-caret{animation:aPyCaret 7.2s both}
-.a-py-playing .a-py-output{animation:aPyResult 7.2s both}
-.a-py-playing .a-py-run{transform-box:fill-box;transform-origin:center;animation:aPyRun 7.2s both}
-.a-py-playing .a-py-pressing{animation:aPyPointer 7.2s both}
-.a-py-playing .a-py-eyes{transform-box:fill-box;transform-origin:center;animation:aPyBlink 7.2s both}
-.a-py-playing .a-py-hand{animation:aPyHand 7.2s both}
+.a-py-playing .a-py-code-1{animation:aPyLine1 7.2s infinite}
+.a-py-playing .a-py-code-2{animation:aPyLine2 7.2s infinite}
+.a-py-playing .a-py-caret{animation:aPyCaret 7.2s infinite}
+.a-py-playing .a-py-output{animation:aPyResult 7.2s infinite}
+.a-py-playing .a-py-run{transform-box:fill-box;transform-origin:center;animation:aPyRun 7.2s infinite}
+.a-py-playing .a-py-pressing{animation:aPyPointer 7.2s infinite}
+.a-py-playing .a-py-eyes{transform-box:fill-box;transform-origin:center;animation:aPyBlink 7.2s infinite}
+.a-py-playing .a-py-hand{animation:aPyHand 7.2s infinite}
 @keyframes aPyLine1{0%,9%{opacity:.1} 19%,100%{opacity:1}}
 @keyframes aPyLine2{0%,22%{opacity:.1} 35%,100%{opacity:1}}
 @keyframes aPyCaret{0%,24%,35%,44%,54%,100%{opacity:0} 28%,39%,48%{opacity:1}}
