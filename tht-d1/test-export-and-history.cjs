@@ -39,10 +39,12 @@ for (const file of ['js/zip.js', 'data/scratch-assets.js', 'data/bank.js', 'js/i
   vm.runInContext(read(file), context);
 }
 
-const sample = context.D1_BANK.find((x) => x.code === 'D1-H152');
-assert.ok(sample && sample.format === 'long' && sample.topic === 'Thiết kế cho mọi người', 'Phải có đề dài Nâng cao đợt 4 D1-H152');
+const sample = context.D1_BANK.find((x) => x.code === 'D1-H244');
+assert.ok(sample && sample.format === 'long' && sample.topic === 'Thiết kế cho mọi người', 'Phải có đề dài Nâng cao đợt 4 (750 đề) D1-H244');
 const oldSample = context.D1_BANK.find((x) => x.code === 'D1-H51');
 assert.ok(oldSample && oldSample.format === 'long', 'Phải giữ nguyên đề dài Nâng cao cũ D1-H51');
+const midBatchSample = context.D1_BANK.find((x) => x.code === 'D1-H152');
+assert.ok(midBatchSample && midBatchSample.format === 'long', 'Phải giữ nguyên đề dài Nâng cao cũ D1-H152');
 
 // 1. Kiểm tra dàn trang HTML A4 cho đề dài Nâng cao (có đủ 3 hình minh họa và 8 phần) và đáp án riêng
 const examHtml = context.D1Export.renderExamPaperHtml(sample);

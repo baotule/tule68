@@ -1,0 +1,6 @@
+# Kiểm định nhóm 15 — lô 03
+- 41 câu; 15 Cơ bản, 11 Khá, 15 Nâng cao. Trắc nghiệm lần lượt 9/7/9; trả lời ngắn 6/4/6.
+- Chạy `python check15.py` trong thư mục nguồn: khớp đủ 41 đáp án, kiểm định số câu, mã và các phương án. Phép tính lại có duyệt tập con/trật tự cân, liệt kê các thế bất lợi, và nhánh thử tối ưu. Ví dụ 15-030 duyệt phép soi hai ngăn báo 0/1/2; 15-034 đình chỉ lượt thử khi đã lấy quà; 15-040 duyệt cả 24 thứ tự để xác định cả hai đầu.
+- Phân biệt với lô cũ: 15-004 tìm sát từ dưới một khối lượng bất khả thi, không cân đúng số đã cho; 15-027 chọn số lượt giữa hai hộp để tối đa hóa điểm bảo đảm, không chỉ rút đến ngưỡng màu; 15-030 đếm 0/1/2 trong hai ngăn (không chỉ Có/Không); 15-034 tính cả giá thiết bị và bắt buộc mở hộp thật; 15-037 ghép cặp dùng một lần theo chênh lệch 4, khác cặp kề hoặc găng trái–phải; 15-040 cần tìm đồng thời hai cực trị, không chỉ vật nặng hơn chuẩn.
+- Kiểm bằng toán và đọc đề/lời giải. Chưa chạy tích hợp trình duyệt và in vì nhóm chưa ghép vào ứng dụng.
+- Sửa 15-028 sau rà: bỏ mô hình hai khối lệch chuẩn vốn gần 15-018. Bản mới tính độ chênh có dấu khi chuyển một gói qua hai đĩa: cả hai bên đổi cùng lúc nên độ chênh đổi gấp đôi khối lượng gói. Đáp án 3 g được tính lại bằng duyệt các cặp khối lượng dương; vẫn là Nâng cao, trắc nghiệm.

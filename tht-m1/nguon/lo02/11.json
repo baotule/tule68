@@ -1,0 +1,527 @@
+[
+  {
+    "id": "M1-L02-11-001",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Liệt kê bằng sơ đồ cây",
+    "mucDo": "Cơ bản",
+    "coChe": "chọn món kèm",
+    "deBai": "Có hai loại bánh. Bánh mì được chọn kèm sữa hoặc nước cam, bánh gạo chỉ kèm sữa. Chọn một bánh và một thức uống hợp lệ có mấy cách?",
+    "phuongAn": {
+      "A": "3",
+      "B": "5",
+      "C": "2",
+      "D": "4"
+    },
+    "dapAn": "A",
+    "loiGiai": "Chọn bánh mì có hai nhánh. Chọn bánh gạo có một nhánh. Mỗi cách chỉ thuộc một nhánh, nên có 3 cách."
+  },
+  {
+    "id": "M1-L02-11-002",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Chọn lần lượt từng vị trí",
+    "mucDo": "Cơ bản",
+    "coChe": "hai chức vụ",
+    "deBai": "Bốn bạn muốn chọn một bạn giữ sổ và một bạn khác phát phiếu. Có mấy cách phân công?",
+    "phuongAn": {
+      "A": "12",
+      "B": "8",
+      "C": "16",
+      "D": "6"
+    },
+    "dapAn": "A",
+    "loiGiai": "Có bốn cách chọn người giữ sổ. Với mỗi cách, còn ba bạn để chọn người phát phiếu. Đổi việc tạo cách mới, nên có 12 cách."
+  },
+  {
+    "id": "M1-L02-11-003",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm cặp",
+    "mucDo": "Cơ bản",
+    "coChe": "ghép theo tổng",
+    "deBai": "Có sáu thẻ 1 đến 6. Chọn hai thẻ có tổng 7, không tính thứ tự. Có mấy cặp?",
+    "phuongAn": {
+      "A": "4",
+      "B": "3",
+      "C": "6",
+      "D": "2"
+    },
+    "dapAn": "B",
+    "loiGiai": "Ghép số bé với phần còn thiếu được các cặp 1 với 6, 2 với 5, 3 với 4. Các cặp sau chỉ đảo thứ tự. Có 3 cặp."
+  },
+  {
+    "id": "M1-L02-11-004",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm hình",
+    "mucDo": "Cơ bản",
+    "coChe": "đếm các miền sau khi cắt qua giao điểm",
+    "deBai": "Trên tờ giấy hình vuông, kẻ hai đường chéo. Qua giao điểm của chúng, kẻ thêm một đoạn thẳng nối trung điểm cạnh trái với trung điểm cạnh phải. Cắt theo tất cả các nét vừa kẻ. Thu được mấy mảnh giấy rời?",
+    "phuongAn": {
+      "A": "6",
+      "B": "4",
+      "C": "7",
+      "D": "8"
+    },
+    "dapAn": "A",
+    "loiGiai": "Hai đường chéo chia tờ giấy thành 4 tam giác. Đoạn thẳng mới đi qua đúng giao điểm nên chỉ chia đôi tam giác bên trái và tam giác bên phải. Tam giác phía trên và phía dưới vẫn nguyên. Có 2 + 2 + 1 + 1 = 6 mảnh."
+  },
+  {
+    "id": "M1-L02-11-005",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Hai nhóm chồng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "chỉ một nhóm",
+    "deBai": "Có 12 bạn mượn truyện, 8 bạn mượn thơ, 5 bạn mượn cả hai loại. Có mấy bạn chỉ mượn đúng một trong hai loại?",
+    "phuongAn": {
+      "A": "10",
+      "B": "15",
+      "C": "7",
+      "D": "20"
+    },
+    "dapAn": "A",
+    "loiGiai": "Chỉ mượn truyện có 12 − 5 = 7 bạn. Chỉ mượn thơ có 8 − 5 = 3 bạn. Cộng lại được 10."
+  },
+  {
+    "id": "M1-L02-11-006",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm phần không được",
+    "mucDo": "Cơ bản",
+    "coChe": "đếm tổng bị thiếu khi hai cách cho cùng kết quả",
+    "deBai": "Túi trái có các thẻ 1, 3, 6. Túi phải có các thẻ 1, 3. Lấy một thẻ từ mỗi túi rồi cộng hai số. Trong các số từ 2 đến 9, có bao nhiêu số không thể là tổng nhận được?",
+    "phuongAn": {
+      "A": "3",
+      "B": "2",
+      "C": "4",
+      "D": "5"
+    },
+    "dapAn": "A",
+    "loiGiai": "Nếu lấy 1 ở túi trái thì có tổng 2 hoặc 4. Lấy 3 thì có 4 hoặc 6. Lấy 6 thì có 7 hoặc 9. Tổng 4 có hai cách tạo nhưng chỉ tính một lần. Các số còn thiếu là 3, 5, 8, vậy có 3 số không thể nhận được."
+  },
+  {
+    "id": "M1-L02-11-007",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm hình",
+    "mucDo": "Cơ bản",
+    "coChe": "vuông lồng",
+    "deBai": "Trên giấy kẻ ô có bảng 2 hàng 3 cột ô vuông. Đếm các hình vuông có cạnh theo đường kẻ trong bảng, kể cả hình ghép.",
+    "phuongAn": {
+      "A": "7",
+      "B": "6",
+      "C": "9",
+      "D": "8"
+    },
+    "dapAn": "D",
+    "loiGiai": "Có 6 hình một ô. Hình cạnh 2 ô chiếm hai cột liên tiếp, có hai vị trí. Không đủ hàng cho hình lớn hơn, nên có 8 hình."
+  },
+  {
+    "id": "M1-L02-11-008",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Liệt kê bằng sơ đồ cây",
+    "mucDo": "Cơ bản",
+    "coChe": "nhánh dừng",
+    "deBai": "Tung đồng xu đến khi xuất hiện mặt ngửa thì dừng, nhiều nhất ba lần. Ghi thứ tự các mặt đã thấy. Có bao nhiêu bản ghi khác nhau?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Nếu có ngửa thì lần ngửa đầu có thể ở lần 1, 2 hoặc 3, trước đó toàn sấp. Thêm trường hợp cả ba lần sấp, có 4 bản ghi."
+  },
+  {
+    "id": "M1-L02-11-009",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Chọn lần lượt từng vị trí",
+    "mucDo": "Cơ bản",
+    "coChe": "xếp xen kẽ",
+    "deBai": "Hai bút đỏ khác nhau và hai bút xanh khác nhau xếp thành hàng, màu xen kẽ, đầu trái màu đỏ. Có mấy cách?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Màu bắt buộc là đỏ, xanh, đỏ, xanh. Hai bút đỏ hoán đổi được hai cách. Mỗi cách cho hai thứ tự bút xanh, tổng 4."
+  },
+  {
+    "id": "M1-L02-11-010",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm cặp",
+    "mucDo": "Cơ bản",
+    "coChe": "ghép bạn theo số bàn",
+    "deBai": "Dãy trái có ba bạn ở bàn số 1, 2, 3. Dãy phải có bốn bạn ở bàn số 1, 2, 3, 4. Chọn một bạn mỗi dãy để đọc chung. Hai số bàn phải hơn kém nhau đúng 1. Chọn được bao nhiêu đôi khác nhau?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Bạn bên trái bàn 1 chỉ ghép với bàn 2 bên phải. Bàn 2 bên trái ghép được 1 hoặc 3. Bàn 3 bên trái ghép được 2 hoặc 4. Tổng có 1 + 2 + 2 = 5 đôi."
+  },
+  {
+    "id": "M1-L02-11-011",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Hai nhóm chồng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "ngoài nhóm",
+    "deBai": "Nhóm 20 bạn có 9 bạn vẽ, 7 bạn hát, trong đó 3 bạn vừa vẽ vừa hát. Mấy bạn không tham gia hoạt động nào trong hai hoạt động này?",
+    "phuongAn": {},
+    "dapAn": "7",
+    "loiGiai": "Cộng 9 và 7 thì ba bạn chung bị tính hai lần. Có 13 bạn tham gia ít nhất một hoạt động, còn 20 − 13 = 7 bạn."
+  },
+  {
+    "id": "M1-L02-11-012",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm phần không được",
+    "mucDo": "Cơ bản",
+    "coChe": "bỏ ghế sát mép",
+    "deBai": "Một hàng có 9 ghế, ba ghế giữa đã có người. Trong số ghế trống, có mấy ghế không ở hai đầu và cũng không sát ghế có người?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Đánh số ghế từ 1 đến 9. Ghế 4 đến 6 đã có người, loại thêm 3 và 7 cùng hai đầu 1 và 9. Còn ghế 2 và 8, có 2 ghế."
+  },
+  {
+    "id": "M1-L02-11-013",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm cặp",
+    "mucDo": "Khá",
+    "coChe": "chênh lệch",
+    "deBai": "Từ các thẻ 1 đến 8, có mấy cặp không xét thứ tự mà số lớn hơn số bé ít nhất 5?",
+    "phuongAn": {
+      "A": "3",
+      "B": "5",
+      "C": "6",
+      "D": "8"
+    },
+    "dapAn": "C",
+    "loiGiai": "Thẻ bé là 1 ghép được 6, 7, 8. Thẻ 2 ghép 7, 8. Thẻ 3 chỉ ghép 8. Từ 4 trở đi không được, tổng 6 cặp."
+  },
+  {
+    "id": "M1-L02-11-014",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm hình",
+    "mucDo": "Khá",
+    "coChe": "tam giác quạt",
+    "deBai": "Trong tam giác có ba điểm khác nhau trên cạnh đáy, không trùng hai đầu. Nối đỉnh đối diện với cả ba điểm. Có mấy tam giác tạo bởi các nét đã vẽ?",
+    "phuongAn": {
+      "A": "6",
+      "B": "12",
+      "C": "4",
+      "D": "10"
+    },
+    "dapAn": "D",
+    "loiGiai": "Mỗi tam giác phải có đỉnh chung phía trên và hai điểm trong năm điểm đáy. Chọn đầu trái lần lượt có 4, 3, 2, 1 cách chọn đầu phải. Tổng 10."
+  },
+  {
+    "id": "M1-L02-11-015",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Chọn lần lượt từng vị trí",
+    "mucDo": "Khá",
+    "coChe": "ghép sách liền",
+    "deBai": "Bốn cuốn sách khác nhau xếp thành hàng. Hai cuốn truyện phải đứng cạnh nhau, hai cuốn kia là sách thơ. Có mấy cách xếp?",
+    "phuongAn": {
+      "A": "6",
+      "B": "18",
+      "C": "8",
+      "D": "12"
+    },
+    "dapAn": "D",
+    "loiGiai": "Gộp hai truyện thành một khối. Ba vật có 3 × 2 × 1 = 6 cách xếp. Đổi chỗ hai truyện trong khối cho hai cách, nên có 12."
+  },
+  {
+    "id": "M1-L02-11-016",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Hai nhóm chồng nhau",
+    "mucDo": "Khá",
+    "coChe": "biết số bỏ trống",
+    "deBai": "Có 30 bạn, trong đó 4 bạn không chọn bơi hay cầu lông. Có 16 bạn chọn bơi, 14 bạn chọn cầu lông. Mấy bạn chọn cả hai?",
+    "phuongAn": {
+      "A": "0",
+      "B": "4",
+      "C": "6",
+      "D": "8"
+    },
+    "dapAn": "B",
+    "loiGiai": "Có 26 bạn đã chọn. Tổng hai danh sách là 30 lượt, hơn 4 vì người chọn cả hai được tính hai lượt. Có 4 bạn như thế."
+  },
+  {
+    "id": "M1-L02-11-017",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm phần không được",
+    "mucDo": "Khá",
+    "coChe": "không liền nhau",
+    "deBai": "Trong 6 chỗ thành hàng, chọn hai chỗ không sát nhau để đặt hai chậu hoa giống nhau. Có mấy cách?",
+    "phuongAn": {
+      "A": "9",
+      "B": "10",
+      "C": "5",
+      "D": "15"
+    },
+    "dapAn": "B",
+    "loiGiai": "Có 5 + 4 + 3 + 2 + 1 = 15 cặp chỗ. Năm khe giữa hai chỗ kề cho 5 cặp bị cấm, còn 10."
+  },
+  {
+    "id": "M1-L02-11-018",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Liệt kê bằng sơ đồ cây",
+    "mucDo": "Khá",
+    "coChe": "phân loại đồng xu",
+    "deBai": "Trong 4 lần tung đồng xu, có mấy chuỗi kết quả có đúng 2 lần ngửa và lần cuối sấp?",
+    "phuongAn": {
+      "A": "6",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Lần cuối đã sấp. Ba lần đầu có hai ngửa nên có đúng một sấp. Chọn vị trí của sấp này có 3 cách."
+  },
+  {
+    "id": "M1-L02-11-019",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Chọn lần lượt từng vị trí",
+    "mucDo": "Khá",
+    "coChe": "thứ tự tương đối",
+    "deBai": "Xếp An, Bình, Chi, Dung thành hàng. An đứng trước Bình, Chi đứng trước Dung, không cần đứng liền nhau. Có mấy cách?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Chọn hai chỗ cho An và Bình có 3 + 2 + 1 = 6 cách. An bắt buộc đứng chỗ trước. Hai chỗ còn lại cũng chỉ có một thứ tự cho Chi và Dung, nên có 6 cách."
+  },
+  {
+    "id": "M1-L02-11-020",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm cặp",
+    "mucDo": "Khá",
+    "coChe": "màu trùng",
+    "deBai": "Có 4 bi đỏ và 3 bi xanh, mỗi viên có số riêng. Chọn hai viên cùng màu không xét thứ tự. Có mấy cách?",
+    "phuongAn": {},
+    "dapAn": "9",
+    "loiGiai": "Chọn hai đỏ có 3 + 2 + 1 = 6 cách. Chọn hai xanh có 2 + 1 = 3 cách. Không cặp nào thuộc cả hai nhóm, tổng 9."
+  },
+  {
+    "id": "M1-L02-11-021",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm hình",
+    "mucDo": "Khá",
+    "coChe": "hình dài cố định",
+    "deBai": "Có bảng 3 hàng 5 cột ô vuông. Đếm các hình chữ nhật 2 ô × 3 ô theo đường kẻ, cho phép đặt theo cả hai chiều.",
+    "phuongAn": {},
+    "dapAn": "10",
+    "loiGiai": "Nằm ngang có hai vị trí theo hàng và ba theo cột, được 6. Dựng dọc chiếm cả ba hàng, có bốn cặp cột liền nhau, được 4. Tổng 10."
+  },
+  {
+    "id": "M1-L02-11-022",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Hai nhóm chồng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "ba nhóm",
+    "deBai": "Mỗi bạn chọn ít nhất một trong ba môn. Ba danh sách có 8, 7, 6 tên. Mỗi cặp danh sách có 3 tên chung, kể cả 1 tên chung cả ba. Có mấy bạn?",
+    "phuongAn": {
+      "A": "12",
+      "B": "14",
+      "C": "13",
+      "D": "15"
+    },
+    "dapAn": "C",
+    "loiGiai": "Có 21 lượt ghi tên. Bớt ba phần chung từng cặp còn 12. Bạn có tên ở cả ba đã bị trừ cả ba lần nên cần cộng lại 1. Tổng 13."
+  },
+  {
+    "id": "M1-L02-11-023",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm phần không được",
+    "mucDo": "Nâng cao",
+    "coChe": "thiếu màu",
+    "deBai": "Tô 4 ô trên một hàng bằng ba màu, mỗi ô một màu, phải dùng cả ba màu. Có mấy cách?",
+    "phuongAn": {
+      "A": "36",
+      "B": "18",
+      "C": "48",
+      "D": "24"
+    },
+    "dapAn": "A",
+    "loiGiai": "Có đúng một màu dùng hai lần, chọn màu đó có 3 cách. Chọn cặp ô cho màu lặp có 6 cách. Hai màu còn lại đổi chỗ được 2 cách. Tổng 3 × 6 × 2 = 36."
+  },
+  {
+    "id": "M1-L02-11-024",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm hình",
+    "mucDo": "Nâng cao",
+    "coChe": "hình quanh lỗ",
+    "deBai": "Bỏ ô giữa bảng 3 × 3. Đếm mọi hình chữ nhật theo đường kẻ nằm trọn trong phần còn lại, kể cả hình vuông.",
+    "phuongAn": {
+      "A": "16",
+      "B": "24",
+      "C": "18",
+      "D": "20"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hình không chứa ô giữa phải nằm trên một trong bốn dải ngoài dài 3 ô. Mỗi dải có 3 + 2 + 1 = 6 hình. Bốn ô góc tính hai lần nên có 24 − 4 = 20 hình."
+  },
+  {
+    "id": "M1-L02-11-025",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Chọn lần lượt từng vị trí",
+    "mucDo": "Nâng cao",
+    "coChe": "xếp vòng",
+    "deBai": "Năm bạn ngồi quanh bàn tròn. Hai cách chỉ khác do mọi người cùng dịch một số ghế thì tính là một, đổi chiều vẫn tính khác. An và Bình phải ngồi cạnh nhau. Có mấy cách?",
+    "phuongAn": {
+      "A": "24",
+      "B": "12",
+      "C": "6",
+      "D": "10"
+    },
+    "dapAn": "B",
+    "loiGiai": "Cố định An vì có thể dịch cả vòng. Bình có hai phía để chọn. Ba bạn còn lại có 3 × 2 = 6 cách ngồi. Mỗi cách xác định đúng một vòng, tổng 12."
+  },
+  {
+    "id": "M1-L02-11-026",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Liệt kê bằng sơ đồ cây",
+    "mucDo": "Nâng cao",
+    "coChe": "túi không phân biệt",
+    "deBai": "Chia 6 viên giống nhau vào ba hộp có tên riêng, hộp nào cũng có bi. Có mấy cách?",
+    "phuongAn": {
+      "A": "9",
+      "B": "6",
+      "C": "15",
+      "D": "10"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hộp đầu nhận 1, 2, 3 hoặc 4 viên. Nếu nhận 1 thì 5 viên còn lại chia vào hai hộp sao cho cả hai đều có bi được 4 cách. Tương tự các nhánh sau có 3, 2, 1 cách. Tổng 10."
+  },
+  {
+    "id": "M1-L02-11-027",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm cặp",
+    "mucDo": "Nâng cao",
+    "coChe": "một cặp trùng",
+    "deBai": "Từ bốn đôi tất khác màu nhau, lấy ba chiếc, phân biệt trái và phải. Không xét thứ tự lấy. Có mấy cách lấy được một đôi cùng màu?",
+    "phuongAn": {
+      "A": "16",
+      "B": "12",
+      "C": "32",
+      "D": "24"
+    },
+    "dapAn": "D",
+    "loiGiai": "Chọn màu của đôi đầy đủ có 4 cách. Chiếc còn lại thuộc một trong ba màu khác, mỗi màu có hai chiếc. Ba chiếc không thể chứa hai đôi nên 4 × 6 = 24 cách."
+  },
+  {
+    "id": "M1-L02-11-028",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Hai nhóm chồng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "hai môn trong ba",
+    "deBai": "Mỗi bạn học một hoặc hai môn trong ba môn đàn, vẽ, hát. Có 18 bạn và các lớp lần lượt có 9, 8, 7 bạn. Có mấy bạn chỉ học một môn?",
+    "phuongAn": {
+      "A": "12",
+      "B": "14",
+      "C": "10",
+      "D": "6"
+    },
+    "dapAn": "A",
+    "loiGiai": "Nếu mỗi bạn chỉ học một môn sẽ có 18 lượt. Thực tế có 24 lượt. Mỗi bạn học hai môn tạo một lượt thêm nên có 6 bạn học hai môn. Còn 12 bạn học một môn."
+  },
+  {
+    "id": "M1-L02-11-029",
+    "phan": "I",
+    "chuyenDe": "11",
+    "dangBai": "Đếm phần không được",
+    "mucDo": "Nâng cao",
+    "coChe": "hai điều cấm",
+    "deBai": "Xếp 4 thẻ 1, 2, 3, 4 thành hàng. Thẻ 1 không đứng đầu và thẻ 4 không đứng cuối. Có mấy cách?",
+    "phuongAn": {
+      "A": "18",
+      "B": "16",
+      "C": "14",
+      "D": "12"
+    },
+    "dapAn": "C",
+    "loiGiai": "Có 24 thứ tự. Loại 6 cách có 1 đầu hàng và 6 cách có 4 cuối hàng. Hai cách cố định cả hai đầu bị loại hai lần nên cộng lại, được 24 − 12 + 2 = 14."
+  },
+  {
+    "id": "M1-L02-11-030",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm hình",
+    "mucDo": "Nâng cao",
+    "coChe": "đếm bậc thang",
+    "deBai": "Ba hàng ô vuông sát trái từ trên xuống có 1, 2, 3 ô. Đếm mọi hình chữ nhật theo đường kẻ nằm trong hình, kể cả hình vuông.",
+    "phuongAn": {},
+    "dapAn": "15",
+    "loiGiai": "Hình cao một ô có 1 + 3 + 6 = 10 cách. Cao hai ô, ghép hai hàng đầu được 1 cách, hai hàng cuối được 3 cách. Cao ba ô chỉ dùng cột đầu. Tổng 15."
+  },
+  {
+    "id": "M1-L02-11-031",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm cặp",
+    "mucDo": "Nâng cao",
+    "coChe": "chẵn tích lẻ tổng",
+    "deBai": "Chọn hai thẻ từ 1 đến 9 sao cho tích là số chẵn và tổng là số lẻ lớn hơn 9. Không xét thứ tự. Có mấy cách?",
+    "phuongAn": {},
+    "dapAn": "10",
+    "loiGiai": "Tổng lẻ buộc một chẵn một lẻ, nên tích tự chẵn. Ghép 2 chỉ được 9, ghép 4 được 7 hoặc 9, ghép 6 có 3 lựa chọn, ghép 8 có 4. Tổng 10."
+  },
+  {
+    "id": "M1-L02-11-032",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Chọn lần lượt từng vị trí",
+    "mucDo": "Nâng cao",
+    "coChe": "khoảng cách đôi",
+    "deBai": "Có 5 bạn ngồi thành hàng. Giữa An và Bình phải có đúng hai người. Đổi chỗ bất kỳ hai bạn tính là cách khác. Có mấy cách?",
+    "phuongAn": {},
+    "dapAn": "24",
+    "loiGiai": "An và Bình chiếm cặp chỗ 1 và 4 hoặc 2 và 5. Mỗi cặp có hai thứ tự. Ba bạn còn lại có 6 cách ngồi, tất cả 2 × 2 × 6 = 24."
+  },
+  {
+    "id": "M1-L02-11-033",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Liệt kê bằng sơ đồ cây",
+    "mucDo": "Nâng cao",
+    "coChe": "đường phân nhánh",
+    "deBai": "Để lên bậc 6 từ mặt đất, mỗi bước lên 1 hoặc 2 bậc. Không được đi hai bước dài 2 liên tiếp. Có mấy cách lên đúng bậc 6?",
+    "phuongAn": {},
+    "dapAn": "9",
+    "loiGiai": "Toàn bước ngắn có 1 cách. Một bước dài cùng bốn bước ngắn có 5 chỗ cho bước dài. Hai bước dài và hai bước ngắn cần chọn hai trong ba khe trước, giữa, sau hai bước ngắn, được 3 cách. Ba bước dài thì vi phạm. Tổng 9."
+  },
+  {
+    "id": "M1-L02-11-034",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Đếm phần không được",
+    "mucDo": "Nâng cao",
+    "coChe": "chữ lặp",
+    "deBai": "Có hai thẻ ghi M giống nhau, hai thẻ ghi N giống nhau và một thẻ ghi T. Xếp cả năm thành hàng, không để hai M cạnh nhau. Có bao nhiêu dãy chữ khác nhau?",
+    "phuongAn": {},
+    "dapAn": "18",
+    "loiGiai": "Xếp N, N, T trước, có 3 vị trí cho T. Bốn khe kể cả hai đầu cho phép đặt hai M vào hai khe khác nhau. Chọn hai khe có 6 cách. Tổng 3 × 6 = 18."
+  },
+  {
+    "id": "M1-L02-11-035",
+    "phan": "III",
+    "chuyenDe": "11",
+    "dangBai": "Hai nhóm chồng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "phiếu sai một mục",
+    "deBai": "Lớp 25 bạn ai cũng chọn truyện hoặc thơ hoặc cả hai. Cô đếm được 14 phiếu truyện, 16 phiếu thơ, theo quy định mỗi bạn phải nộp một phiếu cho mỗi loại chọn. Có đúng một bạn chọn cả hai đã nộp trùng thêm một phiếu truyện. Có mấy bạn thật sự chọn cả hai?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Bỏ phiếu thừa, còn 13 bạn chọn truyện và 16 bạn chọn thơ. Tổng là 29 lượt cho 25 bạn. Mỗi bạn chọn cả hai thừa một lượt, vậy có 4 bạn."
+  }
+]

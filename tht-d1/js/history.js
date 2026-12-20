@@ -110,8 +110,7 @@
       exam: copy
     };
     list.unshift(entry);
-    saveAll(list.slice(0, 200));
-    return entry;
+    return saveAll(list.slice(0, 200)) ? entry : null;
   }
 
   function removeById(id) {

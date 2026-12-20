@@ -1,0 +1,2684 @@
+[
+  {
+    "code": "D1-120-E001",
+    "track": "Robot & điều phối",
+    "level": "easy",
+    "levelLabel": "Dễ",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "ROBOT PHÁT CƠM BÁN TRÚ",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Hành lang 3 phòng ăn bán trú và khu bếp | Phím 1/2/3 điều robot giao khay, phím B về bếp nạp khay | Phải giao đúng thứ tự 1→2→3, hết 3 khay buộc nạp lại tại bếp | Đạt 6 suất đúng thứ tự với 0 lỗi biên hoặc giao sai phòng",
+    "closestOld750": [
+      "D1-H110",
+      "BÁN TRÚ TỰ LẬP VUI",
+      "Đề cũ là hứng đồ rơi (catch) 60 phút cá nhân; đề mới là điều phối robot theo thứ tự phòng 1→2→3 có giới hạn sức chứa 3 khay và chu trình quay về bếp nạp lại."
+    ],
+    "diagramNote": "Bếp (-165,-40) → Phòng 1 (-45,-40) → Phòng 2 (65,-40) → Phòng 3 (170,-40)",
+    "midBanner": "Đang giao vòng 1: Đã giao Phòng 1, tiếp tục Phòng 2",
+    "endBanner": "HOÀN THÀNH · ĐÃ GIAO 6 SUẤT ĐÚNG THỨ TỰ · 0 LỖI",
+    "hudStart": [
+      [
+        "Khay trên xe",
+        3,
+        "#FF8C1A"
+      ],
+      [
+        "Phòng cần giao",
+        1,
+        "#4C97FF"
+      ],
+      [
+        "Đã giao",
+        0,
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Khay trên xe",
+        1,
+        "#FF8C1A"
+      ],
+      [
+        "Phòng cần giao",
+        3,
+        "#4C97FF"
+      ],
+      [
+        "Đã giao",
+        2,
+        "#0f9f7b"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Khay trên xe",
+        0,
+        "#FF8C1A"
+      ],
+      [
+        "Đã giao",
+        6,
+        "#0f9f7b"
+      ],
+      [
+        "Số lỗi",
+        0,
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Hành lang bán trú 3 phòng",
+        "assetKey": "bg-canteen-hall"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Robot khay cơm",
+        "assetKey": "sp-robot-tray",
+        "x": -165,
+        "y": -40,
+        "size": 85,
+        "role": "Di chuyển dọc hành lang giao từng phòng và quay về bếp nạp khay"
+      },
+      {
+        "name": "Mốc kiểm tra phòng",
+        "assetKey": "sp-station-marker",
+        "x": 170,
+        "y": 70,
+        "size": 65,
+        "role": "Đánh dấu vị trí phòng đang chờ nhận khay cơm"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Khay trên xe",
+        "init": 3
+      },
+      {
+        "name": "Phòng cần giao",
+        "init": 1
+      },
+      {
+        "name": "Đã giao",
+        "init": 0
+      },
+      {
+        "name": "Số lỗi",
+        "init": 0
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Đang giao"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Thiết kế sân khấu hành lang 3 phòng + bếp, lập trình di chuyển robot đến đúng tọa độ từng phòng và đổi trang phục khay đầy/trống.",
+      "B": "Lập trình luật thứ tự giao phòng (1→2→3), kiểm tra hết khay phải về bếp nạp lại, ghi nhận Số lỗi và thông báo hoàn thành 6 suất.",
+      "merge": "Xuất nhân vật phụ dưới dạng .sprite3, nhập vào dự án chính D1.sb3, kiểm tra lại biến dùng chung và chạy đủ 3 tình huống thử."
+    },
+    "context": "Buổi trưa tại khu bán trú có 1 khu bếp nạp khay và 3 phòng ăn đánh số Phòng 1, Phòng 2, Phòng 3 dọc theo hành lang. Đội 2 em thiết kế mô phỏng Robot khay cơm giao đủ 6 suất cơm (2 vòng liên tiếp) bảo đảm đúng thứ tự, không giao khi khay trống và đặt lại sạch sẽ mỗi lượt chạy.",
+    "rules": [
+      "Khởi tạo khi bấm lá cờ xanh (và khi bấm phím R): robot đứng tại Bếp (-165, -40), Khay trên xe = 3, Phòng cần giao = 1, Đã giao = 0, Số lỗi = 0, Trạng thái = 'Đang giao'.",
+      "Bấm phím 1, 2 hoặc 3 để điều robot tới đúng tọa độ Phòng 1 (-45, -40), Phòng 2 (65, -40) hoặc Phòng 3 (170, -40) và thực hiện giao 1 suất.",
+      "Nếu Khay trên xe >= 1 và bấm đúng Phòng cần giao: trừ Khay trên xe đi 1, tăng Đã giao thêm 1, phát âm thanh chime, chuyển Phòng cần giao tuần hoàn 1 → 2 → 3 → 1.",
+      "Bấm phím B để robot quay về Bếp (-165, -40), nạp lại Khay trên xe = 3 và đổi trang phục khay đầy."
+    ],
+    "timedEvents": [
+      "Sau mỗi 3 suất (vòng 1 kết thúc), Khay trên xe chạm 0 và robot tự chuyển sang trang phục khay trống nhắc học sinh quay về bếp nạp.",
+      "Khi Đã giao đạt mốc 6 suất, chuyển Trạng thái = 'Hoàn thành' và khóa thao tác giao thừa."
+    ],
+    "exceptions": [
+      "Giao khi Khay trên xe = 0: không tăng Đã giao, tăng Số lỗi thêm 1 và hiển thị cảnh báo yêu cầu bấm phím B về bếp nạp.",
+      "Giao sai thứ tự phòng (ví dụ đang cần Phòng 1 nhưng bấm phím 2 hoặc 3): không di chuyển giao hàng, tăng Số lỗi thêm 1 và nhắc đúng phòng cần giao.",
+      "Bấm phím R bất kỳ lúc nào: đặt lại toàn bộ biến, vị trí và trang phục về trạng thái ban đầu."
+    ],
+    "measurable": "Khi hoàn thành đúng luật: Đã giao = 6, Số lỗi = 0, Trạng thái = 'Hoàn thành', toàn bộ biến và vị trí đặt lại sạch sau khi bấm phím R.",
+    "rubric": [
+      [
+        "Sơ đồ hành lang 3 phòng + bếp và nhân vật robot 2 trang phục rõ nét",
+        2.0
+      ],
+      [
+        "Luật giao đúng thứ tự 1→2→3, cập nhật biến Đã giao & Khay trên xe chính xác",
+        2.5
+      ],
+      [
+        "Nạp khay tại bếp (phím B) và đổi trang phục đầy/trống đúng lúc",
+        1.5
+      ],
+      [
+        "Xử lý đủ 2 tình huống ngoại lệ (hết khay & sai thứ tự phòng) tăng Số lỗi",
+        2.0
+      ],
+      [
+        "Khởi động lại sạch (lá cờ xanh / phím R) và hoàn thiện ráp bài đội 2 em",
+        2.0
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-E001-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-E001-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-E001-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-M001",
+    "track": "Robot & điều phối",
+    "level": "medium",
+    "levelLabel": "Trung bình",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "TRẠM PHÂN LUỒNG XE ĐIỆN",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Bến xe điện du lịch 3 tuyến A/B/C có màn chào và nút quay lại | Phím 1/2/3 điều xe chở tối đa 4 khách/chuyến, phím T nhận khách mới, phím Q về màn chào | Chia sẻ hàng chờ 3 tuyến; cấm xuất xe ở tuyến 0 khách; tuyến > 5 khách báo quá tải | Phục vụ đủ 12 lượt khách, kiểm soát quá tải và quay lại màn chào sạch biến",
+    "closestOld750": [
+      "D1-H189",
+      "XE BUÝT ĐA TRẠM CHUẨN",
+      "Đề cũ là lái xe vượt chướng ngại vật (avoid_goal) 60 phút; đề mới là bài toán điều phối hàng chờ dùng chung dữ liệu 3 tuyến A/B/C có giới hạn sức chứa xe 4 chỗ và cảnh báo quá tải."
+    ],
+    "diagramNote": "Màn chào → Bến điều phối 3 tuyến A / B / C (nút Quay lại)",
+    "midBanner": "Đang điều phối: Tuyến A/B/C chia sẻ hàng chờ · Sức chứa xe = 4",
+    "endBanner": "ĐẠT MỤC TIÊU · ĐÃ PHỤC VỤ 12 LƯỢT KHÁCH AN TOÀN",
+    "hudStart": [
+      [
+        "Trạng thái",
+        "Màn chào",
+        "#1d4ed8"
+      ],
+      [
+        "Tuyến A/B/C",
+        "4/3/2",
+        "#4C97FF"
+      ],
+      [
+        "Đã phục vụ",
+        0,
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Khách A",
+        0,
+        "#FF8C1A"
+      ],
+      [
+        "Khách B",
+        5,
+        "#4C97FF"
+      ],
+      [
+        "Đã phục vụ",
+        8,
+        "#0f9f7b"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Đã phục vụ",
+        12,
+        "#0f9f7b"
+      ],
+      [
+        "Quá tải",
+        0,
+        "#1d4ed8"
+      ],
+      [
+        "Trạng thái",
+        "Hoàn thành",
+        "#FF8C1A"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Trạm xe điện",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Bến xe điện 3 tuyến",
+        "assetKey": "bg-bay-terminal"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Xe điện du lịch",
+        "assetKey": "sp-ecart",
+        "x": -140,
+        "y": -60,
+        "size": 85,
+        "role": "Di chuyển đón khách tại 3 tuyến A, B, C theo lệnh điều phối"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Chuyển từ màn chào sang bến điều phối và phát tin Bắt đầu"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Đưa chương trình quay lại màn chào và đặt lại dữ liệu sạch"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Khách tuyến A",
+        "init": 4
+      },
+      {
+        "name": "Khách tuyến B",
+        "init": 3
+      },
+      {
+        "name": "Khách tuyến C",
+        "init": 2
+      },
+      {
+        "name": "Đã phục vụ",
+        "init": 0
+      },
+      {
+        "name": "Quá tải",
+        "init": 0
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng màn hình chào, nút Bắt đầu, nút Quay lại màn chào (và phím Q) bảo đảm chuyển phông nền và ẩn/hiện nút đồng bộ.",
+      "B": "Lập trình điều phối 3 tuyến dùng chung biến hàng chờ (A/B/C), giới hạn sức chứa 4 khách/chuyến, sự kiện khách mới (phím T) và cảnh báo quá tải.",
+      "merge": "Nhập các nút điều hướng từ Bạn A vào tệp chính D1.sb3 của Bạn B, kiểm tra luồng Bắt đầu → Điều phối → Quay lại → Chạy lại."
+    },
+    "context": "Tại bến xe điện du lịch ven vịnh có 3 tuyến đón khách: Tuyến A (Cầu Sông), Tuyến B (Bãi Biển) và Tuyến C (Bảo Tàng). Đội 2 em xây dựng ứng dụng điều phối có màn hình chào, khu điều hành chính và đường quay lại màn chào mượt mà.",
+    "required": [
+      "Màn chào: hiển thị tên ứng dụng, nút Bắt đầu (hoặc phím Space), khởi tạo Khách tuyến A = 4, B = 3, C = 2, Đã phục vụ = 0, Quá tải = 0.",
+      "Chức năng chính: bấm phím 1, 2 hoặc 3 để điều xe điện tới Tuyến A, B hoặc C. Mỗi chuyến xe chở tối đa 4 khách (nếu tuyến có < 4 khách thì chở hết số hiện có về 0) và cộng đúng số khách đón được vào Đã phục vụ.",
+      "Chống xuất xe rỗng: nếu tuyến được chọn đang có 0 khách chờ thì xe không chạy và hiển thị lời nhắc không xuất xe lãng phí.",
+      "Sự kiện khách mới (phím T): cộng thêm khách chờ (+2 A, +2 B, +1 C); nếu bất kỳ tuyến nào > 5 khách, tăng Quá tải thêm 1 và bật thông báo ưu tiên.",
+      "Đường quay lại: bấm nút Quay lại (hoặc phím Q) lập tức trở về màn chào và đặt lại toàn bộ biến về giá trị gốc."
+    ],
+    "extensions": [
+      "Tự động báo hoàn thành khi Đã phục vụ >= 12 lượt khách và giữ Quá tải = 0.",
+      "Hiển thị đổi trang phục xe có khách / xe trống và thêm âm báo chime mỗi chuyến xuất bến hợp lệ.",
+      "Bổ sung gợi ý tự động chỉ ra tuyến đang đông khách nhất để người điều phối dễ quan sát."
+    ],
+    "rubric": [
+      [
+        "Màn chào, nút Bắt đầu và đường Quay lại màn chào (nút + phím Q) không lỗi trạng thái",
+        2.0
+      ],
+      [
+        "Phối hợp chính xác 3 biến hàng chờ A/B/C và giới hạn chở tối đa 4 khách/chuyến",
+        2.5
+      ],
+      [
+        "Chặn xuất xe ở tuyến 0 khách và tính đúng tổng Đã phục vụ",
+        2.0
+      ],
+      [
+        "Sự kiện thêm khách (phím T) và cảnh báo quá tải khi tuyến > 5 khách",
+        2.0
+      ],
+      [
+        "Yêu cầu mở rộng: hoàn thành mốc 12 khách, hiệu ứng sinh động và ráp bài đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-M001-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-M001-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-M001-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-H001",
+    "track": "Robot & điều phối",
+    "level": "hard",
+    "levelLabel": "Nâng cao",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "ĐIỀU PHỐI ROBOT KHO LẠNH",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Kho lạnh 3 khu vực kèm trạm sạc và sự cố kẹt lối | Phím 1/2/3 giao hàng, phím X tạo kẹt lối, phím A tự động chọn lộ trình, phím S sạc pin | Ràng buộc cạnh tranh Pin (-25%/chuyến) vs dự phòng quay về >= 25% (chặn trước chuyến khi Pin < 50%) và tránh lối kẹt | Hoàn tất >= 5 đơn, Pin luôn >= 25% (không bao giờ chạm 0%) và lưu đủ Nhật ký giao",
+    "closestOld750": [
+      "D1-H07",
+      "RÔ-BỐT DỌN SÂN THÔNG MINH",
+      "Đề cũ là nhặt vật phẩm di chuyển tự do (collect); đề mới là bài toán điều phối đa ràng buộc cạnh tranh (chặn trước chuyến khi Pin < 50% để giữ dự phòng về trạm >= 25%, tránh lối bị chặn X và chế độ tự động định tuyến A)."
+    ],
+    "diagramNote": "Trạm sạc (-165,-40) | Khu Sữa (1) | Khu Rau (2) | Khu Cá (3)",
+    "midBanner": "Chặn trước chuyến khi Pin < 50% (giữ >=25% về trạm) · Lối 2 kẹt → Đổi hướng",
+    "endBanner": "HOÀN THÀNH >= 5 ĐƠN KHO LẠNH · PIN LUÔN >= 25% (0 LẦN CẠN PIN)",
+    "hudStart": [
+      [
+        "Pin (%)",
+        100,
+        "#0f9f7b"
+      ],
+      [
+        "Đơn xong",
+        0,
+        "#FF8C1A"
+      ],
+      [
+        "Lối chặn",
+        0,
+        "#4C97FF"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Pin (%)",
+        25,
+        "#d4445a"
+      ],
+      [
+        "Đơn xong",
+        3,
+        "#FF8C1A"
+      ],
+      [
+        "Lối chặn",
+        2,
+        "#4C97FF"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Pin (%)",
+        50,
+        "#0f9f7b"
+      ],
+      [
+        "Đơn xong",
+        5,
+        "#FF8C1A"
+      ],
+      [
+        "Cạn pin",
+        0,
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Sơ đồ kho lạnh 3 khu",
+        "assetKey": "bg-cold-warehouse"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Robot kho lạnh",
+        "assetKey": "sp-coldbot",
+        "x": -165,
+        "y": -40,
+        "size": 85,
+        "role": "Tự kiểm tra pin trước chuyến, né lối kẹt và vận chuyển đơn hàng vào 3 khu"
+      },
+      {
+        "name": "Cảnh báo lối kẹt",
+        "assetKey": "sp-station-marker",
+        "x": 68,
+        "y": 85,
+        "size": 65,
+        "role": "Biểu thị trạng thái khu vực đang gặp sự cố xe nâng kẹt lối"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Pin (%)",
+        "init": 100
+      },
+      {
+        "name": "Đơn hoàn thành",
+        "init": 0
+      },
+      {
+        "name": "Lối bị chặn",
+        "init": 0
+      },
+      {
+        "name": "Số lần cạn pin",
+        "init": 0
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Đang chạy"
+      }
+    ],
+    "lists": [
+      "Nhật ký giao"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng sơ đồ kho lạnh, hai trang phục pin của robot (đủ pin >= 50% / cần sạc < 50%) và ghi nhật ký giao hàng vào danh sách Nhật ký giao.",
+      "B": "Lập trình cơ chế chặn trước chuyến khi Pin (%) < 50 (giữ >= 25% pin dự phòng quay về trạm), xử lý lối bị chặn (phím X) và phím A tự động chọn khu khả dụng.",
+      "merge": "Hợp nhất tệp vào D1.sb3, chạy chuỗi 4 lệnh giao liên tiếp để xác nhận lệnh thứ 4 bị chặn khi Pin = 25% và tự quay về sạc (Pin không bao giờ chạm 0%), thử kẹt lối 2 và kiểm tra phím R."
+    },
+    "context": "Kho lạnh bảo quản 3 khu vực (Khu Sữa, Khu Rau, Khu Cá) cùng 1 Trạm sạc pin. Mỗi chuyến giao tiêu thụ 25% pin và robot luôn cần tối thiểu 25% pin dự phòng để quay về trạm an toàn (vì vậy phải kiểm tra chặn trước chuyến khi Pin (%) < 50). Đội 2 em lập trình hệ thống điều phối tự động bảo vệ pin và né lối chặn.",
+    "rules": [
+      "Khởi tạo khi bấm lá cờ xanh (và phím R): Pin (%) = 100, Đơn hoàn thành = 0, Lối bị chặn = 0, Số lần cạn pin = 0, làm rỗng danh sách Nhật ký giao.",
+      "Kiểm tra pin trước chuyến: chỉ cho xuất phát khi Pin (%) >= 50 (đủ 25% đi giao + tối thiểu 25% dự phòng quay về trạm). Nếu đủ điều kiện và lối thông thoáng, robot đi tới khu chọn, trừ Pin (%) đi 25, tăng Đơn hoàn thành thêm 1 và ghi vào Nhật ký giao.",
+      "Phím A (Chế độ điều phối tự động): robot tự kiểm tra ngưỡng Pin (%) < 50 và trạng thái lối kẹt để tự chọn khu an toàn hoặc tự quay về sạc.",
+      "Phím S cho phép đưa robot về Trạm sạc (-165, -40) nạp lại Pin (%) = 100."
+    ],
+    "timedEvents": [
+      "Sự cố kẹt lối (phím X): đặt Lối bị chặn = 2 (Khu Rau bị kẹt xe nâng) và thông báo cho hệ thống chuyển hướng.",
+      "Sau mỗi chuyến giao, kiểm tra nếu Pin (%) < 50 (còn 25% dự phòng sau 3 chuyến) thì lập tức chuyển trang phục cảnh báo 'SẠC PIN'."
+    ],
+    "exceptions": [
+      "Biên năng lượng (chặn trước chuyến): nếu Pin (%) < 50 mà nhận lệnh giao tiếp (ví dụ sau 3 chuyến pin còn 25%), robot TỰ ĐỘNG chặn chuyến giao, KHÔNG trừ pin, quay về Trạm sạc nạp lại 100% và ghi Nhật ký — bảo đảm Pin (%) luôn >= 25%, tuyệt đối không chạm 0% và Số lần cạn pin = 0.",
+      "Biên kẹt lối: nếu bấm giao đúng khu đang bị chặn (Lối bị chặn = khu chọn), robot từ chối đi vào lối kẹt, ghi Nhật ký và giữ nguyên pin.",
+      "Đạt Đơn hoàn thành >= 5: chuyển Trạng thái = 'Hoàn thành' và dừng nhận thêm lệnh thừa."
+    ],
+    "measurable": "Chạy chuỗi 4 lệnh giao liên tiếp: 3 chuyến đầu pin giảm 100→75→50→25%, lệnh thứ 4 bị chặn trước chuyến và tự nạp 100% (Pin không chạm 0% ở bất kỳ bước nào); lối 2 kẹt bị từ chối; hoàn thành >= 5 đơn với Số lần cạn pin = 0 và đặt lại sạch khi bấm R.",
+    "rubric": [
+      [
+        "Sơ đồ kho lạnh 3 khu + trạm sạc và 2 trang phục pin đổi đúng ở ngưỡng < 50%",
+        1.5
+      ],
+      [
+        "Luật giao hàng 3 khu trừ 25% pin và ghi danh sách Nhật ký giao",
+        2.0
+      ],
+      [
+        "Chặn trước chuyến khi Pin (%) < 50 (giữ >= 25% dự phòng về trạm, Pin không chạm 0%)",
+        2.5
+      ],
+      [
+        "Xử lý sự cố kẹt lối (phím X) và chế độ tự động định tuyến (phím A)",
+        2.5
+      ],
+      [
+        "Khởi động lại sạch (lá cờ xanh / phím R) và phối hợp hoàn chỉnh đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-H001-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-H001-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-H001-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-E002",
+    "track": "Học tương tác",
+    "level": "easy",
+    "levelLabel": "Dễ",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "BÀN TÍNH ĐỔI GIỜ PHÚT",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Ứng dụng học đổi phút sang giờ-phút có màn chào và 2 chế độ | Phím 1 nhập số phút đổi trực tiếp, phím 2 làm 5 câu đố nhanh, phím Q quay lại màn chào | Công thức floor(phút/60) & phút mod 60; từ chối số <= 0 | Đổi chính xác mọi số dương, đạt >= 4/5 câu đố và quay lại không kẹt biến",
+    "closestOld750": [
+      "D1-E183",
+      "ĐỒNG HỒ XEM GIỜ TRÒN",
+      "Đề cũ chỉ nhìn kim đọc giờ đúng/rưỡi 60 phút; đề mới có màn chào TP Đà Nẵng, công cụ tính toán floor/mod trực tiếp có lọc biên số <= 0 và chế độ kiểm tra 5 câu tách biệt kèm nút quay lại."
+    ],
+    "diagramNote": "Màn chào → Chọn [1] Đổi phút→giờ hoặc [2] Đố nhanh (nút Quay lại)",
+    "midBanner": "Chế độ Đổi giờ: 135 phút → 2 giờ 15 phút (floor & mod)",
+    "endBanner": "CHÚC MỪNG · ĐẠT >= 4/5 CÂU ĐỔI GIỜ PHÚT CHÍNH XÁC",
+    "hudStart": [
+      [
+        "Chế độ",
+        "Màn chào",
+        "#1d4ed8"
+      ],
+      [
+        "Giờ",
+        0,
+        "#4C97FF"
+      ],
+      [
+        "Phút lẻ",
+        0,
+        "#FF8C1A"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Số phút",
+        135,
+        "#4C97FF"
+      ],
+      [
+        "Giờ",
+        2,
+        "#0f9f7b"
+      ],
+      [
+        "Phút lẻ",
+        15,
+        "#FF8C1A"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Chế độ",
+        "Đố nhanh",
+        "#1d4ed8"
+      ],
+      [
+        "Câu đúng",
+        5,
+        "#0f9f7b"
+      ],
+      [
+        "Mục tiêu",
+        "4/5",
+        "#FF8C1A"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Bàn tính giờ",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Bảng học đổi giờ phút",
+        "assetKey": "bg-study-board"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Cú Mèo Gia Sư",
+        "assetKey": "sp-owl-guide",
+        "x": -130,
+        "y": -20,
+        "size": 85,
+        "role": "Hỏi đáp, tính đổi phút sang giờ và phản hồi kết quả"
+      },
+      {
+        "name": "Đồng hồ mẫu",
+        "assetKey": "sp-clock-dial",
+        "x": 145,
+        "y": 15,
+        "size": 80,
+        "role": "Minh họa mặt đồng hồ trên bảng học"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Mở vào menu 2 chức năng từ màn chào"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Quay về màn chào và đặt lại sạch các biến"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Số phút nhập",
+        "init": 0
+      },
+      {
+        "name": "Giờ đổi được",
+        "init": 0
+      },
+      {
+        "name": "Phút lẻ",
+        "init": 0
+      },
+      {
+        "name": "Câu đúng",
+        "init": 0
+      },
+      {
+        "name": "Chế độ",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Thiết kế màn chào, nút Bắt đầu, nút Quay lại (phím Q) và chức năng [1] Đổi số phút sang giờ & phút kèm lọc số <= 0.",
+      "B": "Xây dựng chức năng [2] Đố nhanh 5 câu đổi giờ phút, đếm Câu đúng và phân loại lời khen (>=4/5) hay khích lệ (<4/5).",
+      "merge": "Gộp 2 chức năng vào nhân vật Cú Mèo Gia Sư trong D1.sb3, thử nhập 135 phút, nhập -10 (biên âm), làm đố nhanh rồi bấm Q quay lại."
+    },
+    "context": "Để giúp học sinh lớp 4–5 nắm chắc cách quy đổi đơn vị thời gian, đội 2 em thiết kế ứng dụng học tương tác 'Bàn tính đổi giờ phút' theo cấu trúc màn chào → chọn chức năng → đường quay lại rõ ràng.",
+    "required": [
+      "Màn hình chào: giới thiệu ứng dụng, có nút Bắt đầu (hoặc Space) chuyển sang Bảng học và luôn có nút Quay lại (hoặc phím Q) để về màn chào sạch biến.",
+      "Chức năng [1] Đổi phút sang giờ: hỏi người dùng nhập số phút; nếu <= 0 thì báo lỗi và giữ Giờ = 0, Phút lẻ = 0; nếu > 0 thì tính Giờ đổi được = floor(Số phút / 60) và Phút lẻ = Số phút mod 60.",
+      "Chức năng [2] Đố nhanh 5 câu: lần lượt hỏi 5 câu quy đổi chuẩn, chấm đúng/sai tức thì, phát chime khi đúng và cộng vào Câu đúng.",
+      "Kết thúc Đố nhanh: rẽ nhánh thông báo chúc mừng khi Câu đúng >= 4 và lời khích lệ luyện lại khi Câu đúng < 4."
+    ],
+    "extensions": [
+      "Bổ sung câu giải thích ngắn cách tính nhẩm (tách bội của 60) khi học sinh trả lời nhầm.",
+      "Đổi trang phục Cú Mèo vẫy cánh mừng khi trả lời đúng.",
+      "Cho phép chuyển qua lại giữa chế độ [1] và [2] ngay trên bảng học không cần bấm lại cờ xanh."
+    ],
+    "rubric": [
+      [
+        "Màn chào, nút Bắt đầu và đường Quay lại (nút + phím Q) đặt lại biến sạch sẽ",
+        2.0
+      ],
+      [
+        "Chức năng [1] tính đúng floor/mod và chặn giá trị biên <= 0",
+        2.5
+      ],
+      [
+        "Chức năng [2] đủ 5 câu đố chấm chính xác và rẽ nhánh khen/khích lệ ở mốc 4/5",
+        2.5
+      ],
+      [
+        "Bố cục bảng học rõ chữ, dễ đọc cho học sinh tiểu học",
+        1.5
+      ],
+      [
+        "Yêu cầu mở rộng và ráp hoàn thiện 1 tệp D1.sb3 của đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-E002-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-E002-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-E002-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-M002",
+    "track": "Học tương tác",
+    "level": "medium",
+    "levelLabel": "Trung bình",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "PHÒNG LUYỆN ĐỌC BẢN ĐỒ",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Sa hình lưới bản đồ 4×4 kèm la bàn 4 hướng Đ/T/B/N | Bấm phím D/T/B/N dẫn nhân vật qua 4 mốc tọa độ theo thứ tự | Chặn bước vượt biên lưới 1..4 và lưu chi tiết lỗi vào DS Lỗi định hướng | Hoàn thành 4 mốc tọa độ với tổng lỗi <= 2 và xem lại nhật ký lỗi",
+    "closestOld750": [
+      "D1-E179",
+      "LƯỚI TỌA ĐỘ CHÌA KHÓA",
+      "Đề cũ chỉ đi tự do nhặt chìa khóa (collect) 60 phút; đề mới dùng hệ tọa độ 4×4 (Cột, Hàng 1..4) điều khiển theo hướng la bàn Đ/T/B/N, khóa biên lưới tường minh và ghi nhật ký DS Lỗi định hướng để ôn tập."
+    ],
+    "diagramNote": "Lưới 4×4: Khởi điểm (1,1) → Mốc 1 (2,1) → Mốc 2 (2,2) → Mốc 3 (3,2) → Mốc 4 (4,3)",
+    "midBanner": "Đang tại ô (2,2) · Hoàn thành 2/4 mốc · Lỗi biên = 0",
+    "endBanner": "HOÀN THÀNH 4 MỐC BẢN ĐỒ · LỖI ĐỊNH HƯỚNG <= 2",
+    "hudStart": [
+      [
+        "Cột",
+        1,
+        "#4C97FF"
+      ],
+      [
+        "Hàng",
+        1,
+        "#4C97FF"
+      ],
+      [
+        "Mốc xong",
+        0,
+        "#0f9f7b"
+      ],
+      [
+        "Số lỗi",
+        0,
+        "#d4445a"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Cột",
+        2,
+        "#4C97FF"
+      ],
+      [
+        "Hàng",
+        2,
+        "#4C97FF"
+      ],
+      [
+        "Mốc xong",
+        2,
+        "#0f9f7b"
+      ],
+      [
+        "Số lỗi",
+        0,
+        "#d4445a"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Cột",
+        4,
+        "#4C97FF"
+      ],
+      [
+        "Hàng",
+        3,
+        "#4C97FF"
+      ],
+      [
+        "Mốc xong",
+        4,
+        "#0f9f7b"
+      ],
+      [
+        "Số lỗi",
+        0,
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Lưới bản đồ 4x4",
+        "assetKey": "bg-map-grid4"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Bạn cầm la bàn",
+        "assetKey": "sp-compass-walker",
+        "x": -118,
+        "y": -95,
+        "size": 80,
+        "role": "Di chuyển từng ô trên lưới 4x4 theo lệnh hướng D/T/B/N"
+      },
+      {
+        "name": "Mốc bản đồ",
+        "assetKey": "sp-station-marker",
+        "x": 77,
+        "y": 35,
+        "size": 65,
+        "role": "Đánh dấu vị trí đích trên lưới bản đồ"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Cột",
+        "init": 1
+      },
+      {
+        "name": "Hàng",
+        "init": 1
+      },
+      {
+        "name": "Nhiệm vụ xong",
+        "init": 0
+      },
+      {
+        "name": "Số lỗi",
+        "init": 0
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Đang luyện"
+      }
+    ],
+    "lists": [
+      "Lỗi định hướng"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Thiết kế lưới tọa độ 4×4 khớp bước nhảy 65 đơn vị, lập trình 4 phím hướng D/T/B/N và kiểm tra chặn 4 mép biên (1 và 4).",
+      "B": "Xây dựng chuỗi 4 mốc nhiệm vụ tuần tự, ghi danh sách Lỗi định hướng khi chạm biên và phân loại đánh giá cuối bài (<=2 lỗi vs >2 lỗi).",
+      "merge": "Ráp mã kiểm tra mốc vào nhân vật Bạn cầm la bàn trong D1.sb3, thử cố tình bấm T/N tại (1,1) kiểm tra chặn biên rồi đi đúng tới (4,3)."
+    },
+    "context": "Trong giờ Lịch sử – Địa lý, học sinh luyện đọc hướng Đông – Tây – Nam – Bắc trên bản đồ lưới 4×4 (Cột 1..4 từ Tây sang Đông, Hàng 1..4 từ Nam lên Bắc). Đội 2 em xây dựng phòng luyện có theo dõi tọa độ trực tiếp và ghi nhận lỗi định hướng.",
+    "rules": [
+      "Khởi tạo (lá cờ xanh / phím R): đặt nhân vật tại ô (1, 1) (tọa độ x = -118, y = -95), Nhiệm vụ xong = 0, Số lỗi = 0, làm rỗng danh sách Lỗi định hướng.",
+      "Bấm D (Đông: Cột +1, x +65), T (Tây: Cột -1, x -65), B (Bắc: Hàng +1, y +65), N (Nam: Hàng -1, y -65).",
+      "Thực hiện tuần tự 4 mốc tọa độ: Mốc 1 (2,1) → Mốc 2 (2,2) → Mốc 3 (3,2) → Mốc 4 (4,3); mỗi khi chạm đúng mốc tăng Nhiệm vụ xong và đọc chỉ dẫn mốc tiếp theo."
+    ],
+    "timedEvents": [
+      "Mỗi lần đạt một mốc nhiệm vụ, hệ thống lập tức cập nhật thông báo hướng dẫn cho mốc kế tiếp.",
+      "Khi hoàn tất Mốc 4 tại (4,3), chuyển Trạng thái = 'Hoàn thành' và phân loại kết quả theo Số lỗi."
+    ],
+    "exceptions": [
+      "Vượt biên lưới: bấm T khi Cột = 1, D khi Cột = 4, N khi Hàng = 1 hoặc B khi Hàng = 4 → giữ nguyên vị trí, tăng Số lỗi +1 và thêm dòng mô tả vào danh sách Lỗi định hướng.",
+      "Đi tới Mốc 4 nhưng Số lỗi > 2: hiển thị nhận xét nhắc xem lại danh sách Lỗi định hướng thay vì khen xuất sắc.",
+      "Bấm phím R đặt lại toàn bộ lưới, biến và danh sách lỗi sạch sẽ."
+    ],
+    "measurable": "Nhân vật dừng đúng (4,3), Nhiệm vụ xong = 4, bước vượt biên không làm Cột/Hàng ra ngoài [1..4], danh sách Lỗi định hướng ghi chính xác từng lần chạm biên.",
+    "rubric": [
+      [
+        "Sa hình lưới 4×4 kèm la bàn 4 hướng rõ nét, bước nhảy khớp chính xác ô lưới",
+        2.0
+      ],
+      [
+        "Điều khiển 4 phím hướng D/T/B/N cập nhật đồng bộ biến Cột, Hàng và tọa độ",
+        2.0
+      ],
+      [
+        "Chặn đủ 4 biên lưới và ghi chi tiết vào danh sách Lỗi định hướng",
+        2.5
+      ],
+      [
+        "Kiểm tra đủ 4 mốc nhiệm vụ tuần tự và phân loại kết quả theo mốc <= 2 lỗi",
+        2.0
+      ],
+      [
+        "Khởi động lại sạch (lá cờ xanh / phím R) và ráp bài hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-M002-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-M002-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-M002-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-H002",
+    "track": "Học tương tác",
+    "level": "hard",
+    "levelLabel": "Nâng cao",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "GIA SƯ PHÂN SỐ THÍCH ỨNG",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Ứng dụng học 3 kỹ năng phân số có màn chào, gợi ý và quay lại | Phím 1 làm bài chẩn đoán 3 kỹ năng, phím G bật gợi ý, phím 2 ôn câu thích ứng không lặp | Tự động tìm kỹ năng có số lỗi cao nhất để sinh câu ôn trúng đích; dùng gợi ý giảm điểm câu đó từ 2 xuống 1 | Xác định đúng kỹ năng yếu nhất, cộng đúng điểm và ghi Lịch sử ôn",
+    "closestOld750": [
+      "D1-M183",
+      "ÔN PHÂN SỐ TRỰC QUAN",
+      "Đề cũ chỉ hỏi đáp cố định không có cơ chế thích ứng; đề mới theo dõi lỗi riêng 3 kỹ năng, tự động chọn kỹ năng yếu nhất để ra đề không trùng ở vòng 2 và áp dụng luật phạt điểm khi dùng gợi ý G."
+    ],
+    "diagramNote": "Màn chào → [1] Chẩn đoán 3 kỹ năng → [2] Ôn thích ứng kỹ năng yếu nhất",
+    "midBanner": "Tự động phân tích: Ưu tiên sinh bài ở kỹ năng yếu nhất · Gợi ý = -1đ",
+    "endBanner": "HOÀN TẤT LƯỢT THÍCH ỨNG · CẢI THIỆN KỸ NĂNG YẾU NHẤT",
+    "hudStart": [
+      [
+        "Chế độ",
+        "Màn chào",
+        "#1d4ed8"
+      ],
+      [
+        "Điểm",
+        0,
+        "#FF8C1A"
+      ],
+      [
+        "Yếu nhất",
+        "Chưa rõ",
+        "#4C97FF"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Điểm",
+        4,
+        "#FF8C1A"
+      ],
+      [
+        "Sai RG/QĐ/SS",
+        "1/0/0",
+        "#d4445a"
+      ],
+      [
+        "Yếu nhất",
+        "Rút gọn",
+        "#0f9f7b"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Điểm",
+        6,
+        "#FF8C1A"
+      ],
+      [
+        "Câu đúng",
+        3,
+        "#0f9f7b"
+      ],
+      [
+        "Lịch sử",
+        "4 dòng",
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Gia sư phân số",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Bảng luyện phân số",
+        "assetKey": "bg-study-board"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Cú Mèo Gia Sư",
+        "assetKey": "sp-owl-guide",
+        "x": -140,
+        "y": -10,
+        "size": 85,
+        "role": "Chẩn đoán 3 kỹ năng, tự chọn câu ôn thích ứng và tính điểm phạt gợi ý"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Mở vào phòng luyện từ màn chào"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Quay về màn chào và đặt lại sạch thống kê lỗi"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Điểm",
+        "init": 0
+      },
+      {
+        "name": "Số câu đã làm",
+        "init": 0
+      },
+      {
+        "name": "Câu đúng",
+        "init": 0
+      },
+      {
+        "name": "Sai Rút gọn",
+        "init": 0
+      },
+      {
+        "name": "Sai Quy đồng",
+        "init": 0
+      },
+      {
+        "name": "Sai So sánh",
+        "init": 0
+      },
+      {
+        "name": "Đang dùng gợi ý",
+        "init": 0
+      },
+      {
+        "name": "Kỹ năng yếu nhất",
+        "init": "Chưa xác định"
+      },
+      {
+        "name": "Chế độ",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [
+      "Lịch sử ôn"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Thiết kế màn chào, điều hướng Quay lại (Q), chế độ Chẩn đoán [1] cho 3 kỹ năng (Rút gọn, Quy đồng, So sánh) và ghi danh sách Lịch sử ôn.",
+      "B": "Lập trình thuật toán tự động tìm Kỹ năng yếu nhất, sinh câu ôn thích ứng [2] không lặp lại câu cũ và cơ chế bật gợi ý [G] giảm điểm tối đa từ 2 xuống 1.",
+      "merge": "Hợp nhất vào D1.sb3, thử cố tình làm sai 1 kỹ năng để kiểm tra tự chọn đúng câu ôn thích ứng, thử bật gợi ý G và thử quay lại Q."
+    },
+    "context": "Gia sư thông minh cần biết học sinh đang yếu phần nào để giao đúng bài tập cần luyện thay vì hỏi lặp lại máy móc. Đội 2 em xây dựng 'Gia sư phân số thích ứng' cho 3 kỹ năng Rút gọn, Quy đồng và So sánh.",
+    "required": [
+      "Màn chào, nút Bắt đầu (Space) và nút Quay lại (Q) đặt lại sạch Điểm, các biến đếm sai và danh sách Lịch sử ôn.",
+      "Chế độ [1] Chẩn đoán 3 kỹ năng: hỏi lần lượt 1 câu Rút gọn (4/8 → 1/2), 1 câu Quy đồng (MSC của 1/2 và 1/3 → 6) và 1 câu So sánh (3/4 ... 2/4 → >); cập nhật riêng 3 biến Sai Rút gọn, Sai Quy đồng, Sai So sánh.",
+      "Quyết định tự động: sau lượt chẩn đoán, hệ thống tự so sánh 3 biến đếm sai để gán đúng tên kỹ năng vào biến Kỹ năng yếu nhất (hoặc 'Rất vững' nếu sai = 0).",
+      "Chế độ [2] Ôn thích ứng: tự động đưa ra câu mới (KHÔNG lặp lại câu ở lượt 1) đúng vào Kỹ năng yếu nhất vừa phát hiện.",
+      "Luật gợi ý cạnh tranh điểm: bấm phím G bật Đang dùng gợi ý = 1 → nếu trả lời đúng câu đó chỉ cộng +1 điểm thay vì +2 điểm, sau đó tự tắt cờ gợi ý."
+    ],
+    "extensions": [
+      "Ghi đầy đủ từng lượt Đúng/Sai vào danh sách Lịch sử ôn để thầy cô và học sinh đối chiếu cuối buổi.",
+      "Hiển thị lời khuyên ôn tập cá nhân hóa theo Kỹ năng yếu nhất.",
+      "Hỗ trợ làm tiếp nhiều vòng thích ứng để xóa sạch điểm yếu."
+    ],
+    "rubric": [
+      [
+        "Màn chào, điều hướng và nút Quay lại (Q) đặt lại sạch biến và danh sách",
+        1.5
+      ],
+      [
+        "Chẩn đoán đúng 3 kỹ năng, cập nhật riêng 3 biến lỗi và danh sách Lịch sử ôn",
+        2.0
+      ],
+      [
+        "Thuật toán tự động xác định chính xác Kỹ năng yếu nhất",
+        2.5
+      ],
+      [
+        "Chế độ [2] sinh câu ôn mới (không lặp) đúng kỹ năng yếu nhất",
+        2.0
+      ],
+      [
+        "Luật gợi ý [G] giảm điểm tối đa từ 2 xuống 1 và hoàn thiện ráp bài đội 2 em",
+        2.0
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-H002-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-H002-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-H002-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-E003",
+    "track": "Dữ liệu & ra quyết định",
+    "level": "easy",
+    "levelLabel": "Dễ",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "SỔ KHO SÁCH GIÁO KHOA",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Kho sách đầu năm gồm 3 bộ Toán/Tiếng Việt/Tin học | Phím 1/2/3 xuất 2 bộ, phím N nhập +3 bộ Toán | Cấm xuất vượt tồn kho hiện tại (tồn luôn >= 0); tồn <= 2 bật cảnh báo Nhập thêm | Thực hiện >= 5 giao dịch hợp lệ, tồn kho không bao giờ âm và cảnh báo bật đúng ngưỡng",
+    "closestOld750": [
+      "D1-H237",
+      "THƯ VIỆN SỐ LỚP EM",
+      "Đề cũ là mượn trả từng cuốn sách (quiz); đề mới là bài toán quản lý số lượng tồn kho đa mặt hàng có chặn xuất âm và ngưỡng cảnh báo tồn thấp <= 2."
+    ],
+    "diagramNote": "Kho 3 ngăn: Toán (5) | Tiếng Việt (5) | Tin học (4) · Ngưỡng cảnh báo <= 2",
+    "midBanner": "Tồn Toán giảm còn 1 <= 2 → Tự bật cảnh báo 'Cần nhập thêm sách!'",
+    "endBanner": "HOÀN TẤT >= 5 GIAO DỊCH HỢP LỆ · TỒN KHO AN TOÀN >= 0",
+    "hudStart": [
+      [
+        "Tồn Toán",
+        5,
+        "#4C97FF"
+      ],
+      [
+        "Tồn TV",
+        5,
+        "#0f9f7b"
+      ],
+      [
+        "Tồn Tin",
+        4,
+        "#FF8C1A"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Tồn Toán",
+        1,
+        "#d4445a"
+      ],
+      [
+        "Giao dịch",
+        3,
+        "#4C97FF"
+      ],
+      [
+        "Cảnh báo",
+        "Nhập thêm!",
+        "#FF8C1A"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Tồn Toán",
+        4,
+        "#0f9f7b"
+      ],
+      [
+        "Giao dịch",
+        5,
+        "#4C97FF"
+      ],
+      [
+        "Cảnh báo",
+        "Bình thường",
+        "#0f9f7b"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Kho sách giáo khoa 3 nhóm",
+        "assetKey": "bg-data-desk"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Thùng kiểm kê sách",
+        "assetKey": "sp-book-crate",
+        "x": -140,
+        "y": -30,
+        "size": 85,
+        "role": "Di chuyển tới từng ngăn sách để xuất/nhập và báo trạng thái tồn kho"
+      },
+      {
+        "name": "Đèn báo tồn kho",
+        "assetKey": "sp-station-marker",
+        "x": 165,
+        "y": 85,
+        "size": 65,
+        "role": "Hiển thị trạng thái an toàn hoặc cảnh báo tồn thấp"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Tồn Toán",
+        "init": 5
+      },
+      {
+        "name": "Tồn Tiếng Việt",
+        "init": 5
+      },
+      {
+        "name": "Tồn Tin học",
+        "init": 4
+      },
+      {
+        "name": "Giao dịch hợp lệ",
+        "init": 0
+      },
+      {
+        "name": "Cảnh báo tồn thấp",
+        "init": "Bình thường"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Bố trí 3 ngăn sách trên sân khấu, thiết lập 5 biến kho và lập trình thao tác xuất sách phím 1/2/3 kèm di chuyển thùng kiểm kê.",
+      "B": "Lập trình điều kiện chặn xuất âm (< 2 bộ từ chối), chức năng nhập kho phím N (+3 Toán) và kiểm tra tự động ngưỡng cảnh báo tồn <= 2.",
+      "merge": "Hợp nhất tệp vào D1.sb3, thử xuất liên tiếp Toán 3 lần để kiểm tra lần 3 bị từ chối (tồn giữ nguyên 1) và thử nhập N để tắt cảnh báo."
+    },
+    "context": "Đầu năm học mới, tổ thư viện cần phần mềm 'Sổ kho sách giáo khoa' theo dõi 3 bộ sách (Toán, Tiếng Việt, Tin học), bảo đảm không bao giờ ghi nhầm tồn âm và tự nhắc khi có bộ sách xuống ngưỡng thấp.",
+    "rules": [
+      "Khởi tạo (lá cờ xanh / phím R): Tồn Toán = 5, Tồn Tiếng Việt = 5, Tồn Tin học = 4, Giao dịch hợp lệ = 0, Cảnh báo tồn thấp = 'Bình thường'.",
+      "Bấm phím 1, 2 hoặc 3 để xuất 2 bộ tương ứng (Toán, Tiếng Việt, Tin học); nếu đủ tồn (>= 2) thì trừ tồn đi 2, tăng Giao dịch hợp lệ +1 và phát âm báo chime.",
+      "Bấm phím N để nhập thêm +3 bộ sách Toán vào kho và tăng Giao dịch hợp lệ +1."
+    ],
+    "timedEvents": [
+      "Ngay sau mỗi giao dịch xuất hoặc nhập, tự động kiểm tra tồn kho của cả 3 bộ: nếu có ít nhất 1 bộ <= 2 thì đặt Cảnh báo tồn thấp = 'Cần nhập thêm sách!', ngược lại đặt 'Bình thường'.",
+      "Khi Giao dịch hợp lệ >= 5, hiển thị thông báo đã hoàn tất chỉ tiêu kiểm kê."
+    ],
+    "exceptions": [
+      "Xuất vượt tồn (tồn hiện tại < 2): từ chối giao dịch, KHÔNG trừ tồn (tồn luôn >= 0), KHÔNG tăng Giao dịch hợp lệ và báo lý do rõ ràng.",
+      "Nhập lại hàng sau khi chạm cảnh báo: nếu cả 3 bộ đều > 2 thì Cảnh báo tồn thấp tự quay về 'Bình thường'.",
+      "Bấm phím R đặt lại toàn bộ sổ kho về số liệu đầu năm."
+    ],
+    "measurable": "Tồn kho cả 3 môn luôn >= 0 trong mọi thử nghiệm, Cảnh báo tồn thấp bật khi tồn <= 2 và tắt khi > 2, Giao dịch hợp lệ chỉ tăng với giao dịch được duyệt.",
+    "rubric": [
+      [
+        "Giao diện 3 ngăn kho sách và hiển thị đầy đủ 5 biến rõ ràng",
+        2.0
+      ],
+      [
+        "Thao tác xuất (1/2/3) và nhập (N) cập nhật đúng tồn kho và số giao dịch",
+        2.5
+      ],
+      [
+        "Chặn xuất âm chính xác khi tồn < 2 bộ",
+        2.0
+      ],
+      [
+        "Tự động bật/tắt Cảnh báo tồn thấp đúng ngưỡng <= 2 trên cả 3 môn",
+        2.0
+      ],
+      [
+        "Khởi động lại sạch (R) và ráp bài hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-E003-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-E003-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-E003-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-M003",
+    "track": "Dữ liệu & ra quyết định",
+    "level": "medium",
+    "levelLabel": "Trung bình",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "BẢNG CHỌN SUẤT ĂN HỢP LÝ",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Căng-tin học đường có màn chào, thực đơn và nút quay lại | Phím 1–4 thêm món vào danh sách chung, phím X làm trống khay, phím K kiểm tra | Phối hợp đồng thời trần ngân sách <= 35 nghìn và đủ 3 nhóm chất (Tinh bột, Đạm, Rau) | Tạo được thực đơn đạt chuẩn dinh dưỡng trong ngân sách và chặn món làm vượt 35 nghìn",
+    "closestOld750": [
+      "D1-M86",
+      "BỮA ĂN DINH DƯỠNG XANH",
+      "Đề cũ là kể chuyện tuyến tính (story_scene) 60 phút; đề mới là hệ thống ra quyết định dùng danh sách Món đã chọn kết hợp 2 ràng buộc đồng thời (ngân sách <= 35k và đủ 3 nhóm chất) có xóa khay và quay lại màn chào."
+    ],
+    "diagramNote": "Màn chào → Bảng chọn món (DS Món đã chọn + Ngân sách <= 35k + 3 nhóm chất)",
+    "midBanner": "Khay hiện tại: Cơm (8k) + Cá (15k) + Rau (7k) = 30k <= 35k",
+    "endBanner": "XUẤT SẮC · THỰC ĐƠN ĐỦ 3 NHÓM CHẤT TRONG 35 NGHÌN",
+    "hudStart": [
+      [
+        "Chế độ",
+        "Màn chào",
+        "#1d4ed8"
+      ],
+      [
+        "Tổng tiền",
+        "0k",
+        "#FF8C1A"
+      ],
+      [
+        "Đủ 3 nhóm",
+        "0/3",
+        "#4C97FF"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Tổng tiền",
+        "30k",
+        "#0f9f7b"
+      ],
+      [
+        "Tinh bột/Đạm/Rau",
+        "1/1/1",
+        "#4C97FF"
+      ],
+      [
+        "Trần",
+        "35k",
+        "#FF8C1A"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Tổng tiền",
+        "30k",
+        "#0f9f7b"
+      ],
+      [
+        "Kết quả",
+        "Đạt chuẩn!",
+        "#0f9f7b"
+      ],
+      [
+        "Món",
+        3,
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Suất ăn hợp lý",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Quầy thực đơn căng-tin",
+        "assetKey": "bg-data-desk"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Khay cơm dinh dưỡng",
+        "assetKey": "sp-meal-tray",
+        "x": 0,
+        "y": -40,
+        "size": 90,
+        "role": "Quản lý danh sách món chọn, kiểm tra ngân sách và đánh giá 3 nhóm chất"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Chuyển từ màn chào vào bảng chọn món"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Quay lại màn chào và xóa sạch khay"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Tổng tiền (nghìn)",
+        "init": 0
+      },
+      {
+        "name": "Có Tinh bột",
+        "init": 0
+      },
+      {
+        "name": "Có Đạm",
+        "init": 0
+      },
+      {
+        "name": "Có Rau",
+        "init": 0
+      },
+      {
+        "name": "Kết quả thực đơn",
+        "init": "Chưa kiểm tra"
+      },
+      {
+        "name": "Chế độ",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [
+      "Món đã chọn"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng màn chào, nút Bắt đầu, nút Quay lại (Q) và 4 thao tác chọn món (phím 1–4) cập nhật danh sách Món đã chọn cùng Tổng tiền.",
+      "B": "Lập trình điều kiện chặn vượt ngân sách 35 nghìn, nút xóa khay (phím X) và bộ kiểm tra dinh dưỡng (phím K) yêu cầu đủ 3 nhóm chất.",
+      "merge": "Hợp nhất vào D1.sb3, thử chọn món làm vượt 35k để kiểm tra bị chặn, thử kiểm tra khi thiếu rau rồi thử chọn đủ 3 nhóm chất."
+    },
+    "context": "Đội 2 em thiết kế ứng dụng hỗ trợ học sinh tự chọn bữa trưa cân đối tại căng-tin: vừa không vượt ngân sách 35 nghìn đồng vừa bảo đảm đủ 3 nhóm chất Tinh bột, Đạm và Rau xanh.",
+    "required": [
+      "Màn chào, nút Bắt đầu (Space) và nút Quay lại màn chào (Q) làm sạch danh sách Món đã chọn và đặt lại toàn bộ biến.",
+      "Chọn món vào danh sách dùng chung: [1] Cơm gạo lứt (8k, Tinh bột), [2] Cá kho tộ (15k, Đạm), [3] Canh rau xanh (7k, Rau), [4] Sữa chua (12k, món phụ).",
+      "Chặn vượt ngân sách: trước khi thêm món, nếu Tổng tiền + giá món > 35 thì từ chối thêm, giữ nguyên danh sách và thông báo vượt mức 35 nghìn.",
+      "Chức năng [K] Kiểm tra thực đơn: chỉ công nhận 'Đạt chuẩn dinh dưỡng & ngân sách' khi đồng thời Có Tinh bột = 1, Có Đạm = 1 và Có Rau = 1; thiếu nhóm nào báo rõ 'Thiếu nhóm chất'.",
+      "Chức năng [X] Xóa khay: làm trống danh sách và đặt lại tiền + 3 cờ nhóm chất về 0 để chọn lại."
+    ],
+    "extensions": [
+      "Hiển thị số tiền còn dư trong ngân sách 35 nghìn sau mỗi lần chọn món.",
+      "Thêm gợi ý món còn thiếu nhóm chất để học sinh hoàn thiện khay ăn nhanh hơn.",
+      "Phát âm thanh chime khi thêm món hợp lệ và khi thực đơn đạt chuẩn."
+    ],
+    "rubric": [
+      [
+        "Màn chào, nút Bắt đầu và đường Quay lại (Q) hoạt động mượt, sạch dữ liệu",
+        2.0
+      ],
+      [
+        "Phối hợp danh sách Món đã chọn với Tổng tiền và 3 biến nhóm chất",
+        2.5
+      ],
+      [
+        "Chặn chính xác khi chọn món làm vượt trần 35 nghìn đồng",
+        2.0
+      ],
+      [
+        "Kiểm tra [K] phân biệt rõ Đạt chuẩn (đủ 3 nhóm) vs Thiếu nhóm chất + xóa khay [X]",
+        2.0
+      ],
+      [
+        "Mở rộng sáng tạo và ráp bài hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-M003-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-M003-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-M003-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-H003",
+    "track": "Dữ liệu & ra quyết định",
+    "level": "hard",
+    "levelLabel": "Nâng cao",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "TRUNG TÂM ĐIỀU TIẾT HỒ NƯỚC",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Hồ chứa cấp nước 3 khu vực với sự kiện mưa lớn thượng nguồn | Phím 1 xả vừa, 2 xả lũ, 3 tích nước, phím M mưa lớn (+30) | Ràng buộc cạnh tranh 2 đầu: Mực hồ < 30 báo cạn kiệt, > 85 báo tràn lũ, đồng thời cần >= 3 khu đạt chuẩn | Giữ mực hồ trong [30..85] đủ 4 chu kỳ với >= 3 khu vực đủ nước",
+    "closestOld750": [
+      "D1-M08",
+      "BẢO VỆ NGUỒN NƯỚC",
+      "Đề cũ là hứng giọt nước (catch) 60 phút; đề mới là hệ thống điều tiết tài nguyên có ràng buộc cạnh tranh hai chiều (tràn lũ > 85 vs cạn kiệt < 30), sự kiện mưa đột biến +30 và nhật ký vận hành."
+    ],
+    "diagramNote": "Hồ chính (Mực an toàn 30..85) → 3 kênh: Nông nghiệp · Sinh hoạt · Thủy sản",
+    "midBanner": "Sự kiện mưa lớn (+30) đẩy mực hồ lên 90 > 85 → Cần bấm [2] Xả lũ!",
+    "endBanner": "HOÀN THÀNH 4 CHU KỲ AN TOÀN · >= 3 KHU VỰC ĐỦ NƯỚC",
+    "hudStart": [
+      [
+        "Mực hồ",
+        60,
+        "#4C97FF"
+      ],
+      [
+        "Chu kỳ",
+        0,
+        "#FF8C1A"
+      ],
+      [
+        "Cảnh báo",
+        "An toàn",
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Mực hồ",
+        90,
+        "#d4445a"
+      ],
+      [
+        "Chu kỳ",
+        2,
+        "#FF8C1A"
+      ],
+      [
+        "Cảnh báo",
+        "Tràn lũ!",
+        "#d4445a"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Mực hồ",
+        52,
+        "#0f9f7b"
+      ],
+      [
+        "Chu kỳ",
+        4,
+        "#4C97FF"
+      ],
+      [
+        "Khu chuẩn",
+        4,
+        "#0f9f7b"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Sơ đồ hồ chứa và 3 kênh",
+        "assetKey": "bg-reservoir-hub"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Van điều tiết hồ",
+        "assetKey": "sp-water-gate",
+        "x": -110,
+        "y": 0,
+        "size": 85,
+        "role": "Điều chỉnh mức xả, theo dõi mực hồ và phát cảnh báo lũ/hạn"
+      },
+      {
+        "name": "Cột báo mực nước",
+        "assetKey": "sp-station-marker",
+        "x": 165,
+        "y": 95,
+        "size": 65,
+        "role": "Hiển thị trạng thái an toàn hay cảnh báo mực nước hồ"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Mực hồ",
+        "init": 60
+      },
+      {
+        "name": "Chu kỳ",
+        "init": 0
+      },
+      {
+        "name": "Khu đạt chuẩn",
+        "init": 0
+      },
+      {
+        "name": "Cảnh báo lũ/hạn",
+        "init": "An toàn"
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Đang điều tiết"
+      }
+    ],
+    "lists": [
+      "Nhật ký hồ"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Vẽ sơ đồ hồ chứa kết nối 3 khu vực, xây dựng 3 chế độ đóng/mở van (phím 1/2/3) và ghi nhận mỗi chu kỳ vào danh sách Nhật ký hồ.",
+      "B": "Lập trình sự kiện mưa lớn thượng nguồn (phím M, +30 mực hồ), cảnh báo 2 đầu (< 30 hạn / > 85 lũ) và điều kiện hoàn thành 4 chu kỳ đạt chuẩn.",
+      "merge": "Hợp nhất vào D1.sb3, thử tình huống mưa lớn vượt 85 rồi xả lũ đưa về vùng an toàn, thử tụt < 30 rồi tích nước, và kiểm tra đặt lại bằng phím R."
+    },
+    "context": "Trung tâm thủy lợi quản lý hồ chứa cấp nước cho 3 khu vực (Nông nghiệp, Sinh hoạt, Thủy sản). Nếu đóng van quá lâu các khu thiếu nước và hồ có thể tràn khi mưa lớn; nếu xả quá đà mực hồ tụt xuống dưới ngưỡng an toàn. Đội 2 em mô phỏng bài toán điều tiết cân bằng này.",
+    "rules": [
+      "Khởi tạo (lá cờ xanh / phím R): Mực hồ = 60, Chu kỳ = 0, Khu đạt chuẩn = 0, Cảnh báo lũ/hạn = 'An toàn', Trạng thái = 'Đang điều tiết', làm rỗng danh sách Nhật ký hồ.",
+      "Phím 1 (Xả vừa cấp 3 khu): Mực hồ -10, Chu kỳ +1, Khu đạt chuẩn +1.",
+      "Phím 2 (Xả lũ khẩn cấp): Mực hồ -28, Chu kỳ +1, Khu đạt chuẩn +1.",
+      "Phím 3 (Đóng van tích nước): Mực hồ +15, Chu kỳ +1, Khu đạt chuẩn +0."
+    ],
+    "timedEvents": [
+      "Sự kiện thời tiết đột biến (phím M): Mưa lớn thượng nguồn cộng ngay Mực hồ +30 và ghi 'Sự kiện mưa lớn +30' vào Nhật ký hồ.",
+      "Cuối mỗi chu kỳ, hệ thống đánh giá dải an toàn [30..85] và kiểm tra mốc hoàn thành (Chu kỳ >= 4 và Khu đạt chuẩn >= 3)."
+    ],
+    "exceptions": [
+      "Biên trên (Lũ): khi Mực hồ > 85, đặt Cảnh báo lũ/hạn = 'Nguy cơ tràn lũ!' và nhắc bấm phím 2 xả lũ kịp thời.",
+      "Biên dưới (Hạn): khi Mực hồ < 30, đặt Cảnh báo lũ/hạn = 'Nguy cơ cạn kiệt!' và nhắc bấm phím 3 đóng van tích nước.",
+      "Khởi động lại (phím R): đặt lại Mực hồ = 60, xóa sạch danh sách Nhật ký hồ."
+    ],
+    "measurable": "Giữ được Mực hồ trong [30..85] đến Chu kỳ = 4 với Khu đạt chuẩn >= 3 đạt Trạng thái = 'Hoàn thành an toàn'; kích hoạt đúng cả 2 cảnh báo biên (> 85 và < 30).",
+    "rubric": [
+      [
+        "Sơ đồ hồ chứa + 3 kênh dẫn và đầy đủ biến/danh sách Nhật ký hồ",
+        1.5
+      ],
+      [
+        "Vận hành chính xác 3 mức van (1/2/3) cập nhật Mực hồ, Chu kỳ, Khu đạt chuẩn",
+        2.0
+      ],
+      [
+        "Sự kiện mưa lớn (phím M) và cảnh báo cạnh tranh hai biên (< 30 và > 85)",
+        2.5
+      ],
+      [
+        "Điều kiện hoàn thành kết hợp (Chu kỳ >= 4, Khu >= 3, Mực hồ trong [30..85])",
+        2.5
+      ],
+      [
+        "Khởi động lại sạch (R) và ráp bài hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-H003-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-H003-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-H003-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-E004",
+    "track": "Mô phỏng khoa học",
+    "level": "easy",
+    "levelLabel": "Dễ",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "MÔ HÌNH BÓNG NẮNG SÂN TRƯỜNG",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Sân trường có cột cờ, màn chào, chế độ quan sát theo giờ và kiểm tra nhanh | Phím 1/2/3 đổi mốc 8h/12h/16h, phím K kiểm tra 3 câu, phím Q quay lại | Sáng bóng ngả Tây dài, 12h ngắn nhất, chiều bóng ngả Đông dài | Quan sát đủ 3 mốc giờ, đạt 3/3 câu kiểm tra và quay lại màn chào sạch biến",
+    "closestOld750": [
+      "D1-E211",
+      "NGÀY VÀ ĐÊM TRÁI ĐẤT",
+      "Đề cũ xoay quả địa cầu quan sát sáng tối toàn cầu; đề mới mô phỏng hiện tượng hướng và độ dài bóng cột cờ ngay tại sân trường theo 3 mốc giờ (8h/12h/16h) có chế độ kiểm tra riêng và nút quay lại."
+    ],
+    "diagramNote": "Màn chào → Quan sát cột cờ (8h Tây · 12h Ngắn · 16h Đông) → Kiểm tra 3 câu",
+    "midBanner": "Mốc 12 giờ trưa: Mặt Trời đỉnh đầu → Bóng cột cờ ngắn nhất",
+    "endBanner": "XUẤT SẮC · ĐẠT 3/3 CÂU QUY LUẬT BÓNG NẮNG SÂN TRƯỜNG",
+    "hudStart": [
+      [
+        "Chế độ",
+        "Màn chào",
+        "#1d4ed8"
+      ],
+      [
+        "Giờ",
+        8,
+        "#4C97FF"
+      ],
+      [
+        "Mốc xem",
+        0,
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Giờ",
+        12,
+        "#FF8C1A"
+      ],
+      [
+        "Hướng bóng",
+        "Ngắn nhất",
+        "#4C97FF"
+      ],
+      [
+        "Mốc xem",
+        2,
+        "#0f9f7b"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Chế độ",
+        "Kiểm tra",
+        "#1d4ed8"
+      ],
+      [
+        "Điểm KT",
+        "3/3",
+        "#0f9f7b"
+      ],
+      [
+        "Mốc xem",
+        3,
+        "#FF8C1A"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Bóng nắng",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Sân trường Đông Tây",
+        "assetKey": "bg-school-yard-sun"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Cột cờ và bóng nắng",
+        "assetKey": "sp-flagpole-sun",
+        "x": 0,
+        "y": -35,
+        "size": 95,
+        "role": "Đổi 3 trang phục bóng nắng (Tây / Trưa / Đông) và hỏi câu kiểm tra"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Vào phòng thí nghiệm từ màn chào"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Quay về màn chào và đặt lại biến"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Giờ hiện tại",
+        "init": 8
+      },
+      {
+        "name": "Hướng bóng",
+        "init": "Ngả Tây (dài)"
+      },
+      {
+        "name": "Mốc đã quan sát",
+        "init": 0
+      },
+      {
+        "name": "Điểm kiểm tra",
+        "init": 0
+      },
+      {
+        "name": "Chế độ",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng màn chào, nút Bắt đầu, nút Quay lại (Q) và chức năng quan sát 3 mốc giờ (phím 1: 8h, 2: 12h, 3: 16h) đổi trang phục bóng cột cờ.",
+      "B": "Xây dựng chức năng Kiểm tra nhanh 3 câu (phím K), chấm điểm Điểm kiểm tra và rẽ nhánh khen (3/3) hay nhắc quan sát lại (<3/3).",
+      "merge": "Hợp nhất vào D1.sb3, kiểm tra đổi bóng tại 8h/12h/16h, làm thử kiểm tra đúng 3/3 và sai 1 câu, bấm Q quay lại màn chào."
+    },
+    "context": "Trong môn Khoa học lớp 4, học sinh tìm hiểu sự thay đổi của bóng vật dưới ánh nắng Mặt Trời từ sáng đến chiều. Đội 2 em xây dựng mô hình trực quan cột cờ sân trường kèm phần kiểm tra nhanh hiểu biết.",
+    "required": [
+      "Màn chào, nút Bắt đầu (Space) và đường Quay lại màn chào (nút + phím Q) đặt lại sạch các biến.",
+      "Chế độ Quan sát: bấm [1] 8h sáng (bóng ngả Tây dài), [2] 12h trưa (bóng ngắn nhất giữa trưa), [3] 16h chiều (bóng ngả Đông dài); mỗi lần đổi cập nhật Giờ hiện tại, Hướng bóng, đổi đúng trang phục bóng và tăng Mốc đã quan sát.",
+      "Chế độ [K] Kiểm tra nhanh 3 câu về hướng và độ dài bóng theo giờ trong ngày.",
+      "Tổng kết rõ ràng: đạt 3/3 điểm chúc mừng; dưới 3/3 gợi ý bấm lại phím 1, 2, 3 quan sát lại."
+    ],
+    "extensions": [
+      "Thêm chuyển động Mặt Trời theo cung trời từ Đông sang Tây tương ứng với 3 mốc giờ.",
+      "Hiển thị lời giải thích ngắn nguyên nhân vật chắn sáng tạo ra bóng ở phía ngược nguồn sáng.",
+      "Thêm âm báo nhẹ khi chuyển mốc quan sát và khi trả lời đúng."
+    ],
+    "rubric": [
+      [
+        "Màn chào, nút Bắt đầu và đường Quay lại (Q) hoạt động mượt mà",
+        2.0
+      ],
+      [
+        "Mô phỏng chính xác 3 mốc giờ (8h Tây, 12h ngắn nhất, 16h Đông) khớp trang phục bóng",
+        2.5
+      ],
+      [
+        "Chế độ Kiểm tra [K] đủ 3 câu đúng kiến thức khoa học và rẽ nhánh phản hồi",
+        2.5
+      ],
+      [
+        "Phông nền sân trường ghi rõ hai hướng Đông – Tây trực quan",
+        1.5
+      ],
+      [
+        "Mở rộng sáng tạo và ráp hoàn thiện 1 tệp D1.sb3 của đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-E004-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-E004-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-E004-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-M004",
+    "track": "Mô phỏng khoa học",
+    "level": "medium",
+    "levelLabel": "Trung bình",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "PHÒNG THỬ MẠCH CẢM BIẾN SÁNG",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Sân thí nghiệm đèn cảm biến ánh sáng ngày-đêm có công tắc chế độ | Phím 1/2/3 đổi cường độ nắng (85/30/15), phím 4 đổi Tự động/Thủ công, phím B bật tắt thủ công | Chế độ Tự động: sáng < 40 tự bật đèn (+5 điện), >= 40 tự tắt; Thủ công giữ tay và tốn +8 điện khi quên tắt | Đạt chuẩn đủ sáng các mốc với mức Điện tiêu thụ tiết kiệm",
+    "closestOld750": [
+      "D1-H205",
+      "THÍ NGHIỆM MẠCH ĐIỆN KÉP",
+      "Đề cũ so sánh công tắc K1/K2 nối tiếp-song song cố định; đề mới mô phỏng cảm biến quang học theo ngưỡng cường độ sáng (< 40 tự bật), so sánh điện năng giữa chế độ Tự động và Thủ công có sự kiện mây che đột xuất."
+    ],
+    "diagramNote": "Sáng >= 40 (Ban ngày: Đèn TẮT) | Sáng < 40 (Mây che/Tối: Đèn tự BẬT)",
+    "midBanner": "Mây che đột xuất (Sáng = 30 < 40) → Tự động BẬT đèn (+5 điện)",
+    "endBanner": "TIẾT KIỆM ĐIỆN · ĐÈN CẢM BIẾN HOẠT ĐỘNG ĐÚNG NGƯỠNG 40",
+    "hudStart": [
+      [
+        "Cường độ",
+        80,
+        "#FF8C1A"
+      ],
+      [
+        "Chế độ",
+        "Tự động",
+        "#4C97FF"
+      ],
+      [
+        "Đèn",
+        "TẮT",
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Cường độ",
+        30,
+        "#4C97FF"
+      ],
+      [
+        "Đèn",
+        "BẬT",
+        "#FF8C1A"
+      ],
+      [
+        "Điện",
+        5,
+        "#0f9f7b"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Cường độ",
+        15,
+        "#1d4ed8"
+      ],
+      [
+        "Mốc chuẩn",
+        3,
+        "#0f9f7b"
+      ],
+      [
+        "Điện",
+        10,
+        "#FF8C1A"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Phòng thử cảm biến ngày-đêm",
+        "assetKey": "bg-sensor-lab"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Đèn cảm biến sân trường",
+        "assetKey": "sp-sensor-lamp",
+        "x": 0,
+        "y": -30,
+        "size": 95,
+        "role": "Tự bật/tắt theo ngưỡng Cường độ sáng < 40 và tính Điện tiêu thụ"
+      },
+      {
+        "name": "Cảm biến quang",
+        "assetKey": "sp-station-marker",
+        "x": -165,
+        "y": 85,
+        "size": 65,
+        "role": "Hiển thị điểm đo cường độ ánh sáng trên sân thí nghiệm"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Cường độ sáng",
+        "init": 80
+      },
+      {
+        "name": "Chế độ đèn",
+        "init": "Tự động"
+      },
+      {
+        "name": "Trạng thái đèn",
+        "init": "TẮT"
+      },
+      {
+        "name": "Điện tiêu thụ",
+        "init": 0
+      },
+      {
+        "name": "Mốc đạt chuẩn",
+        "init": 0
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Thiết kế sân thí nghiệm ngày-đêm, 2 trang phục đèn (TẮT/BẬT) và lập trình 3 mốc ánh sáng (phím 1: 85, phím 2: 30, phím 3: 15).",
+      "B": "Lập trình logic chia sẻ trạng thái giữa Chế độ đèn (Tự động/Thủ công — phím 4), công tắc tay (phím B) và bộ đo Điện tiêu thụ.",
+      "merge": "Hợp nhất vào D1.sb3, thử Tự động qua 3 mốc (điện = 10) so với Thủ công quên tắt đèn lúc trưa nắng (điện tăng nhanh) và thử phím R đặt lại."
+    },
+    "context": "Đèn chiếu sáng hành lang thông minh giúp trường tiết kiệm điện nhờ cảm biến quang học. Đội 2 em xây dựng phòng thử nghiệm để so sánh trực quan chế độ Tự động (theo ngưỡng sáng 40) và chế độ Thủ công.",
+    "rules": [
+      "Khởi tạo (lá cờ xanh / phím R): Cường độ sáng = 80, Chế độ đèn = 'Tự động', Trạng thái đèn = 'TẮT', Điện tiêu thụ = 0, Mốc đạt chuẩn = 0.",
+      "Phím 1 (Trưa nắng: 85), phím 2 (Mây che đột xuất: 30), phím 3 (Chiều tối: 15) đặt lại Cường độ sáng và kích hoạt bộ đánh giá.",
+      "Ở chế độ Tự động: nếu Cường độ sáng < 40 thì đèn tự BẬT (+5 Điện tiêu thụ, đổi trang phục sáng); nếu >= 40 thì đèn tự TẮT (0 điện).",
+      "Phím 4 chuyển đổi qua lại giữa 'Tự động' và 'Thủ công'; ở chế độ Thủ công, phím B dùng để bật/tắt đèn bằng tay."
+    ],
+    "timedEvents": [
+      "Sự kiện Mây che đột xuất (phím 2, sáng tụt xuống 30): kiểm chứng phản xạ bật đèn tức thì của mạch tự động.",
+      "Khi chuyển lại nắng trưa (phím 1, sáng = 85): kiểm chứng đèn tự tắt không gây lãng phí."
+    ],
+    "exceptions": [
+      "Bấm phím B khi đang ở chế độ 'Tự động': công tắc tay không ghi đè cảm biến tự động.",
+      "Quên tắt đèn khi để chế độ 'Thủ công' vào ban ngày (sáng = 85): đèn vẫn sáng và cộng thêm +8 Điện tiêu thụ thể hiện sự lãng phí.",
+      "Bấm phím R đặt lại toàn bộ thông số thí nghiệm sạch sẽ."
+    ],
+    "measurable": "Ở chế độ Tự động đi qua 3 mốc (85 → 30 → 15): Đèn TẮT/BẬT/BẬT chính xác, Mốc đạt chuẩn = 3, Điện tiêu thụ = 10; ở Thủ công phím B hoạt động độc lập.",
+    "rubric": [
+      [
+        "Sân thí nghiệm ngày-đêm, 2 trang phục đèn và hiển thị đủ 5 biến rõ ràng",
+        2.0
+      ],
+      [
+        "Cảm biến Tự động đóng/ngắt đúng ngưỡng Cường độ sáng < 40",
+        2.5
+      ],
+      [
+        "Chuyển chế độ Tự động/Thủ công (phím 4) và công tắc tay (phím B) phối hợp chuẩn",
+        2.0
+      ],
+      [
+        "Đo đúng Điện tiêu thụ ở cả hai chế độ và chặn phím B khi ở Tự động",
+        2.0
+      ],
+      [
+        "Khởi động lại sạch (R) và ráp hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-M004-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-M004-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-M004-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-H004",
+    "track": "Mô phỏng khoa học",
+    "level": "hard",
+    "levelLabel": "Nâng cao",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "MÔ PHỎNG CÂN BẰNG BỂ NUÔI CÁ",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Bể sinh thái khép kín có màn chào, điều chỉnh thông số và quay lại | Phím 1 thêm cá, 2 trồng cây, 3 bật lọc, phím C chạy chu kỳ, phím Q quay lại | Hệ phương trình cạnh tranh: nhiều cá tiêu O2 & giảm sạch, cây bù O2; kẹp biên [0..100]; mất cân bằng đặt lại chuỗi = 0 | Duy trì Cân bằng Xanh (O2 >= 60 & Độ sạch >= 60) liên tiếp 3 chu kỳ",
+    "closestOld750": [
+      "D1-H198",
+      "HỒ CÁ TRỒNG RAU SẠCH",
+      "Đề cũ là hứng dinh dưỡng rơi (catch) 60 phút; đề mới là mô phỏng khoa học khép kín dùng phương trình ghép đôi Số cá × Cây thủy sinh × Ô-xy × Độ sạch có kẹp biên [0..100] và khôi phục cân bằng qua 3 chu kỳ."
+    ],
+    "diagramNote": "Màn chào → Phòng thí nghiệm Bể cá (Cá · Cây · O2 · Độ sạch) → Cân bằng Xanh 3 chu kỳ",
+    "midBanner": "Chạy chu kỳ [C]: ΔO2 = Cây×5 - Cá×4 · ΔSạch = 5 - Cá×3 (kẹp 0..100)",
+    "endBanner": "CÂN BẰNG XANH HOÀN HẢO · 3 CHU KỲ LIÊN TIẾP (O2 & SẠCH >= 60)",
+    "hudStart": [
+      [
+        "Số cá",
+        4,
+        "#FF8C1A"
+      ],
+      [
+        "Cây",
+        3,
+        "#0f9f7b"
+      ],
+      [
+        "O2 / Sạch",
+        "70/70",
+        "#4C97FF"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Số cá",
+        6,
+        "#d4445a"
+      ],
+      [
+        "O2",
+        52,
+        "#d4445a"
+      ],
+      [
+        "Trạng thái",
+        "Mất cân bằng",
+        "#d4445a"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "O2 (%)",
+        82,
+        "#0f9f7b"
+      ],
+      [
+        "Độ sạch",
+        78,
+        "#0f9f7b"
+      ],
+      [
+        "Chu kỳ đạt",
+        3,
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Bể sinh thái",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Phòng thí nghiệm bể cá",
+        "assetKey": "bg-data-desk"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Bể cá sinh thái",
+        "assetKey": "sp-aquarium-unit",
+        "x": 0,
+        "y": -15,
+        "size": 100,
+        "role": "Tính toán phương trình cân bằng O2/Độ sạch và cảnh báo mất cân bằng"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Vào phòng thí nghiệm từ màn chào"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Quay về màn chào và đặt lại thông số gốc"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Số cá",
+        "init": 4
+      },
+      {
+        "name": "Cây thủy sinh",
+        "init": 3
+      },
+      {
+        "name": "Ô-xy (%)",
+        "init": 70
+      },
+      {
+        "name": "Độ sạch (%)",
+        "init": 70
+      },
+      {
+        "name": "Chu kỳ cân bằng",
+        "init": 0
+      },
+      {
+        "name": "Trạng thái bể",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng màn chào, điều hướng Quay lại (Q) và 3 thao tác điều chỉnh bể (phím 1 thêm cá, phím 2 trồng cây, phím 3 bật bộ lọc tuần hoàn).",
+      "B": "Lập trình chu kỳ mô phỏng (phím C) theo công thức ghép đôi Ô-xy & Độ sạch, kẹp giá trị trong [0..100] và đánh giá chuỗi 3 chu kỳ Cân bằng Xanh.",
+      "merge": "Hợp nhất vào D1.sb3, thử thêm nhiều cá gây mất cân bằng (Chu kỳ về 0), sau đó trồng cây + lọc để phục hồi đủ 3 chu kỳ Cân bằng Xanh."
+    },
+    "context": "Trong một bể nuôi cá khép kín, thả quá nhiều cá sẽ làm cạn ô-xy và đục nước nhanh; ngược lại trồng cây thủy sinh và bật lọc tuần hoàn giúp khôi phục hệ sinh thái. Đội 2 em xây dựng mô phỏng khoa học cân bằng bể cá.",
+    "required": [
+      "Màn chào, nút Bắt đầu (Space) và nút Quay lại màn chào (Q) đặt lại Số cá = 4, Cây = 3, Ô-xy = 70, Độ sạch = 70, Chu kỳ cân bằng = 0.",
+      "Thao tác điều chỉnh: [1] Thêm 2 cá (-15 Ô-xy, -15 Độ sạch), [2] Trồng thêm 2 cây (+15 Ô-xy, không vượt 100), [3] Bật lọc tuần hoàn (+20 Độ sạch, +10 Ô-xy, không vượt 100).",
+      "Chạy chu kỳ mô phỏng [C]: tự động cập nhật Ô-xy += (Cây×5 − Số cá×4) và Độ sạch += (5 − Số cá×3), sau đó kẹp cả hai chỉ số trong đoạn [0..100].",
+      "Đánh giá cân bằng: nếu đồng thời Ô-xy >= 60 và Độ sạch >= 60 thì tăng Chu kỳ cân bằng +1 (đạt 3 chu kỳ liên tiếp báo 'Cân bằng Xanh hoàn hảo'); nếu tụt dưới 60 thì đặt Chu kỳ cân bằng = 0 và báo 'Mất cân bằng!'."
+    ],
+    "extensions": [
+      "Hiển thị thanh/chỉ dẫn khuyến nghị cụ thể (nên trồng thêm cây hay bật bộ lọc) khi bể mất cân bằng.",
+      "Phát âm báo nhẹ khi đạt mỗi chu kỳ cân bằng thành công.",
+      "Cho phép học sinh thử nghiệm nhiều kịch bản mật độ cá khác nhau rồi bấm Q đặt lại tức thì."
+    ],
+    "rubric": [
+      [
+        "Màn chào, nút Bắt đầu và đường Quay lại (Q) khôi phục sạch toàn bộ thông số",
+        1.5
+      ],
+      [
+        "Ba thao tác điều chỉnh (Cá, Cây, Lọc) tác động đúng chiều lên hệ sinh thái",
+        2.0
+      ],
+      [
+        "Phương trình chu kỳ [C] ghép đôi chính xác và kẹp biên chặt [0..100]",
+        2.5
+      ],
+      [
+        "Đếm chuỗi 3 chu kỳ Cân bằng Xanh và đặt lại về 0 khi mất cân bằng (< 60)",
+        2.5
+      ],
+      [
+        "Mở rộng gợi ý khoa học và ráp bài hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-H004-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-H004-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-H004-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-E005",
+    "track": "Truyện tương tác",
+    "level": "easy",
+    "levelLabel": "Dễ",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "CHUYẾN TÀU NHỎ QUA ĐÈO MÂY",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Đường ray tàu gỗ qua Ga 1 (Chân Đèo) và Ga 2 (Đỉnh Mây sương dày) | Phím 1/2 chọn vật phẩm bảo lưu ở Ga 1 (Đèn sương mù / Gói thư khẩn), sau đó chọn hành động tại Ga 2 | Quyết định ở Ga 1 trực tiếp làm đổi lựa chọn tại Ga 2 và mở 4 kết thúc theo tổ hợp (Vật phẩm Ga 1, Phím cuối Ga 2), không dùng cộng điểm | Hai lượt cùng phím cuối (1→1 vs 2→1 và 1→2 vs 2→2) cho ra hai kết thúc khác nhau và phím R đặt lại sạch",
+    "closestOld750": [
+      "D1-E219",
+      "CHUYẾN TÀU ĐOM ĐÓM ĐÊM",
+      "Đề cũ dùng 2 lựa chọn cộng điểm mốc >= 10 trong 60 phút; đề mới bỏ hoàn toàn cơ chế tính điểm, thay bằng cơ chế bảo lưu trạng thái vật phẩm từ Ga 1 làm thay đổi lựa chọn và diễn biến ở Ga 2 khiến cùng phím cuối ra hai kết thúc khác nhau."
+    ],
+    "diagramNote": "Ga 1 Chân Đèo (-160,-72): Nhận vật phẩm → Ga 2 Sương Mù (0,-72) → Đích (155,-72)",
+    "midBanner": "Ga 1 bảo lưu Đèn sương mù → Đổi lựa chọn ở Ga 2: [1] Bật đèn vượt đèo / [2] Tặng đèn",
+    "endBanner": "CÙNG PHÍM CUỐI, KHÁC VẬT PHẨM GA 1 → MỞ KẾT THÚC KHÁC NHAU",
+    "hudStart": [
+      [
+        "Ga hiện tại",
+        1,
+        "#4C97FF"
+      ],
+      [
+        "Vật phẩm",
+        "Chưa có",
+        "#FF8C1A"
+      ],
+      [
+        "Trạng thái",
+        "Chờ chọn",
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Ga hiện tại",
+        2,
+        "#4C97FF"
+      ],
+      [
+        "Vật phẩm",
+        "Đèn sương mù",
+        "#0f9f7b"
+      ],
+      [
+        "Trạng thái",
+        "Chờ chọn",
+        "#FF8C1A"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Ga hiện tại",
+        3,
+        "#4C97FF"
+      ],
+      [
+        "Vật phẩm",
+        "Đèn sương mù",
+        "#0f9f7b"
+      ],
+      [
+        "Kết thúc",
+        "KT A",
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Tuyến đường ray Đèo Mây",
+        "assetKey": "bg-mountain-pass"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Đầu máy tàu gỗ",
+        "assetKey": "sp-mountain-train",
+        "x": -160,
+        "y": -72,
+        "size": 85,
+        "role": "Di chuyển qua Ga 1, Ga 2, lưu vật phẩm lên toa và mở kết thúc theo trạng thái"
+      },
+      {
+        "name": "Biển ga núi",
+        "assetKey": "sp-station-marker",
+        "x": 155,
+        "y": 50,
+        "size": 65,
+        "role": "Đánh dấu nhà ga đích trên đỉnh đèo"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Ga hiện tại",
+        "init": 1
+      },
+      {
+        "name": "Vật phẩm mang theo",
+        "init": "Chưa có"
+      },
+      {
+        "name": "Tình huống Ga 2",
+        "init": "Chờ tàu tới"
+      },
+      {
+        "name": "Kết thúc đã chọn",
+        "init": ""
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Chờ chọn"
+      }
+    ],
+    "lists": [],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Thiết kế sân khấu đường ray Đèo Mây, di chuyển tàu qua 3 tọa độ (-160 → 0 → 155) và hiển thị đúng bộ lựa chọn khác nhau tại Ga 2 theo biến Tình huống Ga 2.",
+      "B": "Lập trình cơ chế bảo lưu biến Vật phẩm mang theo ở Ga 1 (Đèn sương mù / Gói thư khẩn), rẽ nhánh 4 kết thúc tại Ga 2 theo cặp (Vật phẩm, Phím cuối), khóa thao tác sau kết thúc và phím R chơi lại.",
+      "merge": "Hợp nhất vào D1.sb3, đối chiếu 2 cặp cùng phím cuối (1→1 vs 2→1 và 1→2 vs 2→2) để xác nhận ra hai kết quả khác nhau và kiểm tra phím R đặt lại sạch."
+    },
+    "context": "Đoàn tàu gỗ nhỏ chuẩn bị vượt Đèo Mây qua Ga 1 (Chân Đèo) rồi gặp sương mù dày bất ngờ tại Ga 2 (Đỉnh Mây). Không dùng điểm số: vật phẩm đội lái tàu chọn bảo lưu tại Ga 1 sẽ trực tiếp thay đổi bộ lựa chọn hiển thị ở Ga 2 và quyết định kết thúc cuối hành trình.",
+    "rules": [
+      "Khởi tạo (lá cờ xanh / phím R): đặt tàu tại (-160, -72), Ga hiện tại = 1, Vật phẩm mang theo = 'Chưa có', Tình huống Ga 2 = 'Chờ tàu tới', Kết thúc đã chọn = (trống), Trạng thái = 'Chờ chọn'.",
+      "Tại Ga 1 (chọn bảo lưu 1 vật phẩm lên toa): bấm [1] nhận 'Đèn sương mù' → đổi Tình huống Ga 2 thành 'Có đèn soi sương: [1] Bật đèn vượt đèo / [2] Dừng tặng đèn dự phòng'; bấm [2] nhận 'Gói thư khẩn' → đổi Tình huống Ga 2 thành 'Không có đèn: [1] Cố vượt đèo mù / [2] Dừng giao thư tại trạm'. Tàu chạy tới Ga 2 (0, -72).",
+      "Tại Ga 2 (sương mù dày), bấm phím [1] (tiếp tục vượt đèo) hoặc [2] (dừng phối hợp tại trạm): tàu tới đích (155, -72), chuyển Trạng thái = 'Kết thúc' và đối chiếu biến Vật phẩm mang theo để mở kết thúc tương ứng."
+    ],
+    "timedEvents": [
+      "Ngay sau lựa chọn ở Ga 1, biến Tình huống Ga 2 và lời thoại tại Ga 2 lập tức đổi theo đúng vật phẩm đã nhận (có đèn hay mang thư).",
+      "Khi tới Ga 3 (đích), Trạng thái chuyển thành 'Kết thúc' và khóa mọi phím 1/2 bấm thêm."
+    ],
+    "exceptions": [
+      "Cùng lựa chọn cuối là phím [1]: nhánh 1→1 (có Đèn sương mù) mở Kết thúc A ('Vượt Đèo Mây an toàn nhờ Đèn sương mù'); nhánh 2→1 (mang Gói thư khẩn, thiếu đèn) mở Kết thúc B ('Dừng tránh sương trước hầm vì thiếu đèn').",
+      "Cùng lựa chọn cuối là phím [2]: nhánh 2→2 (có Gói thư khẩn) mở Kết thúc C ('Bàn giao Gói thư khẩn kịp giờ cho trạm khí tượng'); nhánh 1→2 (có Đèn sương mù) mở Kết thúc D ('Tặng đèn dự phòng giúp đội gác đèo chờ quang mây').",
+      "Bấm phím 1/2 sau khi đã kết thúc không làm đổi Vật phẩm hay Kết thúc đã chọn; bấm phím R khởi động lại sạch từ Ga 1."
+    ],
+    "measurable": "Thử 2 lượt cùng lựa chọn cuối là [1] (1→1 vs 2→1) cho 2 kết thúc khác nhau (A vs B); thử 2 lượt cùng lựa chọn cuối là [2] (1→2 vs 2→2) cho 2 kết thúc khác nhau (D vs C); biến Tình huống Ga 2 đổi theo lựa chọn Ga 1; phím R đặt lại sạch.",
+    "rubric": [
+      [
+        "Sơ đồ đường ray Đèo Mây và chuyển động đầu máy tàu gỗ qua 3 tọa độ chuẩn",
+        2.0
+      ],
+      [
+        "Lưu đúng biến Vật phẩm mang theo ở Ga 1 và đổi nội dung Tình huống Ga 2 tương ứng",
+        2.5
+      ],
+      [
+        "Rẽ nhánh chính xác 4 kết thúc theo cặp (Vật phẩm Ga 1, Phím cuối Ga 2), không dùng cộng điểm",
+        2.5
+      ],
+      [
+        "Khóa thao tác sau khi kết thúc và đặt lại sạch toàn bộ biến bằng phím R",
+        1.5
+      ],
+      [
+        "Phối hợp hoàn thiện và kiểm thử đủ cặp nhánh cùng phím cuối của đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-E005-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-E005-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-E005-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-M005",
+    "track": "Truyện tương tác",
+    "level": "medium",
+    "levelLabel": "Trung bình",
+    "style": "da_nang",
+    "styleLabel": "Kiểu TP Đà Nẵng",
+    "title": "NHẬT KÝ NGƯỜI GÁC RỪNG TRẺ",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Màn chào câu chuyện + bản đồ 3 khu rừng có sổ nhật ký dùng chung | Phím 1/2/3 tuần tra 3 khu, phím K tổng kết, phím Q quay lại màn chào | Chống ghi trùng khu đã kiểm tra trong DS Nhật ký tuần tra; tổng kết dựa trên Uy tín >= 12 & số khu >= 2 | Mở đúng kết thúc theo trạng thái tích lũy và quay lại màn chào sạch nhật ký",
+    "closestOld750": [
+      "D1-H132",
+      "NGƯỜI GÁC RỪNG TÍ HON",
+      "Đề cũ là cốt truyện tuần tự 60 phút không có màn chào quay lại; đề mới theo cấu trúc TP Đà Nẵng cho tự chọn khu vực trên bản đồ, lưu danh sách Nhật ký tuần tra chống trùng và tổng kết theo ngưỡng Uy tín >= 12."
+    ],
+    "diagramNote": "Màn chào → Bản đồ 3 khu rừng (Suối · Tổ chim · Lối mòn) + DS Nhật ký chung",
+    "midBanner": "Ghi sổ Nhật ký tuần tra chống trùng · Tích lũy Uy tín >= 12",
+    "endBanner": "KẾT THÚC 1: NGƯỜI GÁC RỪNG MẪU MỰC · NHẬT KÝ ĐẦY ĐỦ",
+    "hudStart": [
+      [
+        "Chế độ",
+        "Màn chào",
+        "#1d4ed8"
+      ],
+      [
+        "Uy tín",
+        0,
+        "#FF8C1A"
+      ],
+      [
+        "Khu xong",
+        0,
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Uy tín",
+        12,
+        "#0f9f7b"
+      ],
+      [
+        "Khu xong",
+        2,
+        "#4C97FF"
+      ],
+      [
+        "Nhật ký",
+        "2 dòng",
+        "#FF8C1A"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Uy tín",
+        16,
+        "#0f9f7b"
+      ],
+      [
+        "Khu xong",
+        3,
+        "#4C97FF"
+      ],
+      [
+        "Kết thúc",
+        "Mẫu mực",
+        "#1d4ed8"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Màn chào Gác rừng trẻ",
+        "assetKey": "bg-welcome-dn"
+      },
+      {
+        "name": "Bản đồ tuần tra rừng",
+        "assetKey": "bg-map-grid4"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Người gác rừng trẻ",
+        "assetKey": "sp-ranger-kid",
+        "x": -120,
+        "y": -40,
+        "size": 85,
+        "role": "Đi tuần tra 3 khu vực, ghi Nhật ký chống trùng và đọc tổng kết"
+      },
+      {
+        "name": "Nút Bắt đầu",
+        "assetKey": "sp-btn-start",
+        "x": 0,
+        "y": -15,
+        "size": 95,
+        "role": "Bắt đầu hành trình từ màn chào"
+      },
+      {
+        "name": "Nút Quay lại",
+        "assetKey": "sp-btn-home",
+        "x": -175,
+        "y": -148,
+        "size": 85,
+        "role": "Quay về màn chào và xóa sạch Nhật ký"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Uy tín",
+        "init": 0
+      },
+      {
+        "name": "Khu đã kiểm tra",
+        "init": 0
+      },
+      {
+        "name": "Kết thúc đã chọn",
+        "init": ""
+      },
+      {
+        "name": "Chế độ",
+        "init": "Màn chào"
+      }
+    ],
+    "lists": [
+      "Nhật ký tuần tra"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc",
+      "Quay lại màn chào"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng màn chào, nút Bắt đầu, nút Quay lại (Q) và 3 tình huống tuần tra (phím 1/2/3) hiển thị thoại sinh động.",
+      "B": "Lập trình cơ chế chống ghi trùng vào danh sách Nhật ký tuần tra, tích lũy biến Uy tín và phím K tổng kết 2 nhánh kết thúc khác nhau.",
+      "merge": "Hợp nhất vào D1.sb3, thử bấm trùng khu 1 hai lần để xác nhận không cộng đúp Uy tín, thử tổng kết sớm (<12) và đủ chuẩn (>=12)."
+    },
+    "context": "Đội 2 em xây dựng truyện tương tác 'Nhật ký người gác rừng trẻ' cho phép người đọc chủ động chọn thứ tự tuần tra 3 khu vực rừng, lưu chứng cứ vào sổ nhật ký chung và mở kết thúc phù hợp mức độ chu đáo.",
+    "required": [
+      "Màn chào, nút Bắt đầu (Space) và đường Quay lại màn chào (nút + phím Q) xóa sạch danh sách Nhật ký tuần tra và đặt lại biến.",
+      "Ba khu tuần tra tự chọn: [1] Gỡ lưới rác Suối đầu nguồn (+6 Uy tín), [2] Bảo vệ Tổ chim quý (+6 Uy tín), [3] Nhắc du khách mang rác rời rừng (+4 Uy tín).",
+      "Chống ghi trùng dữ liệu: dùng khối kiểm tra danh sách chứa phần tử — nếu chọn lại khu đã kiểm tra thì thông báo đã ghi sổ và KHÔNG cộng thêm Uy tín hay Khu đã kiểm tra.",
+      "Tổng kết (phím K): rẽ nhánh 2 kết thúc riêng — nếu Uy tín >= 12 và Khu đã kiểm tra >= 2 mở 'Người gác rừng mẫu mực', ngược lại mở 'Chuyến tuần tra cần bổ sung chứng cứ'."
+    ],
+    "extensions": [
+      "Hiển thị lời khen cụ thể theo số dòng ghi chép thực tế trong Nhật ký tuần tra.",
+      "Cho phép sau khi xem kết thúc thiếu chứng cứ vẫn tiếp tục đi tuần tra thêm hoặc bấm Q quay lại màn chào.",
+      "Thêm hiệu ứng di chuyển nhân vật tới từng góc bản đồ ứng với khu vực chọn."
+    ],
+    "rubric": [
+      [
+        "Màn chào, nút Bắt đầu và đường Quay lại (Q) đặt lại sạch biến và danh sách",
+        2.0
+      ],
+      [
+        "Ba khu tuần tra ghi đúng chứng cứ vào danh sách Nhật ký tuần tra và cộng Uy tín",
+        2.0
+      ],
+      [
+        "Chống ghi trùng chính xác khi bấm lại khu đã kiểm tra",
+        2.5
+      ],
+      [
+        "Tổng kết [K] rẽ đúng 2 kết thúc khác nhau theo ngưỡng Uy tín >= 12 & Khu >= 2",
+        2.0
+      ],
+      [
+        "Mở rộng sáng tạo và ráp bài hoàn thiện đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-M005-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-M005-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-M005-3.svg"
+    }
+  },
+  {
+    "code": "D1-120-H005",
+    "track": "Truyện tương tác",
+    "level": "hard",
+    "levelLabel": "Nâng cao",
+    "style": "thanh_khe",
+    "styleLabel": "Kiểu phường Thanh Khê",
+    "title": "BÍ MẬT ĐẢO ĐỒNG HỒ NƯỚC",
+    "duration": 120,
+    "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
+    "signature": "Đảo cổ có 3 van đồng hồ nước chịu áp lực giờ thủy triều | Phím 1/2/3 thu bản vẽ & chỉnh van, phím K khởi động Tháp Nước | Ràng buộc cạnh tranh Mực nước [40..80], Thời gian còn (-12/lượt) và DS Mảnh bản vẽ chống trùng | Mở đúng 1 trong 3 kết thúc riêng (Hoàn hảo / Cứu bến cảng / Hẹn triều sau)",
+    "closestOld750": [
+      "D1-H216",
+      "VƯƠNG QUỐC ĐỒNG HỒ CỔ",
+      "Đề cũ chỉ thu thập đầu mối cố định không có biến tài nguyên cạnh tranh; đề mới kết hợp 3 ràng buộc đồng thời (Mực nước bể 2 chiều [40..80], Thời gian còn -12/lượt và DS Mảnh bản vẽ chống trùng) quyết định 3 kết thúc khác biệt."
+    ],
+    "diagramNote": "Tháp Nước trung tâm | Van 1 (+15 nước) · Van 2 (-10 nước) · Van 3 (+5 nước)",
+    "midBanner": "Cân bằng Mực nước [40..80] · Thu đủ 3 Bản vẽ trước khi hết 60s",
+    "endBanner": "3 KẾT THÚC RIÊNG: HOÀN HẢO · CỨU BẾN CẢNG · HẸN TRIỀU SAU",
+    "hudStart": [
+      [
+        "Mực nước",
+        50,
+        "#4C97FF"
+      ],
+      [
+        "Thời gian",
+        60,
+        "#FF8C1A"
+      ],
+      [
+        "Bản vẽ",
+        0,
+        "#0f9f7b"
+      ]
+    ],
+    "hudMid": [
+      [
+        "Mực nước",
+        55,
+        "#0f9f7b"
+      ],
+      [
+        "Thời gian",
+        36,
+        "#FF8C1A"
+      ],
+      [
+        "Bản vẽ",
+        2,
+        "#4C97FF"
+      ]
+    ],
+    "hudEnd": [
+      [
+        "Mực nước",
+        60,
+        "#0f9f7b"
+      ],
+      [
+        "Thời gian",
+        24,
+        "#4C97FF"
+      ],
+      [
+        "Bản vẽ",
+        3,
+        "#0f9f7b"
+      ]
+    ],
+    "backdrops": [
+      {
+        "name": "Đảo Đồng Hồ Nước 3 van",
+        "assetKey": "bg-waterclock-island"
+      }
+    ],
+    "sprites": [
+      {
+        "name": "Kỹ sư đảo Đồng Hồ Nước",
+        "assetKey": "sp-waterclock-keeper",
+        "x": 0,
+        "y": -45,
+        "size": 85,
+        "role": "Di chuyển chỉnh 3 van nước, thu mảnh bản vẽ và khởi động Tháp Nước"
+      },
+      {
+        "name": "Biểu tượng tháp nước",
+        "assetKey": "sp-station-marker",
+        "x": 0,
+        "y": 55,
+        "size": 65,
+        "role": "Đánh dấu vị trí Tháp Nước trung tâm trên đảo"
+      }
+    ],
+    "variables": [
+      {
+        "name": "Mực nước bể",
+        "init": 50
+      },
+      {
+        "name": "Thời gian còn",
+        "init": 60
+      },
+      {
+        "name": "Số bản vẽ",
+        "init": 0
+      },
+      {
+        "name": "Kết thúc đã chọn",
+        "init": ""
+      },
+      {
+        "name": "Trạng thái",
+        "init": "Đang khám phá"
+      }
+    ],
+    "lists": [
+      "Mảnh bản vẽ"
+    ],
+    "broadcasts": [
+      "Bắt đầu",
+      "Kết thúc"
+    ],
+    "teamSplit": {
+      "A": "Xây dựng sơ đồ đảo 3 van, di chuyển Kỹ sư tới 3 van (phím 1/2/3), cập nhật Mực nước bể & Thời gian còn (-12 mỗi lượt) và chặn khi hết giờ.",
+      "B": "Lập trình danh sách Mảnh bản vẽ chống trùng, điều kiện tổ hợp tại phím K mở khóa 3 kết thúc riêng biệt và phím R khởi động lại sạch.",
+      "merge": "Hợp nhất vào D1.sb3, chạy thử đủ cả 3 kết thúc (1→2→3→K; 1→2→K; 1→1→1→1→K tràn bể) và kiểm tra bấm R đặt lại sạch."
+    },
+    "context": "Hòn đảo cổ vận hành hệ thống dẫn nước bằng một Tháp Đồng Hồ Nước lớn nối với 3 van điều áp (Van 1, Van 2, Van 3). Trước khi thủy triều lên (60 đơn vị thời gian), đội 2 em phải thu thập đủ mảnh bản vẽ và giữ mực nước bể trong vùng an toàn để khởi động tháp.",
+    "rules": [
+      "Khởi tạo (lá cờ xanh / phím R): Mực nước bể = 50, Thời gian còn = 60, Số bản vẽ = 0, Kết thúc đã chọn = (trống), Trạng thái = 'Đang khám phá', làm rỗng danh sách Mảnh bản vẽ.",
+      "Mỗi lần chỉnh van (phím 1/2/3) tiêu tốn 12 đơn vị Thời gian còn: Van 1 (+15 mực nước), Van 2 (-10 mực nước), Van 3 (+5 mực nước).",
+      "Chống trùng bản vẽ: mỗi van chỉ cộng +1 Số bản vẽ và thêm vào danh sách Mảnh bản vẽ lần đầu tiên; chỉnh lại van cũ vẫn thay đổi mực nước và tốn thời gian.",
+      "Bấm phím K để khởi động Tháp Nước và chốt 1 trong 3 kết thúc riêng biệt."
+    ],
+    "timedEvents": [
+      "Thời gian còn giảm đúng 12 đơn vị sau mỗi thao tác chỉnh van (tối đa 5 lượt trước giờ thủy triều).",
+      "Khi Thời gian còn < 12, chặn chỉnh thêm van và yêu cầu bấm K chốt kết thúc hoặc R chơi lại."
+    ],
+    "exceptions": [
+      "Kết thúc 1 ('Khôi phục đảo Đồng Hồ Nước hoàn hảo'): Số bản vẽ = 3 VÀ Mực nước bể trong [40..80].",
+      "Kết thúc 2 ('Cứu kịp bến cảng trước giờ triều'): Số bản vẽ >= 2 VÀ Mực nước bể trong [30..90] (nhưng chưa đạt Kết thúc 1).",
+      "Kết thúc 3 ('Hẹn kỳ thủy triều sau để hoàn thiện'): thiếu bản vẽ (< 2) HOẶC mực nước bị tràn (> 90) / cạn (< 30) khi bấm K."
+    ],
+    "measurable": "Cả 3 kết thúc đều đạt được bằng chuỗi thao tác tương ứng (1-2-3-K → KT1; 1-2-K → KT2; 1-1-1-1-K → KT3 do tràn bể 110 > 90), hết thời gian bị chặn đúng và bấm R đặt lại sạch.",
+    "rubric": [
+      [
+        "Sơ đồ đảo 3 van + Tháp Nước và khởi tạo đầy đủ 5 biến + 1 danh sách",
+        1.5
+      ],
+      [
+        "Ba thao tác van tác động đúng chiều Mực nước, trừ 12 thời gian và chặn khi hết giờ",
+        2.0
+      ],
+      [
+        "Chống trùng Mảnh bản vẽ khi chỉnh lại cùng một van",
+        2.0
+      ],
+      [
+        "Tổ hợp điều kiện tại phím K mở chính xác cả 3 kết thúc khác biệt",
+        3.0
+      ],
+      [
+        "Khởi động lại sạch (R) và ráp kiểm thử đầy đủ của đội 2 em",
+        1.5
+      ]
+    ],
+    "illustrations": {
+      "fig1": "assets/minh-hoa/D1-120-H005-1.svg",
+      "fig2": "assets/minh-hoa/D1-120-H005-2.svg",
+      "fig3": "assets/minh-hoa/D1-120-H005-3.svg"
+    }
+  }
+]

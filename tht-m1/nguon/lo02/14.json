@@ -1,0 +1,902 @@
+[
+  {
+    "id": "M1-L02-14-001",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Cơ bản",
+    "coChe": "đống có bước lẻ",
+    "deBai": "An và Bình thay phiên lấy 1 hoặc 3 que từ 9 que, An trước. Ai lấy que cuối thắng. An có mấy lựa chọn ở lượt đầu bảo đảm thắng?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "1",
+      "D": "0"
+    },
+    "dapAn": "A",
+    "loiGiai": "Mỗi lượt lấy số lẻ nên số que còn lại đổi chẵn lẻ. Đến 0 phải qua số lượt lẻ vì bắt đầu từ 9. An đi lượt lẻ nên cả hai cách đều thắng."
+  },
+  {
+    "id": "M1-L02-14-002",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Cơ bản",
+    "coChe": "đôi thẻ",
+    "deBai": "Có 4 đôi thẻ hình con vật. An rồi Bình thay nhau lấy một thẻ bất kỳ còn trên bàn. Ai lấy cuối thắng. Bình luôn lấy thẻ cùng đôi với thẻ An vừa lấy. Bình thắng sau mấy lượt của riêng mình?",
+    "phuongAn": {
+      "A": "2",
+      "B": "4",
+      "C": "8",
+      "D": "3"
+    },
+    "dapAn": "B",
+    "loiGiai": "Sau mỗi lần Bình đáp, chỉ còn các đôi nguyên. Do đó thẻ cần lấy luôn có. Bốn lần như vậy vừa hết bốn đôi, Bình lấy cuối."
+  },
+  {
+    "id": "M1-L02-14-003",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Cơ bản",
+    "coChe": "ghép nhóm",
+    "deBai": "Có 12 thẻ rời. Mỗi bước gom đúng ba nhóm thành một nhóm, ban đầu mỗi thẻ là một nhóm. Khi không gom tiếp được còn mấy nhóm?",
+    "phuongAn": {
+      "A": "1",
+      "B": "3",
+      "C": "2",
+      "D": "4"
+    },
+    "dapAn": "C",
+    "loiGiai": "Mỗi lần ba nhóm thành một nên giảm 2. Từ 12 lần lượt còn 10, 8, 6, 4, 2. Hai nhóm thì dừng."
+  },
+  {
+    "id": "M1-L02-14-004",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Cơ bản",
+    "coChe": "lật hai đồng",
+    "deBai": "Có 5 đồng đều ngửa. Mỗi lần lật đúng hai đồng khác nhau. Trong các số sau, số nào có thể là số đồng sấp sau một số lần lật?",
+    "phuongAn": {
+      "A": "1",
+      "B": "5",
+      "C": "4",
+      "D": "3"
+    },
+    "dapAn": "C",
+    "loiGiai": "Số đồng sấp tăng 2, giảm 2 hoặc giữ nguyên, nên luôn chẵn. Lật hai cặp không chung đồng nào thì có 4 đồng sấp."
+  },
+  {
+    "id": "M1-L02-14-005",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Cơ bản",
+    "coChe": "bàn ô đen",
+    "deBai": "Tô xen kẽ như bàn cờ trên bảng 3 × 5 ô, góc trên trái màu đen. Một quân cờ từ đó đi đúng 5 bước, mỗi bước sang ô chung cạnh. Có bao nhiêu ô đen có thể là điểm dừng?",
+    "phuongAn": {
+      "A": "3",
+      "B": "0",
+      "C": "1",
+      "D": "5"
+    },
+    "dapAn": "B",
+    "loiGiai": "Mỗi bước đổi màu. Bước thứ nhất tới ô trắng, cứ hai bước trở lại màu cũ. Sau 5 bước chỉ tới ô trắng nên không có ô đen nào."
+  },
+  {
+    "id": "M1-L02-14-006",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Cơ bản",
+    "coChe": "bỏ phần dư",
+    "deBai": "Từ 7 viên, Lan đi trước, hai bạn luân phiên lấy đúng 2 hoặc 4 viên. Ai không lấy được thì thua. Lan có mấy cách đi đầu để chắc thắng?",
+    "phuongAn": {
+      "A": "3",
+      "B": "1",
+      "C": "2",
+      "D": "0"
+    },
+    "dapAn": "D",
+    "loiGiai": "Lấy 2 thì còn 5, bạn kia lấy 4. Lấy 4 thì còn 3, bạn kia lấy 2. Cả hai đều để lại 1 viên khiến Lan thua. Không có nước thắng."
+  },
+  {
+    "id": "M1-L02-14-007",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Cơ bản",
+    "coChe": "đổi thẻ",
+    "deBai": "Mỗi lần đổi 2 thẻ xanh lấy 1 thẻ đỏ. Có sẵn 9 xanh và 2 đỏ. Đổi đến khi không thể đổi nữa. Còn tổng cộng mấy thẻ?",
+    "phuongAn": {
+      "A": "4",
+      "B": "5",
+      "C": "7",
+      "D": "6"
+    },
+    "dapAn": "C",
+    "loiGiai": "Chín thẻ xanh đổi được bốn lần, dư một xanh. Khi ấy có 2 + 4 = 6 đỏ. Tổng là 7 thẻ."
+  },
+  {
+    "id": "M1-L02-14-008",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Cơ bản",
+    "coChe": "số nhảy",
+    "deBai": "Quân cờ ở số 6 trên dãy số tự nhiên. Mỗi bước tiến 4 hoặc lùi 2, không lùi quá 0. Trong các số sau, số nào đến được?",
+    "phuongAn": {
+      "A": "3",
+      "B": "7",
+      "C": "11",
+      "D": "12"
+    },
+    "dapAn": "D",
+    "loiGiai": "Cả hai bước đều giữ tính chẵn. Ba số lẻ bị loại. Đi 6 tới 10, tới 14 rồi lùi về 12 là được."
+  },
+  {
+    "id": "M1-L02-14-009",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Cơ bản",
+    "coChe": "lát đôi",
+    "deBai": "Bảng 3 × 3 được phủ bằng các miếng mỗi miếng che hai ô chung cạnh, không chồng, không ra ngoài. Ít nhất có mấy ô trống?",
+    "phuongAn": {
+      "A": "1",
+      "B": "0",
+      "C": "2",
+      "D": "3"
+    },
+    "dapAn": "A",
+    "loiGiai": "Mỗi miếng che hai ô nên không thể phủ hết 9 ô. Đặt một miếng ngang bên trái mỗi hàng và một miếng dọc bên phải, còn 1 ô."
+  },
+  {
+    "id": "M1-L02-14-010",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Cơ bản",
+    "coChe": "đấu thẻ cao",
+    "deBai": "Bình có thẻ 1, 4, 6. An có thẻ 2, 5, 7. Mỗi ván Bình ra một thẻ rồi An đáp một thẻ, bỏ cả hai. Thẻ lớn thắng ván. Nếu Bình ra 4 đầu tiên, An phải ra mấy để chắc thắng cả ba ván?",
+    "phuongAn": {
+      "A": "4",
+      "B": "2",
+      "C": "7",
+      "D": "5"
+    },
+    "dapAn": "D",
+    "loiGiai": "Muốn thắng 6 phải giữ 7. Thẻ 2 chỉ thắng 1. Vậy dùng 5 thắng 4, sau đó đáp 1 bằng 2 và 6 bằng 7 theo thứ tự Bình ra."
+  },
+  {
+    "id": "M1-L02-14-011",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Cơ bản",
+    "coChe": "bỏ phiếu",
+    "deBai": "Trên bàn có 8 phiếu trắng và 5 phiếu vàng. Mỗi lần bỏ một phiếu mỗi màu, đến khi hết một màu. Còn mấy phiếu?",
+    "phuongAn": {
+      "A": "8",
+      "B": "0",
+      "C": "5",
+      "D": "3"
+    },
+    "dapAn": "D",
+    "loiGiai": "Mỗi lần bỏ, số trắng vẫn hơn vàng 3. Phiếu vàng hết trước, nên số trắng còn lại chính là phần hơn, bằng 3."
+  },
+  {
+    "id": "M1-L02-14-012",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Cơ bản",
+    "coChe": "chọn đầu dãy",
+    "deBai": "Ba thẻ ghi 2, 9, 5 theo hàng. An rồi Bình thay phiên lấy một thẻ ở một đầu hàng đến hết. Ai có tổng lớn hơn thắng. Bình chơi để thắng. Bình chắc chắn lấy được thẻ nào để thắng?",
+    "phuongAn": {
+      "A": "7",
+      "B": "9",
+      "C": "5",
+      "D": "2"
+    },
+    "dapAn": "B",
+    "loiGiai": "An phải lấy 2 hoặc 5, làm lộ 9 ở đầu. Bình lấy 9, để An lấy nốt thẻ còn lại. Bình được 9 hơn 2 + 5."
+  },
+  {
+    "id": "M1-L02-14-013",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Cơ bản",
+    "coChe": "cắt giấy",
+    "deBai": "Ban đầu có ba dải giấy rời, mỗi dải tính là một mảnh. Mỗi lượt chọn một mảnh bất kỳ đang có và cắt đôi mảnh đó. Sau bao nhiêu lượt thì có đúng 17 mảnh, kể cả những dải chưa cắt?",
+    "phuongAn": {},
+    "dapAn": "14",
+    "loiGiai": "Một mảnh được thay bằng hai nên tăng đúng 1. Từ 3 đến 17 cần 14 lượt. Có thể cứ cắt đôi một mảnh bất kỳ."
+  },
+  {
+    "id": "M1-L02-14-014",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Cơ bản",
+    "coChe": "ghép cặp khác màu",
+    "deBai": "Có 7 bút đỏ và 6 bút đen. Chia thành các đôi cùng màu, để lại ít bút nhất. Còn mấy bút lẻ?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Bảy bút đỏ là số lẻ nên phải dư ít nhất một. Ghép ba đôi đỏ và ba đôi đen thì chỉ dư một đỏ."
+  },
+  {
+    "id": "M1-L02-14-015",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Cơ bản",
+    "coChe": "phủ hàng",
+    "deBai": "Một quân đặt lên ô sẽ tô cả hàng ngang và cột dọc qua ô đó. Trên bảng 3 hàng 5 cột, cần ít nhất mấy quân để tô hết?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Hai quân bỏ sót một hàng và ít nhất một cột, ô giao chưa được tô. Đặt ba quân ở ba hàng khác nhau sẽ tô hết. Cần 3 quân."
+  },
+  {
+    "id": "M1-L02-14-016",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Cơ bản",
+    "coChe": "rút bắt buộc",
+    "deBai": "Có 11 viên bi. An đi trước, hai bạn luân phiên lấy đúng 2 viên, nếu chỉ còn 1 thì phải lấy nốt. Ai lấy cuối thắng. Người thắng lấy tổng cộng mấy viên?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Năm lượt đầu mỗi lượt lấy 2, lượt thứ sáu lấy 1. Bạn đi sau thắng ở lượt 6 và đã lấy 2 + 2 + 1 = 5 viên."
+  },
+  {
+    "id": "M1-L02-14-017",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Cơ bản",
+    "coChe": "phản chiếu ghế",
+    "deBai": "Có 7 ghế thành hàng đánh số 1 đến 7. Hai bạn thay phiên chọn một ghế chưa chọn. Chọn ghế cuối thắng. An đi trước, chọn ghế giữa rồi luôn chọn ghế đối xứng qua giữa với ghế Bình vừa chọn. Nếu Bình chọn ghế 2 thì An đáp ghế mấy?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Sau khi bỏ ghế 4, các cặp là 1 với 7, 2 với 6, 3 với 5. Mỗi lần An lấy trọn cặp Bình mở nên luôn đáp được và thắng. Ghế đối với 2 là 6."
+  },
+  {
+    "id": "M1-L02-14-018",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Cơ bản",
+    "coChe": "đổ nước",
+    "deBai": "Ba bình chứa 4, 7, 1 cốc nước. Mỗi lượt rót một cốc từ bình này sang bình khác, không tràn. Nếu cuối cùng bằng nhau thì mỗi bình có mấy cốc?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Rót không làm mất nước nên tổng vẫn là 12 cốc. Ba bình đều nhau phải có 4 cốc mỗi bình. Rót 3 lần từ bình hai sang bình ba là được."
+  },
+  {
+    "id": "M1-L02-14-019",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Cơ bản",
+    "coChe": "bóng ghép",
+    "deBai": "Có 3 bóng đỏ và 5 bóng trắng. Mỗi bước thay hai bóng bằng một bóng, cùng màu thì cho trắng, khác màu thì cho đỏ. Khi còn một bóng, số bóng đỏ là bao nhiêu?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Hai đỏ thành trắng làm số đỏ giảm 2. Hai trắng hoặc hai màu khác nhau giữ nguyên số đỏ. Số đỏ luôn lẻ nên bóng cuối màu đỏ."
+  },
+  {
+    "id": "M1-L02-14-020",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Cơ bản",
+    "coChe": "kề nhau",
+    "deBai": "Đặt sao vào hàng 8 ô trống, mỗi ô nhiều nhất một sao, hai ô chung cạnh không cùng có sao. Đặt nhiều nhất mấy sao?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Chia thành bốn cặp ô liên tiếp, mỗi cặp có nhiều nhất một sao. Đặt vào các ô 1, 3, 5, 7 đạt 4 sao."
+  },
+  {
+    "id": "M1-L02-14-021",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Khá",
+    "coChe": "bỏ một viên để bảo đảm điểm trước mọi cách lấy hai viên kề nhau",
+    "deBai": "Năm viên sỏi ghi các số 3, 8, 1, 7, 4 xếp thành hàng từ trái sang phải theo thứ tự đó. An bỏ một viên ra khỏi trò chơi rồi dồn bốn viên còn lại sát nhau, giữ nguyên thứ tự. Bình lấy hai viên liền nhau. An nhận hai viên còn lại. Nếu tổng hai số An nhận được từ 9 trở lên thì An thắng, nếu thấp hơn thì Bình thắng. An phải bỏ viên ghi số mấy để chắc thắng?",
+    "phuongAn": {
+      "A": "1",
+      "B": "4",
+      "C": "3",
+      "D": "8"
+    },
+    "dapAn": "C",
+    "loiGiai": "Bỏ viên 3 thì hàng còn 8, 1, 7, 4. Nếu Bình lấy hai viên bên trái, hai viên ở giữa hoặc hai viên bên phải thì An lần lượt được 7 + 4 = 11, 8 + 4 = 12 hoặc 8 + 1 = 9 điểm. Cả ba trường hợp An đều thắng.\nNếu An bỏ một trong ba viên ở giữa hàng ban đầu, Bình lấy hai viên giữa hàng mới, để lại 3 và 4, tổng chỉ là 7. Nếu An bỏ viên 4, Bình lấy 3 và 8, để lại 1 và 7, tổng chỉ là 8. Vậy chỉ bỏ viên 3 mới bảo đảm thắng."
+  },
+  {
+    "id": "M1-L02-14-022",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Khá",
+    "coChe": "chia đôi dải bằng thẻ",
+    "deBai": "Có 6 ô trống thành một hàng, đánh số từ 1 đến 6 theo thứ tự từ trái sang phải. Hai bạn luân phiên đặt một thẻ che đúng hai ô trống liền nhau. Ai không đặt được thua. An đi trước. Để chắc thắng, An phải đặt thẻ đầu tiên che hai ô nào? Hãy chọn số của ô bên trái trong hai ô đó.",
+    "phuongAn": {
+      "A": "4",
+      "B": "1",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Che 3 và 4 thì còn hai cặp tách rời. Bình chọn một cặp, An lấy cặp kia và thắng. Nếu che 1 và 2, Bình che 4 và 5, chỉ còn hai ô lẻ. Nếu che 2 và 3, Bình che 4 và 5, cũng còn hai ô lẻ. Đảo chiều xét hết hai cách còn lại. Vậy chỉ cặp 3 và 4 thắng. Ô bên trái là ô số 3."
+  },
+  {
+    "id": "M1-L02-14-023",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Khá",
+    "coChe": "chuyển hai chiều",
+    "deBai": "Hai túi có 15 và 3 hạt. Mỗi lượt chuyển đúng 3 hạt từ một túi sang túi kia. Ít nhất mấy lượt để hai túi bằng nhau?",
+    "phuongAn": {
+      "A": "3",
+      "B": "1",
+      "C": "4",
+      "D": "2"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hai túi lệch 12, chuyển một lần làm độ lệch giảm nhiều nhất 6. Cần ít nhất hai lượt. Chuyển từ túi lớn hai lần được 9 và 9."
+  },
+  {
+    "id": "M1-L02-14-024",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Khá",
+    "coChe": "xoay cốc",
+    "deBai": "Ba cốc đều úp. Mỗi lượt lật đúng hai cốc. Có mấy cách chọn hai cốc ở lượt hai để sau hai lượt cả ba đều úp, biết lượt một đã lật cốc 1 và 2?",
+    "phuongAn": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "0"
+    },
+    "dapAn": "A",
+    "loiGiai": "Cốc 3 vẫn úp nên không được chạm nữa. Hai cốc 1 và 2 phải lật lần nữa, chỉ một cách, và cách đó đúng."
+  },
+  {
+    "id": "M1-L02-14-025",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Khá",
+    "coChe": "lát khuyết",
+    "deBai": "Bảng 4 × 4 tô như bàn cờ, bỏ góc trên trái và góc dưới phải. Đặt nhiều nhất mấy miếng che hai ô chung cạnh còn lại, không chồng, không ra ngoài?",
+    "phuongAn": {
+      "A": "8",
+      "B": "5",
+      "C": "7",
+      "D": "6"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hai góc mất cùng màu nên màu đó còn 6 ô. Mỗi miếng dùng một ô màu ấy, nhiều nhất 6. Đặt ngang hai miếng ở mỗi hàng giữa và một ở mỗi hàng ngoài, đủ 6."
+  },
+  {
+    "id": "M1-L02-14-026",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Khá",
+    "coChe": "thắng theo số sỏi riêng chẵn hay lẻ",
+    "deBai": "Có 4 viên sỏi. An và Bình luân phiên lấy sỏi, An đi trước. Mỗi lượt lấy 1 hoặc 2 viên, không được lấy quá số còn lại. Khi hết sỏi, An thắng nếu số sỏi của riêng An là số chẵn, còn nếu là số lẻ thì Bình thắng. An có thể bảo đảm thắng bằng cách nào ở lượt đầu?",
+    "phuongAn": {
+      "A": "Chỉ lấy 2 viên",
+      "B": "Lấy 1 hay 2 viên đều được",
+      "C": "Không có cách nào",
+      "D": "Chỉ lấy 1 viên"
+    },
+    "dapAn": "D",
+    "loiGiai": "An lấy 1 viên trước. Nếu Bình lấy 2, An lấy viên cuối. Nếu Bình lấy 1, An lấy thêm 1 và để Bình lấy viên cuối. Cả hai trường hợp An đều có 2 viên nên thắng. Nếu An lấy 2 ngay đầu, Bình có thể lấy 1, buộc An lấy viên cuối và có 3 viên. Vậy chỉ lấy 1 viên đầu là chắc thắng."
+  },
+  {
+    "id": "M1-L02-14-027",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Khá",
+    "coChe": "ghép số cộng phí",
+    "deBai": "Trên bảng có 1, 3, 5, 7, 9. Mỗi lần xóa hai số rồi ghi tổng của chúng cộng 2, tới khi còn một số. Số cuối là bao nhiêu?",
+    "phuongAn": {
+      "A": "31",
+      "B": "33",
+      "C": "35",
+      "D": "25"
+    },
+    "dapAn": "B",
+    "loiGiai": "Mỗi lần bớt một số trên bảng và làm tổng tăng đúng 2. Từ năm số xuống một cần bốn lần. Tổng đầu 25 tăng thêm 8 thành 33."
+  },
+  {
+    "id": "M1-L02-14-028",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Khá",
+    "coChe": "đi quanh vòng",
+    "deBai": "Vòng có 12 ô đánh số 1 đến 12 theo chiều kim đồng hồ. Từ ô 1, mỗi bước tiến 4 hoặc lùi 8 theo vòng. Đi được tất cả mấy ô khác nhau kể cả ô đầu?",
+    "phuongAn": {
+      "A": "4",
+      "B": "6",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Lùi 8 trên vòng 12 cũng đến đúng ô như tiến 4. Từ 1 lần lượt tới 5, 9, 1 rồi lặp. Có 3 ô."
+  },
+  {
+    "id": "M1-L02-14-029",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Khá",
+    "coChe": "ghép bù điểm",
+    "deBai": "Bày 6 thẻ từ 1 đến 6. An đi trước, luân phiên mỗi bạn lấy một thẻ chưa dùng. Bình luôn lấy thẻ để tổng hai thẻ vừa lấy trong cặp lượt là 7. Hết thẻ ai nhiều điểm hơn thắng, điểm bằng tổng thẻ. Trong các cách để An thắng khi Bình theo đúng luật trên, tổng điểm thấp nhất của An là bao nhiêu?",
+    "phuongAn": {
+      "A": "10",
+      "B": "12",
+      "C": "11",
+      "D": "15"
+    },
+    "dapAn": "C",
+    "loiGiai": "Ba cặp là 1 với 6, 2 với 5, 3 với 4. Cần hơn nửa của 21 nên ít nhất 11. An chọn 6, 2, 3, Bình lần lượt chọn 1, 5, 4. An đạt 11 và thắng."
+  },
+  {
+    "id": "M1-L02-14-030",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Khá",
+    "coChe": "tô cột",
+    "deBai": "Bảng 4 × 4 toàn trắng. Đổi màu tất cả ô ở hàng 2 rồi đổi màu tất cả ô ở cột 3, trắng thành đen và ngược lại. Cuối cùng có mấy ô đen?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Có 4 ô trong hàng và 4 ô trong cột. Ô giao bị đổi hai lần nên lại trắng. Mỗi đường còn 3 ô đen, tất cả 6."
+  },
+  {
+    "id": "M1-L02-14-031",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Khá",
+    "coChe": "số dư cố định",
+    "deBai": "Có 17 thẻ đỏ. Mỗi lượt có thể đổi 3 đỏ lấy 2 xanh hoặc đổi 2 xanh lấy 3 đỏ. Số thẻ đỏ ít nhất có thể đạt là mấy?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Số đỏ thay đổi từng 3 nên khi chia cho 3 luôn dư 2. Không thể ít hơn 2. Đổi 5 lần từ đỏ sang xanh còn 2 đỏ."
+  },
+  {
+    "id": "M1-L02-14-032",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Khá",
+    "coChe": "đối thủ buộc đáp",
+    "deBai": "An rồi Bình luân phiên rút 1 hoặc 2 thẻ, nhưng không được rút bằng số thẻ bạn vừa rút. Ai không đi được thua. Có 7 thẻ. An phải rút mấy thẻ đầu để thắng?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Rút 1 thì các lượt bắt buộc là 1, 2, 1, 2, 1, An lấy cuối. Rút 2 thì các lượt 2, 1, 2, 1 còn 1 mà An buộc rút 2 nên thua."
+  },
+  {
+    "id": "M1-L02-14-033",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Khá",
+    "coChe": "số dấu âm",
+    "deBai": "Có 7 tấm thẻ đều hiện dấu cộng. Mỗi lượt chọn 3 thẻ khác nhau và đổi dấu của cả ba, cộng thành trừ và ngược lại. Ít nhất mấy lượt để cả 7 thẻ hiện dấu trừ?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Hai lượt chỉ chạm được nhiều nhất 6 thẻ, nên cần ít nhất 3. Đánh số thẻ, lật các bộ (1,2,3), (1,4,5), (1,6,7). Thẻ 1 lật ba lần, các thẻ khác một lần nên đều hiện dấu trừ."
+  },
+  {
+    "id": "M1-L02-14-034",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Khá",
+    "coChe": "chia bánh",
+    "deBai": "An cắt một thanh 13 ô thành hai đoạn nguyên dương theo vạch. Bình lấy một đoạn trước, An lấy đoạn còn lại. Ai có nhiều ô hơn thắng. Nếu Bình luôn chọn đoạn lớn, An cố giữ được nhiều ô nhất. An giữ được mấy ô?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Hai đoạn cùng có ít nhất 7 ô sẽ cần 14 ô nên đoạn nhỏ nhiều nhất 6. Cắt 6 và 7, Bình thắng nhưng An giữ được 6, đúng mức tối đa."
+  },
+  {
+    "id": "M1-L02-14-035",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Khá",
+    "coChe": "pha màu",
+    "deBai": "Hộp có 10 hạt vàng, 1 xanh. Mỗi lượt thay 2 vàng bằng 1 xanh hoặc thay 1 xanh bằng 2 vàng. Khi có đúng 4 xanh, tổng số hạt trong hộp là bao nhiêu?",
+    "phuongAn": {},
+    "dapAn": "8",
+    "loiGiai": "Tính mỗi xanh bằng hai vàng thì tổng giá trị luôn là 12 vàng. Bốn xanh chiếm 8, còn 4 vàng. Đổi ba lần từ vàng sang xanh đạt 4 xanh và 4 vàng, tổng 8."
+  },
+  {
+    "id": "M1-L02-14-036",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Nâng cao",
+    "coChe": "bốc gấp đôi",
+    "deBai": "Có 6 que. An rồi Bình luân phiên lấy ít nhất 1 que, lượt đầu tối đa 2 que, lượt sau tối đa gấp đôi số que vừa lấy ở lượt trước. Ai lấy cuối thắng. An lấy mấy que đầu để chắc thắng?",
+    "phuongAn": {
+      "A": "0",
+      "B": "2",
+      "C": "1",
+      "D": "3"
+    },
+    "dapAn": "C",
+    "loiGiai": "Lấy 2 sẽ bị Bình lấy cả 4. Lấy 1 còn 5. Nếu Bình lấy 2, An lấy hết 3. Nếu Bình lấy 1, An lấy 1 để còn 3. Bình lấy 1 hay 2 thì An đều lấy hết phần còn lại. Vậy lấy 1."
+  },
+  {
+    "id": "M1-L02-14-037",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Nâng cao",
+    "coChe": "đối xứng có chặn",
+    "deBai": "Hai bạn luân phiên đánh dấu một ô trống trong hàng 9 ô, không được chọn ô sát ô đã đánh dấu. Ai không đi được thua. An đi trước và muốn luôn đáp đối xứng qua giữa hàng sau nước đầu. Để các ô còn được chọn tạo thành hai đoạn đối xứng ngay sau lượt đầu, An chọn ô thứ mấy từ trái?",
+    "phuongAn": {
+      "A": "1",
+      "B": "5",
+      "C": "3",
+      "D": "4"
+    },
+    "dapAn": "B",
+    "loiGiai": "Chọn ô 5 làm ô 4 và 6 không dùng được. Hai bên còn hai đoạn giống nhau, cách xa nhau. Mỗi nước của Bình ở một bên có ô đối diện còn hợp lệ bên kia. An đáp như vậy tới khi Bình hết nước."
+  },
+  {
+    "id": "M1-L02-14-038",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Nâng cao",
+    "coChe": "ghép nhân",
+    "deBai": "Bảng ghi 1, 2, 3, 4. Mỗi bước thay hai số bằng tích của chúng cộng thêm chính hai số đó. Khi còn một số, số đó bằng mấy?",
+    "phuongAn": {
+      "A": "59",
+      "B": "24",
+      "C": "119",
+      "D": "120"
+    },
+    "dapAn": "C",
+    "loiGiai": "Thêm 1 vào kết quả ghép thì được tích của hai số ban đầu sau khi mỗi số tăng 1. Vì vậy tích các số đã tăng 1 không đổi. Cuối cùng số cần tìm cộng 1 bằng 2 × 3 × 4 × 5 = 120. Số đó là 119."
+  },
+  {
+    "id": "M1-L02-14-039",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Nâng cao",
+    "coChe": "bàn cờ đường về",
+    "deBai": "Một quân từ góc trên trái bảng 4 × 4 đến góc dưới phải bằng các bước sang ô chung cạnh, được đi lại ô cũ. Trong các số sau, số bước nào có thể dùng?",
+    "phuongAn": {
+      "A": "7",
+      "B": "8",
+      "C": "4",
+      "D": "9"
+    },
+    "dapAn": "B",
+    "loiGiai": "Cần ít nhất 3 bước sang phải và 3 bước xuống. Hai góc cùng màu nếu tô như bàn cờ nên số bước chẵn. Đi sang phải rồi quay lại trước khi đi thẳng 3 bước phải và 3 bước xuống, được 8."
+  },
+  {
+    "id": "M1-L02-14-040",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Nâng cao",
+    "coChe": "lật khối vuông",
+    "deBai": "Bảng 3 × 3 toàn trắng. Mỗi lượt chọn một khối 2 × 2 bất kỳ và đảo màu cả bốn ô, trắng thành đen và ngược lại. Sau một số lượt tùy ý, trên bảng có thể có nhiều nhất bao nhiêu ô đen?",
+    "phuongAn": {
+      "A": "4",
+      "B": "7",
+      "C": "6",
+      "D": "8"
+    },
+    "dapAn": "C",
+    "loiGiai": "Mỗi hàng mỗi lần bị đổi 0 hoặc 2 ô, nên số ô đen trong hàng luôn chẵn. Hàng chỉ có 3 ô nên nhiều nhất 2 đen. Cả bảng nhiều nhất 6. Lật khối trên trái rồi dưới phải. Ô giữa trở về trắng, hai khối mỗi khối còn 3 ô đen. Đạt 6."
+  },
+  {
+    "id": "M1-L02-14-041",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Nâng cao",
+    "coChe": "đích cấm",
+    "deBai": "Từ ô 0, An rồi Bình thay phiên tiến 1 hoặc 2 ô, không được dừng ở ô 4, không đi quá 8. Ai tới 8 thắng. An phải tiến mấy ô đầu để chắc thắng?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "1",
+      "D": "0"
+    },
+    "dapAn": "A",
+    "loiGiai": "Ô 6 và 7 đều đi được tới 8 nên ô 5 là thế thua cho người sắp đi. Từ 3 chỉ có thể tới 5. Từ 2 chỉ tới 3, nên 2 là thế thua. An tới 2, buộc Bình tới 3 rồi An tới 5. Nếu An tới 1, Bình sẽ tới 2."
+  },
+  {
+    "id": "M1-L02-14-042",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Nâng cao",
+    "coChe": "chọn hai đầu hàng khi đối thủ bắt chước",
+    "deBai": "An có hàng thẻ điểm (5, 9, 2, 8, 6), Bình có hàng (4, 2, 7, 3, 4), đều ghi từ trái sang phải. Hai hàng được đặt song song và hai bạn nhìn từ cùng một phía. Mỗi vòng An lấy một thẻ ở đầu trái hoặc đầu phải hàng mình. Bình phải lấy một thẻ ở cùng phía của hàng Bình. Thẻ lấy ra được giữ riêng. Sau đúng 3 vòng, ai có tổng điểm đã lấy lớn hơn thì thắng, bằng nhau thì hòa. An có thể thắng với cách biệt lớn nhất bao nhiêu điểm?",
+    "phuongAn": {
+      "A": "8",
+      "B": "12",
+      "C": "14",
+      "D": "10"
+    },
+    "dapAn": "D",
+    "loiGiai": "Vì Bình luôn lấy cùng phía, hai bạn lấy thẻ ở cùng vị trí ban đầu. Ba lần lấy chia thành bốn trường hợp. Lấy cả ba bên trái, An được 16 và Bình được 13, hơn 3. Lấy hai trái và một phải, An được 20 và Bình được 10, hơn 10. Lấy một trái và hai phải, An được 19 và Bình được 11, hơn 8. Lấy cả ba bên phải, An được 16 và Bình được 14, hơn 2. Thay đổi thứ tự lấy mà giữ số lần lấy mỗi phía vẫn cho cùng bộ thẻ. Vậy cách biệt lớn nhất là 10 điểm, đạt khi An lấy trái, trái, phải."
+  },
+  {
+    "id": "M1-L02-14-043",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Nâng cao",
+    "coChe": "chia dải có phí",
+    "deBai": "Một dải có 23 ô. Mỗi lần chọn một dải dài ít nhất 3 ô, bỏ một ô bên trong để tách thành hai dải không rỗng. Nhiều nhất có mấy dải cùng lúc?",
+    "phuongAn": {
+      "A": "13",
+      "B": "10",
+      "C": "11",
+      "D": "12"
+    },
+    "dapAn": "D",
+    "loiGiai": "Sau mỗi lần, số dải tăng 1 và số ô giảm 1 nên tổng hai số luôn là 24. Mỗi dải cần ít nhất một ô, vì thế nhiều nhất 12 dải. Lần lượt bỏ các ô số chẵn từ 2 đến 22 đạt 12."
+  },
+  {
+    "id": "M1-L02-14-044",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Nâng cao",
+    "coChe": "lật liên tiếp",
+    "deBai": "Hàng 6 đèn đều tắt, đánh số 1 đến 6. Mỗi lần đổi trạng thái hai đèn liền nhau. Ít nhất mấy lần để chỉ đèn đầu và cuối sáng?",
+    "phuongAn": {
+      "A": "3",
+      "B": "4",
+      "C": "2",
+      "D": "5"
+    },
+    "dapAn": "D",
+    "loiGiai": "Đèn 1 phải được lật số lần lẻ nên cặp 1, 2 dùng số lần lẻ. Để đèn 2 tắt, cặp 2, 3 cũng dùng số lần lẻ. Cứ thế cả 5 cặp đều cần dùng. Dùng mỗi cặp một lần đạt 5."
+  },
+  {
+    "id": "M1-L02-14-045",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Nâng cao",
+    "coChe": "tô tránh vuông",
+    "deBai": "Tô đen một số ô trên bảng 4 × 4 sao cho mỗi khối 2 × 2 bất kỳ có ít nhất một ô đen. Ít nhất mấy ô đen?",
+    "phuongAn": {
+      "A": "8",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "dapAn": "C",
+    "loiGiai": "Chia thành bốn khối 2 × 2 rời nhau nên cần ít nhất 4. Tô bốn giao điểm của các hàng chẵn với các cột chẵn. Mỗi khối có một hàng chẵn và một cột chẵn nên luôn có ô đen."
+  },
+  {
+    "id": "M1-L02-14-046",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Nâng cao",
+    "coChe": "lấy từ hai đầu",
+    "deBai": "An rồi Bình luân phiên lấy một thẻ ở một đầu hàng 6, 1, 9, 3 đến hết. Tổng điểm cao hơn thắng. An cần lấy thẻ nào đầu tiên để chắc thắng?",
+    "phuongAn": {
+      "A": "3",
+      "B": "9",
+      "C": "1",
+      "D": "6"
+    },
+    "dapAn": "D",
+    "loiGiai": "Lấy 6 thì dù Bình lấy 1 hay 3, An đều lấy được 9 tiếp theo và thắng 15 so với 4. Nếu lấy 3, Bình lấy 9, sau đó còn được ít nhất 1, đủ để Bình thắng."
+  },
+  {
+    "id": "M1-L02-14-047",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Nâng cao",
+    "coChe": "ghép tránh tổng",
+    "deBai": "Có các thẻ 1 đến 8. An bỏ thẻ 3 và một thẻ nữa. Sau đó Bình chọn một thẻ còn lại, An phải đáp một lần bằng thẻ khác còn trên bàn để hai thẻ có tổng 9. Đáp được thì An thắng, nếu không thì Bình thắng. An phải bỏ thêm thẻ nào để chắc thắng?",
+    "phuongAn": {
+      "A": "5",
+      "B": "4",
+      "C": "6",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Các cặp cần có là 1 và 8, 2 và 7, 3 và 6, 4 và 5. Nếu để 6, Bình lấy 6 là An thua. Bỏ 6 thì còn nguyên ba cặp, nên luôn đáp được."
+  },
+  {
+    "id": "M1-L02-14-048",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Nâng cao",
+    "coChe": "dồn thẻ",
+    "deBai": "Có bốn hộp theo hàng chứa lần lượt 3, 0, 1, 0 viên. Mỗi bước chuyển một viên sang hộp liền kề. Ít nhất mấy bước để mỗi hộp một viên?",
+    "phuongAn": {
+      "A": "3",
+      "B": "2",
+      "C": "4",
+      "D": "5"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hộp 2 và 4 cần thêm một viên, hai viên dư ở hộp 1. Qua ba khe giữa các hộp phải chuyển sang phải ít nhất 2, 1, 1 viên tương ứng. Chuyển một viên từ hộp 1 sang 2 và một viên từ 1 qua 2, 3 tới 4 vừa đủ 4 bước."
+  },
+  {
+    "id": "M1-L02-14-049",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Nâng cao",
+    "coChe": "chẵn lẻ tổng",
+    "deBai": "Bày bốn thẻ 1, 2, 3, 4. An rồi Bình luân phiên lấy một thẻ trong bốn thẻ ấy cho đến hết. Hai bạn cùng thắng nếu tổng thẻ của mỗi người đều chẵn. An đã lấy 1. Bình có bao nhiêu cách chọn ở lượt tiếp theo để An vẫn có thể giúp cả hai thắng?",
+    "phuongAn": {
+      "A": "1",
+      "B": "2",
+      "C": "4",
+      "D": "3"
+    },
+    "dapAn": "B",
+    "loiGiai": "An đã lấy số lẻ nên phải lấy 3 tiếp. Bình lấy 2 hoặc 4 thì An lấy 3 và Bình nhận số chẵn còn lại. Nếu Bình lấy 3 thì An chỉ còn số chẵn. Có 2 lựa chọn."
+  },
+  {
+    "id": "M1-L02-14-050",
+    "phan": "I",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Nâng cao",
+    "coChe": "hàng cấm ba",
+    "deBai": "Trên vòng 10 ô, không được tô đen cả ba ô liên tiếp nào, kể cả qua chỗ khép vòng. Tô đen nhiều nhất mấy ô?",
+    "phuongAn": {
+      "A": "8",
+      "B": "5",
+      "C": "7",
+      "D": "6"
+    },
+    "dapAn": "D",
+    "loiGiai": "Mười nhóm ba ô liên tiếp có tổng cộng nhiều nhất 20 lần gặp ô đen. Mỗi ô đen thuộc ba nhóm nên 7 ô đen sẽ cho 21 lần, quá nhiều. Lặp đen, đen, trắng ba lần rồi thêm trắng, đạt 6."
+  },
+  {
+    "id": "M1-L02-14-051",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Nâng cao",
+    "coChe": "lấy phần chung",
+    "deBai": "Có hai đống 2 và 3 viên. Hai bạn thay phiên lấy một số dương tùy ý từ một đống hoặc lấy cùng số dương từ cả hai. Ai lấy hết số viên còn trên bàn thắng. An đi trước. Có mấy nước đầu khác nhau giúp An chắc thắng? Hai nước khác nhau nếu số lấy từ một đống khác nhau.",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Chừa lại 1 và 2 ở hai đống sẽ khiến đối thủ thua. Khi đó lấy hết một đống sẽ bị lấy hết đống kia, còn lấy một từ đống 2 sẽ bị lấy cả đôi. Lấy đều hai đống để lại một viên cũng thua. An có thể lấy 1 mỗi đống hoặc lấy 2 từ đống 3. Các cách khác đều để một đống rỗng hoặc hai đống bằng nhau, hoặc để 1 và 3 cho đối thủ đưa về 1 và 2. Để đống rỗng hoặc hai đống bằng nhau thì đối thủ có thể lấy hết ngay. Vậy có đúng hai nước thắng."
+  },
+  {
+    "id": "M1-L02-14-052",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Nâng cao",
+    "coChe": "chia đội",
+    "deBai": "Có 6 phiếu điểm 1, 2, 3, 4, 5, 9. An chia làm hai nhóm, mỗi nhóm ba phiếu. Bình chọn nhóm trước, An lấy phần còn lại. Tổng cao hơn thắng, bằng nhau hòa. An muốn chắc chắn không thua. Hai phiếu nào phải đi cùng 9? Ghi tích của chúng.",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Tổng 24 nên nếu lệch nhau Bình có thể lấy nhóm hơn 12. Muốn không thua phải chia đúng 12 mỗi bên. Cùng 9 cần thêm 3, chỉ có 1 và 2. Bên kia 3 + 4 + 5 = 12. Tích cần ghi là 2."
+  },
+  {
+    "id": "M1-L02-14-053",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Nâng cao",
+    "coChe": "tung bóng",
+    "deBai": "Ba rổ theo hàng có 0, 8, 0 bóng. Mỗi lượt lấy hai bóng từ rổ giữa cho mỗi rổ bên một bóng, hoặc làm ngược lại. Sau đúng 5 lượt, rổ trái nhiều nhất có mấy bóng?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Rổ trái mỗi lượt tăng hoặc giảm 1 nên sau 5 lượt có số lẻ. Hai rổ bên luôn bằng nhau nên mỗi bên nhiều nhất 4, số lẻ lớn nhất là 3. Đi ra bốn lượt rồi thu về một lượt đạt 3."
+  },
+  {
+    "id": "M1-L02-14-054",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Nâng cao",
+    "coChe": "số nhảy qua",
+    "deBai": "Trên hàng có 4 quân trắng rồi 3 quân đen. Mỗi bước đổi chỗ hai quân kề nhau khác màu. Muốn tất cả quân đen đứng trước mọi quân trắng thì cần ít nhất mấy bước?",
+    "phuongAn": {},
+    "dapAn": "12",
+    "loiGiai": "Mỗi quân đen phải vượt cả bốn quân trắng. Có 3 × 4 = 12 cặp cần đổi thứ tự, mỗi bước chỉ đổi một cặp. Lần lượt đưa từng quân đen qua bốn quân trắng đạt đúng 12."
+  },
+  {
+    "id": "M1-L02-14-055",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Nâng cao",
+    "coChe": "vị trí ô còn trống",
+    "deBai": "Trên bảng 4 × 4, đặt 5 miếng thẳng, mỗi miếng che đúng ba ô liên tiếp của một hàng hoặc một cột. Không chồng, không vượt mép. Còn đúng một ô trống. Có bao nhiêu vị trí khác nhau mà ô trống có thể nằm?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Tô các hàng theo thứ tự đỏ, xanh, vàng, đỏ. Mỗi miếng dọc che đủ ba màu, miếng ngang che ba ô cùng màu. Lúc đầu có 8 đỏ, 4 xanh, 4 vàng. Nếu chừa một xanh thì còn 3 xanh, 4 vàng, lệch nhau 1. Điều này không thể vì mỗi miếng chỉ làm chênh lệch đổi 0 hoặc 3. Tương tự không chừa vàng. Vậy ô trống thuộc hàng đầu hoặc cuối. Tô theo cột cũng cho kết luận như vậy, nên chỉ có bốn góc. Đặt bốn miếng ngang sát trái và một miếng dọc ở ba ô trên cột cuối thì trống góc dưới phải. Đặt sát phải hoặc đổi đầu miếng dọc cho đủ bốn góc."
+  },
+  {
+    "id": "M1-L02-14-056",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Trò chơi lấy sỏi",
+    "mucDo": "Nâng cao",
+    "coChe": "chạm đích hai lượt",
+    "deBai": "An và Bình lần lượt lấy mỗi lượt một thẻ từ các thẻ 1, 2, 4, 5, không trả lại. An đi trước. Cộng điểm từng thẻ vào tổng chung từ 0, ai làm tổng đạt ít nhất 9 thắng ngay. Hỏi An có bao nhiêu cách chọn thẻ đầu để chắc thắng?",
+    "phuongAn": {},
+    "dapAn": "0",
+    "loiGiai": "Nếu lấy 4 hay 5, Bình lấy thẻ lớn còn lại để thắng ngay. An lấy 1 hoặc 2 thì Bình chưa thể thắng. Nhưng nếu Bình lấy thẻ nhỏ còn lại, An cộng 5 cũng chỉ được 8, rồi Bình thắng. Vậy không có cách nào."
+  },
+  {
+    "id": "M1-L02-14-057",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chiến thuật bắt chước",
+    "mucDo": "Nâng cao",
+    "coChe": "đấu giá trị",
+    "deBai": "An có các thẻ 1, 5, 6, 10. Bình có 2, 3, 7, 8. Mỗi vòng Bình đánh một thẻ, An xem rồi đáp một thẻ. Bỏ hai thẻ, thẻ cao hơn thắng vòng. An bảo đảm thắng nhiều nhất mấy vòng trong bốn vòng?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Chỉ 10 thắng được 7 hoặc 8 nên Bình chắc có ít nhất một vòng thắng. An ghép 5 đáp 2, 6 đáp 3, 10 đáp 7, 1 đáp 8. Bất kể thứ tự, An thắng đúng 3 vòng."
+  },
+  {
+    "id": "M1-L02-14-058",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tổng không đổi, số lượng thay đổi đều",
+    "mucDo": "Nâng cao",
+    "coChe": "xóa hiệu",
+    "deBai": "Bảng có 1, 2, 3, 5. Mỗi lần xóa hai số rồi viết hiệu số lớn trừ số bé, nếu bằng nhau ghi 0. Số cuối nhỏ nhất là mấy?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Mỗi lần tổng giảm hai lần số bé nên tổng luôn lẻ như 11 ban đầu. Số cuối không âm, ít nhất 1. Ghép 5 với 3 được 2, ghép hai số 2 được 0, ghép 1 với 0 được 1."
+  },
+  {
+    "id": "M1-L02-14-059",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Chẵn lẻ",
+    "mucDo": "Nâng cao",
+    "coChe": "đổi dấu số",
+    "deBai": "Viết 1, 2, 3, 4, 5. Mỗi lượt đổi dấu đúng hai số khác nhau, được chọn lại. Ít nhất mấy lượt để tổng bằng 1?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Tổng đầu 15 cần giảm 14. Đổi dấu hai số có tổng 7 sẽ giảm đúng 14. Đổi dấu 2 và 5 được 1. Chưa làm lượt nào thì chưa đạt, nên tối thiểu một lượt."
+  },
+  {
+    "id": "M1-L02-14-060",
+    "phan": "III",
+    "chuyenDe": "14",
+    "dangBai": "Tô màu bàn cờ",
+    "mucDo": "Nâng cao",
+    "coChe": "phủ dấu cộng",
+    "deBai": "Trên bảng 3 × 3, đặt một quân sẽ che ô đó và các ô chung cạnh với nó. Vùng che có thể chồng nhau. Cần ít nhất mấy quân để che hết?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Nếu có quân giữa, bốn góc chưa che, một quân nữa chỉ che được nhiều nhất hai góc. Nếu không có quân giữa, mỗi quân che nhiều nhất 4 ô, hai quân chưa đủ 9. Đặt ba quân dọc cột giữa sẽ che hết, cần 3."
+  }
+]

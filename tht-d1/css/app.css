@@ -1340,3 +1340,23 @@ html[data-theme="dark"] .toast { background: var(--d1); color: #16244a; }
   .tab-pane.print-active { display: block !important; }
   .paper-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: #ffffff !important; color: #111111 !important; }
 }
+
+/* Hai chế độ Soạn đề dùng cùng hệ lưới. */
+#pane-compose .compose-layout[hidden], #composeLayout120 [hidden] {display:none !important}
+#composeLayout120 input[readonly], #composeLayout120 textarea[readonly] {cursor:text}
+.d120-note {margin:8px 0;color:var(--muted);font-size:.86rem;line-height:1.45}
+.d120-zip-links {margin-top:8px}
+
+/* The shared preview pane prints the paper, never the surrounding controls. */
+#answer120Actions[hidden], #pane-answer .row[hidden] {display:none}
+.d120-export-sheet .ep-top {grid-template-columns:47% 53%;gap:0}
+.d120-paper-load { font: 1rem/1.5 var(--font-body,system-ui,sans-serif);color:#253051;padding:12px }
+
+/* Unit is part of the printable draft; editing opens a fresh teacher PIN prompt. */
+.unit-field {display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:0 0 12px}
+.unit-field .fld {flex:1 1 210px;min-width:0}
+.unit-field button {min-height:40px}
+.unit-field input {width:100%;min-width:0}
+#pinDialog .pin-sub[hidden] {display:none}
+#unitDialog {width:min(510px,calc(100% - 24px));padding:18px}
+.unit-dialog-actions {margin-top:14px}

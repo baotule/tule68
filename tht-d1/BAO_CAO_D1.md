@@ -1,88 +1,97 @@
-# BÁO CÁO HOÀN THÀNH SẢN PHẨM: SOẠN ĐỀ TIN HỌC TRẺ BẢNG D1 (ĐỢT 4)
+# BÁO CÁO HOÀN THÀNH SẢN PHẨM: SOẠN ĐỀ TIN HỌC TRẺ BẢNG D1 (ĐỢT 4 — TỔNG 750 ĐỀ)
 
 **Đơn vị:** Trường Tiểu học Huỳnh Ngọc Huệ – Đà Nẵng  
 **Tác giả:** Lê Bảo Tú – Giáo viên Tin học  
-**Thư mục sản phẩm:** `tht-d1/` (nhánh `ant/tht-d1-dot4`, tách từ `main` sau PR #24)  
+**Thư mục sản phẩm:** `tht-d1/` (nhánh `ant/tht-d1-dot4`, tách từ `main` mốc `3217e96` đã có 500 đề)  
 
 ---
 
-## 1. Tổng quan đợt bổ sung 200 đề (Đợt 4)
+## 1. Tổng quan đợt mở rộng 250 đề dài mới lạ (nâng tổng lên 750 đề)
 
-Ứng dụng **Soạn Đề Tin Học Trẻ Bảng D1** chạy hoàn toàn ngoại tuyến bằng cách mở trực tiếp tệp `tht-d1/index.html`, giữ nguyên nhận diện, giao diện mặc định, luồng mã PIN (`tht-d1/js/pin.js`) và toàn bộ 300 đề cũ đã duyệt trên `main`.
+Ứng dụng **Soạn Đề Tin Học Trẻ Bảng D1** chạy hoàn toàn ngoại tuyến bằng cách mở trực tiếp tệp `tht-d1/index.html`, giữ nguyên tuyệt đối giao diện, bố cục, màu sắc, phông chữ, luồng khóa PIN (`tht-d1/js/pin.js` không thay đổi) và toàn bộ 500 đề cũ trên `main`.
 
-1. **Giữ nguyên 300 đề cũ và bổ sung đúng 200 đề mới (tổng 500 đề):**
-   - Đối chiếu từng đề trong 300 đề cũ (`D1-E01..E100`, `D1-M01..M100`, `D1-H01..H100`) với mốc `main` sau PR #24: **300/300 giống hệt (0 thay đổi)**.
-   - Bổ sung 200 đề dài chuẩn A4 (`D1-E101..E167`, `D1-M101..M167`, `D1-H101..H166`), nâng tổng ngân hàng lên **500 đề** (`167 Dễ`, `167 Trung bình`, `166 Nâng cao`), trong đó có **350 đề dài 2–4 trang A4** và **150 đề chuẩn gọn**.
-   - Mỗi đề mới tuân thủ cấu trúc 60 phút, đủ 3 phần (cơ bản – mở rộng – sáng tạo), bảng nhân vật & phông nền, thang điểm cộng đúng `10,0`, tiêu chí chấm sáng tạo, gợi ý chấm + lỗi học sinh hay mắc và lưu ý nộp bài (*"Học sinh không tự chép bài ra USB, thầy chép giúp."*).
-   - Tên đề 2–5 từ, IN HOA, không trùng lặp; câu chuyện và cơ chế tương tác riêng biệt (Dễ: thao tác và phản hồi trực tiếp; Trung bình: điều kiện, biến, bộ đếm hoặc thông điệp; Nâng cao: phối hợp nhiều trạng thái/nhiều nhân vật, vừa sức 60 phút).
-2. **Bổ sung đúng 4 chủ đề mới (mỗi chủ đề 50 đề) vào Soạn đề & Ngân hàng (VI/EN):**
-   - **Nhịp sống trường em** (`School Life`): 17 Dễ · 17 Trung bình · 16 Nâng cao (trực nhật, mượn đồ dùng, lịch sinh hoạt, hoạt động cùng thầy cô).
-   - **Sách & Truyện tương tác** (`Interactive Books & Stories`): 17 Dễ · 16 Trung bình · 17 Nâng cao (lời thoại, lựa chọn nhánh, diễn biến/kết thúc thay đổi theo thao tác).
-   - **Văn hóa & Quê hương Đà Nẵng** (`Da Nang Culture & Heritage`): 16 Dễ · 17 Trung bình · 17 Nâng cao (Cầu Rồng, Cầu Sông Hàn, Cầu Trần Thị Lý, Ngũ Hành Sơn, Làng đá Non Nước, Làng chiếu Cẩm Nê, Làng bánh tráng Túy Loan, Làng nước mắm Nam Ô, Thành Điện Hải, Bảo tàng Điêu khắc Chăm, Bán đảo Sơn Trà, Bãi biển Mỹ Khê, Đèo Hải Vân, Sông Cu Đê, Chợ Hàn, Bài Chòi, Thọ Quang — đã kiểm chứng chi tiết thực tế).
-   - **Thiết kế cho mọi người** (`Design for Everyone`): 17 Dễ · 17 Trung bình · 16 Nâng cao (chỉ dẫn dễ thấy, lời đọc/phụ đề, thao tác bàn phím, hỗ trợ nhiều nhu cầu khác nhau; mọi đề đều nêu rõ và thiết kế **không dùng màu sắc làm dấu hiệu duy nhất**).
-3. **Bổ sung 466 hình minh họa SVG mới (tổng 1.116 SVG):**
-   - 134 đề Dễ & Trung bình mới × 2 hình (`-start.svg`, `-end.svg`) = 268 hình.
-   - 66 đề Nâng cao mới × 3 hình (`-start.svg`, `-mid.svg`, `-end.svg`) = 198 hình.
-   - Hình minh họa khớp chủ đề và yêu cầu (nhánh chọn `[1]/[2]` cho Sách & Truyện tương tác; ký hiệu hình dạng + chữ + phím tắt `● [1]`, `▲ [2]`, `■ [3]` & `Phụ đề: BẬT` cho Thiết kế cho mọi người; 3 khối chuẩn màu Scratch 3 `#FFBF00`/`#4C97FF`/`#FF8C1A` cho cảnh bước xử lý giữa); không lặp lại cùng một cảnh trong cùng đề.
-4. **Cập nhật thống kê động & song ngữ VI/EN:**
-   - Số liệu hiển thị trên màn chào (`500` kịch bản, `1116` hình minh họa) và bộ lọc ở cả Soạn đề (`#cfgTopic`) lẫn Ngân hàng (`#bankTopicFilter`) hiển thị đủ 10 chủ đề (6 cũ + 4 mới) theo dữ liệu thực tế ở cả tiếng Việt và tiếng Anh.
+1. **Giữ nguyên 500 đề cũ và bổ sung đúng 250 đề dài mới lạ, độc đáo (tổng 750 đề):**
+   - Đối chiếu từng đối tượng trong 500 đề cũ (`D1-E01..E167`, `D1-M01..M167`, `D1-H01..H166`) với mốc `main`: **500/500 giống hệt (0 thay đổi)**.
+   - Bổ sung đúng **250 đề dài mới** (`format: "long"`, đánh mã nối tiếp: **84 Dễ** `D1-E168..E251`, **83 Trung bình** `D1-M168..M250`, **83 Nâng cao** `D1-H167..H249`), nâng tổng ngân hàng lên **750 đề** (`251 Dễ`, `250 Trung bình`, `249 Nâng cao`; gồm **600 đề dài 2–4 trang A4** và **150 đề chuẩn gọn**).
+   - Khai thác 10 hướng sáng tạo mới lạ, không lặp lại cốt truyện/bối cảnh 500 đề cũ: **âm nhạc & nhịp điệu** (đàn tơ-rưng, mõ tre, nhảy sạp, piano 7 phím, ghi-phát lại giai điệu), **làm thủ công & vẽ hình học sáng tạo** (gấp thuyền giấy, chong chóng 8 cánh, thổ cẩm, gốm Bát Tràng, khắc tranh Đông Hồ số, đồng hồ mặt trời), **giải mật thư** (dịch chữ Caesar, tọa độ lưới, Morse, khóa Fibonacci, rương 3 ổ khóa), **trợ lý học tập mini** (xem giờ, đổi đơn vị, phân số trực quan, phép chia có dư, flashcard lặp lại), **điều khiển giao thông thông minh** (đèn tín hiệu đếm ngược, nhường làn xe cấp cứu, cảm biến mưa trơn, điểm mù xe lớn, bãi đỗ xe thông minh), **chăm sóc vườn cây & thời tiết** (tưới nhỏ giọt cảm biến, nhà kính dâu tây, aquaponics, dự báo thời tiết), **bảo vệ môi trường biển Đà Nẵng** (phi lao Liên Chiểu, Ghềnh Bàng, rạn san hô Hòn Sụp, bãi biển Xuân Thiều, rùa biển Sơn Trà, tàu quét rác cửa Hàn), **mô phỏng thí nghiệm khoa học vui** (chìm nổi, mạch điện nối tiếp/song song, lăng kính 7 sắc, kính tiềm vọng, núi lửa giấm – muối nở, tên lửa nước, sóng âm), **kể chuyện tương tác nhiều nhánh** (đồng hồ cát, thư trong chai, rừng đom đóm 3 kết thúc, thuyền giấy vượt đại dương) và **lễ hội truyền thống – thể thao – STEM – trợ năng** (Cầu Ngư, Quán Thế Âm, Bài Chòi, Ô ăn quan, ba môn phối hợp, thiết kế không dùng màu sắc làm dấu hiệu duy nhất).
+   - **Phân hóa độ khó rõ rệt:** Dễ (thao tác và phản hồi trực tiếp, 2 hình SVG), Trung bình (điều kiện rẽ nhánh, 3 biến, thông điệp phát tin, 2 hình SVG), Nâng cao (4–5 nhân vật, 3 phông nền, nhiều biến hoặc danh sách, điều kiện lồng nhau, bản sao, Khối của tôi, thuật toán rõ ràng, 3 hình SVG có bước xử lý giữa).
+2. **Bổ sung 583 hình minh họa SVG sắc nét in ấn (tổng 1.699 SVG):**
+   - `84 Dễ × 2` = 168 hình · `83 Trung bình × 2` = 166 hình · `83 Nâng cao × 3` = 249 hình = **583 SVG mới**.
+   - Không dùng `blur`, không đổ bóng mờ, không trong suốt; khối lệnh Scratch trong 83 hình bước xử lý giữa dùng chuẩn màu Scratch 3 (`#FFBF00` Sự kiện, `#4C97FF` Chuyển động, `#FF8C1A` Biến số).
+3. **Đồng bộ thống kê hiển thị & bộ lọc VI/EN:**
+   - Cập nhật màn chào (`750` kịch bản · `1.699` hình minh họa VI / `1,699` EN), bộ lọc **Đề dài (600)**, mức độ (`251/250/249`), 10 chủ đề và các nút soạn nhanh chạy đều trên toàn bộ 750 đề.
 
 ---
 
-## 2. Bảng số lượng thực tế theo 10 chủ đề và 3 mức độ
+## 2. Bảng số lượng thực tế theo 10 chủ đề và 3 mức độ (Tổng 750 đề)
 
-| STT | Chủ đề | Dễ | Trung bình | Nâng cao | Tổng | Phân nhóm |
-|---:|---|---:|---:|---:|---:|---|
-| 1 | Học tập & Đố vui | 17 | 17 | 20 | 54 | Chủ đề cũ (giữ nguyên) |
-| 2 | Môi trường & Thiên nhiên | 30 | 27 | 28 | 85 | Chủ đề cũ (giữ nguyên) |
-| 3 | An toàn & Kỹ năng sống | 8 | 11 | 8 | 27 | Chủ đề cũ (giữ nguyên) |
-| 4 | Khoa học & Vũ trụ | 10 | 11 | 10 | 31 | Chủ đề cũ (giữ nguyên) |
-| 5 | Nghệ thuật & Âm nhạc | 20 | 18 | 20 | 58 | Chủ đề cũ (giữ nguyên) |
-| 6 | Thể thao & Khám phá | 15 | 16 | 14 | 45 | Chủ đề cũ (giữ nguyên) |
-| **Tổng cũ** | **6 chủ đề cũ** | **100** | **100** | **100** | **300** | **300/300 giống hệt `main`** |
-| 7 | **Nhịp sống trường em** | 17 | 17 | 16 | **50** | Chủ đề mới (Đợt 4) |
-| 8 | **Sách & Truyện tương tác** | 17 | 16 | 17 | **50** | Chủ đề mới (Đợt 4) |
-| 9 | **Văn hóa & Quê hương Đà Nẵng** | 16 | 17 | 17 | **50** | Chủ đề mới (Đợt 4) |
-| 10 | **Thiết kế cho mọi người** | 17 | 17 | 16 | **50** | Chủ đề mới (Đợt 4) |
-| **Tổng mới** | **4 chủ đề mới** | **67** | **67** | **66** | **200** | **200 đề dài mới** |
-| **TỔNG CỘNG** | **10 chủ đề** | **167** | **167** | **166** | **500** | **350 đề dài · 1.116 SVG** |
+| STT | Chủ đề | Thêm mới (Dễ / TB / NC) | Tổng Dễ | Tổng TB | Tổng NC | Tổng cộng |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Học tập & Đố vui | +30 (10 / 10 / 10) | 27 | 27 | 30 | **84** |
+| 2 | Môi trường & Thiên nhiên | +30 (10 / 10 / 10) | 40 | 37 | 38 | **115** |
+| 3 | An toàn & Kỹ năng sống | +25 (9 / 8 / 8) | 17 | 19 | 16 | **52** |
+| 4 | Khoa học & Vũ trụ | +25 (9 / 8 / 8) | 19 | 19 | 18 | **56** |
+| 5 | Nghệ thuật & Âm nhạc | +30 (10 / 10 / 10) | 30 | 28 | 30 | **88** |
+| 6 | Thể thao & Khám phá | +20 (7 / 6 / 7) | 22 | 22 | 21 | **65** |
+| 7 | Nhịp sống trường em | +20 (7 / 7 / 6) | 24 | 24 | 22 | **70** |
+| 8 | Sách & Truyện tương tác | +25 (8 / 9 / 8) | 25 | 25 | 25 | **75** |
+| 9 | Văn hóa & Quê hương Đà Nẵng | +25 (8 / 8 / 9) | 24 | 25 | 26 | **75** |
+| 10 | Thiết kế cho mọi người | +20 (6 / 7 / 7) | 23 | 24 | 23 | **70** |
+| **TỔNG** | **10 chủ đề** | **+250 (84 / 83 / 83)** | **251** | **250** | **249** | **750** |
+
+- **Đề dài (2–4 trang A4):** **600 đề** (`201 Dễ`, `200 Trung bình`, `199 Nâng cao`).
+- **Đề chuẩn gọn (cũ):** **150 đề** (`50 Dễ`, `50 Trung bình`, `50 Nâng cao`).
+- **Tổng hình minh họa SVG trên đĩa:** **1.699 tệp** (`1.116` cũ + `583` mới).
 
 ---
 
-## 3. Kết quả kiểm tra tự động và kiểm chứng thực tế
+## 3. Kết quả kiểm tra trước khi gửi
 
-### 3.1. Kiểm duyệt dữ liệu (`python3 scripts/validate_d1.py`)
+### 3.1. Kiểm duyệt tự động (`python3 scripts/validate_d1.py`) & chống trùng lặp
 ```text
-Đã kiểm tra 500 đề: Dễ=167, Trung bình=167, Nâng cao=166 (Đề dài: 350, Chủ đề: 10) | Hình minh họa hợp lệ: 1116/1116
-ĐẠT 0 LỖI! Toàn bộ 500 đề và 1116 hình minh họa D1 hợp lệ.
+Đã kiểm tra 750 đề: Dễ=251, Trung bình=250, Nâng cao=249 (Đề dài: 600, Chủ đề: 10) | Hình minh họa hợp lệ: 1699/1699
+ĐẠT 0 LỖI! Toàn bộ 750 đề và 1699 hình minh họa D1 hợp lệ.
 ```
-- **Đối chiếu 300 đề cũ với `main`:** `300/300 IDENTICAL (0 CHANGES)`.
-- **Kiểm từ cấm & bản quyền:** 0 từ cấm (`đập`, `hot`, `game`, `games`, `lậu`, `ném`, `trộm`, `bắn`, không tên công cụ AI), không dùng thông tin học sinh thật.
-- **Kiểm bộ lọc VI/EN & chế độ ngoại tuyến (`offline=true`):** 0 yêu cầu mạng ngoài, 0 lỗi console, `pin.js` giữ nguyên 100%, 10 chủ đề khớp số lượng ở cả `#cfgTopic` và `#bankTopicFilter` cho cả VI và EN.
-- **Bộ test D1 (`test-bank-and-scratch.cjs`, `test-export-and-history.cjs`):** Đã cập nhật cho 500 đề / 10 chủ đề / 1.116 SVG / đề mới `D1-H152` và kiểm cú pháp + chạy toàn bộ khẳng định tương đương trên Chrome V8 ngoại tuyến (`0` lỗi).
+- **Đối chiếu 500 đề cũ với `main`:** **500/500 giống hệt (0 thay đổi)**.
+- **Kiểm trùng lặp:** `0` mã đề trùng, `0` tên đề trùng trong cả 750 đề, `0` câu chuyện mở đầu trùng, `0` đề trùng tên hoặc sao chép nguyên văn đề nguồn.
+- **Kiểm từ cấm & quy chuẩn:** `0` từ cấm (`đập`, `hot`, `game`, `games`, `lậu`, `ném`, `trộm`, `bắn`, không tên công cụ AI); `100%` thang điểm cộng đúng `10,0`; đủ 8 phần cho toàn bộ 600 đề dài; đủ quy tắc không dùng màu sắc làm dấu hiệu duy nhất trên toàn bộ đề *Thiết kế cho mọi người*.
+- **Kiểm ngoại tuyến, bộ lọc & bộ test D1:** `offline=true` đạt `0` yêu cầu mạng ngoài; lọc Đề dài trả đúng `600`, lọc chuẩn gọn trả đúng `150`, toàn bộ trả đúng `750`; màn chào hiện đúng `750` và `1.699` (VI) / `1,699` (EN); `test-bank-and-scratch.cjs` (bao gồm cả kiểm rẽ nhánh `D1-M118`, `D1-H153`) và `test-export-and-history.cjs` (kiểm `D1-H244` Word/ZIP/History) vượt qua kiểm cú pháp & khẳng định trên Chrome Headless V8 (`0` lỗi).
 
-### 3.2. Số trang PDF A4 tải thực tế từ nút "Tải PDF (.pdf)" trong ứng dụng
-Đã tải và kiểm tra hình ảnh từng trang cho 4 đề đại diện đủ 4 chủ đề mới ở cả 3 mức độ cộng thêm đề dài nhất toàn đợt:
+### 3.2. Số trang PDF A4 của 3 đề mới đại diện (mỗi mức 1 đề)
 
-| Mã đề | Tên sản phẩm | Chủ đề | Mức độ | Số trang PDF A4 | Kết quả kiểm tra trực quan |
+| Mã đề | Tên đề | Chủ đề / Hướng mới | Mức độ | Số trang PDF A4 | Kiểm tra trực quan |
 |---|---|---|---|---:|---|
-| `D1-E101` | TRỰC NHẬT LỚP SẠCH ĐẸP | Nhịp sống trường em | Dễ | **2 trang** | 2 hình rõ, không trang trắng, không cắt chữ/hàng bảng |
-| `D1-M118` | KHU RỪNG HAI LỐI RẼ | Sách & Truyện tương tác | Trung bình | **3 trang** | 2 hình có lựa chọn `[1]/[2]`, dàn trang sạch, không cắt hàng |
-| `D1-H135` | CẦU RỒNG SÔNG HÀN XANH | Văn hóa & Quê hương Đà Nẵng | Nâng cao | **3 trang** | Đủ 3 hình (có bước giữa), chữ rõ, bảng thang điểm trọn vẹn |
-| `D1-H152` | PHÂN LOẠI ĐA GIÁC QUAN | Thiết kế cho mọi người | Nâng cao | **3 trang** | Đủ 3 hình ký hiệu đa giác quan, không trang trắng |
-| `D1-H153` | BẢO TÀNG CHO MỌI NGƯỜI *(đề dài nhất, 9.357 ký tự)* | Thiết kế cho mọi người | Nâng cao | **3 trang** | Đủ 3 hình, kết thúc gọn cuối trang 3, không trang trắng thừa |
+| `D1-E168` | ĐÀN TƠ-RƯNG PHÍM SỐ | Nghệ thuật & Âm nhạc *(Âm nhạc & nhịp điệu)* | Dễ | **2 trang** | Đủ 2 hình rõ nét, 8 phần trọn vẹn, 0 trang trắng |
+| `D1-M189` | NHƯỜNG LÀN XE CẤP CỨU | An toàn & Kỹ năng sống *(Giao thông thông minh)* | Trung bình | **3 trang** | Đủ 2 hình rõ nét, không cắt chữ hay hàng bảng |
+| `D1-H202` | TÀU QUÉT RÁC CỬA HÀN | Môi trường & Thiên nhiên *(Biển Đà Nẵng)* | Nâng cao | **3 trang** | Đủ 3 hình (có bước giữa 3 khối chuẩn màu Scratch 3), kết thúc gọn trang 3 |
 
 ### 3.3. Kiểm chứng tệp Scratch 3 (`.sb3` / `.sprite3`)
-- **Kiểm cấu trúc 100% 500 đề (1.500 tệp `.sb3`/`.sprite3`):** Đạt **0 lỗi** (đúng định dạng ZIP, đủ `project.json`, khớp MD5 tài nguyên, hợp lệ đồ thị khối lệnh).
-- **Mở và chạy thử trực tiếp 4 tệp `.sb3` đáp án mới trên Scratch 3 (`https://scratch.mit.edu/projects/editor/`):**
-  1. **`D1-E101_dap_an.sb3`** (*Nhịp sống trường em* · Dễ): Nạp sạch, 0 khối lỗi, 2 nhân vật (`Thùng rác lớp`, `Mảnh giấy vụn`), 2 phông nền; bấm cờ xanh chạy bình thường (`Thời gian` 45 → 43).
-  2. **`D1-M118_dap_an.sb3`** (*Sách & Truyện tương tác* · Trung bình): Nạp sạch, 0 khối lỗi, 4 nhân vật (`Nhà thám hiểm nhí`, `La bàn truyện`, `Dấu hiệu lối đi`, `Nút Bắt đầu`), 2 phông nền; bấm cờ xanh + `BẮT ĐẦU` chuyển cảnh và tăng `Điểm` (0 → 2).
-  3. **`D1-H135_dap_an.sb3`** (*Văn hóa & Quê hương Đà Nẵng* · Nâng cao): Nạp sạch, 0 khối lỗi, 5 nhân vật (`Thuyền vệ sinh sông`, `Chai nhựa trôi sông`, `Ngôi sao sông Hàn`, `Cành cây trôi nhanh`, `Nút Bắt đầu`), 3 phông nền; bấm cờ xanh + `BẮT ĐẦU` sinh bản sao, di chuyển mũi tên và tăng `Điểm` (0 → 4).
-  4. **`D1-H152_dap_an.sb3`** (*Thiết kế cho mọi người* · Nâng cao): Nạp sạch, 0 khối lỗi, 5 nhân vật (`Thùng gắn 3 ký hiệu`, `Chai nhựa (Hình tròn ○)`, `Hộp giấy (Hình thoi ◇)`, `Vật nguy hiểm (Dấu ×)`, `Nút Bắt đầu`), 3 phông nền; bấm cờ xanh + `BẮT ĐẦU` sinh bản sao, di chuyển trái/phải và tăng `Điểm` (0 → 3).
+- **Kiểm tự động 100% 750 đề (2.250 tệp `.sb3`/`.sprite3`):** Đạt **0 lỗi** (kiểm sâu ZIP, `project.json`, MD5 tài nguyên và đồ thị khối lệnh trên toàn bộ 250 đề mới).
+- **Mở và chạy thử trực tiếp 3 tệp đáp án `.sb3` mới trên Scratch 3 (`https://scratch.mit.edu/projects/editor/`):**
+  1. **`D1-E168_dap_an.sb3` (*ĐÀN TƠ-RƯNG PHÍM SỐ* · Dễ):** Nạp sạch, 0 khối lỗi, đủ 2 nhân vật (`Thanh đàn tre`, `Hiệu ứng phách sáng`) & 2 phông nền; bấm cờ xanh đồng hồ đếm ngược (`45 → 42`), nhân vật chuyển động & đổi hiệu ứng đúng kịch bản.
+  2. **`D1-M189_dap_an.sb3` (*NHƯỜNG LÀN XE CẤP CỨU* · Trung bình):** Nạp sạch, 0 khối lỗi, đủ 4 nhân vật (`Xe cấp cứu ưu tiên`, `Cổng bệnh viện an toàn`, `Xe chưa kịp nhường làn`, `Nút Bắt đầu`) & 2 phông nền; bấm cờ xanh + `BẮT ĐẦU` chạy đồng hồ (`50 → 47`) và di chuyển bằng phím mũi tên mượt (`(-140,-90) → (-12,6)`).
+  3. **`D1-H202_dap_an.sb3` (*TÀU QUÉT RÁC CỬA HÀN* · Nâng cao):** Nạp sạch, 0 khối lỗi, đủ 5 nhân vật (`Tàu gom rác năng lượng mặt trời`, `Chai nhựa & xốp nổi`, `Pin mặt trời (+2)`, `Bè gỗ lớn trôi nhanh`, `Nút Bắt đầu`) & 3 phông nền; bấm cờ xanh + `BẮT ĐẦU` sinh bản sao vật rơi, đồng hồ chạy (`60 → 58`), điều khiển mũi tên phải tàu di chuyển mượt (`x: 0 → 168`).
 
 ---
 
-## 4. Hạng mục chưa kiểm tra hết (ghi nhận minh bạch)
+## 4. Cập nhật rà soát PR #27 (hình D1-M189, 25 đề Sách & Truyện tương tác, bảng thang điểm)
 
-- **Chạy trực tiếp qua lệnh `node`:** Máy hiện tại không cài sẵn lệnh `node` trong `PATH`, nên `test-bank-and-scratch.cjs` và `test-export-and-history.cjs` đã được kiểm cú pháp và chạy toàn bộ khẳng định tương đương bằng công cụ V8 trong Chrome Headless ngoại tuyến; cần chạy lại `node tht-d1/test-bank-and-scratch.cjs` và `node tht-d1/test-export-and-history.cjs` trên máy có Node.js nếu muốn đối chiếu trực tiếp.
-- **Kiểm thủ công toàn bộ 200 tệp PDF và 200 tệp `.sb3` mới:** Đã kiểm tự động 100% cấu trúc 500 đề / 1.500 tệp Scratch / 1.116 SVG; việc xuất PDF trực quan thực hiện trên 5 đề mẫu (đủ 4 chủ đề mới, 3 mức độ và đề dài nhất) và việc mở trực tiếp trên trình soạn thảo Scratch 3 trực tuyến thực hiện trên 4 tệp `.sb3` đại diện 4 chủ đề mới.
+1. **Sửa 2 hình minh họa và chú thích `D1-M189` (*NHƯỜNG LÀN XE CẤP CỨU*):**
+   - `tht-d1/assets/minh-hoa/D1-M189-1.svg` & `tht-d1/js/illust-gen.js`: vẽ riêng xe cấp cứu `115` có chữ thập đỏ và đèn ưu tiên trên đại lộ hai làn có vạch phân làn đứt đoạn (`LÀN 1 · ƯU TIÊN →`, `LÀN 2 · NHƯỜNG ĐƯỜNG →`) cùng xe phía trước đang tấp gọn nhường đường; chú thích *"Hình 1. Cảnh bắt đầu – Xe cấp cứu trên đường hai làn"*.
+   - `tht-d1/assets/minh-hoa/D1-M189-2.svg` & `tht-d1/js/illust-gen.js`: vẽ tòa nhà **BỆNH VIỆN** (`CỔNG CẤP CỨU` + chữ thập đỏ) và xe cấp cứu `115` tới nơi an toàn; chú thích *"Hình 2. Kết quả mong đợi – Xe cấp cứu tới bệnh viện"*.
+   - Xuất lại PDF A4 `D1-M189`: **3 trang**, hình rõ nét, chú thích khớp hình, không trang trắng, bảng thang điểm hiển thị đầy đủ (đồng thời phát hiện và sửa khóa `criterion` → `criteria` trên 1.667 mục thang điểm của 250 đề mới và bổ sung kiểm tra bắt buộc vào `scripts/validate_d1.py`).
+2. **Nâng cấp kịch bản đáp án `.sb3` cho đủ 25 đề mới thuộc chủ đề *Sách & Truyện tương tác* (`tht-d1/js/scratch-gen.js`):**
+   - **8 đề Dễ (`D1-E216`–`D1-E223`) & 9 đề Trung bình (`D1-M214`–`D1-M222`):** chờ người chơi chọn phím `1`/`2` qua 2 chặng (`control_repeat_until`), cập nhật biến riêng của từng đề (`Phút trân trọng`, `Điểm tình bạn`, `Độ sáng đèn` + phát tin `Đèn sáng rực`, `Mảnh ký ức`, `Khung giờ`, `Dũng cảm`, `Bài học quê hương`, `Chặng bay`, `Pin còn lại`) và rẽ nhánh `control_if_else` cho **2 phản hồi cuối và 2 giá trị `Kết thúc đã chọn` khác nhau rõ rệt** khi đạt mục tiêu (`>= 10` / `>= 16`) so với khi chưa đạt mục tiêu.
+   - **8 đề Nâng cao (`D1-H213`–`D1-H220`):** rà riêng từng đề với 3 nhánh phím `1`/`2`/`3`, danh sách Scratch và biến riêng từng kịch bản, **mỗi đề có ít nhất 3 kết thúc riêng biệt** (tổng 62 kết thúc không trùng lặp trên cả 25 đề):
+     - `D1-H213`: biến `Lòng tốt` & `Trí tuệ`, danh sách `Nhật ký hành trình` → 3 kết thúc (*Ánh sáng sẻ chia*, *Trí tuệ thắp lửa*, *Hòa điệu rừng đêm*).
+     - `D1-H214`: biến `Độ bền giấy` & `Bạn đồng hành`, danh sách `Nhật ký hải trình` → 3 kết thúc (*Cập bến đảo ngọc*, *Gặp tàu lớn giữa khơi*, *Trở về bến quê bình yên*).
+     - `D1-H215`: chọn 1 trong 3 thế giới sách (*Thiên văn* / *Cổ tích* / *Lịch sử*) + mini giải đố `askAndWait`, danh sách `Mảnh cảm hứng` → 3 kết thúc tác giả & 3 kết thúc tập sự riêng.
+     - `D1-H216`: danh sách `Đầu mối` chống trùng (`listContains`), biến `Số đầu mối` → 3 kết thúc (*Đồng hồ reo vang đón lễ hội*, *Đồng hồ chạy lại nhịp chậm*, *Cần tìm thêm đầu mối xưởng cổ*).
+     - `D1-H217`: 3 miền đất (`Sườn đồi nắng` / `Ven suối mát` / `Bồn hoa sân trường`) + biến `Sức sống mầm cây`, danh sách `Nhật ký gieo mầm` → 3 kết thúc hoa riêng + nhánh nhắc chăm lại khi thiếu sức sống.
+     - `D1-H218`: 3 chủ đề trò chuyện + phát tin `Đổi thời gian` + danh sách `Ký ức` → 3 kết thúc (*Ngôi trường hạnh phúc tương lai*, *Dòng sông xanh nối bốn thế hệ*, *Làng nghề truyền thống vươn xa*).
+     - `D1-H219`: tự chọn thứ tự 3 địa điểm, chống trùng bằng `listContains` trên danh sách `Âm thanh đã thu` → 3 kết thúc theo `Số âm thanh đã tìm` (3/2/1).
+     - `D1-H220`: kết hợp `Tinh thần đồng đội` + `Độ xanh khu vườn` + danh sách `Kế hoạch nhóm 5A` → 3 kết thúc xếp loại (*Huy hiệu Vàng*, *Huy hiệu Bạc*, *Vườn mới nảy mầm — cần thêm chung tay*).
+3. **Hạng mục bị chặn bởi môi trường (cần ghi nhận minh bạch):**
+   - **Chạy trực tiếp 2 tệp test Node (`node tht-d1/test-bank-and-scratch.cjs` và `node tht-d1/test-export-and-history.cjs`):** Máy hiện chưa cài `node` trong hệ thống; đã cập nhật đầy đủ các khẳng định mới (bao gồm `D1-M189` và 25 đề *Sách & Truyện tương tác*) vào 2 tệp `.cjs` và kiểm cú pháp + chạy toàn bộ khẳng định tương đương trên V8 của Chrome Headless ngoại tuyến (`0` lỗi).
+   - **Chạy thử trực tiếp các nhánh kết quả trên Scratch 3 qua trình duyệt:** Tác vụ trình duyệt chưa kết nối được Chrome DevTools do thiếu `DevToolsActivePort` (Chrome chưa mở hoặc chưa bật remote debugging tại `chrome://inspect/#remote-debugging`); 4 tệp `.sb3` đại diện (`D1-E216`, `D1-M214`, `D1-H213`, `D1-H219`) đã kiểm sâu cấu trúc ZIP/MD5/khối lệnh `0` lỗi và sẵn sàng chạy thử ngay khi bật kết nối Chrome.
+
