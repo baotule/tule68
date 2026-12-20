@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soạn Đề Tin Học Trẻ Bảng M1 – Trường Tiểu học Huỳnh Ngọc Huệ</title>
+<meta name="color-scheme" content="light dark"><meta name="author" content="Lê Bảo Tú"><link rel="icon" href="../assets/logo-truong.png">
+<script>(function(){var t='Tự động';try{t=localStorage.getItem('m1.theme')||t}catch(e){}var d=t==='Tối'||(t==='Tự động'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')})()</script>
+<link rel="stylesheet" href="style.css?v=m1-quick"></head>
+<body>
+<section class="welcome" id="welcome" aria-label="Màn chào">
+<div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div><div class="aurora a3" aria-hidden="true"></div>
+<header class="w-head rise" style="animation-delay:.05s">
+<div class="brand brand-hero"><img src="../assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ"><div class="hnh" lang="vi"><span class="hnh1">TRƯỜNG TIỂU HỌC</span><span class="hnh2">HUỲNH NGỌC HUỆ</span><small class="school-en" lang="en"></small></div></div>
+<div class="sp"></div><div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
+<button type="button" class="round language">VI</button><button type="button" class="round theme"></button>
+</header>
+<div class="w-inner"><div class="w-grid">
+<div class="w-copy">
+<div class="w-badge rise" style="animation-delay:.12s"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Hội thi Tin học trẻ · Bảng M1 · Toán – Logic</div>
+<h1 class="w-title rise" style="animation-delay:.18s">Soạn Đề Thi<span class="gt">Tin Học Trẻ Bảng M1</span></h1>
+<p class="w-desc rise" style="animation-delay:.24s">Ngân hàng câu hỏi toán – logic theo 15 chuyên đề, tự soạn đề trắc nghiệm và trả lời ngắn, xuất Word hoặc PDF chuẩn in ngay trên máy.</p>
+<div class="w-author-card rise" style="animation-delay:.3s"><div class="w-author-row"><span class="w-author-item"><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="k">Tác giả:</span> <span class="v">Lê Bảo Tú</span></span><span class="w-author-item"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span class="k">Chức vụ:</span> <span class="v">Giáo viên Tin học</span></span></div></div>
+<div class="w-actions rise" style="animation-delay:.36s"><button type="button" class="primary btn-lg" data-go="compose">Vào soạn đề ngay <span>→</span></button><button type="button" class="btn-lg" data-go="bank">Ngân hàng câu hỏi</button></div>
+<div class="w-quick rise" style="animation-delay:.44s"><span>Soạn nhanh:</span><button type="button" class="w-quick-btn" data-go="quick" data-level="">Đề mặc định 12 + 8</button><button type="button" class="w-quick-btn" data-go="quick" data-level="Cơ bản">Mức Cơ bản</button><button type="button" class="w-quick-btn" data-go="quick" data-level="Khá">Mức Khá</button><button type="button" class="w-quick-btn" data-go="quick" data-level="Nâng cao">Mức Nâng cao</button></div>
+</div>
+<div class="w-hero-box rise" style="animation-delay:.3s"><img class="scene scene-day" src="scene.svg" alt="Hai học sinh cùng giải ô số, quan sát đồng hồ và khối lập phương">
+<img class="scene scene-night" src="scene-dark.svg" alt="Hai học sinh cùng giải ô số, quan sát đồng hồ và khối lập phương">
+<div class="w-stats"><div class="w-stat"><b id="stBank">0</b><span>Câu trong kho</span></div><div class="w-stat"><b id="stReady">0</b><span>Câu sẵn sàng</span></div><div class="w-stat"><b id="stTopics">0</b><span>Chuyên đề</span></div></div></div>
+</div>
+<figure class="w-quote rise" style="animation-delay:.55s" aria-live="polite"><svg class="wq-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.3C7.6 14.9 8.3 13.6 8.4 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.3c1.4-.8 2.1-2.1 2.2-3.7H15z"/></svg><div class="wq-body" id="wqBody"><blockquote class="wq-text" id="wqText"></blockquote><figcaption class="wq-src" id="wqSrc"></figcaption></div></figure>
+</div></section>
+<div class="app-shell" id="app" hidden>
+<header class="topbar"><button type="button" id="goHome" class="brand brand-home" title="Về màn chào M1" aria-label="Về màn chào M1"><img src="../assets/logo-truong.png" alt=""><span class="hnh" lang="vi"><span class="hnh1">TRƯỜNG TIỂU HỌC</span><span class="hnh2">HUỲNH NGỌC HUỆ</span><small class="school-en" lang="en"></small></span></button>
+<span class="topbar-sep"></span><div class="topbar-title"><strong>Soạn đề Tin học trẻ Bảng M1</strong><span>Toán – Logic · 15 chuyên đề</span></div><div class="sp"></div>
+<button type="button" class="round language">VI</button><button type="button" class="round theme"></button><button id="lock" class="round" hidden title="Khoá lại" aria-label="Khoá lại"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></header>
+<nav class="nav-wrap" aria-label="Chức năng"><div class="nav-tabs"><button class="on">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button><button>Xem trước mẫu sinh</button><button type="button" id="historyTab"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5m4-1v5l3 2"/></svg><span>Lịch sử đề</span></button></div></nav>
+<main class="main-wrap">
+<section id="compose">
+<section class="card quick-compose" aria-labelledby="quickTitle">
+<h2 id="quickTitle">Soạn đề nhanh</h2>
+<button type="button" class="primary quick-create" id="quickCreate" aria-describedby="quickHint quickError"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c5 0 9 12 14 12h2m-4-4 4 4-4 4M3 18h2c1.7 0 3.3-1.4 4.8-3.3M14 9.6C15.7 7.5 17.2 6 19 6h2m-4-4 4 4-4 4"/></svg><span id="quickAction">Tạo đề ngẫu nhiên theo mức</span></button>
+<div class="fields">
+<label>Mức độ<select id="quickLevel"></select></label>
+<label>Chuyên đề<select id="quickTopic"></select></label>
+</div>
+<small id="quickHint">Tự lấy mã đề tiếp theo và phân bổ câu. Dùng năm học, thời lượng, số câu và nguồn ở bên dưới.</small>
+<small id="quickError" role="alert"></small>
+</section>
+<div class="card"><h2>Thông tin đề thi</h2><div class="fields">
+<label>Mã đề<input id="code" maxlength="12" value="001"></label><label>Năm học<input id="year" value="2026-2027" maxlength="12"></label>
+<label>Thời gian (phút)<input id="minutes" type="number" min="1" max="999" value="90"></label>
+<label>Mức độ<select id="difficulty"></select></label>
+<label>Phần I · Trắc nghiệm<input type="number" id="one" min="0" value="12"></label>
+<label>Phần II · Trả lời ngắn<input type="number" id="three" min="0" value="8"></label></div>
+<p><label>Nguồn câu hỏi<select id="mode"><option value="bank">Chỉ kho</option><option value="mixed">Kho + Sinh tự động</option><option value="generate">Chỉ sinh tự động</option></select></label></p>
+<p><label>Chuyên đề<select id="focusTopic"></select></label></p>
+<div class="exam-unit">
+<label>Đơn vị trên đề in<input id="unitOnPaper" readonly placeholder="Đã ẩn tên đơn vị"></label>
+<button type="button" id="changeUnit" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Đổi / Ẩn tên đơn vị</span></button>
+<small>Chỉ áp dụng cho đề sắp tạo.</small>
+</div><p id="available"></p></div>
+<div class="card"><div class="bar"><h2>Phân bổ chuyên đề</h2><button id="even">Tự phân bổ đều</button></div>
+<div id="topics"></div>
+<div class="bar"><b id="sum"></b><button class="primary" id="create">Tạo đề thi →</button></div><small id="error" role="alert"></small>
+<div id="duplicateExam" class="row exam-notice" hidden><span>Mã đề này đã được lưu trong năm học đã nhập.</span><button type="button" id="openDuplicate">Mở đề đã lưu</button></div></div>
+</section>
+<section id="preview" hidden><div class="bar"><h2 id="title"></h2><div class="row" id="tools"><button id="zoom" aria-controls="viewer" aria-pressed="false">Phóng to</button><button id="print">In</button><button id="word">Tải Word</button><button class="primary" id="pdf">Tải PDF</button></div></div>
+<div id="pdfResult" class="row exam-notice" hidden><span id="pdfStatus" role="status" aria-live="polite"></span>
+<button type="button" id="sharePdf" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Chia sẻ PDF</span></button>
+<a class="exam-download" id="savePdf" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Lưu tệp PDF</span></a></div>
+<div id="viewer"><div id="pages" lang="vi"></div></div></section>
+<section id="examHistory" hidden>
+<section class="card" id="syncCard" aria-labelledby="syncTitle">
+<div class="bar"><h2 id="syncTitle"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg> Đồng bộ Google Drive</h2>
+<span id="syncStatus" role="status"></span></div>
+<div class="sync-fields">
+<label>Địa chỉ đồng bộ<input id="syncUrl" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+<div><label for="syncKey">Mã kết nối</label>
+<div class="sync-secret"><input id="syncKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button type="button" id="syncEye" aria-label="Hiện mã kết nối"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18"/></svg></button></div></div>
+</div>
+<small>Giữ riêng địa chỉ và mã kết nối, không chia sẻ cho người khác.</small>
+<div class="row"><button id="syncSave">Lưu</button><button id="syncTest">Kiểm tra kết nối</button><button class="primary" id="syncNow">Đồng bộ ngay</button><button class="danger" id="syncOff">Ngắt đồng bộ</button><button type="button" id="syncCollapse" hidden>Thu gọn</button></div>
+<div class="sync-compact" id="syncCompact" hidden>
+<div class="sync-compact-info"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg><div class="sync-compact-text"><strong id="syncCompactTitle">Đã kết nối Google Drive</strong><span id="syncCompactStatus" role="status"></span></div></div>
+<div class="sync-compact-actions"><button type="button" class="primary" id="syncCompactNow">Đồng bộ ngay</button><button type="button" id="syncSettings">Cài đặt</button></div>
+</div>
+</section>
+<div class="card">
+<div class="bar"><h2>Lịch sử đề</h2><button type="button" id="resetCode"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5"/></svg><span>Đặt lại số thứ tự</span></button></div>
+<p>Lịch sử lưu trên trình duyệt này, gồm đề thi và hướng dẫn chấm. Đặt lại số thứ tự không xóa đề.</p>
+<label>Tìm mã đề hoặc năm học<input type="search" id="historySearch"></label>
+<p id="historyStatus" role="status"></p><div id="historyList"></div>
+<div class="history-danger"><button type="button" id="clearHistory" class="danger" disabled>Xóa toàn bộ lịch sử</button></div>
+</div></section>
+<dialog id="historyConfirm" aria-labelledby="historyConfirmTitle"><form method="dialog">
+<h2 id="historyConfirmTitle">Xác nhận xóa lịch sử</h2><p id="historyConfirmText"></p>
+<div class="row"><button value="cancel" autofocus>Hủy</button><button class="danger" value="delete">Xóa</button></div>
+</form></dialog>
+<section id="bank" hidden><div class="card"><div class="bar"><h2>Ngân hàng câu hỏi</h2><div class="row"><button id="export">Xuất kho</button><button id="import">Nhập kho</button><input type="file" accept=".json" hidden id="file"><button class="primary" id="new">+ Thêm câu</button></div></div>
+<div class="fields" id="filters"><label>Tìm kiếm<input type="search" placeholder="Nội dung, mã, nguồn…" id="search"></label>
+<label>Chuyên đề<select id="topic"></select></label><label>Dạng bài<select id="type"></select></label><label>Mức độ<select id="level"></select></label><label>Trạng thái<select id="status"></select></label></div></div>
+<div id="count"></div><div id="results"></div><button id="more">Xem thêm</button></section>
+<section id="samples" hidden>
+<div class="card"><div class="bar"><h2>Xem trước mẫu sinh</h2><button id="reroll">Sinh câu khác</button></div>
+<div class="fields">
+<label>Chuyên đề<select id="sampleTopic"></select></label>
+<label>Mẫu sinh<select id="template"></select></label>
+<label>Mức độ<select id="sampleLevel"></select></label>
+<label>Phần<select id="samplePart"><option>I</option><option value="III">II</option></select></label>
+</div></div>
+<article class="card"><p id="sampleText" class="q"></p><div id="sampleContent"></div>
+<p id="sampleSolution"></p><div class="bar"><span id="sampleStatus" role="status"></span><button class="primary" id="keep">Lưu vào kho</button></div></article>
+</section>
+</main>
+<footer class="app-foot"><div class="app-foot-item"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Tác giả: <b>Lê Bảo Tú</b></span></div><div class="app-foot-item"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>Chức vụ: <b>Giáo viên Tin học</b></span></div></footer>
+</div>
+<dialog id="dialog"><form id="edit"><div class="bar"><h2 id="editTitle"></h2><button type="button" id="close">Đóng</button></div>
+<div class="fields"><label>Phần<select id="part"><option>I</option><option value="III">II</option></select></label><label>Chuyên đề<select id="category"></select></label><label>Dạng bài<select id="kind"></select></label><label>Mức độ<select id="grade"></select></label></div>
+<label>Đề bài<textarea id="question" rows="4" required></textarea></label>
+<div class="fields" id="choices"></div>
+<div class="fields"><label>Đáp án<input id="answer"></label><label>Trạng thái<select id="state"></select></label></div>
+<label>Lời giải<textarea id="solution" rows="3"></textarea></label><label>Nguồn<input id="source"></label>
+<p><button type="button" id="pickImage">Chèn ảnh</button><input type="file" hidden id="upload" accept="image/png,image/jpeg,image/webp"></p>
+<img id="sample" alt="Hình câu hỏi" hidden><button type="button" id="clear">Bỏ ảnh</button>
+<div class="bar"><small id="warning"></small><button class="primary">Lưu câu hỏi</button></div></form></dialog>
+<dialog id="pinDialog" aria-labelledby="pinTitle"><div class="pin-head"><span class="pin-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h2 id="pinTitle">Nhập mã PIN</h2><p class="pin-sub" id="pinSub">Mã PIN giúp bảo vệ kho câu hỏi và đề thi.</p></div><button type="button" id="pinClose" aria-label="Đóng">Đóng</button></div>
+<form id="access"><div class="row"><input id="pin" aria-label="Nhập mã PIN" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form></dialog>
+<dialog id="unitDialog" aria-labelledby="unitTitle"><form id="unitForm">
+<div class="bar"><h2 id="unitTitle">Đơn vị trên đề in</h2><button type="button" id="unitCancel">Đóng</button></div>
+<label>Tên đơn vị<input id="unitInput" maxlength="100" autocomplete="off" spellcheck="false"></label>
+<small id="unitNotice" role="alert"></small>
+<div class="row unit-actions"><button type="button" id="unitReset">Dùng tên mặc định</button><button type="button" id="unitHide">Ẩn tên đơn vị</button><button class="primary">Lưu tên đơn vị</button></div>
+</form></dialog>
+<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/lo01.js?v=1"></script><script src="data/lo02.js?v=1"></script><script src="data/lo03.js?v=1"></script><script src="data/generators.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="i18n.js?v=m1-quick"></script><script src="history.js"></script><script src="exam.js"></script><script src="sync.js"></script><script src="app.js?v=m1-lo03"></script><script src="sync-ui.js?v=m1-quick"></script><script src="export.js?v=m1-lo01"></script>
+</body></html>

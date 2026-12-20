@@ -1,0 +1,9 @@
+{
+  "V2-05-01": {
+    "ghiChu": "Phục hồi bằng cách làm sáng nghĩa điều kiện cho thêm và so sánh riêng từng màu. Giữ mã và nguồn gốc.",
+    "deBai": "An có 2 viên bi đỏ, 3 viên bi vàng và 4 viên bi xanh. Bình có 5 viên đỏ, 1 viên vàng và 2 viên xanh. Cường có 3 viên đỏ, 4 viên vàng và 1 viên xanh. Bà chỉ cho thêm bi, không lấy bớt và không chuyển bi giữa các bạn. Sau khi cho, số bi đỏ của ba bạn phải bằng nhau, số bi vàng của ba bạn phải bằng nhau và số bi xanh của ba bạn cũng phải bằng nhau. Hỏi bà phải cho thêm tất cả ít nhất bao nhiêu viên bi?",
+    "dapAn": "14",
+    "loiGiai": "Vì không lấy bớt nên mỗi bạn cần ít nhất 5 viên đỏ như Bình, 4 viên vàng như Cường và 4 viên xanh như An. Ba bạn cần ít nhất 3 × (5 + 4 + 4) = 39 viên. Ban đầu có 9 + 8 + 8 = 25 viên, nên cần thêm ít nhất 14 viên.\nCho An 3 đỏ và 1 vàng, Bình 3 vàng và 2 xanh, Cường 2 đỏ và 3 xanh. Mỗi bạn đều có 5 đỏ, 4 vàng, 4 xanh. Đã cho đúng 4 + 5 + 5 = 14 viên nên đây là số ít nhất.",
+    "trangThai": "Sẵn sàng"
+  }
+}

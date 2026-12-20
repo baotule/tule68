@@ -1,0 +1,527 @@
+[
+  {
+    "id": "M1-L02-10-001",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Cơ bản",
+    "coChe": "so hai tuyến",
+    "deBai": "Từ sân đến thư viện chỉ có hai lối. Qua vườn đi 4 m rồi 7 m, qua hồ đi 6 m rồi 3 m. Đi lối ngắn hơn tiết kiệm mấy mét?",
+    "phuongAn": {
+      "A": "1",
+      "B": "3",
+      "C": "2",
+      "D": "4"
+    },
+    "dapAn": "C",
+    "loiGiai": "Qua vườn dài 4 + 7 = 11 m. Qua hồ dài 6 + 3 = 9 m. Đi qua hồ ngắn hơn 2 m."
+  },
+  {
+    "id": "M1-L02-10-002",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Cơ bản",
+    "coChe": "nối chuyến",
+    "deBai": "Từ trường đến bến có 2 đường, từ bến đến nhà có 3 đường. Chỉ đi qua bến, mỗi chặng chọn một đường. Có mấy hành trình khác nhau?",
+    "phuongAn": {
+      "A": "8",
+      "B": "5",
+      "C": "6",
+      "D": "3"
+    },
+    "dapAn": "C",
+    "loiGiai": "Nếu chọn đường đầu thứ nhất thì có 3 cách đi tiếp. Đường đầu thứ hai cũng cho 3 cách. Tổng là 6."
+  },
+  {
+    "id": "M1-L02-10-003",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đoạn từ bậc",
+    "mucDo": "Cơ bản",
+    "coChe": "đếm đầu dây",
+    "deBai": "Có 5 trạm, mỗi trạm nối bằng dây với đúng 2 trạm khác. Mỗi dây chỉ nối hai trạm. Có mấy dây?",
+    "phuongAn": {
+      "A": "8",
+      "B": "4",
+      "C": "5",
+      "D": "10"
+    },
+    "dapAn": "C",
+    "loiGiai": "Năm trạm có tất cả 10 đầu dây. Mỗi dây đã tính hai đầu nên số dây là 10 : 2 = 5."
+  },
+  {
+    "id": "M1-L02-10-004",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Vẽ bằng một nét",
+    "mucDo": "Cơ bản",
+    "coChe": "nét hở",
+    "deBai": "Vẽ một tam giác rồi nối một đỉnh với một điểm ngoài bằng đoạn thẳng không cắt cạnh khác. Muốn vẽ lại hình bằng một nét, mỗi đoạn đúng một lần, có mấy điểm có thể bắt đầu?",
+    "phuongAn": {
+      "A": "2",
+      "B": "4",
+      "C": "1",
+      "D": "3"
+    },
+    "dapAn": "A",
+    "loiGiai": "Điểm ngoài có một đường và đỉnh nối có ba đường, nên phải là hai đầu nét vì ở giữa phải có đường vào và ra từng đôi. Bắt đầu ở điểm ngoài rồi đi quanh tam giác, hoặc đi ngược lại, được hai cách chọn đầu."
+  },
+  {
+    "id": "M1-L02-10-005",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Chia nhóm không xung đột",
+    "mucDo": "Cơ bản",
+    "coChe": "nhóm ba",
+    "deBai": "Ba bạn An, Bình, Chi đều muốn khác nhóm với cả hai bạn còn lại. Dũng chỉ cần khác nhóm An. Ít nhất mấy nhóm để thỏa các yêu cầu?",
+    "phuongAn": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "dapAn": "C",
+    "loiGiai": "Ba bạn đầu phải ở ba nhóm riêng. Dũng vào cùng Bình thì khác nhóm An. Ba nhóm vừa đủ và không thể ít hơn."
+  },
+  {
+    "id": "M1-L02-10-006",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Nối tất cả với chi phí ít nhất",
+    "mucDo": "Cơ bản",
+    "coChe": "nối thành hàng",
+    "deBai": "Bốn nhà nằm theo thứ tự trên đường thẳng, cách nhau lần lượt 2, 5, 3 m. Căng dây dọc đường nối thông cả bốn nhà. Cần ít nhất mấy mét?",
+    "phuongAn": {
+      "A": "5",
+      "B": "10",
+      "C": "7",
+      "D": "15"
+    },
+    "dapAn": "B",
+    "loiGiai": "Muốn hai nhà ngoài cùng thông nhau phải phủ cả ba khoảng. Nối từng cặp nhà liền nhau vừa đủ 2 + 5 + 3 = 10 m."
+  },
+  {
+    "id": "M1-L02-10-007",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Cơ bản",
+    "coChe": "bước chung cạnh",
+    "deBai": "Trong bảng 4 hàng 5 cột, đi từ ô hàng 2 cột 1 đến ô hàng 4 cột 4. Mỗi bước sang một ô chung cạnh. Ít nhất mấy bước?",
+    "phuongAn": {
+      "A": "6",
+      "B": "7",
+      "C": "5",
+      "D": "3"
+    },
+    "dapAn": "C",
+    "loiGiai": "Cần xuống ít nhất hai lần và sang phải ít nhất ba lần. Đi xuống 2 rồi sang phải 3 là tới, nên cần 5 bước."
+  },
+  {
+    "id": "M1-L02-10-008",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Cơ bản",
+    "coChe": "phân nhánh",
+    "deBai": "Từ cửa, chỉ được đi đến sân hoặc vườn. Từ sân có một lối đến lớp, từ vườn có hai lối đến lớp. Không quay lại. Có mấy cách đến lớp?",
+    "phuongAn": {
+      "A": "6",
+      "B": "4",
+      "C": "2",
+      "D": "3"
+    },
+    "dapAn": "D",
+    "loiGiai": "Qua sân có 1 cách. Qua vườn có 2 cách. Hai nhóm khác nhau ở nơi đi qua nên cộng lại được 3."
+  },
+  {
+    "id": "M1-L02-10-009",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đoạn từ bậc",
+    "mucDo": "Cơ bản",
+    "coChe": "lá và tâm",
+    "deBai": "Sáu lều nối thành hình sao, mọi lều ngoài đều chỉ có một đường thẳng tới lều giữa. Lều giữa có mấy đường đi ra?",
+    "phuongAn": {
+      "A": "4",
+      "B": "5",
+      "C": "3",
+      "D": "6"
+    },
+    "dapAn": "B",
+    "loiGiai": "Có 6 lều gồm 1 lều giữa và 5 lều ngoài. Mỗi lều ngoài nối riêng với lều giữa nên có 5 đường."
+  },
+  {
+    "id": "M1-L02-10-010",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Vẽ bằng một nét",
+    "mucDo": "Cơ bản",
+    "coChe": "vòng kín",
+    "deBai": "Sáu điểm tạo thành lục giác. Đi dọc đủ sáu cạnh, mỗi cạnh đúng một lần, bắt đầu tại đỉnh số 2. Kết thúc ở đỉnh số mấy?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Chọn chiều đi ở cạnh đầu, sau đó mỗi đỉnh chỉ còn một cạnh chưa đi để tiếp tục. Đi đủ vòng trở về đỉnh 2."
+  },
+  {
+    "id": "M1-L02-10-011",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Cơ bản",
+    "coChe": "đường tắt",
+    "deBai": "Các điểm 1 đến 6 nối theo hàng, hai điểm liên tiếp đi mất 1 phút. Thêm cầu nối 1 và 5 đi mất 2 phút. Từ 1 đến 6 ít nhất mấy phút?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Đến 6 phải qua 5. Đi thường tới 5 cần 4 phút, đi cầu chỉ 2 phút. Thêm 1 phút từ 5 tới 6 được 3 phút."
+  },
+  {
+    "id": "M1-L02-10-012",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Chia nhóm không xung đột",
+    "mucDo": "Cơ bản",
+    "coChe": "hàng ghế kề",
+    "deBai": "Có 7 ghế thành hàng. Ghế liền nhau phải khác màu. Cần ít nhất mấy màu để sơn ghế?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Hai ghế đầu phải khác màu nên cần ít nhất hai. Sơn luân phiên đỏ, xanh từ đầu đến cuối dùng đúng hai màu."
+  },
+  {
+    "id": "M1-L02-10-013",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Cơ bản",
+    "coChe": "số bước cố định",
+    "deBai": "Các đường hai chiều chỉ gồm AB, AC, BD, CD, BC. Từ A đi đúng hai đoạn đến D. Có mấy cách?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Trước khi đến D phải ở B hoặc C. Từ A đến được cả hai, nên hai đường là A qua B đến D và A qua C đến D."
+  },
+  {
+    "id": "M1-L02-10-014",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Nối tất cả với chi phí ít nhất",
+    "mucDo": "Cơ bản",
+    "coChe": "gắn thêm trạm",
+    "deBai": "Có hai cụm nhà, trong mỗi cụm các nhà đã thông nhau. Có thể làm một trong ba cầu giữa hai cụm, dài 8, 5, 9 m. Để tất cả thông nhau, ít nhất xây thêm mấy mét cầu?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Hai cụm rời nhau nên phải thêm ít nhất một cầu, cầu ngắn nhất dài 5 m. Chọn cầu ấy đủ nối thông tất cả."
+  },
+  {
+    "id": "M1-L02-10-015",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đoạn từ bậc",
+    "mucDo": "Cơ bản",
+    "coChe": "giao lộ",
+    "deBai": "Hai đường thẳng cắt nhau tại một điểm trong sân. Mỗi đường có hai đầu ở mép sân. Thêm một đường nối từ giao điểm tới một điểm mới ở mép sân. Từ giao điểm có mấy hướng đi theo các đường này?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Mỗi đường đi qua giao điểm cho hai hướng ra. Hai đường cho bốn hướng, thêm một nhánh mới được năm hướng."
+  },
+  {
+    "id": "M1-L02-10-016",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Khá",
+    "coChe": "qua điểm bắt buộc",
+    "deBai": "Đường hai chiều có thời gian đi tính bằng phút là AB 2, AC 3, BC 2, BD 2, CD 4. Từ A qua C rồi đến D nhanh nhất mấy phút?",
+    "phuongAn": {
+      "A": "7",
+      "B": "8",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "A",
+    "loiGiai": "Đến C trực tiếp mất 3 phút, qua B mất 4. Từ C đi thẳng hoặc qua B đến D đều mất 4, không có lối ngắn hơn. Đi A, C, D đạt 7 phút."
+  },
+  {
+    "id": "M1-L02-10-017",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Khá",
+    "coChe": "đếm rẽ",
+    "deBai": "Từ góc trên trái đến góc dưới phải bảng 3 × 3 ô, đi giữa các ô, chỉ sang phải hoặc xuống một ô. Có mấy đường đổi hướng đúng một lần?",
+    "phuongAn": {
+      "A": "2",
+      "B": "6",
+      "C": "1",
+      "D": "4"
+    },
+    "dapAn": "A",
+    "loiGiai": "Phải đi hai bước phải và hai bước xuống. Chỉ đổi một lần nên hoặc đi hết sang phải rồi xuống, hoặc đi hết xuống rồi sang phải. Được 2 đường."
+  },
+  {
+    "id": "M1-L02-10-018",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Chia nhóm không xung đột",
+    "mucDo": "Khá",
+    "coChe": "vòng lẻ",
+    "deBai": "Năm bàn xếp thành vòng. Hai bàn kề nhau phải nhận màu khác nhau, cả bàn cuối với bàn đầu. Cần ít nhất mấy màu?",
+    "phuongAn": {
+      "A": "5",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hai màu buộc xen kẽ, đến bàn 5 lại trùng bàn 1. Cần thêm màu thứ ba. Xếp đỏ, vàng, đỏ, vàng, xanh thì đạt 3."
+  },
+  {
+    "id": "M1-L02-10-019",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Nối tất cả với chi phí ít nhất",
+    "mucDo": "Khá",
+    "coChe": "chọn hai cạnh",
+    "deBai": "Ba trạm nối từng đôi với chi phí 4, 6, 9 đồng. Chỉ cần đi được giữa mọi trạm qua dây đã nối. Chi phí nhỏ nhất là bao nhiêu đồng?",
+    "phuongAn": {
+      "A": "10",
+      "B": "19",
+      "C": "13",
+      "D": "9"
+    },
+    "dapAn": "A",
+    "loiGiai": "Một dây chỉ nối hai trạm nên cần ít nhất hai dây. Hai dây rẻ nhất tốn 4 + 6 = 10 và đã nối đủ ba trạm."
+  },
+  {
+    "id": "M1-L02-10-020",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Vẽ bằng một nét",
+    "mucDo": "Khá",
+    "coChe": "thêm cạnh",
+    "deBai": "Một hình vuông có cả hai đường chéo, coi giao điểm là nút. Muốn vẽ mọi đoạn đúng một lần, không vẽ thêm, phải dùng ít nhất mấy nét bút?",
+    "phuongAn": {
+      "A": "1",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "D",
+    "loiGiai": "Mỗi góc có ba nhánh nên cần có đầu nét ở cả bốn góc, ít nhất hai nét. Đi hết viền về góc xuất phát rồi đi một đường chéo. Nét hai vẽ đường chéo còn lại, vừa đủ."
+  },
+  {
+    "id": "M1-L02-10-021",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đoạn từ bậc",
+    "mucDo": "Khá",
+    "coChe": "mất đường",
+    "deBai": "Sáu trạm ban đầu mỗi trạm nối trực tiếp với đúng ba trạm khác bằng đường hai chiều. Đóng hai đường khác nhau. Tổng số đường còn mở là mấy?",
+    "phuongAn": {
+      "A": "9",
+      "B": "8",
+      "C": "7",
+      "D": "5"
+    },
+    "dapAn": "C",
+    "loiGiai": "Có 6 × 3 = 18 đầu đường, tức 9 đường ban đầu. Mỗi lần đóng mất một đường nên còn 9 − 2 = 7 đường."
+  },
+  {
+    "id": "M1-L02-10-022",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Khá",
+    "coChe": "quay về",
+    "deBai": "Từ nhà tới sân có một đường dài 4 phút và một đường dài 6 phút. Từ sân tới trường có ba đường dài 2, 3, 5 phút. Đi học và về đều qua sân, không dùng lại đường nào. Ít nhất tổng cộng mấy phút?",
+    "phuongAn": {},
+    "dapAn": "15",
+    "loiGiai": "Chặng nhà và sân phải dùng cả hai đường, mất 10 phút. Chặng còn lại cần hai đường khác nhau nên ít nhất 2 + 3 = 5 phút. Đi 4 rồi 2, về 3 rồi 6 đạt 15 phút."
+  },
+  {
+    "id": "M1-L02-10-023",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Khá",
+    "coChe": "phân loại đường khép theo ô sau hai bước",
+    "deBai": "Trên bảng 3 × 3, một quân xuất phát ở ô góc trên trái. Mỗi bước sang một ô chung cạnh, không ra ngoài bảng. Quân được qua lại ô cũ, kể cả ô xuất phát. Có bao nhiêu cách đi đúng 4 bước để kết thúc ở ô xuất phát? Hai cách khác nhau nếu ở ít nhất một bước, quân đến hai ô khác nhau.",
+    "phuongAn": {},
+    "dapAn": "10",
+    "loiGiai": "Xét chỗ đứng sau hai bước. Nếu đã về góc đầu thì có 2 cách đi ra rồi về, và 2 cách như thế cho hai bước cuối, được 4 cách. Nếu ở ô giữa bảng thì có 2 cách tới đó và 2 cách về góc, thêm 4 cách. Nếu ở góc trên phải hoặc góc dưới trái thì mỗi góc chỉ có một đường đi thẳng rồi quay về, thêm 2 cách. Hai bước đầu chỉ có thể dẫn tới các ô vừa kể. Tổng là 4 + 4 + 2 = 10 cách."
+  },
+  {
+    "id": "M1-L02-10-024",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Chia nhóm không xung đột",
+    "mucDo": "Khá",
+    "coChe": "xếp lịch đấu",
+    "deBai": "Bốn đội thi đấu vòng tròn một lượt, mỗi cặp đấu một lần. Có hai sân. Mỗi đội đấu nhiều nhất một trận trong mỗi buổi. Cần ít nhất mấy buổi?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Mỗi đội gặp ba đội khác nên cần ít nhất ba buổi. Đánh số đội, lần lượt ghép 12 và 34, 13 và 24, 14 và 23. Lịch ba buổi đủ sáu trận."
+  },
+  {
+    "id": "M1-L02-10-025",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đoạn từ bậc",
+    "mucDo": "Khá",
+    "coChe": "suy số nhánh",
+    "deBai": "Một mạng có 7 trạm. Mỗi dây nối hai trạm khác nhau. Sáu trạm có số đầu dây lần lượt 1, 1, 2, 2, 3, 3. Cả mạng có 8 dây. Trạm cuối có mấy đầu dây?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Tám dây có 16 đầu dây. Sáu trạm đã chiếm 1 + 1 + 2 + 2 + 3 + 3 = 12 đầu. Còn 4 đầu ở trạm cuối."
+  },
+  {
+    "id": "M1-L02-10-026",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Nâng cao",
+    "coChe": "né giữa",
+    "deBai": "Từ ô trên trái đến ô dưới phải bảng 4 × 4, mỗi bước sang phải hoặc xuống một ô. Cấm ô hàng 2 cột 2. Có mấy đường?",
+    "phuongAn": {
+      "A": "10",
+      "B": "8",
+      "C": "6",
+      "D": "12"
+    },
+    "dapAn": "B",
+    "loiGiai": "Hai bước đầu phải cùng hướng để tránh ô cấm. Đi phải hai lần thì còn một bước phải trong bốn bước, có bốn vị trí. Đi xuống trước hai lần cũng có bốn cách. Tổng 8."
+  },
+  {
+    "id": "M1-L02-10-027",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Nâng cao",
+    "coChe": "đường vòng chắn",
+    "deBai": "Bảng 5 × 5 cấm các ô cột 3 từ hàng 1 đến hàng 4. Từ hàng 2 cột 1 sang hàng 2 cột 5, chỉ đi giữa các ô chung cạnh còn lại. Ít nhất mấy bước?",
+    "phuongAn": {
+      "A": "4",
+      "B": "12",
+      "C": "8",
+      "D": "10"
+    },
+    "dapAn": "D",
+    "loiGiai": "Muốn qua cột 3 phải xuống hàng 5 rồi trở lên, cần ít nhất 6 bước dọc. Còn phải sang phải 4 bước. Xuống 3, phải 4, lên 3 đạt đúng 10."
+  },
+  {
+    "id": "M1-L02-10-028",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Nối tất cả với chi phí ít nhất",
+    "mucDo": "Nâng cao",
+    "coChe": "tránh chu trình",
+    "deBai": "Các dây có thể nối và giá theo đồng là AB 1, BC 2, AC 3, CD 5, BD 6. Nối thông cả bốn nhà với giá nhỏ nhất bao nhiêu?",
+    "phuongAn": {
+      "A": "8",
+      "B": "9",
+      "C": "6",
+      "D": "10"
+    },
+    "dapAn": "A",
+    "loiGiai": "Nhà D cần ít nhất một dây giá từ 5. Để nối bốn nhà cần ít nhất ba dây vì mỗi dây gộp được nhiều nhất hai nhóm thành một. Hai dây khác tốn ít nhất 1 + 2. Dùng AB, BC, CD đạt 8."
+  },
+  {
+    "id": "M1-L02-10-029",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Chia nhóm không xung đột",
+    "mucDo": "Nâng cao",
+    "coChe": "màu trung tâm",
+    "deBai": "Sáu bạn gồm một bạn đứng giữa và năm bạn ngoài xếp vòng. Bạn giữa phải khác màu mũ với mọi bạn ngoài. Ngoài vòng, hai bạn kề nhau khác màu. Ít nhất mấy màu?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Vòng năm người không thể dùng hai màu vì xen kẽ khiến hai đầu trùng nhau. Bạn giữa cần màu riêng nữa. Dùng đỏ, xanh, đỏ, xanh, vàng quanh vòng và trắng ở giữa đạt 4."
+  },
+  {
+    "id": "M1-L02-10-030",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Vẽ bằng một nét",
+    "mucDo": "Nâng cao",
+    "coChe": "thêm đường nối",
+    "deBai": "Hình có các đoạn AB, BC, CD, DA, AC. Muốn vẽ một nét khép kín qua mọi đoạn cũ và mới đúng một lần, chỉ thêm đoạn nối hai điểm đã có, được vẽ đường cong song song đoạn cũ. Ít nhất thêm mấy đoạn?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "1",
+      "D": "0"
+    },
+    "dapAn": "C",
+    "loiGiai": "A và C có ba nhánh nên không thể khép kín vì mỗi lần đến cần một lần đi. Thêm một đường cong từ C đến A. Đi A, B, C, D, A, C rồi về A theo đường mới, được một nét."
+  },
+  {
+    "id": "M1-L02-10-031",
+    "phan": "I",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đoạn từ bậc",
+    "mucDo": "Nâng cao",
+    "coChe": "đếm kết nối bắt buộc",
+    "deBai": "Tám trạm nối thông bằng 7 đường hai chiều. Tất cả các trạm có đúng 1 hoặc 3 đường đi ra. Có bao nhiêu trạm chỉ có 1 đường?",
+    "phuongAn": {
+      "A": "5",
+      "B": "6",
+      "C": "4",
+      "D": "3"
+    },
+    "dapAn": "A",
+    "loiGiai": "Có 14 đầu đường. Nếu mỗi trạm có một đầu thì dùng 8, còn 6. Mỗi trạm ba đường cần thêm 2 nên có 3 trạm như thế. Còn 5 trạm một đường."
+  },
+  {
+    "id": "M1-L02-10-032",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Nâng cao",
+    "coChe": "ghé đúng một",
+    "deBai": "Trên bảng 3 × 4, đi từ ô trên trái tới ô dưới phải, mỗi bước chỉ sang phải hoặc xuống một ô. Phải ghé đúng một trong hai ô giữa của hàng thứ hai. Có mấy đường?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Nếu ghé ô cột 2 thì phải xuống ngay sau đó để tránh cột 3 cùng hàng. Đến ô này có hai cách, phần còn lại cố định. Nếu ghé ô cột 3 phải đi từ trên xuống, rồi còn một bước phải và một bước xuống, hai cách. Tổng 4."
+  },
+  {
+    "id": "M1-L02-10-033",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đường ngắn nhất",
+    "mucDo": "Nâng cao",
+    "coChe": "đổi phương tiện",
+    "deBai": "Ba chặng liên tiếp dài 4, 9, 6 phút nếu đi bộ. Đi xe thay cho một chặng mất 2 phút, nhưng mỗi lần bắt đầu đi xe tốn thêm 5 phút chuẩn bị. Đi xe liên tiếp chỉ chuẩn bị một lần. Bắt buộc đi bộ ít nhất một chặng. Nhanh nhất hết mấy phút?",
+    "phuongAn": {},
+    "dapAn": "13",
+    "loiGiai": "Đi bộ hết mất 19. Đi xe một chặng tốt nhất thay 9 bằng 7, còn 17. Đi xe hai chặng liền mất 9 phút cộng chặng đi bộ ít nhất 4. Hai chặng rời mất 14 phút chưa kể đi bộ. Đi bộ đầu rồi xe hai chặng sau đạt 13."
+  },
+  {
+    "id": "M1-L02-10-034",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Nối tất cả với chi phí ít nhất",
+    "mucDo": "Nâng cao",
+    "coChe": "mất một cầu",
+    "deBai": "Bốn đảo có thể xây cầu giữa mọi cặp. Cần giữ thông đường giữa mọi đảo ngay cả khi một cầu bất kỳ phải đóng. Ít nhất xây mấy cầu?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Mỗi đảo phải có ít nhất hai cầu, nếu chỉ có một thì đóng cầu đó sẽ cô lập đảo. Tám đầu cầu cần ít nhất bốn cầu. Xây thành vòng bốn đảo, mất một cầu còn đường nối cả bốn. Vậy cần 4."
+  },
+  {
+    "id": "M1-L02-10-035",
+    "phan": "III",
+    "chuyenDe": "10",
+    "dangBai": "Đếm số đường đi",
+    "mucDo": "Nâng cao",
+    "coChe": "đường theo mũi tên",
+    "deBai": "Có sáu trạm 1 đến 6. Từ mỗi trạm, vẽ một mũi tên tới từng trạm có số lớn hơn nó đúng 1 hoặc 2 đơn vị. Thêm một mũi tên từ 2 đến 6. Có mấy đường từ 1 đến 6 đi đúng chiều?",
+    "phuongAn": {},
+    "dapAn": "9",
+    "loiGiai": "Đến trạm 1 có một cách khởi đầu. Đến 2 có 1 cách. Cộng số cách từ hai trạm ngay trước được 2, 3, 5 cách đến 3, 4, 5. Đến 6 có 3 + 5 cách thường và 1 cách qua mũi tên thêm, tổng 9."
+  }
+]

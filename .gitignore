@@ -1,0 +1,9 @@
+THT 2026/
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.bak
+logo-truong-huynh-ngoc-hue-tron-sach.png

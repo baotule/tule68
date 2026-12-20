@@ -1,0 +1,838 @@
+[
+  {
+    "id": "M1-L01-13-001",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Cơ bản",
+    "deBai": "Ở mỗi ô của một tấm nền, các khối lập phương xếp thành cột liền từ bàn lên. Hàng trước có các cột cao 2, 0, 1; hàng sau cao 1, 3, 2. Số 0 nghĩa là ô trống. Cả mô hình có mấy khối?",
+    "phuongAn": {
+      "A": "10",
+      "B": "12",
+      "C": "8",
+      "D": "9"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hàng trước có 2 + 0 + 1 = 3 khối.\nHàng sau có 1 + 3 + 2 = 6 khối. Hai hàng ở các ô tách nhau, nên tổng là 3 + 6 = 9 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Cộng chiều cao tất cả các cột",
+    "diagram": {
+      "matrix": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-002",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Cơ bản",
+    "deBai": "Mai xây một cầu nhỏ bằng khối lập phương. Cầu có hai trụ, mỗi trụ cao 2 khối. Trên cùng là một dãy ngang gồm 5 khối, không tính vào hai trụ. Mai mang 13 khối. Sau khi làm đúng như mô tả, Mai còn bao nhiêu khối chưa dùng?",
+    "phuongAn": {
+      "A": "4",
+      "B": "3",
+      "C": "5",
+      "D": "6"
+    },
+    "dapAn": "A",
+    "loiGiai": "Hai trụ dùng 2 × 2 = 4 khối.\nDãy ngang nằm trên trụ nên dùng thêm 5 khối, không đếm lặp. Cầu dùng 4 + 5 = 9 khối; còn 13 − 9 = 4 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Tách kết cấu trụ và dầm"
+  },
+  {
+    "id": "M1-L01-13-003",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Cơ bản",
+    "deBai": "Mỗi ô có một cột, xếp liền từ bàn lên; số 0 là ô trống. Hàng trước cao 3, 1, 4; hàng sau cao 2, 3, 0. Lớp 1 sát bàn. Hỏi riêng lớp 3 có bao nhiêu khối?",
+    "phuongAn": {
+      "A": "6",
+      "B": "2",
+      "C": "4",
+      "D": "3"
+    },
+    "dapAn": "D",
+    "loiGiai": "Cột cao ít nhất 3 thì tại lớp 3 có đúng một khối, kể cả khi cột còn lên lớp 4.\nBa cột cao 3, 4, 3 đạt điều kiện. Vậy lớp 3 có 3 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Lát cắt ngang qua một lớp",
+    "diagram": {
+      "matrix": [
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          2,
+          3,
+          0
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-004",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Cơ bản",
+    "deBai": "Cho bảng chiều cao của hình xếp: hàng trước 0, 2, 1; hàng giữa 1, 0, 3; hàng sau 0, 4, 0. Nhìn thẳng đứng từ trên xuống, bỏ qua khác biệt về độ cao, có bao nhiêu ô vuông trên bàn bị các cột che?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Từ trên xuống, một cột cao đến đâu cũng chỉ che ô nó đứng.\nBa hàng lần lượt có 2, 2 và 1 ô có cột. Cộng lại: 2 + 2 + 1 = 5 ô.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Hình chiếu bằng đếm ô không trống",
+    "diagram": {
+      "matrix": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-005",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Cơ bản",
+    "deBai": "Hàng gần người quan sát có các cột cao 2, 1, 0; hàng xa có các cột cao 0, 4, 3. Các cột thẳng hàng theo ba vị trí trái, giữa, phải. Nhìn ngang từ trước, bóng hình xếp tại vị trí giữa cao mấy ô?",
+    "phuongAn": {
+      "A": "6",
+      "B": "3",
+      "C": "1",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Tại vị trí giữa, cột gần cao 1 che ô thấp nhất của cột xa.\nCột xa vẫn lộ từ ô thứ 2 đến ô thứ 4. Bóng chung cao bằng cột cao hơn, là 4 ô, không phải 1 + 4.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Ưu thế chiều cao theo tia nhìn",
+    "diagram": {
+      "matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          3
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-006",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Cơ bản",
+    "deBai": "Bốn khối lập phương giống nhau nối thành một hàng thẳng, mỗi cặp liên tiếp chạm nhau trọn một mặt. Nếu nhấc hàng lên để đếm cả mặt dưới, có bao nhiêu mặt vuông nhỏ không chạm khối khác?",
+    "phuongAn": {},
+    "dapAn": "18",
+    "loiGiai": "Ngoài hai mặt ở hai đầu hàng, mỗi khối có bốn mặt chạy dọc hàng không bị che.\nVậy có 4 × 4 + 2 = 18 mặt. Cũng có thể lấy 24 mặt ban đầu trừ 2 mặt ở mỗi trong 3 chỗ nối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Mặt ngoài của thanh thẳng theo hướng"
+  },
+  {
+    "id": "M1-L01-13-007",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Cơ bản",
+    "deBai": "Một mô hình được dựng trên bàn bằng các cột cao như sau: hàng trước 2, 0, 2; hàng sau 3, 1, 0. Các khối trong cột đặt liền nhau. Có bao nhiêu mặt vuông nhỏ áp trực tiếp vào bàn?",
+    "phuongAn": {
+      "A": "3",
+      "B": "7",
+      "C": "5",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Chỉ khối dưới cùng của mỗi cột chạm bàn và chỉ có một mặt của nó áp vào bàn.\nHai hàng mỗi hàng có 2 cột không trống. Vậy có 2 + 2 = 4 mặt áp bàn.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Mặt tiếp xúc với bàn, mỗi cột một mặt",
+    "diagram": {
+      "matrix": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          0
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-008",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Khai triển hình lập phương",
+    "mucDo": "Cơ bản",
+    "deBai": "Một miếng bìa gồm dãy ngang bốn ô A, B, C, D theo thứ tự từ trái sang phải, ô E ngay trên B và ô F ngay dưới B. Khi gấp thành lập phương, mặt nào đối diện A?",
+    "phuongAn": {
+      "A": "D",
+      "B": "C",
+      "C": "A",
+      "D": "E"
+    },
+    "dapAn": "B",
+    "loiGiai": "Giữ B làm mặt giữa. A gấp lên sát một bên của B, còn C gấp lên sát bên kia.\nHai mặt A và C song song, nằm hai phía đối nhau. D gấp khép lại ở phía đối diện B.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Gấp bốn mặt thành vành, xác định mặt đối diện"
+  },
+  {
+    "id": "M1-L01-13-009",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Sơn khối lớn",
+    "mucDo": "Cơ bản",
+    "deBai": "Người ta chỉ quét sơn trên mặt ngang cao nhất của mỗi cột đang có khối. Hàng trước có các cột cao 0, 2; hàng sau cao 3, 2. Không quét sơn vào ô trống hoặc ở mặt bên. Sau khi tháo rời mô hình, có mấy khối mang dấu sơn?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Có 3 cột không trống: cột 2 ở hàng trước và hai cột 3, 2 ở hàng sau.\nMỗi cột chỉ sơn đúng một mặt của khối ở đầu cột. Ba khối khác nhau mang dấu sơn.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Sơn theo đỉnh cột cao thấp",
+    "diagram": {
+      "matrix": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-010",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Cơ bản",
+    "deBai": "Một bạn muốn mọi cột trên nền 2 hàng, 2 cột đều cao đúng 3 khối. Hiện hàng trước cao 1, 3; hàng sau cao 0, 3. Bạn không lấy bớt hay chuyển khối đang có. Cần đặt thêm bao nhiêu khối?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Hai cột cao 3 đã đủ.\nCột cao 1 còn thiếu 3 − 1 = 2; ô trống còn thiếu 3. Không thể dùng khối ở các cột đủ nên phải thêm 2 + 3 = 5 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Bù phần thiếu từng cột tới một độ cao",
+    "diagram": {
+      "matrix": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-011",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Khá",
+    "deBai": "Hai hàng cột trên bàn có chiều cao từ trái sang phải: hàng trước 1, 3, 0; hàng sau 4, 2, 1. Các cột xếp liền từ bàn lên. Nhìn ngang từ trước theo phương vuông góc với hai hàng, có bao nhiêu mặt vuông của các khối thuộc hàng sau còn nhìn thấy? Chỉ đếm các mặt hướng về người nhìn.",
+    "phuongAn": {
+      "A": "5",
+      "B": "3",
+      "C": "4",
+      "D": "7"
+    },
+    "dapAn": "C",
+    "loiGiai": "So từng vị trí: bên trái hàng sau lộ 4 − 1 = 3 mặt; ở giữa cột trước cao 3 che cả cột sau cao 2; bên phải không có cột trước nên lộ 1 mặt. Cộng 3 + 0 + 1 = 4 mặt.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Tách phần lộ khỏi phần bị hàng gần che",
+    "diagram": {
+      "matrix": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-012",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Khá",
+    "deBai": "Một mô hình có 28 mặt vuông nhỏ không chạm khối khác, tính cả đáy. Người ta lấy ra một khối trên cùng đang có đúng ba mặt chạm ba khối khác. Các khối còn lại không dịch chuyển. Mô hình còn bao nhiêu mặt vuông nhỏ không chạm khối khác?",
+    "phuongAn": {
+      "A": "25",
+      "B": "31",
+      "C": "28",
+      "D": "26"
+    },
+    "dapAn": "C",
+    "loiGiai": "Khối bị lấy đi có 6 − 3 = 3 mặt vốn đã lộ, nên mất 3 mặt lộ.\nBa khối hàng xóm mỗi khối được lộ thêm một mặt trước đó áp vào khối bị lấy. Mất 3, thêm 3, số mặt lộ vẫn là 28.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Cập nhật bề mặt cục bộ khi tháo một khối"
+  },
+  {
+    "id": "M1-L01-13-013",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Khá",
+    "deBai": "Hai hàng cột trên nền có chiều cao từ trái sang phải là 1, 3, 0, 2 và 0, 1, 2, 1. Chỉ được đặt thêm khối, không chuyển hay lấy khối ra. Hỏi cần ít nhất bao nhiêu khối để trong mỗi hàng cột 1 cao bằng cột 4 và cột 2 cao bằng cột 3?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Mỗi cặp phải nâng cột thấp lên ít nhất tới cột cao; nâng cao hơn không tiết kiệm khối. Hàng đầu thiếu 1 và 3 khối.\nHàng sau thiếu 1 và 1. Thêm đúng vào các cột thấp là đủ, tổng 1 + 3 + 1 + 1 = 6.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Ghép cặp đối xứng và bù chênh tối thiểu",
+    "diagram": {
+      "matrix": [
+        [
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-014",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Khá",
+    "deBai": "Hàng trước của một mô hình có hai cột cao 2, 1; hàng sau cao 0, 2. Các khối trong cột sát nhau. Chỉ đếm mặt vuông thẳng đứng không chạm khối khác, không đếm mặt trên và mặt dưới. Có bao nhiêu mặt như vậy?",
+    "phuongAn": {
+      "A": "22",
+      "B": "13",
+      "C": "16",
+      "D": "19"
+    },
+    "dapAn": "C",
+    "loiGiai": "Có 2 + 1 + 2 = 5 khối; mỗi khối ban đầu có 4 mặt đứng. Cột trước bên phải cao 1 chạm cột trước bên trái và cột sau bên phải ở tầng 1, tạo 2 chỗ áp mặt.\nMỗi chỗ che 2 mặt đứng. Vậy có 5 × 4 − 2 × 2 = 16 mặt.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Đếm riêng mặt đứng qua các cặp cột áp nhau",
+    "diagram": {
+      "matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-015",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Sơn khối lớn",
+    "mucDo": "Khá",
+    "deBai": "Một hộp ghép từ các khối lập phương đơn vị dài 5 khối từ trái sang phải, sâu 3 khối từ trước ra sau, cao 4 khối. Sơn đỏ cả mặt ngoài bên trái và sơn xanh cả mặt ngoài phía trước, không sơn mặt nào khác. Có bao nhiêu khối nhỏ mang đúng một màu?",
+    "phuongAn": {
+      "A": "24",
+      "B": "20",
+      "C": "32",
+      "D": "28"
+    },
+    "dapAn": "A",
+    "loiGiai": "Mặt trái sơn 3 × 4 = 12 khối, mặt trước sơn 5 × 4 = 20 khối.\nHai mặt chung một cạnh đứng gồm 4 khối; chúng mang hai màu. Bỏ 4 khỏi từng nhóm rồi cộng: 8 + 16 = 24 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Tách giao của hai mặt sơn kề nhau"
+  },
+  {
+    "id": "M1-L01-13-016",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Khai triển hình lập phương",
+    "mucDo": "Khá",
+    "deBai": "Miếng bìa có hàng ngang A, B, C từ trái sang phải; D ngay trên B, E ngay trên D, F ngay dưới B. Khi gấp thành lập phương, bộ ba mặt nào có thể cùng chạm một đỉnh?",
+    "phuongAn": {
+      "A": "A, C và F",
+      "B": "B, C và E",
+      "C": "A, B và D",
+      "D": "D, E và F"
+    },
+    "dapAn": "C",
+    "loiGiai": "Gấp quanh B: A đối diện C, D đối diện F, và E gập tới phía đối diện B.\nTại một đỉnh không thể có hai mặt đối diện. Chỉ bộ A, B và D không chứa cặp đối diện; ba mặt đó gặp nhau tại góc chung của các cạnh B với A và B với D.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Suy ra bộ ba gặp nhau từ ba cặp đối diện"
+  },
+  {
+    "id": "M1-L01-13-017",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Khá",
+    "deBai": "Bảng cột của mô hình: hàng trước 2, 1, 1; hàng sau 1, 1, 0, viết từ trái sang phải. Muốn đặt thêm đúng một khối ở hàng sau nhưng giữ nguyên hình nhìn từ trên và bóng chiều cao nhìn ngang từ trước. Chỉ xét hình bóng, không xét màu. Có thể đặt khối ở vị trí nào?",
+    "phuongAn": {
+      "A": "Chính giữa",
+      "B": "Không có vị trí nào",
+      "C": "Bên trái",
+      "D": "Bên phải"
+    },
+    "dapAn": "C",
+    "loiGiai": "Bên trái, cột sau tăng từ 1 lên 2, vẫn không vượt cột trước cao 2 và không tạo ô mới. Ở giữa, tăng từ 1 lên 2 làm bóng nhìn trước cao hơn.\nBên phải, ô 0 thành có khối làm đổi hình nhìn từ trên. Chỉ bên trái phù hợp.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Giữ đồng thời hai hình chiếu khi thêm một khối",
+    "diagram": {
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-018",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Khá",
+    "deBai": "Một tầng của mô hình có nền 3 × 3 ô vuông. Không xây ở ô góc trên trái, ô chính giữa và ô góc dưới phải. Mỗi khối gỗ dài chiếm đúng hai ô chung cạnh ở cùng tầng, không được chồng lên nhau. Đặt được nhiều nhất bao nhiêu khối gỗ dài?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Tô nền hai màu xen kẽ như bàn cờ: ba ô bỏ đều cùng màu. Còn 2 ô màu đó và 4 ô màu kia.\nMỗi khối gỗ phải lấy một ô mỗi màu nên nhiều nhất 2 khối. Đặt một khối ngang ở hai ô còn lại hàng trên, một khối ngang ở hai ô còn lại hàng dưới là đạt 2.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Phủ một tầng bằng hai ô liền, chặn bằng hai màu"
+  },
+  {
+    "id": "M1-L01-13-019",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Khá",
+    "deBai": "Ghép một hộp kích thước 2 × 3 × 3 bằng khối lập phương đơn vị; chiều trái–phải dài 2 khối. Lấy hai khối ở hai góc trên cùng sát mặt trước, tức hai khối chạm nhau dọc chiều trái–phải. Các khối còn lại không dịch chuyển. Tính cả mặt dưới, có bao nhiêu mặt vuông nhỏ không chạm khối khác?",
+    "phuongAn": {},
+    "dapAn": "40",
+    "loiGiai": "Ban đầu có 2 × (2 × 3 + 2 × 3 + 3 × 3) = 42 mặt ngoài. Hai khối góc đang lộ 3 mặt mỗi khối nên mất 6 mặt.\nKhi lấy cả hai, mặt chúng từng áp vào nhau không trở thành mặt của khối còn lại. Mỗi khối chỉ mở thêm đúng 2 mặt ở dưới và phía sau, tổng 4. Còn 42 − 6 + 4 = 40.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Cập nhật bề mặt khi bỏ đồng thời hai khối kề"
+  },
+  {
+    "id": "M1-L01-13-020",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Sơn khối lớn",
+    "mucDo": "Khá",
+    "deBai": "Hai khối lập phương lớn, mỗi khối cạnh 2 khối đơn vị, được sơn kín sáu mặt riêng rẽ. Sau đó áp hai khối lớn vào nhau trọn một mặt để tạo thành một thanh. Có bao nhiêu mặt vuông nhỏ đã sơn còn nhìn thấy từ bên ngoài thanh, kể cả mặt dưới?",
+    "phuongAn": {},
+    "dapAn": "40",
+    "loiGiai": "Trước khi ghép, mỗi khối lớn có 6 × 2 × 2 = 24 mặt nhỏ đã sơn, cả hai là 48.\nHai mặt lớn áp vào nhau có 4 mặt nhỏ mỗi bên, tất cả 8 mặt bị khuất. Còn 48 − 8 = 40 mặt đã sơn thấy được.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Sơn trước ghép, trừ hai mặt tiếp xúc"
+  },
+  {
+    "id": "M1-L01-13-021",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Nâng cao",
+    "deBai": "Có mô hình cột khối lập phương trên nền 3 hàng và 3 cột, không có khối nào treo lơ lửng. Nhìn từ trước, ba vị trí trái, giữa, phải có chiều cao bóng lần lượt 3, 3, 1. Nhìn từ bên phải, ba hàng từ trước ra sau có chiều cao bóng lần lượt 3, 2, 2. Mỗi chiều cao bóng là chiều cao lớn nhất theo hướng nhìn tương ứng. Mô hình có ít nhất bao nhiêu khối?",
+    "phuongAn": {
+      "A": "13",
+      "B": "9",
+      "C": "10",
+      "D": "11"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hai cột cao 3 của bóng trước phải đứng ở hai vị trí khác nhau trong hàng trước, vì hai hàng sau chỉ cao tối đa 2. Mỗi hàng sau lại phải có một cột cao 2; những cột đó không thể ở vị trí phải, vì bóng phải chỉ cao 1.\nVị trí phải vẫn cần một cột cao 1. Đây là năm cột khác nhau, nên cần ít nhất 3 + 3 + 2 + 2 + 1 = 11 khối. Xếp ba hàng (3, 3, 1), (2, 0, 0), (0, 2, 0) thì cả hai bóng đều đúng, đạt 11.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Ghép hai bóng: cực tiểu khi các đỉnh không thể chung cột"
+  },
+  {
+    "id": "M1-L01-13-022",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Nâng cao",
+    "deBai": "Một hình xếp cột trên bàn có các hàng, từ trước ra sau, cao lần lượt (2, 1, 4), (1, 3, 2), (2, 2, 1). Mỗi hàng viết từ trái sang phải; không có lỗ hổng trong cột. Chỉ một khối được tô đỏ. Nhìn ngang thẳng từ trước rồi từ sau, đều thấy ít nhất một mặt đỏ. Có bao nhiêu vị trí để đặt khối đỏ?",
+    "phuongAn": {
+      "A": "2",
+      "B": "1",
+      "C": "5",
+      "D": "3"
+    },
+    "dapAn": "D",
+    "loiGiai": "Muốn thấy từ cả trước lẫn sau, tại vị trí trái–giữa–phải và tại tầng của khối đỏ chỉ được có đúng khối ấy theo chiều trước–sau. Vị trí trái có hai cột cùng cao 2, không có tầng chỉ một khối.\nVị trí giữa chỉ tầng 3 của cột giữa là duy nhất. Vị trí phải, cột cao 4 có tầng 3 và 4 cao hơn cả hai cột còn lại. Tổng cộng 0 + 1 + 2 = 3 vị trí.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Hai hướng nhìn đối nhau, tầng không bị che ở cả hai đầu",
+    "diagram": {
+      "matrix": [
+        [
+          2,
+          1,
+          4
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-023",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Nâng cao",
+    "deBai": "Một khối lập phương cạnh 3 được ghép kín từ các khối lập phương đơn vị. Rút ra cả ba khối của cột chính giữa để tạo một lỗ vuông thông từ trên xuyên xuống dưới. Các khối khác giữ nguyên. Có bao nhiêu mặt vuông nhỏ tiếp xúc với không khí? Tính cả mặt dưới và các mặt trong lỗ.",
+    "phuongAn": {},
+    "dapAn": "64",
+    "loiGiai": "Trước khi rút, có 6 × 9 = 54 mặt ngoài. Mất một ô ở mặt trên và một ô ở mặt dưới.\nLỗ mới có bốn vách; trên mỗi vách lộ ba mặt vuông, một mặt mỗi tầng. Không có đáy lỗ vì lỗ xuyên thông. Kết quả 54 − 2 + 4 × 3 = 64 mặt.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Mặt ngoài sau khi khoét trụ xuyên thông"
+  },
+  {
+    "id": "M1-L01-13-024",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Nâng cao",
+    "deBai": "Các đỉnh mặt dưới của một khối lập phương theo thứ tự quanh mặt là A, B, C, D. Ngay trên chúng lần lượt là E, F, G, H. Một con kiến đi dọc cạnh, bắt đầu và kết thúc ở A, không đi lại cạnh đã dùng; có thể ghé lại một đỉnh. Nó đi được nhiều nhất qua bao nhiêu cạnh?",
+    "phuongAn": {
+      "A": "12",
+      "B": "8",
+      "C": "10",
+      "D": "6"
+    },
+    "dapAn": "B",
+    "loiGiai": "Mỗi khi kiến vào một đỉnh nó phải có một lượt ra; ở A cũng vậy vì đường đi khép kín. Do mỗi đỉnh chỉ có 3 cạnh, đường đi có thể dùng 0 hoặc 2 cạnh tại mỗi đỉnh, không thể dùng cả 3.\nTám đỉnh cho tối đa 16 đầu cạnh; mỗi cạnh có hai đầu nên đi được tối đa 8 cạnh. Đường A–B–C–D–H–G–F–E–A dùng đúng 8 cạnh khác nhau, đạt giới hạn.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Đường khép kín trên bộ cạnh, ghép lượt vào–ra"
+  },
+  {
+    "id": "M1-L01-13-025",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Khai triển hình lập phương",
+    "mucDo": "Nâng cao",
+    "deBai": "Miếng bìa có dãy ngang bốn ô A, B, C, D; một ô E ngay trên B và ô F ngay dưới C. Khi gấp thành lập phương, các cạnh chung giữa hai ô trên bìa làm bản lề, không cần dán. Mỗi miếng băng dính nối đúng hai cạnh rời gặp nhau. Cần bao nhiêu miếng để dán mọi đường nối rời?",
+    "phuongAn": {},
+    "dapAn": "7",
+    "loiGiai": "Sáu ô vuông có tổng 6 × 4 = 24 cạnh nếu đếm riêng. Trong miếng bìa có 3 cạnh chung của dãy A–B–C–D, một cạnh chung giữa B và E, và một giữa C và F.\nMỗi cạnh chung dùng hai cạnh ô, nên biên còn 24 − 2 × 5 = 14 cạnh ô. Khi gấp, các cạnh rời ghép thành cặp, cần 14 : 2 = 7 miếng.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Đếm đường dán bằng cạnh biên của hình khai triển"
+  },
+  {
+    "id": "M1-L01-13-026",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Nâng cao",
+    "deBai": "Một mô hình có đúng 4 cột trên nền 2 × 2, mỗi cột có ít nhất một khối và không có lỗ hổng. Bóng nhìn từ trước cao 3 ở vị trí trái và 2 ở bên phải. Bóng nhìn từ bên phải cao 3 ở hàng trước và 2 ở hàng sau. Mỗi chiều cao bóng là chiều cao cột lớn nhất theo hướng nhìn. Biết tổng có 8 khối. Có bao nhiêu bảng chiều cao khác nhau? Hai bảng khác vị trí được tính riêng.",
+    "phuongAn": {
+      "A": "4",
+      "B": "3",
+      "C": "6",
+      "D": "2"
+    },
+    "dapAn": "B",
+    "loiGiai": "Cột cao 3 buộc ở ô trước-trái, là giao của hàng trước và vị trí trái. Ba ô còn lại có chiều cao 1 hoặc 2 và tổng 5, nên phải là 2, 2, 1 theo một thứ tự nào đó.\nDù ô cao 1 nằm ở đâu, hai ô phải vẫn có ít nhất một số 2, và hàng sau cũng có ít nhất một số 2. Cả ba vị trí đặt số 1 đều cho bảng hợp lệ. Có 3 bảng.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Đếm cách tái tạo hình từ hai bóng và tổng cố định"
+  },
+  {
+    "id": "M1-L01-13-027",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Sơn khối lớn",
+    "mucDo": "Nâng cao",
+    "deBai": "Lập phương cạnh 4 khối được sơn đỏ cả mặt trái và phải; sơn xanh mặt trước; sơn vàng mặt trên. Các mặt sau, dưới không sơn. Tháo rời các khối. Có bao nhiêu khối mang đúng hai màu khác nhau?",
+    "phuongAn": {
+      "A": "16",
+      "B": "14",
+      "C": "18",
+      "D": "12"
+    },
+    "dapAn": "B",
+    "loiGiai": "Khối đỏ–xanh nằm ở hai cạnh đứng phía trước; bỏ khối ở đầu trên vì thêm vàng, còn 2 × 3 = 6. Khối đỏ–vàng ở hai cạnh trái và phải trên nóc; bỏ đầu trước vì thêm xanh, còn 2 × 3 = 6.\nKhối xanh–vàng ở cạnh trên phía trước; bỏ hai đầu vì thêm đỏ, còn 2. Các nhóm không lặp, tổng 6 + 6 + 2 = 14.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Phân loại cặp màu và loại góc ba màu"
+  },
+  {
+    "id": "M1-L01-13-028",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Sơn khối lớn",
+    "mucDo": "Nâng cao",
+    "deBai": "Ghép một khối hộp dài 5 khối từ trái sang phải, sâu 4 khối từ trước ra sau, cao 4 khối. Sơn đỏ sáu mặt ngoài. Cắt giữa theo chiều trước–sau thành hai phần sâu 2 khối rồi sơn xanh cả hai mặt vừa cắt, không sơn chỗ khác. Có bao nhiêu khối nhỏ có một mặt xanh và đúng một mặt đỏ?",
+    "phuongAn": {
+      "A": "28",
+      "B": "20",
+      "C": "10",
+      "D": "24"
+    },
+    "dapAn": "B",
+    "loiGiai": "Các khối xanh chỉ thuộc hai lớp ở giữa theo chiều sâu; chúng không nằm ở mặt đỏ trước hoặc sau. Trên mỗi mặt cắt 5 × 4, muốn đúng một mặt đỏ thì khối nằm ở viền nhưng không ở góc: 3 khối trên mỗi cạnh dài và 2 trên mỗi cạnh ngắn.\nVậy mỗi mặt cắt có 3 + 3 + 2 + 2 = 10 khối thỏa mãn. Hai mặt cắt thuộc hai phần khác nhau, tổng 20 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Phân biệt lớp cắt mới và viền sơn cũ theo mặt cắt"
+  },
+  {
+    "id": "M1-L01-13-029",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Khai triển hình lập phương",
+    "mucDo": "Nâng cao",
+    "deBai": "Một miếng bìa có hàng ngang A, B, C, D theo thứ tự, ô E ngay trên A và ô F ngay dưới C. Sau khi gấp lập phương, một quân cờ khởi đầu trên E, đi qua bốn mặt khác rồi đến F. Mỗi bước phải sang mặt chung cạnh, mỗi mặt chỉ ghé một lần. Có bao nhiêu thứ tự đi qua bốn mặt giữa?",
+    "phuongAn": {},
+    "dapAn": "8",
+    "loiGiai": "Gấp bốn ô A, B, C, D thành vành, trong đó mặt D còn kề A. E là một nắp và F là nắp đối diện, đều kề cả bốn mặt vành. Có 4 cách chọn mặt vành đầu tiên.\nTừ đó chọn một trong 2 chiều quanh vành; sau bước này phải giữ chiều đó để không ghé lại mặt đã đi. Mặt vành cuối đều sang F được. Vậy có 4 × 2 = 8 thứ tự.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Gấp thành vành rồi đếm lộ trình trên các mặt"
+  },
+  {
+    "id": "M1-L01-13-030",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Đếm khối trong hình xếp",
+    "mucDo": "Nâng cao",
+    "deBai": "Có 6 khối xếp thành cột trên nền 2 × 3. Hàng trước cao 3, 0, 3; hàng sau cao 0, 0, 0. Một lần chuyển lấy khối trên cùng của một cột và đặt vào ô chung cạnh với nó; có thể đặt lên cột đã có khối. Cần ít nhất bao nhiêu lần chuyển để sáu ô đều có đúng một khối?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Bốn ô ban đầu trống đều phải nhận khối. Ô giữa hàng sau không kề hai cột ban đầu, nên khối đến đó phải qua một trong ba ô trống kề nó.\nÔ trung gian vừa mất một khối lại phải có một khối lúc cuối; do đó nó phải nhận ít nhất hai lượt. Tổng cần ít nhất 5 lượt. Làm được như sau: từ cột phải chuyển một khối qua giữa hàng trước rồi xuống giữa hàng sau (2 lượt); từ cột trái chuyển riêng một khối sang giữa hàng trước và một khối xuống ô trái hàng sau (2 lượt); từ cột phải chuyển một khối xuống ô phải hàng sau (1 lượt).",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Cận dưới bằng ô trống và thêm một chặng bắt buộc",
+    "diagram": {
+      "matrix": [
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  },
+  {
+    "id": "M1-L01-13-031",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Đếm mặt bên ngoài",
+    "mucDo": "Nâng cao",
+    "deBai": "Một hộp ghép từ khối lập phương đơn vị có kích thước 6 × 4 × 3. Dùng một nhát cắt thẳng song song với một mặt hộp, dọc theo các khe ghép, để tách thành hai hộp chữ nhật có số khối bằng nhau. Sau khi tách ra, tổng số mặt vuông nhỏ ở bên ngoài cả hai hộp có thể nhỏ nhất là bao nhiêu?",
+    "phuongAn": {
+      "A": "126",
+      "B": "132",
+      "C": "144",
+      "D": "120"
+    },
+    "dapAn": "B",
+    "loiGiai": "Ban đầu có 2 × (6 × 4 + 6 × 3 + 4 × 3) = 108 mặt vuông ngoài. Chia ở giữa chiều 3 sẽ cắt qua khối nên không được; có thể chia ở giữa chiều 6 hoặc chiều 4.\nHai mặt mới mỗi mặt lần lượt có 4 × 3 = 12 hoặc 6 × 3 = 18 ô. Chọn phương án mỗi mặt 12 ô, thực hiện được khi chia chiều 6 thành 3 và 3. Tổng nhỏ nhất là 108 + 2 × 12 = 132.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Chọn hướng cắt thỏa điều kiện bằng nhau với mặt cắt nhỏ nhất"
+  },
+  {
+    "id": "M1-L01-13-032",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Nhìn từ các phía",
+    "mucDo": "Nâng cao",
+    "deBai": "Nền 3 × 3 có lớp dưới phủ các ô: hàng 1 ở cột 1 và 2; hàng 2 ở cột 1 và 3; hàng 3 ở cột 2 và 3. Lớp trên có bốn khối tại (hàng, cột) là (1,1), (1,2), (2,3), (3,2). Xoay riêng mẫu lớp trên một phần tư vòng theo chiều kim đồng hồ khi nhìn từ trên. Khi đặt lại, một khối lớp trên nằm trên ô không có khối đỡ; giữ ba khối kia ở nguyên ô sau xoay. Có bao nhiêu ô khác có thể chuyển khối thiếu chỗ đỡ tới để mỗi khối trên có một khối đỡ riêng?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Xoay đúng một phần tư vòng, hàng cũ thành cột mới đếm từ phải sang, cột cũ thành hàng mới đếm từ trên xuống. Bốn ô mới lần lượt là (1,3), (2,3), (3,2), (2,1).\nChỉ (1,3) không có khối đỡ. Sáu ô có khối đỡ đã dùng ba ô, nên còn ba chỗ: (1,1), (1,2), (3,3).",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Xoay mẫu lớp trên rồi đối chiếu ô đỡ"
+  },
+  {
+    "id": "M1-L01-13-033",
+    "phan": "I",
+    "chuyenDe": "13",
+    "dangBai": "Khai triển hình lập phương",
+    "mucDo": "Nâng cao",
+    "deBai": "Nhãn các mặt được ghi trên miếng bìa: hàng ngang ghi 2, 3, 5, 7 từ trái sang phải; ô ghi 11 ở ngay trên ô 2, ô ghi 13 ngay dưới ô 5. Khi gấp thành khối lập phương, lấy tổng ba số trên ba mặt cùng gặp ở một đỉnh. Tổng lớn nhất có thể là bao nhiêu?",
+    "phuongAn": {
+      "A": "25",
+      "B": "24",
+      "C": "21",
+      "D": "27"
+    },
+    "dapAn": "A",
+    "loiGiai": "Bốn mặt thành vành nên 2 đối diện 5, 3 đối diện 7; hai nắp 11 và 13 đối diện nhau.\nMỗi đỉnh lấy đúng một mặt từ mỗi cặp, do đó tổng không vượt 5 + 7 + 13. Hai mặt 5 và 7 kề nhau trong vành, và nắp 13 chạm chúng ở một đầu cạnh chung, nên đạt 25.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Tối ưu tổng tại đỉnh qua ba cặp mặt đối diện"
+  },
+  {
+    "id": "M1-L01-13-034",
+    "phan": "III",
+    "chuyenDe": "13",
+    "dangBai": "Sơn khối lớn",
+    "mucDo": "Nâng cao",
+    "deBai": "Bốn cột khối lập phương cao 1, 2, 3, 2 đặt liền nhau theo một hàng trên bàn; trong mỗi cột các khối đặt sát nhau. Sơn tất cả mặt vuông lộ ra, trừ mặt áp bàn. Sau đó tháo các khối ra. Có bao nhiêu khối được sơn đúng hai mặt?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Khối nào cũng có hai mặt hướng ra trước và ra sau được sơn. Muốn đúng hai, mặt trên không được lộ và cả hai bên trái, phải phải có khối ở cùng tầng che đi.\nHai cột đầu hàng và cuối hàng không thể thỏa. Cột cao 2 ở giữa chỉ tầng 1 thỏa; cột cao 3 ở giữa có tầng 1 và 2 thỏa vì hai cột bên cùng cao 2. Tổng 1 + 2 = 3 khối.",
+    "hinh": "",
+    "nguon": "M1 · Tự soạn lô 01",
+    "trangThai": "Sẵn sàng",
+    "family": "Mỗi khối có hai mặt chắc chắn sơn; lọc các mặt phụ",
+    "diagram": {
+      "matrix": [
+        [
+          1,
+          2,
+          3,
+          2
+        ]
+      ],
+      "title": "Bảng chiều cao (số khối)",
+      "note": "Đọc các hàng theo thứ tự ghi trong đề."
+    }
+  }
+]
