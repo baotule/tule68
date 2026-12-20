@@ -17,7 +17,7 @@
       document.documentElement.setAttribute('data-theme-pref', pref);
     })();
   </script>
-  <link rel="stylesheet" href="css/app.css?v=d1-heading">
+  <link rel="stylesheet" href="css/app.css?v=d1-teacher-wave">
 </head>
 <body>
 
@@ -140,6 +140,30 @@
               <div class="d1-cat-speech" data-i18n="stageSpeech">Cùng sáng tạo bài thi nhé!</div>
               <div class="d1-cat-wrap">
                 <img src="assets/thay-giao-d1-ipad.webp" decoding="async" alt="Thầy giáo Tin học hoạt hình cầm máy tính bảng" data-i18n-alt="teacherAlt">
+                <svg class="d1-teacher-wave" viewBox="0 0 1024 1536" aria-hidden="true" focusable="false">
+                  <defs>
+                    <!-- Dùng lại đúng ảnh đã duyệt. Vùng cổ tay chuyển dần từ lớp động sang thân tĩnh. -->
+                    <image id="d1-teacher-source" href="assets/thay-giao-d1-ipad.webp" width="1024" height="1536"/>
+                    <path id="d1-teacher-hand-area" d="M52 554H222L226 602L235 621L245 627L290 632L303 638L300 711L282 742L280 777H145L59 742Z"/>
+                    <linearGradient id="d1-teacher-hand-matte" gradientUnits="userSpaceOnUse" x1="0" y1="728" x2="0" y2="770">
+                      <stop stop-color="white"/><stop offset="1" stop-color="black"/>
+                    </linearGradient>
+                    <linearGradient id="d1-teacher-body-matte" gradientUnits="userSpaceOnUse" x1="0" y1="728" x2="0" y2="770">
+                      <stop stop-color="black"/><stop offset="1" stop-color="white"/>
+                    </linearGradient>
+                    <mask id="d1-teacher-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536">
+                      <rect width="1024" height="1536" fill="white"/>
+                      <use href="#d1-teacher-hand-area" fill="url(#d1-teacher-body-matte)"/>
+                    </mask>
+                    <mask id="d1-teacher-hand-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536">
+                      <use href="#d1-teacher-hand-area" fill="url(#d1-teacher-hand-matte)"/>
+                    </mask>
+                  </defs>
+                  <use href="#d1-teacher-source" mask="url(#d1-teacher-body-mask)"/>
+                  <g class="d1-teacher-hand">
+                    <use href="#d1-teacher-source" mask="url(#d1-teacher-hand-mask)"/>
+                  </g>
+                </svg>
               </div>
             </div>
           </div>
@@ -568,5 +592,6 @@
   <script src="js/exam-120-bank.js?v=d1-flow"></script>
   <script src="js/exam-120-pack.js?v=d1-student-word-compat"></script>
   <script src="js/app.js?v=d1-heading"></script>
+  <script src="js/teacher-wave.js" defer></script>
 </body>
 </html>

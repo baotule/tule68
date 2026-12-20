@@ -1360,3 +1360,20 @@ html[data-theme="dark"] .toast { background: var(--d1); color: #16244a; }
 #pinDialog .pin-sub[hidden] {display:none}
 #unitDialog {width:min(510px,calc(100% - 24px));padding:18px}
 .unit-dialog-actions {margin-top:14px}
+
+/* Mascot D1: wave twice on first view; keep the original still before and after. */
+.d1-teacher-wave { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .d1-cat-wrap.is-waving > img { opacity: 0; }
+  .d1-cat-wrap.is-waving .d1-teacher-wave { display: block; }
+  .d1-cat-wrap.is-waving .d1-teacher-hand {
+    transform-box: view-box;
+    transform-origin: 226px 747px;
+    animation: d1TeacherWave 2.25s ease-in-out both;
+  }
+}
+@keyframes d1TeacherWave {
+  0%, 7%, 92%, 100% { transform: rotate(0deg); }
+  25%, 61% { transform: rotate(-13deg); }
+  43%, 78% { transform: rotate(11deg); }
+}
