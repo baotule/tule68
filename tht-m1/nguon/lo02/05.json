@@ -1,0 +1,377 @@
+[
+  {
+    "id": "M1-L02-05-001",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tính giờ và khoảng thời gian",
+    "mucDo": "Cơ bản",
+    "coChe": "qua giờ",
+    "deBai": "Thư viện mở lúc 8 giờ 45 và đóng lúc 10 giờ 10 cùng sáng. Mở bao nhiêu phút?",
+    "phuongAn": {
+      "A": "75",
+      "B": "85",
+      "C": "65",
+      "D": "95"
+    },
+    "dapAn": "B",
+    "loiGiai": "Từ 8 giờ 45 tới 9 giờ là 15 phút. Thêm 60 phút tới 10 giờ rồi 10 phút nữa. Tổng 85 phút."
+  },
+  {
+    "id": "M1-L02-05-002",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tìm thứ của một ngày",
+    "mucDo": "Cơ bản",
+    "coChe": "tiến tuần",
+    "deBai": "Ngày 3 là thứ Ba. Trong cùng tháng, thứ Ba đầu tiên sau ngày 20 là ngày mấy?",
+    "phuongAn": {
+      "A": "23",
+      "B": "21",
+      "C": "25",
+      "D": "24"
+    },
+    "dapAn": "D",
+    "loiGiai": "Thứ Ba lặp sau 7 ngày nên các ngày tiếp là 10, 17, 24. Ngày 17 chưa qua 20, nên chọn 24."
+  },
+  {
+    "id": "M1-L02-05-003",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tờ lịch",
+    "mucDo": "Cơ bản",
+    "coChe": "ô chéo lịch",
+    "deBai": "Lịch tuần bắt đầu ở cột thứ Hai, kết thúc ở Chủ nhật. Ngày 12 nằm ở cột thứ Tư. Ô chéo xuống phải một hàng một cột ghi ngày mấy?",
+    "phuongAn": {
+      "A": "18",
+      "B": "19",
+      "C": "20",
+      "D": "21"
+    },
+    "dapAn": "C",
+    "loiGiai": "Xuống một hàng vẫn là thứ Tư, thêm 7 ngày được 19. Qua phải một cột là ngày tiếp theo, tức 20."
+  },
+  {
+    "id": "M1-L02-05-004",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Góc giữa hai kim đồng hồ",
+    "mucDo": "Cơ bản",
+    "coChe": "góc vuông",
+    "deBai": "Lúc đúng 3 giờ, đi theo cung ngắn từ kim giờ tới kim phút qua bao nhiêu khoảng giữa hai số kề nhau trên mặt đồng hồ 12 số?",
+    "phuongAn": {
+      "A": "9",
+      "B": "3",
+      "C": "6",
+      "D": "2"
+    },
+    "dapAn": "B",
+    "loiGiai": "Kim giờ chỉ 3, kim phút chỉ 12. Đường ngắn đi qua 3 đến 2, 2 đến 1, 1 đến 12, gồm ba khoảng."
+  },
+  {
+    "id": "M1-L02-05-005",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
+    "mucDo": "Cơ bản",
+    "coChe": "kim chạy nhanh",
+    "deBai": "Đồng hồ luôn chỉ quá giờ thật 8 phút, nghĩa là khi giờ thật là 7 giờ thì đồng hồ chỉ 7 giờ 08. Lúc đồng hồ chỉ 9 giờ 03, giờ thật là 8 giờ bao nhiêu phút?",
+    "phuongAn": {
+      "A": "59",
+      "B": "51",
+      "C": "45",
+      "D": "55"
+    },
+    "dapAn": "D",
+    "loiGiai": "Đồng hồ chỉ quá giờ thật 8 phút nên phải lùi 8 phút. Lùi 3 phút về 9 giờ rồi lùi 5 phút nữa được 8 giờ 55."
+  },
+  {
+    "id": "M1-L02-05-006",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tính giờ và khoảng thời gian",
+    "mucDo": "Cơ bản",
+    "coChe": "đổi đơn vị trên đồng hồ bấm giờ",
+    "deBai": "Đồng hồ bấm giờ của cô giáo chỉ 2 phút 08 giây khi Mai vừa chạy xong một số vòng sân. Mỗi vòng Mai chạy đúng 32 giây, không nghỉ. Cô bấm giờ ngay khi Mai bắt đầu vòng đầu tiên. Mai đã chạy được mấy vòng?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Đổi 2 phút ra 120 giây rồi cộng thêm 8 giây, được 128 giây. Mỗi vòng mất 32 giây nên Mai chạy được 128 : 32 = 4 vòng."
+  },
+  {
+    "id": "M1-L02-05-007",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tờ lịch",
+    "mucDo": "Cơ bản",
+    "coChe": "đếm ngày hai đầu",
+    "deBai": "Từ ngày 8 đến hết ngày 21 cùng tháng, mỗi ngày Mai dán một sao. Mai dán mấy sao?",
+    "phuongAn": {},
+    "dapAn": "14",
+    "loiGiai": "Từ ngày 8 đến 14 có 7 ngày, từ 15 đến 21 thêm 7 ngày. Tính cả hai đầu được 14 sao."
+  },
+  {
+    "id": "M1-L02-05-008",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tìm thứ của một ngày",
+    "mucDo": "Cơ bản",
+    "coChe": "qua tháng",
+    "deBai": "Ngày 30 tháng 4 là thứ Sáu, tháng 4 có 30 ngày. Thứ Hai ngay sau đó là ngày mấy tháng 5?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Hôm sau là thứ Bảy ngày 1 tháng 5. Chủ nhật là ngày 2, rồi thứ Hai là ngày 3 tháng 5."
+  },
+  {
+    "id": "M1-L02-05-009",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
+    "mucDo": "Cơ bản",
+    "coChe": "giờ điện tử",
+    "deBai": "Đồng hồ hiện đủ bốn chữ số giờ và phút. Từ 09 giờ 59 đến 10 giờ 00, có bao nhiêu vị trí chữ số thay đổi?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "So từng vị trí, 0 thành 1, 9 thành 0, 5 thành 0, 9 thành 0. Cả bốn vị trí đều đổi."
+  },
+  {
+    "id": "M1-L02-05-010",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tính giờ và khoảng thời gian",
+    "mucDo": "Khá",
+    "coChe": "giao ca",
+    "deBai": "Ca của An từ 7 giờ 35 đến 9 giờ 10. Ca của Bình từ 8 giờ 20 đến 10 giờ. Hai bạn cùng trực bao nhiêu phút?",
+    "phuongAn": {
+      "A": "55",
+      "B": "95",
+      "C": "45",
+      "D": "50"
+    },
+    "dapAn": "D",
+    "loiGiai": "Khi Bình tới lúc 8 giờ 20 thì An đã có mặt. An về trước lúc ca của Bình kết thúc. Khoảng chung từ 8 giờ 20 đến 9 giờ 10 dài 50 phút."
+  },
+  {
+    "id": "M1-L02-05-011",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tờ lịch",
+    "mucDo": "Khá",
+    "coChe": "đủ tuần",
+    "deBai": "Tháng có 31 ngày, ngày 1 là thứ Bảy. Lịch có các hàng từ thứ Hai tới Chủ nhật. Cần bao nhiêu hàng có ngày của tháng này?",
+    "phuongAn": {
+      "A": "6",
+      "B": "5",
+      "C": "4",
+      "D": "7"
+    },
+    "dapAn": "A",
+    "loiGiai": "Hàng đầu chỉ chứa ngày 1 và 2. Bốn hàng trọn tiếp theo chứa thêm 28 ngày, đến ngày 30. Ngày 31 cần hàng thứ sáu."
+  },
+  {
+    "id": "M1-L02-05-012",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Góc giữa hai kim đồng hồ",
+    "mucDo": "Khá",
+    "coChe": "kim giờ dịch",
+    "deBai": "Lúc 4 giờ 30, kim giờ đi đều và nằm giữa số 4 và 5, kim phút chỉ 6. Góc nhỏ giữa hai kim bằng bao nhiêu độ, biết cả vòng 360 độ?",
+    "phuongAn": {
+      "A": "60",
+      "B": "30",
+      "C": "45",
+      "D": "90"
+    },
+    "dapAn": "C",
+    "loiGiai": "Mỗi khoảng số trên đồng hồ là 360 : 12 = 30 độ. Từ giữa 4 và 5 đến 6 là một khoảng rưỡi, được 30 + 15 = 45 độ."
+  },
+  {
+    "id": "M1-L02-05-013",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tìm thứ của một ngày",
+    "mucDo": "Khá",
+    "coChe": "ngày trực",
+    "deBai": "Thứ Hai ngày 1, Lan trực lần đầu. Lan trực lại vào ngày 4 và cứ cách đúng 3 ngày lại trực một lần, kể cả cuối tuần. Lần đầu Lan trực vào Chủ nhật là ngày mấy?",
+    "phuongAn": {
+      "A": "7",
+      "B": "10",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "A",
+    "loiGiai": "Các lần đầu là thứ Hai ngày 1, thứ Năm ngày 4, Chủ nhật ngày 7. Vậy lần đầu rơi vào Chủ nhật là ngày 7."
+  },
+  {
+    "id": "M1-L02-05-014",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
+    "mucDo": "Khá",
+    "coChe": "giờ soi gương",
+    "deBai": "Một đồng hồ kim được đặt thẳng đứng trước gương. Trong ảnh, phía trên và phía dưới giữ nguyên, bên trái và bên phải đổi chỗ. Hãy đọc vị trí hai kim trong ảnh theo mặt đồng hồ bình thường, với số 12 ở trên và số 3 bên phải. Bỏ qua các chữ số bị phản chiếu. Đọc theo cách đó, hai kim trong ảnh chỉ đúng 8 giờ. Đồng hồ thật chỉ mấy giờ, tính từ 1 đến 12?",
+    "phuongAn": {
+      "A": "3",
+      "B": "5",
+      "C": "8",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Kim phút trong ảnh hướng thẳng lên nên kim phút thật cũng chỉ số 12. Trên mặt đồng hồ bình thường, vị trí 8 giờ cách số 12 bốn khoảng về bên trái. Kim giờ thật cách số 12 bốn khoảng về bên phải, tức chỉ số 4. Vậy đồng hồ thật chỉ đúng 4 giờ."
+  },
+  {
+    "id": "M1-L02-05-015",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tính giờ và khoảng thời gian",
+    "mucDo": "Khá",
+    "coChe": "qua nửa đêm",
+    "deBai": "Đèn bật từ 22 giờ 50 đến 1 giờ 15 sáng hôm sau, trong đó mất điện 20 phút. Đèn sáng mấy phút?",
+    "phuongAn": {},
+    "dapAn": "125",
+    "loiGiai": "Tới nửa đêm là 70 phút. Sau nửa đêm thêm 75 phút. Bỏ 20 phút mất điện còn 70 + 75 − 20 = 125 phút."
+  },
+  {
+    "id": "M1-L02-05-016",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tờ lịch",
+    "mucDo": "Khá",
+    "coChe": "tổng ngày dọc",
+    "deBai": "Ba ô liên tiếp theo chiều dọc trên cùng một cột lịch tuần đều trong tháng, tổng ba ngày bằng 51. Ngày nhỏ nhất là mấy?",
+    "phuongAn": {},
+    "dapAn": "10",
+    "loiGiai": "Hai ngày ngoài cách ngày giữa 7 ngày mỗi phía, nên tổng bằng ba lần ngày giữa. Ngày giữa là 17, ngày đầu là 17 − 7 = 10."
+  },
+  {
+    "id": "M1-L02-05-017",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tìm thứ của một ngày",
+    "mucDo": "Khá",
+    "coChe": "cuối tuần trọn",
+    "deBai": "Tháng có 30 ngày, ngày 1 là Chủ nhật. Có mấy cặp thứ Bảy và Chủ nhật liền sau đều thuộc tháng đó?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Chủ nhật ngày 1 đi cùng thứ Bảy tháng trước nên bỏ. Các cặp trong tháng là 7 và 8, 14 và 15, 21 và 22, 28 và 29. Có 4 cặp."
+  },
+  {
+    "id": "M1-L02-05-018",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tờ lịch",
+    "mucDo": "Nâng cao",
+    "coChe": "suy ngày đầu",
+    "deBai": "Tháng có 31 ngày, có 5 thứ Tư, 5 thứ Năm và 5 thứ Sáu. Chủ nhật đầu tiên của tháng là ngày mấy?",
+    "phuongAn": {
+      "A": "6",
+      "B": "4",
+      "C": "3",
+      "D": "5"
+    },
+    "dapAn": "D",
+    "loiGiai": "Có 4 tuần đủ và dư 3 ngày. Ba thứ xuất hiện năm lần chính là ba ngày đầu tháng theo thứ tự. Vậy ngày 1 là thứ Tư. Đếm tới Chủ nhật được ngày 5."
+  },
+  {
+    "id": "M1-L02-05-019",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tính giờ và khoảng thời gian",
+    "mucDo": "Nâng cao",
+    "coChe": "tính thời lượng khi ba ca chồng nhau",
+    "deBai": "Ba nhóm đọc sách lần lượt bắt đầu theo thứ tự nhóm Một, Hai, Ba. Mỗi nhóm đọc liên tục một ca. Ba ca dài bằng nhau. Nhóm Một bắt đầu lúc 8 giờ, nhóm Ba kết thúc lúc 8 giờ 50. Nhóm Một và Hai cùng đọc trong 5 phút, nhóm Hai và Ba cùng đọc trong 8 phút. Không có lúc nào cả ba cùng đọc. Mỗi nhóm đọc bao nhiêu phút?",
+    "phuongAn": {
+      "A": "17",
+      "B": "21",
+      "C": "25",
+      "D": "29"
+    },
+    "dapAn": "B",
+    "loiGiai": "Trong 50 phút từ đầu đến cuối, luôn có nhóm đọc vì các ca nối tiếp đều có thời gian chung. Nếu cộng thời gian đọc của ba nhóm thì 5 phút đọc chung của nhóm Một và Hai cùng 8 phút đọc chung của nhóm Hai và Ba phải được tính thêm một lần nữa. Tổng là 50 + 5 + 8 = 63 phút. Mỗi nhóm đọc 63 : 3 = 21 phút. Kiểm tra bằng ba ca bắt đầu lúc 8 giờ, 8 giờ 16 và 8 giờ 29, ca cuối kết thúc đúng 8 giờ 50."
+  },
+  {
+    "id": "M1-L02-05-020",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
+    "mucDo": "Nâng cao",
+    "coChe": "hai đồng lệch",
+    "deBai": "Hai đồng hồ được đặt đúng giờ cùng lúc và đều chạy với tốc độ không đổi. Trong mỗi giờ thật, đồng hồ thứ nhất chạy được 62 phút, đồng hồ thứ hai chạy được 57 phút. Tính từ lúc đặt, sau bao nhiêu phút thật thì đồng hồ thứ nhất đã chạy nhiều hơn đồng hồ thứ hai đúng 15 phút?",
+    "phuongAn": {
+      "A": "180",
+      "B": "120",
+      "C": "150",
+      "D": "300"
+    },
+    "dapAn": "A",
+    "loiGiai": "Mỗi giờ thật độ lệch tăng 62 − 57 = 5 phút. Vì chạy đều nên sau đúng 15 : 5 = 3 giờ mới lệch 15 phút. Đổi ra 180 phút."
+  },
+  {
+    "id": "M1-L02-05-021",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Góc giữa hai kim đồng hồ",
+    "mucDo": "Nâng cao",
+    "coChe": "tìm thời điểm đối xứng",
+    "deBai": "Trong khoảng sau 1 giờ đến trước 2 giờ chiều, lúc kim phút chỉ số 4, kim giờ đã đi qua một phần ba khoảng từ 1 tới 2. Mỗi khoảng giữa hai số kề nhau là 30 độ. Khi kim phút vừa đi tiếp tới số 8, góc nhỏ giữa hai kim bằng bao nhiêu độ?",
+    "phuongAn": {
+      "A": "160",
+      "B": "190",
+      "C": "170",
+      "D": "180"
+    },
+    "dapAn": "C",
+    "loiGiai": "Từ 4 tới 8 có bốn khoảng, mất 20 phút. Lúc đó là 1 giờ 40. Kim giờ đi được hai phần ba khoảng từ 1 tới 2, cách 12 là 30 + 20 = 50 độ. Kim phút cách 12 theo chiều quay 240 độ. Hiệu 190 độ lớn hơn nửa vòng nên góc nhỏ là 360 − 190 = 170 độ."
+  },
+  {
+    "id": "M1-L02-05-022",
+    "phan": "I",
+    "chuyenDe": "05",
+    "dangBai": "Tìm thứ của một ngày",
+    "mucDo": "Nâng cao",
+    "coChe": "ngày cùng thứ qua hai tháng",
+    "deBai": "Ngày 9 tháng 3 và ngày 9 tháng 2 cùng năm rơi vào cùng một thứ. Biết tháng 2 dài 28 hoặc 29 ngày. Nếu ngày 1 tháng 2 là thứ Sáu thì trong cả hai tháng 2 và 3 có tất cả mấy ngày Chủ nhật? Tháng 3 có 31 ngày.",
+    "phuongAn": {
+      "A": "8",
+      "B": "7",
+      "C": "9",
+      "D": "10"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hai ngày 9 cách nhau đúng số ngày tháng 2. Muốn cùng thứ phải cách nhau trọn số tuần, vậy tháng 2 dài 28 ngày và có 4 Chủ nhật. Tháng 3 cũng bắt đầu thứ Sáu nên Chủ nhật vào ngày 3, 10, 17, 24, 31. Tổng là 9."
+  },
+  {
+    "id": "M1-L02-05-023",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
+    "mucDo": "Nâng cao",
+    "coChe": "đảo số giờ",
+    "deBai": "Đồng hồ 24 giờ hiển thị bốn chữ số, có cả số 0 ở đầu. Sau 15 giờ 52, phải đợi ít nhất bao nhiêu phút để đọc xuôi hay ngược bốn chữ số đều giống nhau?",
+    "phuongAn": {},
+    "dapAn": "250",
+    "loiGiai": "Giờ 15 chỉ ghép được phút 51 đã qua. Từ 16 đến 19, đảo số giờ cho 61, 71, 81, 91 đều quá 59. Tiếp theo 20 giờ 02 hợp lệ. Từ 15 giờ 52 tới 20 giờ là 248 phút, thêm 2 được 250 phút."
+  },
+  {
+    "id": "M1-L02-05-024",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tờ lịch",
+    "mucDo": "Nâng cao",
+    "coChe": "xé lịch",
+    "deBai": "Xé 10 tờ lịch liên tiếp, mỗi ngày một tờ. Tổng các số ngày là 75 và trong đó có cả ngày cuối tháng 30 ngày và ngày 1 tháng sau. Hỏi tờ đầu là ngày mấy?",
+    "phuongAn": {},
+    "dapAn": "30",
+    "loiGiai": "Nếu chỉ có một tờ tháng trước thì tổng là 30 cộng tổng từ 1 đến 9, tức 75. Nhiều tờ hơn thay số bé bằng số lớn nên tổng tăng. Tổng 75 chỉ khi tờ đầu là 30."
+  },
+  {
+    "id": "M1-L02-05-025",
+    "phan": "III",
+    "chuyenDe": "05",
+    "dangBai": "Tính giờ và khoảng thời gian",
+    "mucDo": "Nâng cao",
+    "coChe": "chuông xen",
+    "deBai": "Từ 8 giờ đến đúng 9 giờ, tính cả hai đầu, chuông thứ nhất reo mỗi 12 phút, chuông thứ hai mỗi 15 phút, cả hai bắt đầu lúc 8 giờ. Hai chuông cùng reo chỉ tính một thời điểm. Có mấy thời điểm nghe chuông?",
+    "phuongAn": {},
+    "dapAn": "9",
+    "loiGiai": "Chuông thứ nhất reo ở phút 0, 12, 24, 36, 48, 60. Chuông thứ hai reo ở phút 0, 15, 30, 45, 60. Hai đầu bị tính hai lần nên có 6 + 5 − 2 = 9 thời điểm."
+  }
+]

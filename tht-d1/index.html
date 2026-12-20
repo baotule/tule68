@@ -17,7 +17,7 @@
       document.documentElement.setAttribute('data-theme-pref', pref);
     })();
   </script>
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=d1-heading">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
             <span data-i18n="heroTitle1">Soạn Đề Thi</span>
             <span class="gt"><span data-i18n="heroTitle2Prefix">Tin Học Trẻ Bảng</span> <span class="d1-gold">D1</span></span>
           </h1>
-          <p class="w-desc rise" data-i18n="heroDesc">Ngân hàng 500 kịch bản sáng tạo thuộc 10 chủ đề (gồm 350 đề dài 2–4 trang A4) theo 3 mức độ kèm 1.116 hình minh họa, tự biên tập đề thi 60 phút, sinh tệp .sb3/.sprite3 khởi đầu cùng đáp án mẫu và xuất Word/PDF chuẩn in A4 ngay trên máy.</p>
+          <p class="w-desc rise" data-i18n="heroDesc">Ngân hàng 2.000 đề Scratch theo 3 mức độ: 750 đề 60 phút để biên tập và 1.250 đề 120 phút có sẵn PDF A4 và gói Scratch.</p>
 
           <div class="w-author-card rise">
             <div class="w-author-row">
@@ -145,9 +145,9 @@
           </div>
 
           <div class="w-stats">
-            <div class="w-stat"><b id="statBankCount">500</b><span data-i18n="statBank">Kịch bản D1</span></div>
-            <div class="w-stat"><b id="statIllustCount">1.116</b><span data-i18n="statLevels">Hình minh họa</span></div>
-            <div class="w-stat"><b>100%</b><span data-i18n="statOffline">Chạy ngoại tuyến</span></div>
+            <div class="w-stat"><b id="statBankCount">2.000</b><span data-i18n="statBank">Tổng số đề D1</span></div>
+            <div class="w-stat"><b id="statIllustCount">1.699</b><span data-i18n="statLevels">Hình minh họa</span></div>
+            <div class="w-stat"><b>1.250</b><span data-120="stat120">Đề 120 phút</span></div>
           </div>
         </div>
       </div>
@@ -232,16 +232,16 @@
     <main class="main-wrap">
       <!-- TAB 1: SOẠN ĐỀ (Cần PIN) -->
       <section class="tab-pane" id="pane-compose" hidden>
-        <div class="compose-layout">
+        <div class="compose-layout" id="composeLayout">
           <div class="card card-hero">
             <div class="bar" style="margin-bottom:12px">
               <h2 data-i18n="composeQuickTitle">Chọn nhanh &amp; Thiết lập</h2>
-              <button type="button" class="btn-primary btn-sm" id="btnRandomExam">
+              <button type="button" class="btn-primary btn-sm" id="btnRandomExam" data-compose-60>
                 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
                 <span data-i18n="btnRandomByLevel">Tạo đề ngẫu nhiên theo mức</span>
               </button>
             </div>
-            <div class="grid-2" style="margin-bottom:12px">
+            <div class="grid-2" style="margin-bottom:12px" data-compose-60>
               <label class="fld"><span data-i18n="fldLevel">Mức độ</span>
                 <select id="cfgLevel">
                   <option value="all">Tất cả mức độ</option>
@@ -256,10 +256,10 @@
                 </select>
               </label>
             </div>
-            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldScenario">Chọn kịch bản gốc từ ngân hàng</span>
+            <label class="fld" style="margin-bottom:12px" data-compose-60><span data-i18n="fldScenario">Chọn kịch bản gốc từ ngân hàng</span>
               <select id="cfgScenario"></select>
             </label>
-            <div class="grid-2" style="margin-bottom:12px">
+            <div class="grid-2" style="margin-bottom:12px" data-compose-60>
               <label class="fld"><span data-i18n="fldCode">Mã đề</span>
                 <input id="edCode" maxlength="16" value="D1-001">
               </label>
@@ -269,23 +269,35 @@
             </div>
             <div class="grid-2" style="margin-bottom:12px">
               <label class="fld"><span data-i18n="fldDuration">Thời gian (phút)</span>
-                <input id="edDuration" type="number" min="30" max="180" value="60">
+                <select id="edDuration">
+                  <option value="60" data-120="min60">60 phút</option>
+                  <option value="120" data-120="min120">120 phút</option>
+                </select>
               </label>
-              <label class="fld"><span data-i18n="fldSubmitFile">Tên tệp nộp bài</span>
+              <label class="fld" data-compose-60><span data-i18n="fldSubmitFile">Tên tệp nộp bài</span>
                 <input id="edSubmitFile" maxlength="32" value="D1.sb3">
               </label>
             </div>
-            <label class="fld" style="margin-bottom:12px"><span data-i18n="fldContestName">Tên kỳ thi trên tiêu đề đề</span>
-              <input id="edContestName" value="HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG">
+            <label class="fld" style="margin-bottom:12px" data-compose-60><span data-i18n="fldContestName">Tên kỳ thi trên tiêu đề đề</span>
+              <input id="edContestName" maxlength="96" value="Hội thi Tin học trẻ">
             </label>
-            <div id="similarityWarning" class="notice-box notice-warn" hidden></div>
-            <div class="row" style="margin-top:14px">
+            <div class="unit-field">
+              <label class="fld"><span data-i18n="fldPrintUnit">Đơn vị trên đề in</span>
+                <input id="edPrintUnit" value="Trường Tiểu học Huỳnh Ngọc Huệ" readonly data-i18n-placeholder="unitHidden">
+              </label>
+              <button type="button" class="btn-sm" data-unit-edit aria-haspopup="dialog">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+                <span data-i18n="btnEditUnit">Đổi / Ẩn tên đơn vị</span>
+              </button>
+            </div>
+            <div data-compose-60><div id="similarityWarning" class="notice-box notice-warn" hidden></div></div>
+            <div class="row" style="margin-top:14px" data-compose-60>
               <button type="button" class="btn-primary" id="btnApplyCompose" style="flex:1" data-i18n="btnApplyCompose">Xem đề &amp; Xuất tệp</button>
               <button type="button" id="btnSaveHistory" data-i18n="btnSaveHistory">Lưu lịch sử</button>
             </div>
           </div>
 
-          <div class="card card-hero">
+          <div class="card card-hero" data-compose-60>
             <div class="bar" style="margin-bottom:12px">
               <h2 data-i18n="editTitle">Biên tập nội dung kịch bản</h2>
               <div class="row">
@@ -332,7 +344,7 @@
         <div class="card card-hero">
           <div class="bar" style="margin-bottom:12px">
             <h2 data-i18n="bankTitle">Ngân hàng kịch bản Tin học trẻ Bảng D1</h2>
-            <span id="bankCountBadge" class="pill pill-medium" data-i18n="bankCountInit">500 đề</span>
+            <span id="bankCountBadge" class="pill pill-medium" data-i18n="bankCountInit">2.000 đề</span>
           </div>
           <div class="grid-4">
             <label class="fld"><span data-i18n="fldSearch">Tìm kiếm</span>
@@ -341,15 +353,15 @@
             <label class="fld"><span data-i18n="fldFilterLevel">Lọc theo mức độ</span>
               <select id="bankLevelFilter">
                 <option value="all">Tất cả mức độ</option>
-                <option value="easy">Dễ (167 đề)</option>
-                <option value="medium">Trung bình (167 đề)</option>
-                <option value="hard">Nâng cao (166 đề)</option>
+                <option value="easy">Dễ (251 đề)</option>
+                <option value="medium">Trung bình (250 đề)</option>
+                <option value="hard">Nâng cao (249 đề)</option>
               </select>
             </label>
             <label class="fld"><span data-i18n="fldFilterFormat">Lọc theo dạng đề</span>
               <select id="bankFormatFilter">
-                <option value="all">Tất cả dạng đề (500)</option>
-                <option value="long">Đề dài (2 đến 4 trang · 350)</option>
+                <option value="all">Tất cả dạng đề (750)</option>
+                <option value="long">Đề dài (2 đến 4 trang · 600)</option>
                 <option value="standard">Đề chuẩn gọn (150)</option>
               </select>
             </label>
@@ -405,6 +417,9 @@
               <button type="button" class="btn-primary" id="btnDlAnswerSb3" data-i18n="btnDlAnsSb3">Tải đáp án mẫu (.sb3)</button>
             </div>
           </div>
+          <div class="row" id="answer120Actions" hidden>
+            <button type="button" id="btnDlTeacher120" class="btn-primary">ZIP giáo viên</button>
+          </div>
           <div id="answerStatusBar" class="notice-box" hidden></div>
         </div>
         <div class="paper-viewer">
@@ -453,7 +468,7 @@
             <div class="card" style="margin-bottom:0">
               <h3 style="font-size:0.96rem;margin-bottom:8px" data-i18n="featuresHeading">Tính năng chính</h3>
               <ul style="margin:0;padding-left:18px;color:var(--ink2);font-size:0.9rem">
-                <li data-i18n-html="feat1">Ngân hàng 500 kịch bản theo 3 mức: Dễ (167), Trung bình (167), Nâng cao (166), tổng 1.116 hình minh họa SVG (2–3 hình mỗi đề tùy mức độ).</li>
+                <li data-i18n-html="feat1">Ngân hàng 750 kịch bản theo 3 mức: Dễ (251), Trung bình (250), Nâng cao (249), tổng 1.699 hình minh họa SVG (2–3 hình mỗi đề tùy mức độ).</li>
                 <li data-i18n-html="feat2">Tùy biến nhân vật, phông nền, yêu cầu và thang điểm tự kiểm soát tổng đúng 10,0 điểm.</li>
                 <li data-i18n-html="feat3">Sinh trực tiếp tệp khởi đầu <code>.sb3</code>, nhân vật <code>.sprite3</code> và tệp đáp án mẫu <code>.sb3</code> mở được trên Scratch 3.</li>
                 <li data-i18n-html="feat4">Xuất đề thi kèm hình minh họa và đáp án riêng ra Word (<code>.docx</code>), PDF (<code>.pdf</code>) khổ A4 và gói trọn bộ <code>.zip</code>.</li>
@@ -501,7 +516,8 @@
       </span>
       <div>
         <h2 id="pinTitle" data-i18n="pinTitle">Nhập mã PIN giáo viên</h2>
-        <p class="pin-sub" data-i18n="pinSub">Mã PIN bảo vệ chức năng soạn đề, xem đáp án và lịch sử đề thi.</p>
+        <p class="pin-sub" id="pinSubDefault" data-i18n="pinSub">Mã PIN bảo vệ chức năng soạn đề, xem đáp án và lịch sử đề thi.</p>
+        <p class="pin-sub" id="pinSubUnit" data-i18n="pinUnit" hidden>Nhập lại mã PIN Vào soạn đề để đổi hoặc ẩn đơn vị in.</p>
       </div>
       <button type="button" class="btn-sm" id="pinClose" style="margin-left:auto" data-i18n="pinClose">Đóng</button>
     </div>
@@ -514,20 +530,43 @@
     </form>
   </dialog>
 
+  <dialog id="unitDialog" aria-labelledby="unitTitle">
+    <div class="bar">
+      <h2 id="unitTitle" data-i18n="fldPrintUnit">Đơn vị trên đề in</h2>
+      <button type="button" class="btn-sm" id="unitCancel" data-i18n="btnClose">Đóng</button>
+    </div>
+    <p class="pin-sub" data-i18n="unitOnlyDraft">Chỉ áp dụng cho đề này. Không đổi logo hoặc tên trường trên trang web.</p>
+    <form id="unitForm">
+      <label class="fld"><span data-i18n="unitName">Tên đơn vị</span>
+        <input id="unitInput" type="text" maxlength="96" autocomplete="organization" required>
+      </label>
+      <div class="row unit-dialog-actions">
+        <button type="submit" class="btn-primary" data-i18n="unitApply">Áp dụng</button>
+        <button type="button" id="unitHide" data-i18n="unitHidden">Không in tên đơn vị</button>
+        <button type="button" id="unitReset" data-i18n="unitDefault">Khôi phục tên trường</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
   <!-- Scripts: 100% offline -->
   <script src="js/vendor/html2canvas.min.js"></script>
   <script src="js/qr_data.js"></script>
   <script src="js/pin.js"></script>
-  <script src="js/i18n.js"></script>
+  <script src="js/i18n.js?v=d1-dot3-lo3"></script>
   <script src="js/zip.js"></script>
   <script src="data/scratch-assets.js"></script>
   <script src="data/bank.js"></script>
   <script src="js/scratch-gen.js"></script>
   <script src="js/illust-gen.js"></script>
-  <script src="js/history.js"></script>
-  <script src="js/export.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/history.js?v=d1-flow"></script>
+  <script src="js/export.js?v=d1-heading-uppercase"></script>
+  <script src="data/bank-120.js?v=d1-dot3-lo3"></script>
+  <script src="js/exam-120.js?v=d1-heading"></script>
+  <script src="js/exam-120-paper.js?v=d1-heading-bold"></script>
+  <script src="js/exam-120-bank.js?v=d1-flow"></script>
+  <script src="js/exam-120-pack.js?v=d1-student-word-compat"></script>
+  <script src="js/app.js?v=d1-heading"></script>
 </body>
 </html>

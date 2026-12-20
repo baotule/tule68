@@ -1,0 +1,977 @@
+[
+  {
+    "id": "M1-L02-06-001",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Cơ bản",
+    "coChe": "tính đỉnh",
+    "deBai": "Tháp có hàng đáy 2, 5, 4. Mỗi ô trên bằng tổng hai ô ngay dưới nó. Đỉnh ghi số nào?",
+    "phuongAn": {
+      "A": "14",
+      "B": "18",
+      "C": "11",
+      "D": "16"
+    },
+    "dapAn": "D",
+    "loiGiai": "Tầng giữa ghi 2 + 5 = 7 và 5 + 4 = 9. Cộng hai số này được 16 ở đỉnh."
+  },
+  {
+    "id": "M1-L02-06-002",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "bù hàng",
+    "deBai": "Hai hàng (4, 8, 3) và (6, ?, 7) có tổng bằng nhau. Điền số nào vào dấu hỏi?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "1"
+    },
+    "dapAn": "A",
+    "loiGiai": "Hàng đầu có tổng 4 + 8 + 3 = 15. Hàng sau đã có 13 nên còn thiếu 2."
+  },
+  {
+    "id": "M1-L02-06-003",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Cơ bản",
+    "coChe": "bù cung",
+    "deBai": "Trên một vòng tròn có bốn điểm theo thứ tự An, Bình, Chi, Dũng. Hai điểm đối diện ghi hai số có tổng 12. An ghi 4, Bình ghi 7. Chi ghi mấy?",
+    "phuongAn": {
+      "A": "4",
+      "B": "5",
+      "C": "9",
+      "D": "8"
+    },
+    "dapAn": "D",
+    "loiGiai": "Điểm Chi cách An hai bước trên vòng bốn điểm nên đối diện An. Số cần ghi là 12 − 4 = 8."
+  },
+  {
+    "id": "M1-L02-06-004",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Cơ bản",
+    "coChe": "loại theo cột",
+    "deBai": "Bảng 3 × 3 có đủ 1, 2, 3 ở mỗi hàng và mỗi cột. Hàng đầu là (1, ?, ?). Ô giữa hàng thứ hai ghi 3. Ô giữa hàng đầu ghi mấy?",
+    "phuongAn": {
+      "A": "1",
+      "B": "4",
+      "C": "2",
+      "D": "3"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hàng đầu thiếu 2 và 3. Cột giữa đã có 3, nên ô giữa hàng đầu phải là 2."
+  },
+  {
+    "id": "M1-L02-06-005",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Cơ bản",
+    "coChe": "bó giống nhau",
+    "deBai": "Ba hình sao giống nhau cộng với số 2 được 20. Hai hình sao như thế cộng lại bằng mấy?",
+    "phuongAn": {
+      "A": "18",
+      "B": "10",
+      "C": "6",
+      "D": "12"
+    },
+    "dapAn": "D",
+    "loiGiai": "Ba sao có tổng 20 − 2 = 18 nên mỗi sao bằng 6. Hai sao cộng lại được 12."
+  },
+  {
+    "id": "M1-L02-06-006",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Cơ bản",
+    "coChe": "chọn phép giữa",
+    "deBai": "Điền một trong bốn dấu cộng, trừ, nhân, chia vào chỗ trống trong (12 … 3) + 5 = 9. Cần chọn phép nào?",
+    "phuongAn": {
+      "A": "chia",
+      "B": "trừ",
+      "C": "cộng",
+      "D": "nhân"
+    },
+    "dapAn": "A",
+    "loiGiai": "Bên trong ngoặc phải bằng 9 − 5 = 4. Bốn kết quả có thể là 15, 9, 36, 4. Chỉ phép chia cho kết quả 4."
+  },
+  {
+    "id": "M1-L02-06-007",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Cơ bản",
+    "coChe": "tìm chân tháp",
+    "deBai": "Hai ô ở tầng giữa ghi 11 và 14. Đáy có ba ô, ô trái ghi 6. Mỗi ô phía trên bằng tổng hai ô kề ngay dưới. Ô phải đáy ghi mấy?",
+    "phuongAn": {
+      "A": "9",
+      "B": "8",
+      "C": "10",
+      "D": "5"
+    },
+    "dapAn": "A",
+    "loiGiai": "Ô giữa đáy là 11 − 6 = 5. Ghép nó với ô phải được 14 nên ô phải là 9."
+  },
+  {
+    "id": "M1-L02-06-008",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "so cột",
+    "deBai": "Bảng hai hàng có cột đầu là 3 ở trên, 9 ở dưới. Cột thứ hai có số trên lớn hơn số trên cột đầu 4 đơn vị. Hai cột cùng tổng. Số dưới cột thứ hai là bao nhiêu?",
+    "phuongAn": {
+      "A": "7",
+      "B": "5",
+      "C": "4",
+      "D": "8"
+    },
+    "dapAn": "B",
+    "loiGiai": "Số trên tăng 4. Muốn giữ tổng không đổi, số dưới phải bớt đúng 4. Điền 9 − 4 = 5."
+  },
+  {
+    "id": "M1-L02-06-009",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Cơ bản",
+    "coChe": "cạnh tam giác",
+    "deBai": "Ba đỉnh tam giác ghi các số. Đỉnh trên ghi 3. Hai cạnh đi từ đỉnh trên có tổng hai đầu lần lượt là 8 và 10. Hai đỉnh đáy cộng được mấy?",
+    "phuongAn": {
+      "A": "12",
+      "B": "18",
+      "C": "9",
+      "D": "15"
+    },
+    "dapAn": "A",
+    "loiGiai": "Đỉnh đáy bên này ghi 8 − 3 = 5, bên kia ghi 10 − 3 = 7. Cộng lại được 12."
+  },
+  {
+    "id": "M1-L02-06-010",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Cơ bản",
+    "coChe": "ô trung tâm",
+    "deBai": "Điền bảng 4 × 4 sao cho mỗi hàng, cột và khối 2 × 2 ở bốn góc có đủ 1 đến 4. Khối trên trái có hàng trên 3, 4 và hàng dưới 2, ?. Điền mấy vào dấu hỏi?",
+    "phuongAn": {
+      "A": "3",
+      "B": "4",
+      "C": "1",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Trong khối đã có 3, 4 và 2. Muốn đủ bốn số, ô cuối phải mang số còn thiếu là 1."
+  },
+  {
+    "id": "M1-L02-06-011",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Cơ bản",
+    "coChe": "thay giá trị",
+    "deBai": "Một hoa cộng một lá bằng 13. Một lá bằng 5. Một hoa trừ một lá bằng mấy? Hình giống nhau cùng giá trị.",
+    "phuongAn": {
+      "A": "5",
+      "B": "13",
+      "C": "8",
+      "D": "3"
+    },
+    "dapAn": "D",
+    "loiGiai": "Bớt lá khỏi tổng 13 được giá trị hoa là 8. Lấy 8 trừ tiếp 5 còn 3."
+  },
+  {
+    "id": "M1-L02-06-012",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Cơ bản",
+    "coChe": "dấu lặp",
+    "deBai": "Điền cùng một dấu vào cả hai chỗ trống của (8 … 2) … 2 = 2. Chọn phép nào?",
+    "phuongAn": {
+      "A": "nhân",
+      "B": "cộng",
+      "C": "trừ",
+      "D": "chia"
+    },
+    "dapAn": "D",
+    "loiGiai": "Nếu cộng được 12, trừ được 4, nhân được 32. Chia hai lần cho 2 thì từ 8 được 4 rồi được 2."
+  },
+  {
+    "id": "M1-L02-06-013",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Cơ bản",
+    "coChe": "kẹp ô đáy giữa hai giới hạn",
+    "deBai": "Tháp số có đáy là 1, ô trống, 8. Tầng giữa ghi 3 ở bên trái và 5 ở bên phải, đỉnh ghi 4. Số ở mỗi ô phía trên phải lớn hơn số bé và nhỏ hơn số lớn trong hai ô kề ngay dưới nó. Điền số tự nhiên nào vào ô trống?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "C",
+    "loiGiai": "Ở bên trái, 3 lớn hơn 1 nên số còn thiếu phải lớn hơn 3. Ở bên phải, 5 nhỏ hơn 8 nên số còn thiếu phải nhỏ hơn 5. Chỉ có số tự nhiên 4 nằm giữa 3 và 5. Đỉnh 4 cũng nằm giữa hai số ở tầng giữa, nên cách điền này hợp lệ."
+  },
+  {
+    "id": "M1-L02-06-014",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "cân bằng bằng chuyển",
+    "deBai": "Hàng trên ghi 8, 6, hàng dưới ghi 3, 5. Bớt ở ô 8 bao nhiêu để thêm đúng bấy nhiêu vào ô 3 và hai hàng có tổng bằng nhau?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "B",
+    "loiGiai": "Hai tổng 14 và 8 lệch 6. Mỗi đơn vị chuyển làm lệch giảm 2, nên chuyển 3 thì cùng bằng 11."
+  },
+  {
+    "id": "M1-L02-06-015",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Cơ bản",
+    "coChe": "so hai hình",
+    "deBai": "Hai quả lê và một táo có tổng giá trị 17. Một lê và một táo được 11. Mỗi loại có giá trị riêng không đổi. Một lê bằng mấy?",
+    "phuongAn": {
+      "A": "8",
+      "B": "7",
+      "C": "5",
+      "D": "6"
+    },
+    "dapAn": "D",
+    "loiGiai": "So hai nhóm, phần hơn chỉ là một quả lê. Giá trị một quả lê bằng hiệu 17 − 11 = 6."
+  },
+  {
+    "id": "M1-L02-06-016",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Cơ bản",
+    "coChe": "xác định tầng bằng thứ tự lớn bé",
+    "deBai": "Điền các số từ 1 đến 6, mỗi số đúng một lần, vào tháp có 3 ô ở đáy, 2 ô ở tầng giữa và 1 ô ở đỉnh. Mỗi ô phía trên phải lớn hơn cả hai số trong hai ô kề ngay dưới nó. Trong tất cả các cách điền đúng, số 5 có thể nằm ở bao nhiêu vị trí khác nhau?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Đỉnh lớn hơn mọi số khác nên phải là 6. Nếu đặt 5 ở đáy thì ít nhất một ô tầng giữa phải lớn hơn 5, nhưng số 6 đã ở đỉnh. Vậy 5 chỉ có thể ở tầng giữa. Đặt 1, 2, 3 ở đáy và 6 ở đỉnh thì tầng giữa điền được cả (4, 5) lẫn (5, 4). Có đúng 2 vị trí."
+  },
+  {
+    "id": "M1-L02-06-017",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "tổng chung",
+    "deBai": "Điền sáu số 1, 2, 3, 4, 5, 7, mỗi số một lần, vào hai hàng có tổng bằng nhau. Tổng mỗi hàng là mấy?",
+    "phuongAn": {},
+    "dapAn": "11",
+    "loiGiai": "Sáu số dùng là 1, 2, 3, 4, 5, 7, tổng 22. Chia đôi được 11. Có thể xếp 1, 3, 7 và 2, 4, 5."
+  },
+  {
+    "id": "M1-L02-06-018",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Cơ bản",
+    "coChe": "vòng cách một",
+    "deBai": "Sáu điểm trên vòng tròn được đánh số thứ tự từ 1 đến 6. Điền xen kẽ 4 và 9, bắt đầu bằng 4 ở điểm 1. Tổng ở hai điểm kề điểm 1 bằng mấy?",
+    "phuongAn": {},
+    "dapAn": "18",
+    "loiGiai": "Hai điểm kề điểm 1 là điểm 2 và điểm 6. Cả hai đều mang số 9 nên tổng là 18."
+  },
+  {
+    "id": "M1-L02-06-019",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Cơ bản",
+    "coChe": "xác định cột sai",
+    "deBai": "Bạn chép bảng có đủ 1, 2, 3 ở từng hàng và từng cột. Ba hàng chép được là (1, 2, 3), (2, 3, 1), (3, 3, 2). Có đúng một ô bị chép sai. Đó là cột thứ mấy từ trái?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Hàng thứ ba bị lặp 3, còn cột thứ hai cũng lặp 3. Ô sai ở giao của hai đường đó, tức cột 2. Sửa thành 1 thì đủ các số."
+  },
+  {
+    "id": "M1-L02-06-020",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Cơ bản",
+    "coChe": "tích và tổng",
+    "deBai": "Một vuông nhân với chính nó bằng 16. Một vuông cộng một tròn bằng 11. Mỗi hình chỉ một số tự nhiên. Tròn bằng mấy?",
+    "phuongAn": {},
+    "dapAn": "7",
+    "loiGiai": "Trong các số tự nhiên, chỉ 4 nhân chính nó bằng 16. Vậy một tròn là 11 − 4 = 7."
+  },
+  {
+    "id": "M1-L02-06-021",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Cơ bản",
+    "coChe": "xác định số dấu",
+    "deBai": "Viết 5 … 5 … 5 … 5 = 10, mỗi chỗ điền cộng hoặc trừ. Có bao nhiêu dấu trừ trong một cách điền đúng?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Dùng toàn dấu cộng được 20. Thay một cộng bằng một trừ thì giảm 10, vừa đủ. Chẳng hạn 5 + 5 + 5 − 5 = 10."
+  },
+  {
+    "id": "M1-L02-06-022",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Cơ bản",
+    "coChe": "hàng chung ô",
+    "deBai": "Một hàng ngang và một hàng dọc, mỗi hàng 3 ô, chung ô giữa. Mỗi hàng có tổng 15. Bốn ô ngoài ghi 4, 6, 3, 7, trong đó 4 và 6 nằm ngang. Ô giữa bằng mấy?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Hai đầu ngang cộng được 10 nên giữa là 15 − 10 = 5. Kiểm theo chiều dọc có 3 + 5 + 7 = 15."
+  },
+  {
+    "id": "M1-L02-06-023",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Cơ bản",
+    "coChe": "tháp chọn lớn",
+    "deBai": "Mỗi ô trên tháp chép số lớn hơn trong hai ô sát dưới, nếu bằng nhau thì chép số chung. Đáy ghi 5, 9, 1, 7. Tổng hai ô ngay dưới đỉnh là mấy?",
+    "phuongAn": {},
+    "dapAn": "18",
+    "loiGiai": "Từ đáy chọn được hàng 9, 9, 7. Hai cặp kề nhau của hàng này đều có số lớn nhất là 9, nên tổng bằng 18."
+  },
+  {
+    "id": "M1-L02-06-024",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Cơ bản",
+    "coChe": "các điểm khác nhau",
+    "deBai": "Điền 1, 2, 3, 4 một lần mỗi số quanh hình vuông. Đỉnh trên trái ghi 1. Tổng hai đỉnh trên bằng 4, tổng hai đỉnh trái bằng 5. Góc dưới phải ghi mấy?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Góc trên phải là 4 − 1 = 3. Góc dưới trái là 5 − 1 = 4. Góc còn lại chỉ có thể ghi 2."
+  },
+  {
+    "id": "M1-L02-06-025",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Cơ bản",
+    "coChe": "tỉ lệ hình",
+    "deBai": "Một thuyền bằng hai buồm, mỗi buồm có giá trị như nhau. Một thuyền và một buồm có tổng 15. Hai thuyền bằng mấy?",
+    "phuongAn": {},
+    "dapAn": "20",
+    "loiGiai": "Đổi một thuyền thành hai buồm thì ba buồm được 15. Một buồm bằng 5. Hai thuyền bằng bốn buồm, tức 20."
+  },
+  {
+    "id": "M1-L02-06-026",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Khá",
+    "coChe": "hệ số giữa",
+    "deBai": "Tháp cộng có đáy 4, ?, 8 và đỉnh 26. Mỗi ô trên cộng hai ô kề dưới. Ô trống ghi mấy?",
+    "phuongAn": {
+      "A": "9",
+      "B": "6",
+      "C": "7",
+      "D": "14"
+    },
+    "dapAn": "C",
+    "loiGiai": "Cộng hai ô tầng giữa sẽ tính hai đầu đáy một lần và ô trống hai lần. Bỏ 4 và 8 khỏi 26 còn 14. Ô trống là 7."
+  },
+  {
+    "id": "M1-L02-06-027",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Khá",
+    "coChe": "góc thiếu",
+    "deBai": "Bảng vuông 2 × 2 có hai hàng, hai cột cùng tổng. Hàng đầu ghi 5, 8. Tổng hai ô trên đường chéo từ góc trên trái xuống dưới phải là mấy?",
+    "phuongAn": {
+      "A": "26",
+      "B": "13",
+      "C": "16",
+      "D": "10"
+    },
+    "dapAn": "D",
+    "loiGiai": "Tổng chung là 13. Cột phải đã có 8 nên góc dưới phải ghi 5. Hai đầu đường chéo đều là 5, tổng 10."
+  },
+  {
+    "id": "M1-L02-06-028",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Khá",
+    "coChe": "ba tổng cặp",
+    "deBai": "Ba đỉnh tam giác có tổng từng cặp là 9, 11, 14. Số lớn nhất trong ba đỉnh bằng mấy?",
+    "phuongAn": {
+      "A": "10",
+      "B": "8",
+      "C": "7",
+      "D": "9"
+    },
+    "dapAn": "B",
+    "loiGiai": "Cộng ba tổng được 34, mỗi đỉnh tính hai lần. Tổng ba đỉnh là 17. Bỏ cặp nhỏ nhất được số lớn nhất là 17 − 9 = 8."
+  },
+  {
+    "id": "M1-L02-06-029",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Khá",
+    "coChe": "loại theo khối",
+    "deBai": "Trong bảng 4 × 4, mỗi hàng, cột và khối 2 × 2 ở góc đều chứa đủ 1 đến 4. Hàng thứ nhất là 1, 2, 3, 4. Hàng thứ ba bắt đầu bằng 4. Hàng thứ hai bắt đầu bằng số nào?",
+    "phuongAn": {
+      "A": "2",
+      "B": "1",
+      "C": "3",
+      "D": "4"
+    },
+    "dapAn": "C",
+    "loiGiai": "Khối trên trái còn thiếu 3 và 4. Cột đầu đã có 4 ở hàng ba, nên ô đầu hàng hai là 3."
+  },
+  {
+    "id": "M1-L02-06-030",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Khá",
+    "coChe": "cân nhóm",
+    "deBai": "Một ngôi sao cộng hai mặt trăng được 19. Hai sao cộng một trăng được 17. Mỗi hình có giá trị cố định. Một sao cộng một trăng bằng mấy?",
+    "phuongAn": {
+      "A": "12",
+      "B": "11",
+      "C": "18",
+      "D": "10"
+    },
+    "dapAn": "A",
+    "loiGiai": "Gộp hai dòng có ba sao và ba trăng, tổng 36. Chia thành ba cặp giống nhau thì mỗi cặp được 12."
+  },
+  {
+    "id": "M1-L02-06-031",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Khá",
+    "coChe": "ưu tiên phép",
+    "deBai": "Điền một dấu cộng và một dấu nhân vào 2 … 3 … 4. Tính nhân trước. Giá trị lớn hơn trong hai cách điền là bao nhiêu?",
+    "phuongAn": {
+      "A": "10",
+      "B": "14",
+      "C": "24",
+      "D": "20"
+    },
+    "dapAn": "B",
+    "loiGiai": "Đặt nhân trước được 2 × 3 + 4 = 10. Đặt nhân sau được 2 + 3 × 4 = 14. Chỉ có hai cách nên lớn nhất là 14."
+  },
+  {
+    "id": "M1-L02-06-032",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Khá",
+    "coChe": "ô hiệu hai khả năng",
+    "deBai": "Tháp lấy hiệu không âm của từng cặp ô kề bên dưới. Đáy là 6, ?, 2. Tầng giữa là 3, 1 theo thứ tự. Ô trống là mấy?",
+    "phuongAn": {
+      "A": "5",
+      "B": "1",
+      "C": "3",
+      "D": "9"
+    },
+    "dapAn": "C",
+    "loiGiai": "Cách 6 đúng 3 đơn vị có 3 và 9. Cách 2 đúng 1 đơn vị có 1 và 3. Chỉ số 3 thỏa cả hai."
+  },
+  {
+    "id": "M1-L02-06-033",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Khá",
+    "coChe": "toàn bảng",
+    "deBai": "Bảng 3 × 3 có ba hàng cùng tổng 18. Hai cột đầu có tổng lần lượt 19 và 16. Cột cuối có hai số 4, 9. Số còn lại là mấy?",
+    "phuongAn": {
+      "A": "8",
+      "B": "6",
+      "C": "7",
+      "D": "5"
+    },
+    "dapAn": "B",
+    "loiGiai": "Cộng theo hàng được 54. Bỏ hai cột đầu còn 54 − 19 − 16 = 19. Hai ô đã biết chiếm 13 nên còn 6."
+  },
+  {
+    "id": "M1-L02-06-034",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Khá",
+    "coChe": "cạnh hình thoi",
+    "deBai": "Bốn điểm quanh hình thoi lần lượt ghi các số tự nhiên. Tổng hai đầu ba cạnh liên tiếp là 10, 13, 15. Tổng hai đầu cạnh cuối là mấy?",
+    "phuongAn": {
+      "A": "16",
+      "B": "14",
+      "C": "12",
+      "D": "8"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hai cạnh đối diện gộp đủ bốn điểm. Tổng bốn điểm là 10 + 15 = 25. Trừ 13 của cạnh kia còn 12."
+  },
+  {
+    "id": "M1-L02-06-035",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Khá",
+    "coChe": "ghép cặp",
+    "deBai": "Hai viên tròn bằng ba viên vuông về điểm. Một tròn và một vuông được 20 điểm. Mỗi loại có điểm cố định. Một tròn được mấy điểm?",
+    "phuongAn": {},
+    "dapAn": "12",
+    "loiGiai": "Hai cặp được 40 điểm. Đổi hai tròn trong đó thành ba vuông thì được năm vuông. Mỗi vuông được 8 nên tròn được 12."
+  },
+  {
+    "id": "M1-L02-06-036",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Khá",
+    "coChe": "đếm cách điền",
+    "deBai": "Điền cộng hoặc trừ vào 8 … 3 … 2 … 1 = 8. Có bao nhiêu cách điền đúng?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Phần thêm phải bằng 0, nên các số được cộng và bị trừ cùng tổng 3. Chỉ có 3 đứng một bên, 2 và 1 bên kia. Đổi hai bên được 2 cách."
+  },
+  {
+    "id": "M1-L02-06-037",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Khá",
+    "coChe": "tháp trung bình",
+    "deBai": "Mỗi ô trên bằng tổng của hai ô kề ngay dưới chia cho 2. Đáy ghi 2, 6, 10, 14. Đỉnh là bao nhiêu?",
+    "phuongAn": {},
+    "dapAn": "8",
+    "loiGiai": "Ghép từng cặp liền nhau rồi chia đôi tổng, được 4, 8, 12. Tiếp theo là 6, 10 và đỉnh (6 + 10) : 2 = 8."
+  },
+  {
+    "id": "M1-L02-06-038",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Khá",
+    "coChe": "đổi nguyên hàng và kiểm tra khối",
+    "deBai": "Bốn hàng của một bảng từ trên xuống là (1, 2, 3, 4), (3, 4, 1, 2), (2, 1, 4, 3), (4, 3, 2, 1). Chọn hai hàng để đổi chỗ cho nhau, giữ nguyên thứ tự các số trong mỗi hàng. Có bao nhiêu cặp hàng đổi được mà mỗi hàng, mỗi cột và mỗi khối 2 × 2 ở bốn góc vẫn có đủ các số từ 1 đến 4?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Đổi nguyên hàng luôn giữ đủ các số trong từng hàng và từng cột. Cần kiểm tra bốn khối. Đổi hàng 1 với 2 hoặc 3 với 4 thì các số trong mỗi khối vẫn ở trong khối ấy. Đổi hàng 1 với 3 hoặc 2 với 4 cũng được vì hai hàng đổi có cùng bộ số ở mỗi nửa hàng. Đổi hàng 1 với 4 làm khối trên trái lặp 3 và 4. Đổi hàng 2 với 3 làm khối đó lặp 1 và 2. Trong sáu cặp có đúng 4 cặp đổi được."
+  },
+  {
+    "id": "M1-L02-06-039",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Khá",
+    "coChe": "hai hàng lặp",
+    "deBai": "Hai hàng có tổng bằng nhau là (ô trống, ô trống, 7) và (ô trống, 5, 8). Mọi ô trống cùng một số. Tổng của mỗi hàng là bao nhiêu?",
+    "phuongAn": {},
+    "dapAn": "19",
+    "loiGiai": "Bỏ một ô trống ở mỗi hàng. Một ô trống cộng 7 bằng 13 nên điền 6. Tổng của mỗi hàng là 6 + 13 = 19."
+  },
+  {
+    "id": "M1-L02-06-040",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Khá",
+    "coChe": "hai đường qua tâm",
+    "deBai": "Ghi 2, 4, 6, 8, 10 mỗi số một lần vào tâm và bốn đầu chữ thập. Cả hai đường qua tâm đều có tổng 18. Tâm ghi mấy?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Cộng hai đường được 36. Tổng năm số là 30, phần dư chính là tâm bị tính hai lần, bằng 6. Ghép 2 với 10 và 4 với 8 đều đạt."
+  },
+  {
+    "id": "M1-L02-06-041",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Nâng cao",
+    "coChe": "đỉnh cố định",
+    "deBai": "Xếp 1, 2, 3, 4 vào đáy tháp, mỗi số một lần. Mỗi ô trên bằng tổng hai ô kề dưới. Đỉnh lớn nhất có thể là bao nhiêu?",
+    "phuongAn": {
+      "A": "26",
+      "B": "22",
+      "C": "24",
+      "D": "20"
+    },
+    "dapAn": "C",
+    "loiGiai": "Ở hàng ngay dưới đỉnh, ô trái tính ba số đầu với số thứ hai được tính hai lần. Ô phải tính ba số cuối với số thứ ba được tính hai lần. Cộng lại, mỗi số đầu mút được tính một lần, mỗi số trong tính ba lần. Đỉnh bằng 10 cộng hai lần tổng cặp trong, nhiều nhất 10 + 2 × 7 = 24. Đáy 1, 3, 4, 2 cho 4, 7, 6 rồi 11, 13, đạt 24."
+  },
+  {
+    "id": "M1-L02-06-042",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "tâm bảng",
+    "deBai": "Điền 1 đến 9 mỗi số một lần vào bảng 3 × 3. Mỗi hàng, cột và hai đường chéo đều có tổng 15. Tâm bằng mấy?",
+    "phuongAn": {
+      "A": "6",
+      "B": "4",
+      "C": "5",
+      "D": "3"
+    },
+    "dapAn": "C",
+    "loiGiai": "Cộng bốn đường qua tâm được 60. Mỗi ô ngoài tính một lần, tâm tính bốn lần. Tổng chín số là 45. Ba lần tính thêm là 15, tâm bằng 5. Ví dụ các hàng 816, 357, 492, mỗi chữ số một ô."
+  },
+  {
+    "id": "M1-L02-06-043",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Nâng cao",
+    "coChe": "vòng năm đỉnh",
+    "deBai": "Quanh một vòng có 5 ô. Tổng từng cặp kề nhau theo chiều kim đồng hồ, bắt đầu từ ô 1 với ô 2, là 7, 9, 11, 13, 10. Ô 1 ghi số nào?",
+    "phuongAn": {
+      "A": "4",
+      "B": "5",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Cộng cả năm tổng được 50, gấp đôi tổng năm ô. Bỏ cặp ô 2, 3 và cặp ô 4, 5, còn 25 − 9 − 13 = 3 ở ô 1. Dãy 3, 4, 5, 6, 7 thỏa mãn."
+  },
+  {
+    "id": "M1-L02-06-044",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Nâng cao",
+    "coChe": "vị trí không cố định",
+    "deBai": "Bảng 4 × 4 có đủ 1 đến 4 ở mỗi hàng, cột và khối 2 × 2 ở góc. Hàng trên là 1, 2, 3, 4. Có bao nhiêu hàng thứ hai khác nhau có thể gặp?",
+    "phuongAn": {
+      "A": "2",
+      "B": "6",
+      "C": "8",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hàng hai phải đặt 3, 4 bên trái và 1, 2 bên phải. Mỗi cặp có hai thứ tự nên nhiều nhất bốn hàng. Cả bốn đều dùng được. Chép hàng một xuống hàng ba, hàng hai xuống hàng bốn, nhưng mỗi lần đều đổi chỗ hai số bên trái với nhau và hai số bên phải với nhau. Mỗi cột khi đó có đủ bốn số, các khối dưới cũng đủ."
+  },
+  {
+    "id": "M1-L02-06-045",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Nâng cao",
+    "coChe": "ba hình nối",
+    "deBai": "Một cá bằng một cua cộng 2. Một cua bằng hai ốc. Cá, cua và ốc cộng được 22. Mỗi hình có giá trị riêng cố định. Cá bằng mấy?",
+    "phuongAn": {
+      "A": "4",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "dapAn": "C",
+    "loiGiai": "Thay cá bằng cua và 2, ta có hai cua và một ốc bằng 20. Hai cua bằng bốn ốc, nên năm ốc được 20. Một ốc bằng 4, cua bằng 8, cá bằng 10."
+  },
+  {
+    "id": "M1-L02-06-046",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Nâng cao",
+    "coChe": "ngoặc tối ưu",
+    "deBai": "Giữ nguyên thứ tự các số và dấu trong 12 − 2 × 3 + 2. Đặt một cặp ngoặc quanh hai số liền nhau và dấu phép tính giữa chúng. Tính trong ngoặc trước, ngoài ngoặc nhân trước cộng trừ sau. Kết quả lớn nhất bằng mấy?",
+    "phuongAn": {
+      "A": "8",
+      "B": "32",
+      "C": "2",
+      "D": "50"
+    },
+    "dapAn": "B",
+    "loiGiai": "Đặt ngoặc ở đầu được (12 − 2) × 3 + 2 = 32. Đặt ở giữa được 12 − (2 × 3) + 2 = 8. Đặt ở cuối được 12 − 2 × (3 + 2) = 2. Đã xét đủ ba cách, lớn nhất là 32."
+  },
+  {
+    "id": "M1-L02-06-047",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Nâng cao",
+    "coChe": "tháp đảo",
+    "deBai": "Mỗi ô trên tháp bằng tổng hai ô kề ngay dưới. Đáy gồm bốn số tự nhiên. Hàng ngay phía trên là 7, 5, 4. Biết ô trái đáy gấp đôi ô phải đáy. Ô trái đáy là mấy?",
+    "phuongAn": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "2"
+    },
+    "dapAn": "A",
+    "loiGiai": "Cộng hai đầu hàng ba ô rồi bớt ô giữa, ta được tổng hai đầu đáy là 7 + 4 − 5 = 6. Đầu phải một phần là 2, đầu trái hai phần là 4. Đáy 4, 3, 2, 2 thỏa mãn."
+  },
+  {
+    "id": "M1-L02-06-048",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "ô lặp trên cột",
+    "deBai": "Bảng 3 × 3 cần có tổng 18 ở mỗi hàng và cột. Hàng một tạm ghi (4, 6, 8). Hàng hai là (7, sao, tròn). Hàng ba là (7, tròn, sao). Các dấu sao cùng chỉ một số, các hình tròn cũng vậy. Thay số 6 và 8 ở hàng đầu bằng cùng một số để bảng thỏa mãn. Số đó là mấy?",
+    "phuongAn": {
+      "A": "8",
+      "B": "7",
+      "C": "5",
+      "D": "6"
+    },
+    "dapAn": "B",
+    "loiGiai": "Hai cột sau có cùng phần sao và tròn, nên hai ô trên phải bằng nhau. Hàng đầu còn thiếu 14 sau ô 4, vậy điền hai số 7. Chọn sao 5, tròn 6 cho mỗi hàng và cột tổng 18."
+  },
+  {
+    "id": "M1-L02-06-049",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Nâng cao",
+    "coChe": "cạnh kèm trung điểm",
+    "deBai": "Điền 1 đến 6 mỗi số một lần vào ba đỉnh và ba trung điểm của tam giác. Tổng ba ô trên mỗi cạnh bằng 9. Tổng ba đỉnh là mấy?",
+    "phuongAn": {
+      "A": "9",
+      "B": "6",
+      "C": "15",
+      "D": "12"
+    },
+    "dapAn": "B",
+    "loiGiai": "Cộng ba cạnh được 27. Tổng sáu số là 21, mỗi đỉnh được đếm thêm một lần. Vậy ba đỉnh cộng được 6. Đặt 1, 2, 3 ở đỉnh rồi bù 6, 4, 5 theo vòng là được."
+  },
+  {
+    "id": "M1-L02-06-050",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Nâng cao",
+    "coChe": "tổng góc",
+    "deBai": "Bảng 4 × 4 có đủ 1 đến 4 ở mỗi hàng, cột và khối 2 × 2 ở góc. Hai hàng giữa lần lượt là 3, 4, 1, 2 và 2, 1, 4, 3. Tổng bốn góc là mấy?",
+    "phuongAn": {
+      "A": "10",
+      "B": "8",
+      "C": "12",
+      "D": "9"
+    },
+    "dapAn": "A",
+    "loiGiai": "Ở cột đầu, hai góc còn lại là 1 và 4. Ở cột cuối chúng cũng là 1 và 4. Tổng bằng 10. Có thể hoàn tất bằng hàng đầu 1, 2, 3, 4 và hàng cuối 4, 3, 2, 1."
+  },
+  {
+    "id": "M1-L02-06-051",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Nâng cao",
+    "coChe": "chia có dư",
+    "deBai": "Vuông và tròn là hai số tự nhiên. Vuông chia tròn được 3 dư 2. Hiệu vuông trừ tròn là 14. Tổng hai hình bằng mấy?",
+    "phuongAn": {
+      "A": "28",
+      "B": "26",
+      "C": "20",
+      "D": "24"
+    },
+    "dapAn": "B",
+    "loiGiai": "Bỏ một tròn khỏi vuông còn hai tròn và 2. Vì phần ấy bằng 14 nên hai tròn bằng 12. Tròn là 6, vuông là 20. Số dư 2 bé hơn 6, tổng là 26."
+  },
+  {
+    "id": "M1-L02-06-052",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Nâng cao",
+    "coChe": "điền chia chính xác",
+    "deBai": "Điền cộng, trừ, nhân, chia, mỗi dấu đúng một lần vào 6 … 2 … 4 … 3 … 1. Thực hiện từ trái qua phải, mỗi bước ra số tự nhiên, chia phải hết. Nếu dấu cuối là trừ, kết quả lớn nhất là mấy?",
+    "phuongAn": {
+      "A": "17",
+      "B": "9",
+      "C": "18",
+      "D": "20"
+    },
+    "dapAn": "D",
+    "loiGiai": "Trước khi trừ 1, xét các vị trí chia. Chia ngay cho 2 được 3, sau đó cộng 4 nhân 3 được 21 hoặc nhân 4 cộng 3 được 15. Nếu chia cho 4 thì (6 + 2) : 4 × 3 = 6 hoặc 12 : 4 + 3 = 6. Chia cho 3 thì 8 × 4 và 12 + 4 đều không chia hết. Lớn nhất 21 − 1 = 20."
+  },
+  {
+    "id": "M1-L02-06-053",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Nâng cao",
+    "coChe": "tháp chẵn lẻ",
+    "deBai": "Đáy có 5 ô, đúng một ô ghi 1, còn lại ghi 0. Mỗi ô trên ghi 0 nếu hai ô kề dưới giống nhau, ghi 1 nếu khác. Có mấy vị trí đặt số 1 để đỉnh là 1?",
+    "phuongAn": {
+      "A": "3",
+      "B": "2",
+      "C": "1",
+      "D": "4"
+    },
+    "dapAn": "B",
+    "loiGiai": "Đặt ở đầu trái thì các tầng đều chỉ có một số 1 bên trái. Đặt thứ hai cho 1100, 010, 11, 0. Đặt giữa cho 0110, 101, 11, 0. Đảo trái phải giữ nguyên đỉnh. Vậy chỉ hai đầu được."
+  },
+  {
+    "id": "M1-L02-06-054",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "đường chéo bỏ sót",
+    "deBai": "Mỗi hàng và cột của bảng 3 × 3 đều có tổng 20. Tổng bốn góc là 28. Tổng bốn ô nằm giữa các cạnh là bao nhiêu?",
+    "phuongAn": {
+      "A": "20",
+      "B": "32",
+      "C": "26",
+      "D": "24"
+    },
+    "dapAn": "D",
+    "loiGiai": "Cộng hai hàng biên và hai cột biên được 80. Bốn góc đã tính hai lần, các ô giữa cạnh chỉ tính một lần. Bớt đi 28 × 2 còn 24. Có thể xếp ba hàng (7, 6, 7), (6, 8, 6), (7, 6, 7) để kiểm lại."
+  },
+  {
+    "id": "M1-L02-06-055",
+    "phan": "I",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Nâng cao",
+    "coChe": "vòng cấm kề",
+    "deBai": "Xếp 1 đến 5 mỗi số một lần quanh vòng sao cho hai số kề nhau không hơn kém nhau 1. Hai số kề số 3 có tích bằng bao nhiêu?",
+    "phuongAn": {
+      "A": "8",
+      "B": "5",
+      "C": "4",
+      "D": "10"
+    },
+    "dapAn": "B",
+    "loiGiai": "Bên cạnh 3 không thể đặt 2 hoặc 4. Còn 1 và 5 nên tích là 5. Vòng 3, 1, 4, 2, 5 khép về 3 thỏa mọi cặp."
+  },
+  {
+    "id": "M1-L02-06-056",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Nâng cao",
+    "coChe": "tích hai hình",
+    "deBai": "Hai số tự nhiên viết trong tròn và sao có tích 36. Tròn nhỏ hơn sao đúng 5. Tổng hai số bằng bao nhiêu?",
+    "phuongAn": {},
+    "dapAn": "13",
+    "loiGiai": "Các cặp có tích 36 là 1 và 36, 2 và 18, 3 và 12, 4 và 9, 6 và 6. Chỉ 4 và 9 lệch 5, tổng 13."
+  },
+  {
+    "id": "M1-L02-06-057",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Nâng cao",
+    "coChe": "tổng đích",
+    "deBai": "Điền cộng hoặc trừ vào 1 … 2 … 3 … 4 … 5 … 6 để được 7. Tích các số ngay sau dấu trừ nhỏ nhất là mấy?",
+    "phuongAn": {},
+    "dapAn": "10",
+    "loiGiai": "Cộng hết được 21. Cần giảm 14 nên các số sau dấu trừ cộng được 7. Không dùng số 1 đầu dãy. Chỉ có 2 với 5 hoặc 3 với 4, vì ba số nhỏ nhất đã được 9. Chọn 2 và 5 cho tích nhỏ nhất là 10."
+  },
+  {
+    "id": "M1-L02-06-058",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Nâng cao",
+    "coChe": "ngược tháp nhân",
+    "deBai": "Mỗi ô trên bằng tích hai ô kề dưới. Đáy ghi ba số tự nhiên dương khác nhau, số giữa là 2. Đỉnh bằng 48. Tổng đáy nhỏ nhất là mấy?",
+    "phuongAn": {},
+    "dapAn": "9",
+    "loiGiai": "Đỉnh tính số 2 hai lần, nên hai đầu có tích 12. Các cặp là 1 và 12, 2 và 6, 3 và 4. Loại cặp chứa 2. So hai tổng còn lại, đáy 3, 2, 4 cho tổng nhỏ nhất là 9."
+  },
+  {
+    "id": "M1-L02-06-059",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "ô sai",
+    "deBai": "Một bảng ban đầu có ba hàng và ba cột cùng tổng. Một ô ghi nhầm thành 11. Nay tổng các hàng là 18, 23, 18 và các cột là 18, 18, 23. Số đúng tại ô sai là mấy?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Chỉ một hàng và một cột bị ảnh hưởng. Hai hàng còn nguyên cho biết tổng đúng là 18. Hàng hai và cột ba thừa 5 tại ô chung. Sửa 11 thành 6."
+  },
+  {
+    "id": "M1-L02-06-060",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền số vào vòng tròn trên hình",
+    "mucDo": "Nâng cao",
+    "coChe": "điền giữa các đỉnh",
+    "deBai": "Quanh một hình vuông ghi 1, 2, 3, 4 ở bốn đỉnh theo thứ tự tùy ý. Mỗi cạnh ghi tổng hai đỉnh của nó ở giữa. Tổng lớn nhất trong bốn số giữa cạnh có thể nhỏ nhất bằng mấy?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Đỉnh 4 cần hai hàng xóm khác nhau nên ít nhất một hàng xóm từ 2 trở lên. Có cạnh đạt ít nhất 6. Xếp 4, 1, 3, 2 theo vòng cho 5, 4, 5, 6, đạt cận 6."
+  },
+  {
+    "id": "M1-L02-06-061",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng Sudoku",
+    "mucDo": "Nâng cao",
+    "coChe": "bảng có thêm điều kiện",
+    "deBai": "Mỗi hàng và cột bảng 3 × 3 có đủ 1, 2, 3. Hàng đầu tăng dần. Ba ô chéo từ trên trái xuống dưới phải bằng nhau. Gộp hai hàng cuối thành hai số có ba chữ số, đọc từ trái sang phải. Hiệu số lớn trừ số bé bằng mấy?",
+    "phuongAn": {},
+    "dapAn": "81",
+    "loiGiai": "Đường chéo đều là 1. Hàng hai không thể đặt 3 ở cuối nên là 312. Hàng ba điền các số còn thiếu được 231. Lấy 312 − 231 được 81."
+  },
+  {
+    "id": "M1-L02-06-062",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Hình thay cho số",
+    "mucDo": "Nâng cao",
+    "coChe": "hai chữ số đổi chỗ",
+    "deBai": "Hoa và lá là hai chữ số khác 0. Viết hoa trước lá được số lớn hơn số viết theo thứ tự ngược lại 27. Hoa cộng lá bằng 11. Số lớn là bao nhiêu?",
+    "phuongAn": {},
+    "dapAn": "74",
+    "loiGiai": "Khi đổi chỗ, một lần chênh lệch ở hàng chục bị bớt đi một lần ở hàng đơn vị. Mỗi đơn vị chênh tạo hiệu 9. Hai chữ số lệch 3 và tổng 11, nên là 7 và 4. Số lớn 74."
+  },
+  {
+    "id": "M1-L02-06-063",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Điền dấu phép tính",
+    "mucDo": "Nâng cao",
+    "coChe": "phép tính khuyết",
+    "deBai": "Trong (9 … 3) … (8 … 4) = 12, điền ba dấu khác nhau trong cộng, trừ, nhân, chia. Phép trong hai ngoặc đều cho kết quả tự nhiên. Giá trị ngoặc bên trái nhỏ nhất là mấy?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Ngoặc trái có thể là 12, 6, 27 hoặc 3. Nhỏ nhất là 3. Ta thử (9 : 3) × (8 − 4) = 12, đủ ba dấu khác nhau nên đạt 3."
+  },
+  {
+    "id": "M1-L02-06-064",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Bảng có tổng bằng nhau",
+    "mucDo": "Nâng cao",
+    "coChe": "hai cách lát",
+    "deBai": "Bảng 2 × 3 điền sáu số 1, 2, 3, 5, 6, 7, mỗi số một lần. Mỗi cột có cùng tổng. Hai ô đầu hàng trên là 1 và 6. Hiệu nhỏ nhất giữa tổng hai hàng là mấy, lấy số lớn trừ số bé?",
+    "phuongAn": {},
+    "dapAn": "0",
+    "loiGiai": "Tổng bảng 24 nên mỗi cột được 8. Dưới 1 và 6 là 7 và 2. Cột cuối còn 3, 5. Đặt 5 ở trên được tổng 12 cả hai hàng, hiệu 0 là nhỏ nhất."
+  },
+  {
+    "id": "M1-L02-06-065",
+    "phan": "III",
+    "chuyenDe": "06",
+    "dangBai": "Tháp số",
+    "mucDo": "Nâng cao",
+    "coChe": "tháp xen phép",
+    "deBai": "Đáy tháp là 1, 2, ?, 3. Lên một tầng thì cộng từng cặp kề, tầng kế lấy số lớn trừ số bé từng cặp, tầng cuối lại cộng. Ô trống là số tự nhiên lớn hơn 2. Đỉnh bằng 8. Ô trống ghi mấy?",
+    "phuongAn": {},
+    "dapAn": "8",
+    "loiGiai": "Hàng kế là 3, số trống thêm 2, số trống thêm 3. Cặp sau luôn lệch 1 nên cặp trước phải lệch 7. Vì số trống lớn hơn 2, số trống thêm 2 phải là 10. Vậy điền 8."
+  }
+]

@@ -54,10 +54,41 @@
     return null;
   }
 
+  const DEFAULT_UNIT = 'Trường Tiểu học Huỳnh Ngọc Huệ';
+  const DEFAULT_CONTEST = 'Hội thi Tin học trẻ';
+
+  function unitName(exam) {
+    // An explicitly empty field means the organiser chose not to print a unit.
+    return typeof exam.unitName === 'string' ? exam.unitName.trim() : DEFAULT_UNIT;
+  }
+
+  function headingLines(exam) {
+    return [unitName(exam), String(exam.contestName || '').trim() || DEFAULT_CONTEST,
+      'NĂM HỌC ' + (String(exam.year || '').trim() || '2026-2027')].filter(Boolean).map(function (line) { return line.toLocaleUpperCase('vi-VN'); });
+  }
+
+  function headingLeftHtml(exam) {
+    return headingLines(exam).map(function (line) { return '<b>' + esc(line) + '</b>'; }).join('') +
+      '<div class="ep-top-line"></div>';
+  }
+
+  function headerMetaText(exam) {
+    return 'Mã đề: ' + (exam.code || 'D1-001') + ' · Chủ đề: ' + (exam.topic || '');
+  }
+
+  function headerMetaHtml(exam) {
+    return '<div class="ep-exam-sub">Mã đề: <b>' + esc(exam.code || 'D1-001') +
+      '</b> · Chủ đề: <b>' + esc(exam.topic || '') + '</b></div>';
+  }
+
+  function examFooterHtml(exam, suffix) {
+    const unit = unitName(exam);
+    return '<div class="ep-foot-note"><span>' + (unit ? esc(unit) + ' · ' : '') +
+      'Đề thi Bảng D1' + suffix + '</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+  }
+
   /* ===== 1. DÀN TRANG XEM TRƯỚC & IN A4 (HTML KÈM 2–3 HÌNH MINH HỌA SVG) ===== */
   function renderExamPaperHtml(exam) {
-    const year = exam.year || '2026-2027';
-    const contest = exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
     const totalPts = fmtPt(sumRubric(exam));
     const isLong = exam.format === 'long';
     const sprite3List = (exam.sprites || []).filter(function (s) { return s.needSprite3; });
@@ -103,10 +134,7 @@
     const headerAndMeta = '' +
       '<div class="ep-top">' +
         '<div class="ep-top-left">' +
-          '<b>TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ</b>' +
-          '<b>' + esc(contest.toUpperCase()) + '</b>' +
-          '<b>NĂM HỌC ' + esc(year) + '</b>' +
-          '<div class="ep-top-line"></div>' +
+          headingLeftHtml(exam) +
         '</div>' +
         '<div class="ep-top-right">' +
           '<b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b>' +
@@ -116,11 +144,12 @@
       '</div>' +
 
       '<div class="ep-exam-title">ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC</div>' +
-      '<div class="ep-exam-sub">Mã đề: <b>' + esc(exam.code || 'D1-001') + '</b> · Mức độ: <b>' + esc(exam.levelLabel || 'Dễ') + '</b> · Thời gian làm bài: <b>' + esc(exam.duration || 60) + ' phút</b> (không kể thời gian phát đề và sao chép tài nguyên)</div>' +
+      headerMetaHtml(exam) +
 
       '<div class="ep-student-box">' +
         'Họ và tên thí sinh: ....................................................................... Lớp: ................<br>' +
-        'Số báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........' +
+        'Số báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........<br>' +
+        'Thời gian làm bài: <b>' + esc(exam.duration || 60) + ' phút</b> (không kể thời gian phát đề và sao chép tài nguyên)' +
       '</div>' +
 
       '<table class="ep-table">' +
@@ -161,7 +190,7 @@
         '<p class="ep-p">- Lưu bài thi với đúng tên tệp <b>' + esc(exam.submitFile || 'D1.sb3') + '</b> vào thư mục theo hướng dẫn của giám thị.</p>' +
 
         '<div class="ep-end">----- HẾT -----</div>' +
-        '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+        examFooterHtml(exam, '');
     }
 
     // Đề dài đầy đủ 8 phần (2–4 trang A4)
@@ -244,11 +273,10 @@
       '</ul>' +
 
       '<div class="ep-end">----- HẾT -----</div>' +
-      '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1 (Đề dài chuẩn A4)</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div></div>';
+      examFooterHtml(exam, ' (Đề dài chuẩn A4)') + '</div>';
   }
 
   function renderAnswerPaperHtml(exam) {
-    const year = exam.year || '2026-2027';
     const totalPts = fmtPt(sumRubric(exam));
     const rows = (exam.rubric || []).map(function (r, idx) {
       return '<tr><td class="ep-center">' + (idx + 1) + '</td><td>' + esc(r.criteria) + '</td><td class="ep-center"><b>' + fmtPt(r.maxPoints) + '</b></td><td class="ep-center"></td></tr>';
@@ -257,10 +285,7 @@
     return '' +
       '<div class="ep-top">' +
         '<div class="ep-top-left">' +
-          '<b>TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ</b>' +
-          '<b>HỘI THI TIN HỌC TRẺ BẢNG D1</b>' +
-          '<b>NĂM HỌC ' + esc(year) + '</b>' +
-          '<div class="ep-top-line"></div>' +
+          headingLeftHtml(exam) +
         '</div>' +
         '<div class="ep-top-right">' +
           '<b>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</b>' +
@@ -270,7 +295,7 @@
       '</div>' +
 
       '<div class="ep-exam-title">' + esc(exam.title) + '</div>' +
-      '<div class="ep-exam-sub">Mã đề: <b>' + esc(exam.code || 'D1-001') + '</b> · Mức độ: <b>' + esc(exam.levelLabel || 'Dễ') + '</b> · Thời gian: <b>' + esc(exam.duration || 60) + ' phút</b> · Tổng điểm: <b>' + totalPts + ' điểm</b></div>' +
+      headerMetaHtml(exam) +
 
       '<div class="ep-sec-title">1. Bảng tiêu chí chấm điểm (Thang 10,0 điểm)</div>' +
       '<table class="ep-table">' +
@@ -438,8 +463,6 @@
 
   function buildExamDocxBytes(exam, pngPair) {
     const parts = [];
-    const year = exam.year || '2026-2027';
-    const contest = (exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG').toUpperCase();
     const totalPts = fmtPt(sumRubric(exam));
     const ill = getIllustrationSvgs(exam);
     const mediaEntries = [];
@@ -474,10 +497,12 @@
       }
     }
 
-    const leftCell =
-      wPara(wRun('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ', { bold: true, pt: 11 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun(contest, { bold: true, pt: 11 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun('NĂM HỌC ' + year, { bold: true, pt: 11 }), { align: 'center', before: 0, after: 0, indentLR: 680, borderBottom: true });
+    const leftCell = headingLines(exam).map(function (line, i, lines) {
+      const opts = i === lines.length - 1
+        ? { align: 'center', before: 0, after: 0, indentLR: 680, borderBottom: true }
+        : { align: 'center', before: 0, after: 15 };
+      return wPara(wRun(line, { bold: true, pt: 11 }), opts);
+    }).join('');
 
     const rightCell =
       wPara(wRun('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, pt: 11 }), { align: 'center', before: 0, after: 15 }) +
@@ -485,10 +510,10 @@
 
     parts.push(wTable([{ header: false, cells: [leftCell, rightCell] }], [4700, 4938], true));
     parts.push(wPara(wRun('ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC', { bold: true, pt: 14 }), { align: 'center', before: 130, after: 35 }));
-    parts.push(wPara(wRun('Mã đề: ' + (exam.code || 'D1-001') + '  ·  Mức độ: ' + (exam.levelLabel || 'Dễ') + '  ·  Thời gian làm bài: ' + (exam.duration || 60) + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 80 }));
+    parts.push(wPara(wRun(headerMetaText(exam), { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 80 }));
 
     parts.push(wPara(
-      wRun('Họ và tên thí sinh: ....................................................................... Lớp: .................\nSố báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........', { pt: 11.5 }),
+      wRun('Họ và tên thí sinh: ....................................................................... Lớp: .................\nSố báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........\nThời gian làm bài: ' + (exam.duration || 60) + ' phút (không kể thời gian phát đề và sao chép tài nguyên)', { pt: 11.5 }),
       { boxBorder: true, before: 30, after: 100, line: 290 }
     ));
 
@@ -690,12 +715,14 @@
 
   function buildAnswerDocxBytes(exam) {
     const parts = [];
-    const year = exam.year || '2026-2027';
     const totalPts = fmtPt(sumRubric(exam));
 
-    parts.push(wPara(wRun('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ', { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
+    headingLines(exam).forEach(function (line) {
+      parts.push(wPara(wRun(line, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
+    });
     parts.push(wPara(wRun('ĐÁP ÁN MẪU VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG D1', { bold: true, pt: 13.5 }), { align: 'center', before: 20, after: 40 }));
-    parts.push(wPara(wRun(exam.title + ' · Mã đề: ' + (exam.code || 'D1-001') + ' · Mức độ: ' + (exam.levelLabel || 'Dễ') + ' · Năm học: ' + year, { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 100 }));
+    parts.push(wPara(wRun(headerMetaText(exam), { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 30 }));
+    parts.push(wPara(wRun(exam.title, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 100 }));
 
     parts.push(wPara(wRun('1. BẢNG TIÊU CHÍ CHẤM ĐIỂM (THANG 10,0 ĐIỂM)', { bold: true, pt: 13 }), { before: 80, after: 60, keepNext: true }));
     const rows = [{
@@ -965,7 +992,7 @@
     }
 
     const readme = [
-      'BỘ ĐỀ THI TIN HỌC TRẺ BẢNG D1 – TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ',
+      'BỘ ĐỀ THI TIN HỌC TRẺ BẢNG D1' + (unitName(exam) ? ' – ' + unitName(exam) : ''),
       'Nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ. Dùng miễn phí cho mục đích giáo dục, không thương mại.',
       '',
       'Mã đề: ' + (exam.code || 'D1-001'),

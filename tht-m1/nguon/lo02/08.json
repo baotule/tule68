@@ -1,0 +1,377 @@
+[
+  {
+    "id": "M1-L02-08-001",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Chồng và hàng",
+    "mucDo": "Cơ bản",
+    "coChe": "chồng sách",
+    "deBai": "Lần lượt đặt sách số 3, 7, 2, 5 lên cùng một chồng, cuốn mới đặt trên cùng. Lấy đi hai cuốn trên cùng. Cuốn trên cùng lúc này mang số nào?",
+    "phuongAn": {
+      "A": "5",
+      "B": "3",
+      "C": "2",
+      "D": "7"
+    },
+    "dapAn": "D",
+    "loiGiai": "Từ trên xuống là 5, 2, 7, 3. Lấy 5 trước rồi lấy 2, nên cuốn mang số 7 lộ ra trên cùng."
+  },
+  {
+    "id": "M1-L02-08-002",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Máy có điều kiện",
+    "mucDo": "Cơ bản",
+    "coChe": "máy phân loại",
+    "deBai": "Máy đọc lần lượt 2, 7, 4, 9. Gặp số chẵn thì ghi nửa số đó, gặp số lẻ thì ghi 1. Tổng các số ghi ra là mấy?",
+    "phuongAn": {
+      "A": "7",
+      "B": "5",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "B",
+    "loiGiai": "Hai số chẵn 2 và 4 cho 1 và 2. Hai số lẻ mỗi số cho 1. Tổng các kết quả là 5."
+  },
+  {
+    "id": "M1-L02-08-003",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Làm theo các bước",
+    "mucDo": "Cơ bản",
+    "coChe": "chọn lớn tạm",
+    "deBai": "Trên bảng ghi 3. Đọc lần lượt các thẻ 5, 4, 8, 8, 6. Chỉ thay số trên bảng nếu thẻ mới lớn hơn số đang ghi. Bảng thay số mấy lần?",
+    "phuongAn": {
+      "A": "2",
+      "B": "4",
+      "C": "3",
+      "D": "1"
+    },
+    "dapAn": "A",
+    "loiGiai": "Thẻ 5 thay 3. Thẻ 4 bé hơn 5 nên bỏ qua. Thẻ 8 thay 5, thẻ 8 tiếp bằng số đang ghi và 6 bé hơn. Có 2 lần thay."
+  },
+  {
+    "id": "M1-L02-08-004",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Rô-bốt đi theo lệnh",
+    "mucDo": "Cơ bản",
+    "coChe": "quay không tiến",
+    "deBai": "Rô-bốt nhìn về phía Bắc. Lần lượt quay phải một góc vuông, quay nửa vòng, quay trái một góc vuông. Lúc này nó nhìn hướng nào?",
+    "phuongAn": {
+      "A": "Nam",
+      "B": "Bắc",
+      "C": "Tây",
+      "D": "Đông"
+    },
+    "dapAn": "A",
+    "loiGiai": "Quay phải từ Bắc sang Đông. Quay nửa vòng từ Đông sang Tây. Từ Tây quay trái hướng về Nam."
+  },
+  {
+    "id": "M1-L02-08-005",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Máy có nút bấm (ít lần bấm nhất)",
+    "mucDo": "Cơ bản",
+    "coChe": "chỉ tăng",
+    "deBai": "Máy đang hiện 1, có hai nút cộng 2 và cộng 5. Bấm ít nhất mấy lần để hiện 13?",
+    "phuongAn": {
+      "A": "3",
+      "B": "2",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "A",
+    "loiGiai": "Cần tăng 12. Hai lần tăng nhiều nhất 10 nên chưa đủ. Bấm cộng 5 hai lần rồi cộng 2 một lần đạt 13 trong 3 lần."
+  },
+  {
+    "id": "M1-L02-08-006",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Chồng và hàng",
+    "mucDo": "Cơ bản",
+    "coChe": "xếp hàng",
+    "deBai": "Từ đầu đến cuối hàng là các bạn mang số 6, 2, 9, 4. Bạn đầu ra khỏi hàng, bạn số 7 vào cuối, rồi bạn đầu mới chuyển xuống cuối. Ai đứng đầu? Ghi số của bạn đó.",
+    "phuongAn": {},
+    "dapAn": "9",
+    "loiGiai": "Bỏ 6 và thêm 7 được hàng 2, 9, 4, 7. Chuyển 2 xuống cuối, hàng bắt đầu bằng số 9."
+  },
+  {
+    "id": "M1-L02-08-007",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Làm theo các bước",
+    "mucDo": "Cơ bản",
+    "coChe": "đổi chéo",
+    "deBai": "Bốn ngăn từ trái sang phải có 1, 2, 3, 4 viên. Đổi toàn bộ ngăn 1 với 3, sau đó đổi ngăn 3 với 4. Ngăn 4 có mấy viên?",
+    "phuongAn": {},
+    "dapAn": "1",
+    "loiGiai": "Lần đầu thành 3, 2, 1, 4. Lần sau chuyển phần ở ngăn 3 sang ngăn 4 nên ngăn 4 có 1 viên."
+  },
+  {
+    "id": "M1-L02-08-008",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Máy có điều kiện",
+    "mucDo": "Cơ bản",
+    "coChe": "kiểm tra ngưỡng",
+    "deBai": "Máy ban đầu hiện 4. Mỗi lượt cộng 3, nếu kết quả lớn hơn 8 thì trừ 5 ngay một lần. Sau 3 lượt máy hiện mấy?",
+    "phuongAn": {},
+    "dapAn": "8",
+    "loiGiai": "Lượt đầu được 7. Lượt hai được 10 nên trừ 5 còn 5. Lượt ba được 8, chưa lớn hơn 8 nên giữ 8."
+  },
+  {
+    "id": "M1-L02-08-009",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Rô-bốt đi theo lệnh",
+    "mucDo": "Cơ bản",
+    "coChe": "chặn biên",
+    "deBai": "Rô-bốt ở ô 2 của một hàng gồm 5 ô đánh số từ 1 đến 5 theo thứ tự từ trái sang phải. Nó đi trái ba lần rồi phải hai lần, mỗi lệnh một ô. Lệnh ra ngoài bị bỏ qua. Có mấy lệnh thực sự làm nó di chuyển?",
+    "phuongAn": {},
+    "dapAn": "3",
+    "loiGiai": "Lệnh trái đầu đưa tới ô 1. Hai lệnh trái nữa đều bị bỏ qua. Cả hai lệnh phải làm rô-bốt di chuyển. Tổng là 3."
+  },
+  {
+    "id": "M1-L02-08-010",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Chồng và hàng",
+    "mucDo": "Khá",
+    "coChe": "luân chuyển thẻ",
+    "deBai": "Có một hàng từ đầu tới cuối là 1, 2, 3, 4, 5, 6. Lặp việc bỏ thẻ đầu rồi chuyển thẻ đầu mới xuống cuối, dừng ngay khi còn một thẻ. Thẻ còn lại là mấy?",
+    "phuongAn": {
+      "A": "4",
+      "B": "2",
+      "C": "6",
+      "D": "5"
+    },
+    "dapAn": "A",
+    "loiGiai": "Lần lượt bỏ 1, 3, 5, lúc này hàng là 2, 4, 6. Bỏ 2, chuyển 4 xuống cuối được 6, 4. Bỏ 6 còn 4."
+  },
+  {
+    "id": "M1-L02-08-011",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Máy có điều kiện",
+    "mucDo": "Khá",
+    "coChe": "tín hiệu đổi chế độ",
+    "deBai": "Đầu ca, máy đang ở chế độ cộng. Máy đọc từ trái qua phải dãy thẻ 2, 0, 4, 3, 0, 5. Gặp 0 thì đổi giữa hai chế độ cộng và nhân, không tính số 0. Các số khác được dùng ngay với kết quả hiện có theo chế độ đang bật. Bắt đầu từ kết quả 1, cuối ca máy ghi mấy?",
+    "phuongAn": {
+      "A": "45",
+      "B": "38",
+      "C": "36",
+      "D": "41"
+    },
+    "dapAn": "D",
+    "loiGiai": "Đầu tiên 1 cộng 2 được 3. Thẻ 0 bật nhân, nên nhân 4 được 12 rồi nhân 3 được 36. Thẻ 0 tiếp theo bật lại cộng. Thêm 5 được 41."
+  },
+  {
+    "id": "M1-L02-08-012",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Làm theo các bước",
+    "mucDo": "Khá",
+    "coChe": "sắp xếp một lượt",
+    "deBai": "Dãy là 4, 2, 5, 1, 3. Xét hai ô 1 và 2, rồi 2 và 3, rồi 3 và 4, cuối cùng 4 và 5. Mỗi lần đổi hai số nếu số bên trái lớn hơn. Tổng hai ô đầu sau đó là mấy?",
+    "phuongAn": {
+      "A": "3",
+      "B": "5",
+      "C": "7",
+      "D": "6"
+    },
+    "dapAn": "D",
+    "loiGiai": "Cặp đầu đổi thành 2, 4. So 4 với 5 thì giữ nguyên. Các bước sau chỉ thay đổi được ba ô cuối nên hai ô đầu có tổng 2 + 4 = 6."
+  },
+  {
+    "id": "M1-L02-08-013",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Máy có nút bấm (ít lần bấm nhất)",
+    "mucDo": "Khá",
+    "coChe": "nút vượt đích",
+    "deBai": "Máy hiện 1. Có thể bấm nhân 2 hoặc trừ 1, không xuống dưới 0. Ít nhất mấy lần để hiện 7?",
+    "phuongAn": {
+      "A": "3",
+      "B": "5",
+      "C": "4",
+      "D": "6"
+    },
+    "dapAn": "C",
+    "loiGiai": "Sau ba lần, muốn đạt ít nhất 7 phải nhân đôi cả ba vì chỉ hai lần nhân thì nhiều nhất 4. Ba lần nhân lại được 8. Bấm trừ 1 nữa được 7 sau 4 lần, ít nhất."
+  },
+  {
+    "id": "M1-L02-08-014",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Rô-bốt đi theo lệnh",
+    "mucDo": "Khá",
+    "coChe": "đi theo hướng mới",
+    "deBai": "Rô-bốt nhìn về Bắc ở sân rộng. Bốn lần liên tiếp, nó đi thẳng lần lượt 1, 2, 3, 4 ô, sau mỗi lần quay phải 90 độ. Cần ít nhất mấy bước sang ô chung cạnh để về chỗ cũ, không tính lần quay?",
+    "phuongAn": {
+      "A": "6",
+      "B": "10",
+      "C": "4",
+      "D": "2"
+    },
+    "dapAn": "C",
+    "loiGiai": "Đi Bắc 1 rồi Nam 3 còn lệch Nam 2. Đi Đông 2 rồi Tây 4 còn lệch Tây 2. Phải bù cả hai, đi Bắc 2 và Đông 2 vừa đủ 4."
+  },
+  {
+    "id": "M1-L02-08-015",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Chồng và hàng",
+    "mucDo": "Khá",
+    "coChe": "đưa sách vừa xem lên đầu hàng",
+    "deBai": "Trên giá, các cuốn sách xếp từ trái sang phải theo thứ tự 1, 2, 3, 4, 5, 6. Mỗi lần xem xong một cuốn, Lan đặt cuốn đó ở đầu bên trái và giữ nguyên thứ tự các cuốn khác. Lan lần lượt xem các cuốn mang số 4, 2, 5, 4, 2. Cuối cùng cuốn số 1 đứng thứ mấy từ trái?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Ba lượt đầu lần lượt đưa các cuốn 4, 2, 5 lên trước cuốn 1. Khi ấy thứ tự là 5, 2, 4, 1, 3, 6. Hai lượt sau chỉ chuyển những cuốn vốn đã ở trước cuốn 1 lên đầu nên không đẩy cuốn 1 lùi thêm. Cuối cùng hàng là 2, 4, 5, 1, 3, 6. Cuốn 1 đứng thứ 4."
+  },
+  {
+    "id": "M1-L02-08-016",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Làm theo các bước",
+    "mucDo": "Khá",
+    "coChe": "tách ghép",
+    "deBai": "Có dãy 6, 3, 8, 2, 5, 1. Ghi lại các số ở vị trí lẻ theo thứ tự cũ, rồi các số ở vị trí chẵn cũng theo thứ tự cũ. Lặp cách làm đó một lần nữa với dãy mới. Số ở vị trí 2 là mấy?",
+    "phuongAn": {},
+    "dapAn": "5",
+    "loiGiai": "Lần đầu được 6, 8, 5, 3, 2, 1. Lần sau ba số ở vị trí lẻ là 6, 5, 2. Chúng đứng đầu nên vị trí 2 ghi 5."
+  },
+  {
+    "id": "M1-L02-08-017",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Máy có điều kiện",
+    "mucDo": "Khá",
+    "coChe": "lùi ngược máy",
+    "deBai": "Máy nhận số tự nhiên. Nếu chẵn thì chia đôi, nếu lẻ thì cộng 4. Có mấy số đầu vào khác nhau cho kết quả 9 sau đúng một lượt?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Đầu vào chẵn phải là 18, đúng vì chia đôi được 9. Đầu vào lẻ phải là 5, cộng 4 được 9. Mỗi nhánh chỉ có một số, tổng 2."
+  },
+  {
+    "id": "M1-L02-08-018",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Làm theo các bước",
+    "mucDo": "Nâng cao",
+    "coChe": "đọc dòng liên tiếp",
+    "deBai": "Đọc các thẻ 3, 5, 2, 4, 7, 6, 1 từ trái sang phải. Ban đầu hộp trống. Thêm từng thẻ, nhưng nếu thêm sẽ khiến tổng trong hộp vượt 10 thì dọn hết hộp trước khi cho thẻ đó vào. Tổng các thẻ đã dọn ra là mấy?",
+    "phuongAn": {
+      "A": "17",
+      "B": "28",
+      "C": "22",
+      "D": "21"
+    },
+    "dapAn": "D",
+    "loiGiai": "Ba thẻ đầu vừa 10, dọn 10 trước thẻ 4. Gặp 7 phải dọn 4, gặp 6 phải dọn 7. Sau đó giữ 6 và 1. Tổng dọn ra 10 + 4 + 7 = 21."
+  },
+  {
+    "id": "M1-L02-08-019",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Máy có nút bấm (ít lần bấm nhất)",
+    "mucDo": "Nâng cao",
+    "coChe": "nút đường ngắn",
+    "deBai": "Máy hiện 2, mỗi lần bấm cộng 3 hoặc nhân 2. Có bao nhiêu dãy nút ngắn nhất để được 16? Hai dãy khác thứ tự tính riêng.",
+    "phuongAn": {
+      "A": "4",
+      "B": "1",
+      "C": "3",
+      "D": "2"
+    },
+    "dapAn": "D",
+    "loiGiai": "Sau hai lần có 8, 10, 7, 8 tùy thứ tự. Để lượt ba ra 16 cần 8 hoặc 13. Chỉ có 8, đạt bằng hai lần nhân hoặc hai lần cộng. Không dãy ngắn hơn được 16, có 2 dãy."
+  },
+  {
+    "id": "M1-L02-08-020",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Máy có điều kiện",
+    "mucDo": "Nâng cao",
+    "coChe": "đổi đồng thời",
+    "deBai": "Dải năm ô ghi 1, 0, 1, 1, 0. Mỗi lượt, hai ô đầu mút giữ nguyên. Ba ô trong đồng thời ghi 1 nếu hai hàng xóm cũ khác nhau, ghi 0 nếu giống nhau. Sau 3 lượt có mấy số 1?",
+    "phuongAn": {
+      "A": "3",
+      "B": "2",
+      "C": "4",
+      "D": "1"
+    },
+    "dapAn": "A",
+    "loiGiai": "Lượt một đọc dãy cũ cho 1, 0, 1, 1, 0. Hai hàng xóm của ô 2 đều là 1, của ô 3 là 0 và 1, của ô 4 là 1 và 0. Cả dãy không đổi nên cuối cùng vẫn có 3 số 1."
+  },
+  {
+    "id": "M1-L02-08-021",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Chồng và hàng",
+    "mucDo": "Nâng cao",
+    "coChe": "hai hàng",
+    "deBai": "Hàng trái từ đầu tới cuối là 1, 4, 6, 9. Hàng phải là 2, 3, 7, 8. Mỗi lượt lấy số nhỏ hơn trong hai số đầu hàng. Sau năm lượt, tích hai số đứng đầu còn lại là mấy?",
+    "phuongAn": {
+      "A": "63",
+      "B": "42",
+      "C": "48",
+      "D": "56"
+    },
+    "dapAn": "A",
+    "loiGiai": "Lần lượt lấy 1 bên trái, 2 và 3 bên phải, rồi 4 và 6 bên trái. Khi ấy trái còn 9, phải còn 7 và 8. Hai số đầu là 9 và 7, tích 63."
+  },
+  {
+    "id": "M1-L02-08-022",
+    "phan": "I",
+    "chuyenDe": "08",
+    "dangBai": "Rô-bốt đi theo lệnh",
+    "mucDo": "Nâng cao",
+    "coChe": "rô-bốt đổi luật",
+    "deBai": "Rô-bốt ở ô 1 trên hàng 6 ô, hướng sang phải. Mỗi nhịp đi một ô theo hướng hiện tại. Nếu trước mặt hết đường thì nhịp đó chỉ quay ngược, chưa đi. Sau 29 nhịp nó ở ô mấy?",
+    "phuongAn": {
+      "A": "1",
+      "B": "6",
+      "C": "4",
+      "D": "5"
+    },
+    "dapAn": "B",
+    "loiGiai": "Năm nhịp đến 6, nhịp 6 quay lại. Năm nhịp nữa về 1, nhịp 12 quay phải như lúc đầu. Sau 24 nhịp trở lại ban đầu, thêm 5 nhịp tới 6."
+  },
+  {
+    "id": "M1-L02-08-023",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Máy có điều kiện",
+    "mucDo": "Nâng cao",
+    "coChe": "máy dừng",
+    "deBai": "Viết các số từ 1 trở đi. Mỗi số chia hết cho 3 được 2 điểm, số còn lại được 1 điểm. Dừng ngay khi tổng điểm từ 25 trở lên. Số cuối viết là mấy?",
+    "phuongAn": {},
+    "dapAn": "19",
+    "loiGiai": "Ba số liên tiếp tính từ đầu mỗi nhóm được 1 + 1 + 2 = 4 điểm. Hết 18 số được 24 điểm, vẫn chưa dừng. Số 19 thêm 1 điểm vừa đủ. Vì điểm luôn tăng nên đây là lần đầu."
+  },
+  {
+    "id": "M1-L02-08-024",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Làm theo các bước",
+    "mucDo": "Nâng cao",
+    "coChe": "chia việc",
+    "deBai": "Hai bạn cùng bắt đầu lúc 8 giờ. Các phiếu lần lượt cần 4, 6, 3, 5, 2 phút làm. Mỗi bạn rảnh nhận ngay phiếu đầu còn chờ, nếu cùng rảnh thì An nhận trước. Mỗi người làm một phiếu một lúc. Sau mấy phút kể từ đầu thì xong tất cả?",
+    "phuongAn": {},
+    "dapAn": "11",
+    "loiGiai": "Ban đầu An làm 4 phút, Bình 6 phút. Phút 4 An nhận phiếu 3 phút, xong phút 7. Phút 6 Bình nhận phiếu 5 phút, xong phút 11. An nhận phiếu cuối ở phút 7, xong phút 9. Vậy phải tới phút 11 mới xong hết."
+  },
+  {
+    "id": "M1-L02-08-025",
+    "phan": "III",
+    "chuyenDe": "08",
+    "dangBai": "Chồng và hàng",
+    "mucDo": "Nâng cao",
+    "coChe": "gom thành cặp",
+    "deBai": "Đọc lần lượt các thẻ 1, 2, 2, 1, 3, 3, 4, 2, 2. Nếu thẻ đang đọc giống thẻ trên cùng của chồng thì bỏ cả hai. Nếu chồng trống hoặc khác thì đặt thẻ lên trên. Cuối cùng tổng các số trong chồng là mấy?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Hai thẻ 2 đầu triệt tiêu, để lộ 1. Thẻ 1 kế tiếp cũng tạo cặp nên chồng trống. Hai thẻ 3 mất đi, rồi đặt 4. Cặp 2 cuối bị bỏ. Chỉ còn 4, tổng 4."
+  }
+]

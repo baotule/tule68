@@ -1,0 +1,781 @@
+[
+  {
+    "id": "M1-L03-12-001",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Cơ bản",
+    "coChe": "đếm cạnh lộ ở bốn cánh",
+    "deBai": "Trên giấy ô vuông cạnh 1 cm, tô một ô và cả bốn ô chung cạnh với nó. Chu vi hình dấu cộng vừa tô dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "8",
+      "B": "16",
+      "C": "12",
+      "D": "20"
+    },
+    "dapAn": "C",
+    "loiGiai": "Ô giữa có cả bốn cạnh nằm bên trong hình. Mỗi ô ở một cánh có một cạnh áp vào ô giữa và ba cạnh ở ngoài. Bốn cánh cho chu vi 4 × 3 = 12 cm."
+  },
+  {
+    "id": "M1-L03-12-002",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Cơ bản",
+    "coChe": "ghép các nửa ô rời",
+    "deBai": "Một họa tiết phủ kín 7 ô vuông và phủ đúng một nửa mỗi ô trong 6 ô khác. Ngoài các ô đó không có phần nào được phủ. Mỗi ô có diện tích 1 cm². Diện tích họa tiết bằng bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {
+      "A": "10",
+      "B": "7",
+      "C": "13",
+      "D": "20"
+    },
+    "dapAn": "A",
+    "loiGiai": "Cứ hai nửa ô có diện tích bằng một ô. Sáu nửa ô bằng ba ô, cộng với bảy ô đã phủ kín được 10 ô. Diện tích là 10 cm²."
+  },
+  {
+    "id": "M1-L03-12-003",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Cơ bản",
+    "coChe": "tìm cạnh còn thiếu trên khung hở",
+    "deBai": "Một tấm biển hình chữ nhật có chiều cao 6 cm. Dán dây viền vừa đủ dọc mép trái, mép trên và mép phải, hết 29 cm dây. Mép dưới chưa dán dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "11",
+      "B": "23",
+      "C": "35",
+      "D": "17"
+    },
+    "dapAn": "D",
+    "loiGiai": "Mép trái và mép phải đều dài 6 cm, dùng hết 12 cm dây. Mép trên dài 29 − 12 = 17 cm. Mép dưới đối diện nên cũng dài 17 cm."
+  },
+  {
+    "id": "M1-L03-12-004",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Cơ bản",
+    "coChe": "khoảng cách hai lỗ qua nếp gấp",
+    "deBai": "Gấp đôi tờ giấy hình chữ nhật để mép trái trùng mép phải. Chọc một lỗ nhỏ xuyên cả hai lớp, ở bên trong giấy, cách nếp gấp 3 cm theo hướng vuông góc với nếp. Mở phẳng tờ giấy. Hai tâm lỗ cách nhau bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "3",
+      "B": "6",
+      "C": "9",
+      "D": "12"
+    },
+    "dapAn": "B",
+    "loiGiai": "Khi mở ra, hai lỗ ở hai phía nếp gấp và thẳng hàng theo hướng vuông góc với nếp. Mỗi tâm cách nếp 3 cm nên chúng cách nhau 3 + 3 = 6 cm."
+  },
+  {
+    "id": "M1-L03-12-005",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Cơ bản",
+    "coChe": "phân biệt trục với đường chéo",
+    "deBai": "Một tấm thẻ hình chữ nhật dài 8 cm, rộng 5 cm, không có họa tiết. Có bao nhiêu đường thẳng khác nhau để khi gấp dọc theo một đường ấy, hai nửa thẻ chồng khít hoàn toàn?",
+    "phuongAn": {
+      "A": "2",
+      "B": "1",
+      "C": "3",
+      "D": "4"
+    },
+    "dapAn": "A",
+    "loiGiai": "Hai cạnh dài 8 cm phải trùng với cạnh dài vì cạnh ngắn chỉ dài 5 cm. Nếu nếp gấp đưa cạnh dài này tới cạnh dài kia thì phải gấp theo đường giữa song song với chúng. Nếu mỗi cạnh dài tự gập đôi thì nếp phải đi qua trung điểm của cả hai cạnh dài. Cả hai cách đều làm hai nửa khít nhau, nên có 2 cách."
+  },
+  {
+    "id": "M1-L03-12-006",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Cơ bản",
+    "coChe": "hai lối đi giao nhau",
+    "deBai": "Sân chơi là bảng 5 hàng, 7 cột ô vuông, mỗi ô có diện tích 1 m². Một lối đi chiếm trọn hàng giữa, lối kia chiếm trọn cột giữa. Phần sân dành cho lối đi có diện tích bao nhiêu mét vuông?",
+    "phuongAn": {
+      "A": "10",
+      "B": "12",
+      "C": "11",
+      "D": "13"
+    },
+    "dapAn": "C",
+    "loiGiai": "Lối ngang có 7 ô, lối dọc có 5 ô. Ô giao nhau thuộc cả hai lối nên chỉ tính một lần. Có 7 + 5 − 1 = 11 ô, tức 11 m²."
+  },
+  {
+    "id": "M1-L03-12-007",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Cơ bản",
+    "coChe": "bớt góc giữ độ dài đường bao",
+    "deBai": "Một miếng bìa hình vuông gồm 4 hàng và 4 cột ô cạnh 1 cm. Cắt bỏ đúng ô ở góc trên trái theo hai cạnh trong của ô đó. Giữ nguyên phần còn lại, không cắt thêm. Chu vi phần còn lại dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "14",
+      "B": "16",
+      "C": "15",
+      "D": "18"
+    },
+    "dapAn": "B",
+    "loiGiai": "Hình vuông ban đầu có chu vi 4 × 4 = 16 cm. Bỏ ô góc mất hai cạnh ngoài dài 1 cm, đồng thời lộ ra hai cạnh mới cũng dài 1 cm. Chu vi vẫn là 16 cm."
+  },
+  {
+    "id": "M1-L03-12-008",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Cơ bản",
+    "coChe": "đếm khoảng giữa các vạch",
+    "deBai": "Trên tờ giấy kẻ ô vuông cạnh 2 cm, cạnh dài của một hình chữ nhật đi từ vạch dọc thứ 3 tới vạch dọc thứ 10, theo đường kẻ ngang. Cạnh dài đó bằng bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "7",
+      "B": "16",
+      "C": "20",
+      "D": "14"
+    },
+    "dapAn": "D",
+    "loiGiai": "Từ vạch thứ 3 tới vạch thứ 10 có 10 − 3 = 7 khoảng giữa các vạch. Mỗi khoảng dài 2 cm nên cạnh cần tìm dài 7 × 2 = 14 cm."
+  },
+  {
+    "id": "M1-L03-12-009",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Cơ bản",
+    "coChe": "đường cắt tạo hàng và cột",
+    "deBai": "Trên tờ giấy hình chữ nhật, kẻ 2 đường dọc và 3 đường ngang ở bên trong, mỗi đường đi thẳng từ mép này tới mép đối diện, các đường cùng hướng không trùng nhau. Cắt hết theo các đường đã kẻ, giữ các phần tại chỗ, không chồng giấy và không cắt thêm. Có bao nhiêu mảnh?",
+    "phuongAn": {
+      "A": "5",
+      "B": "6",
+      "C": "12",
+      "D": "15"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hai đường dọc chia tờ giấy thành ba cột. Ba đường ngang chia mỗi cột thành bốn phần. Vì giữ nguyên vị trí nên các phần đều tách rời, có 3 × 4 = 12 mảnh."
+  },
+  {
+    "id": "M1-L03-12-010",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Cơ bản",
+    "coChe": "ảnh qua đường chéo trên lưới",
+    "deBai": "Một bảng vuông gồm 5 hàng, 5 cột, đếm hàng từ trên xuống và cột từ trái sang, bắt đầu từ 1. Tô ô ở hàng 2, cột 4. Chỉ tô thêm một ô để hai ô đối xứng qua đường chéo từ góc trên trái tới góc dưới phải. Ô mới ở hàng thứ mấy?",
+    "phuongAn": {
+      "A": "2",
+      "B": "4",
+      "C": "3",
+      "D": "5"
+    },
+    "dapAn": "B",
+    "loiGiai": "Đường chéo này đổi vai trò hàng và cột. Ô cũ cách mép trái ba ô và cách mép trên một ô. Ô mới cách mép trên ba ô và cách mép trái một ô, nên ở hàng 4, cột 2."
+  },
+  {
+    "id": "M1-L03-12-011",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Cơ bản",
+    "coChe": "lớp giấy khi gấp lệch",
+    "deBai": "Một dải giấy dài 10 cm. Kẻ một đường ngang qua bề rộng, vuông góc với chiều dài và cách đầu trái 3 cm. Gấp phần ngắn sang phải theo đường đó, đặt sát lên phần dài. Trên dải sau khi gấp, phần chỉ có một lớp giấy dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "4",
+      "B": "3",
+      "C": "6",
+      "D": "7"
+    },
+    "dapAn": "A",
+    "loiGiai": "Phần dài từ nếp tới đầu phải dài 10 − 3 = 7 cm. Phần ngắn phủ lên 3 cm đầu của phần dài. Đoạn chỉ có một lớp dài 7 − 3 = 4 cm."
+  },
+  {
+    "id": "M1-L03-12-012",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Cơ bản",
+    "coChe": "tính cả bờ lỗ bên trong",
+    "deBai": "Một khung ảnh hình chữ nhật có mép ngoài dài 7 cm, rộng 5 cm. Lỗ hình vuông cạnh 3 cm nằm hẳn bên trong. Cần bao nhiêu xăng-ti-mét dây để viền đúng một vòng quanh mép ngoài và một vòng quanh lỗ, không để thừa dây?",
+    "phuongAn": {},
+    "dapAn": "36",
+    "loiGiai": "Mép ngoài có hai cạnh 7 cm và hai cạnh 5 cm, dài 24 cm. Mép lỗ dài 4 × 3 = 12 cm. Tổng chiều dài dây là 24 + 12 = 36 cm."
+  },
+  {
+    "id": "M1-L03-12-013",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Cơ bản",
+    "coChe": "chia đều diện tích theo đường chéo",
+    "deBai": "Trên giấy ô vuông cạnh 1 cm, vẽ một hình chữ nhật gồm 6 cột và 5 hàng ô. Kẻ đoạn thẳng nối hai góc đối diện rồi tô toàn bộ phần nằm phía trên đoạn đó. Diện tích phần tô bằng bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {},
+    "dapAn": "15",
+    "loiGiai": "Hình chữ nhật có 6 × 5 = 30 ô, diện tích 30 cm². Quay hình nửa vòng thì hai phần hai bên đường chéo đổi chỗ và trùng khít. Mỗi phần có diện tích 30 : 2 = 15 cm²."
+  },
+  {
+    "id": "M1-L03-12-014",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Cơ bản",
+    "coChe": "tìm cạnh từ phần chiều dài hơn chiều rộng",
+    "deBai": "Chu vi một mặt bàn hình chữ nhật là 34 dm. Chiều dài hơn chiều rộng 3 dm. Chiều rộng mặt bàn bằng bao nhiêu đề-xi-mét?",
+    "phuongAn": {},
+    "dapAn": "7",
+    "loiGiai": "Một chiều dài cộng một chiều rộng bằng nửa chu vi, tức 17 dm. Bớt phần dài hơn là 3 dm thì còn hai lần chiều rộng. Chiều rộng bằng (17 − 3) : 2 = 7 dm."
+  },
+  {
+    "id": "M1-L03-12-015",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Cơ bản",
+    "coChe": "nối thành dải có phần dán chồng",
+    "deBai": "Ba dải giấy cùng bề rộng, dài lần lượt 6 cm, 8 cm và 7 cm. Nối thẳng theo thứ tự ấy, mỗi đầu dải sau phủ lên cuối dải trước đúng 2 cm theo chiều dài. Không cắt, gấp hay kéo giãn giấy. Dải sau khi nối dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "17",
+    "loiGiai": "Nếu chỉ đặt sát đầu nhau, ba dải dài 6 + 8 + 7 = 21 cm. Có hai chỗ dán chồng, mỗi chỗ làm dải ngắn đi 2 cm. Dải đã nối dài 21 − 4 = 17 cm."
+  },
+  {
+    "id": "M1-L03-12-016",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Cơ bản",
+    "coChe": "bù ô đối xứng và bỏ qua ô trên trục",
+    "deBai": "Trên một hàng 9 ô đánh số từ 1 đến 9 từ trái sang, các ô 1, 3, 4, 5, 7 đã tô đen. Muốn dải màu đối xứng qua đường thẳng đứng đi qua tâm ô giữa, cần tô thêm ít nhất mấy ô? Không được xóa màu.",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Ô 5 nằm trên trục nên tự khớp. Ô 3 và 7 đã thành một cặp. Ô 1 cần ô 9 và ô 4 cần ô 6. Hai ô ấy đều bắt buộc, tô cả hai thì hai bên trùng nhau, nên cần 2 ô."
+  },
+  {
+    "id": "M1-L03-12-017",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Cơ bản",
+    "coChe": "ô có góc tiếp xúc với một điểm",
+    "deBai": "Tại một giao điểm của các đường kẻ nằm hẳn bên trong tờ giấy ô vuông, Mai tô kín tất cả các ô nhận điểm đó làm một góc. Mỗi ô có cạnh 2 cm. Diện tích phần tô bằng bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {},
+    "dapAn": "16",
+    "loiGiai": "Quanh giao điểm có bốn ô, mỗi phía trên và dưới đều có hai ô. Một ô rộng 2 × 2 = 4 cm². Bốn ô không chồng nhau nên phần tô rộng 4 × 4 = 16 cm²."
+  },
+  {
+    "id": "M1-L03-12-018",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Cơ bản",
+    "coChe": "suy chiều cao từ dải mở rộng",
+    "deBai": "Giữ nguyên chiều cao của một tấm bảng hình chữ nhật, kéo mép phải sang phải thêm 3 cm. Diện tích bảng tăng 24 cm². Chiều cao của bảng bằng bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "8",
+    "loiGiai": "Phần tăng là một dải chữ nhật rộng 3 cm và cao bằng bảng. Mỗi xăng-ti-mét chiều cao cho thêm 3 cm². Vậy chiều cao là 24 : 3 = 8 cm."
+  },
+  {
+    "id": "M1-L03-12-019",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Cơ bản",
+    "coChe": "quay nửa vòng và đọc số ô",
+    "deBai": "Một bảng có 3 hàng, 4 cột. Ghi các số từ 1 đến 12 theo từng hàng từ trái sang phải, hết hàng thì xuống hàng kế tiếp, bắt đầu ở góc trên trái. Xoay cả bảng nửa vòng trên mặt bàn. Ô nào nay ở vị trí ban đầu của ô số 3? Ghi số trên ô đó trước khi xoay.",
+    "phuongAn": {},
+    "dapAn": "10",
+    "loiGiai": "Ô số 3 ban đầu ở hàng trên, cột thứ ba. Xoay nửa vòng đưa hàng dưới lên trên và đảo thứ tự các cột. Cột thứ hai từ trái ở hàng dưới sẽ đến chỗ đó. Ô ấy mang số 10."
+  },
+  {
+    "id": "M1-L03-12-020",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Khá",
+    "coChe": "suy độ sâu chỗ lõm từ độ tăng chu vi",
+    "deBai": "Tấm bìa hình chữ nhật dài 10 cm, rộng 6 cm. Từ giữa một cạnh dài, cắt bỏ một mảnh chữ nhật rộng 3 cm bằng hai nét vuông góc với cạnh đó và một nét nối hai đầu trong, song song với cạnh đó. Độ sâu tính bằng số nguyên xăng-ti-mét và chỗ khoét không chạm cạnh đối diện. Không cắt thêm. Chu vi phần còn lại là 40 cm. Chỗ khoét sâu bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Chu vi ban đầu là (10 + 6) × 2 = 32 cm. Đoạn 3 cm bị mất được bù đúng bằng cạnh mới song song với nó. Chỉ hai cạnh đi sâu vào trong làm chu vi tăng 40 − 32 = 8 cm. Mỗi cạnh dài 8 : 2 = 4 cm."
+  },
+  {
+    "id": "M1-L03-12-021",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Khá",
+    "coChe": "ghép các đầu xiên của từng hàng",
+    "deBai": "Trên giấy ô vuông cạnh 1 cm, vẽ hai đoạn thẳng ngang dài 5 cm, đoạn trên cao hơn đoạn dưới 4 cm và lệch sang phải 2 cm. Nối đầu trái với đầu trái, đầu phải với đầu phải bằng hai đoạn thẳng. Hình vừa khép kín có diện tích bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {
+      "A": "12",
+      "B": "20",
+      "C": "24",
+      "D": "28"
+    },
+    "dapAn": "B",
+    "loiGiai": "Từ đầu trái đoạn trên, kẻ thẳng xuống đoạn dưới. Tam giác ở bên trái vừa khít phần còn thiếu ở bên phải nếu dịch ngang 5 cm, giữ nguyên hướng, không xoay hay lật và không chồng lên phần còn lại. Hai cạnh xiên song song và bằng nhau vì hai đầu đều lệch 2 cm. Sau khi bù, ta có hình chữ nhật dài 5 cm, cao 4 cm, diện tích 20 cm²."
+  },
+  {
+    "id": "M1-L03-12-022",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Khá",
+    "coChe": "chia đôi liên tiếp để khôi phục chiều dài từ ba phần tư",
+    "deBai": "Trên cạnh trên của một tấm biển hình chữ nhật, Mai đánh dấu điểm chính giữa cạnh đó. Mai đánh dấu tiếp điểm chính giữa đoạn từ dấu thứ nhất đến góc trên phải. Từ góc trên trái đến dấu thứ hai dài 15 cm. Cạnh trên của tấm biển dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "18",
+      "B": "25",
+      "C": "30",
+      "D": "20"
+    },
+    "dapAn": "D",
+    "loiGiai": "Dấu thứ nhất chia cạnh trên thành hai nửa. Dấu thứ hai chia tiếp nửa phải thành hai phần bằng nhau. Nếu cũng chia đôi nửa trái, cả cạnh có bốn phần bằng nhau. Từ góc trên trái đến dấu thứ hai gồm ba phần, nên mỗi phần dài 15 : 3 = 5 cm. Cả cạnh dài 5 × 4 = 20 cm."
+  },
+  {
+    "id": "M1-L03-12-023",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Khá",
+    "coChe": "dấu chọc nằm trên một nếp gấp",
+    "deBai": "Gấp tờ giấy hình vuông để mép trái trùng mép phải, rồi gấp để mép dưới trùng mép trên. Chọc xuyên mọi lớp tại hai điểm khác nhau trên phần giấy đã gấp. Điểm thứ nhất nằm hẳn bên trong. Điểm thứ hai nằm đúng trên nếp gấp thứ nhất, cách xa các góc và nếp thứ hai. Mở phẳng giấy. Nếu chỉ đếm vị trí tâm lỗ khác nhau thì có mấy vị trí?",
+    "phuongAn": {
+      "A": "6",
+      "B": "4",
+      "C": "5",
+      "D": "8"
+    },
+    "dapAn": "A",
+    "loiGiai": "Mở nếp thứ hai thì mỗi điểm cho hai vị trí. Mở tiếp nếp thứ nhất, hai vị trí ở bên trong tách thành bốn. Hai vị trí trên nếp thứ nhất vẫn ở nguyên trên nếp, mỗi vị trí chỉ tính một lần. Có 4 + 2 = 6 vị trí."
+  },
+  {
+    "id": "M1-L03-12-024",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Khá",
+    "coChe": "tìm trục bị che từ cặp điểm",
+    "deBai": "Trên một đường ngang có các vạch cách đều 1 cm, đánh số từ 0 sang phải. Hai chấm ở vạch 2 và 10 đối xứng nhau qua một đường thẳng đứng bị che. Chấm ở vạch 9 đối xứng với chấm ở vạch nào qua cùng đường ấy?",
+    "phuongAn": {
+      "A": "1",
+      "B": "5",
+      "C": "3",
+      "D": "7"
+    },
+    "dapAn": "C",
+    "loiGiai": "Trục đi qua điểm chính giữa vạch 2 và vạch 10. Khoảng cách giữa hai vạch là 8 cm nên trục ở vạch 6. Vạch 9 ở bên phải trục 3 cm, chấm đối xứng ở bên trái 3 cm, tức vạch 3."
+  },
+  {
+    "id": "M1-L03-12-025",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Khá",
+    "coChe": "hai lối men theo viền giữa các điểm đánh dấu",
+    "deBai": "Một sân hình chữ nhật gồm 8 cột và 5 hàng ô vuông cạnh 1 m. Trên cạnh trên có một cọc cách góc trên trái 3 m. Trên cạnh phải có một cọc cách góc trên phải 2 m. Từ cọc này đi tới cọc kia dọc theo viền sân, không quay lại, có hai lối. Lối dài hơn dài bao nhiêu mét?",
+    "phuongAn": {
+      "A": "7",
+      "B": "19",
+      "C": "16",
+      "D": "21"
+    },
+    "dapAn": "B",
+    "loiGiai": "Chu vi sân là (8 + 5) × 2 = 26 m. Lối qua góc trên phải gồm 8 − 3 = 5 m trên cạnh trên và 2 m trên cạnh phải, dài 7 m. Hai lối ghép lại vừa đủ một vòng. Lối kia dài 26 − 7 = 19 m, nên là lối dài hơn."
+  },
+  {
+    "id": "M1-L03-12-026",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Khá",
+    "coChe": "phân nhánh theo viên lát đầu",
+    "deBai": "Lát kín bảng 2 hàng, 4 cột bằng những miếng giống nhau, mỗi miếng che đúng hai ô chung cạnh. Được xoay hoặc lật miếng, không cắt, không chồng lên nhau, không ra ngoài bảng. Hai cách khác nhau khi có ít nhất một ô được ghép với ô khác. Giữ cố định bảng. Có mấy cách lát?",
+    "phuongAn": {
+      "A": "5",
+      "B": "3",
+      "C": "4",
+      "D": "8"
+    },
+    "dapAn": "A",
+    "loiGiai": "Ở cột đầu, hoặc đặt một miếng dọc, hoặc phải đặt hai miếng ngang phủ kín hai cột đầu. Bảng một cột có 1 cách, bảng hai cột có 2 cách. Bảng ba cột có 2 + 1 = 3 cách vì còn lại hai hoặc một cột. Bảng bốn cột còn lại ba hoặc hai cột, nên có 3 + 2 = 5 cách."
+  },
+  {
+    "id": "M1-L03-12-027",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Khá",
+    "coChe": "dải viền không đều",
+    "deBai": "Mảnh vườn trên bản vẽ là hình chữ nhật 9 ô ngang và 7 ô dọc. Chừa lối đi rộng 1 ô dọc mép trái và mép phải, rộng 2 ô dọc mép trên và mép dưới. Cả bốn lối đều ở trong vườn và chạy hết mép tương ứng. Còn bao nhiêu ô ở giữa để trồng rau?",
+    "phuongAn": {
+      "A": "15",
+      "B": "28",
+      "C": "35",
+      "D": "21"
+    },
+    "dapAn": "D",
+    "loiGiai": "Bỏ lối hai bên, mỗi hàng trồng rau còn 9 − 1 − 1 = 7 ô. Bỏ lối trên và dưới còn 7 − 2 − 2 = 3 hàng. Phần trồng rau có 7 × 3 = 21 ô. Cách tính này không trừ lặp các góc."
+  },
+  {
+    "id": "M1-L03-12-028",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Khá",
+    "coChe": "ghép cạnh ngắn và cạnh dài của cùng mẫu",
+    "deBai": "Ba viên gạch chữ nhật giống nhau lát vừa kín một bảng chữ nhật. Viên thứ nhất dựng dọc ở bên trái, hai viên kia đặt ngang, xếp thành hai hàng ở bên phải, chỉ chạm cạnh, không che nhau. Không cắt gạch và không để khe hở. Cạnh dài của viên bên trái bằng chiều cao bảng. Bảng rộng 12 cm theo chiều ngang. Cạnh ngắn mỗi viên dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "3",
+      "B": "6",
+      "C": "4",
+      "D": "8"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hai viên nằm ngang có tổng chiều cao bằng hai cạnh ngắn. Đó cũng là một cạnh dài của viên dựng dọc. Chiều ngang bảng gồm một cạnh ngắn và một cạnh dài, tức ba lần cạnh ngắn. Cạnh ngắn dài 12 : 3 = 4 cm."
+  },
+  {
+    "id": "M1-L03-12-029",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Khá",
+    "coChe": "nhận trục của hoa văn qua các cặp góc",
+    "deBai": "Một tấm thẻ vuông có chấm đen ở góc trên trái và góc dưới phải. Hai góc còn lại có chấm trắng. Các chấm tròn bằng nhau, tâm đặt cách hai cạnh gần nhất cùng một khoảng nhỏ. Ngoài ra thẻ không có dấu nào. Có mấy trục đối xứng của cả hình vuông và màu các chấm?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Hình vuông có bốn trục có thể xét. Trục dọc và trục ngang đưa chấm đen tới chấm trắng nên bị loại. Mỗi đường chéo giữ nguyên hai chấm nằm trên nó và đổi chỗ hai chấm cùng màu còn lại. Có 2 trục phù hợp."
+  },
+  {
+    "id": "M1-L03-12-030",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Khá",
+    "coChe": "chia phần tô theo đơn vị diện tích chưa biết",
+    "deBai": "Một bảng gồm 4 hàng, 6 cột ô vuông bằng nhau có diện tích 72 cm². Tô một bậc thang sát trái gồm lần lượt 2, 3, 3, 5 ô từ hàng trên xuống hàng dưới. Diện tích phần chưa tô là bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {},
+    "dapAn": "33",
+    "loiGiai": "Bảng có 4 × 6 = 24 ô, nên mỗi ô rộng 72 : 24 = 3 cm². Số ô chưa tô ở từng hàng là 4, 3, 3, 1. Tổng cộng còn 11 ô, diện tích 11 × 3 = 33 cm²."
+  },
+  {
+    "id": "M1-L03-12-031",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Khá",
+    "coChe": "ghép lại sau khi xẻ chéo",
+    "deBai": "Cắt một tấm bìa hình chữ nhật dài 8 cm, rộng 3 cm theo đúng một đường chéo. Không cắt thêm. Xoay hoặc lật hai mảnh tam giác rồi ghép chúng ở hai phía của cạnh dài 3 cm sao cho hai cạnh 3 cm trùng khít và hai góc vuông cùng ở một đầu đoạn ghép. Không chồng phần trong. Cạnh của hình mới đi qua điểm gặp nhau của hai góc vuông dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "16",
+    "loiGiai": "Mỗi mảnh có một cạnh 8 cm vuông góc với cạnh 3 cm. Hai góc vuông trùng đỉnh và hai mảnh ở hai phía nên hai cạnh 8 cm nối thẳng, ngược hướng nhau. Cạnh mới dài 8 + 8 = 16 cm."
+  },
+  {
+    "id": "M1-L03-12-032",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Khá",
+    "coChe": "rào chung các ngăn liền kề",
+    "deBai": "Một chuồng hình chữ nhật dài 12 m, rộng 4 m được chia thành ba ngăn bằng nhau bằng hai vách thẳng song song với cạnh ngắn. Rào đủ đường bao ngoài và mỗi vách đúng một lần. Cần bao nhiêu mét rào nếu không chừa cửa?",
+    "phuongAn": {},
+    "dapAn": "40",
+    "loiGiai": "Hai cạnh dài dùng 24 m. Theo chiều rộng có hai cạnh ngoài và hai vách trong, mỗi đoạn 4 m, tổng 16 m. Cần 24 + 16 = 40 m. Vách chung của hai ngăn chỉ rào một lần."
+  },
+  {
+    "id": "M1-L03-12-033",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Khá",
+    "coChe": "đếm vết cắt khi mở nếp quạt",
+    "deBai": "Một dải giấy gồm 5 ô vuông liên tiếp thành một hàng. Gấp lần lượt theo cả bốn đường phân cách các ô, một nếp lên rồi một nếp xuống như xếp quạt, sao cho các ô chồng khít. Cắt một đường thẳng xuyên mọi lớp, đi qua tâm ô vuông và song song với các nếp gấp. Không cắt thêm. Mở các phần ra, có bao nhiêu mảnh giấy rời?",
+    "phuongAn": {},
+    "dapAn": "6",
+    "loiGiai": "Đường cắt ở giữa mỗi lớp, không trùng nếp. Khi mở ra, có một vết cắt ngang hết bề rộng ở giữa mỗi ô ban đầu, tức 5 vết khác nhau. Dọc theo dải, có một mảnh trước vết đầu và một mảnh sau mỗi vết, tất cả 6 mảnh."
+  },
+  {
+    "id": "M1-L03-12-034",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Nâng cao",
+    "coChe": "bắt buộc đặt cờ tại chỗ rẽ và chia từng đoạn thẳng theo giới hạn",
+    "deBai": "Một hình gồm 5 hàng ô vuông cạnh 1 cm. Các hàng thẳng mép trái, không có khe hở. Từ trên xuống, số ô từng hàng là 2, 2, 4, 5, 7. Đặt cờ trên đường viền, bắt buộc có cờ ở mọi chỗ đổi hướng. Đi một vòng theo đường viền, từ mỗi cờ tới cờ kế tiếp không được quá 2 cm. Cần ít nhất mấy cờ?",
+    "phuongAn": {
+      "A": "15",
+      "B": "10",
+      "C": "12",
+      "D": "17"
+    },
+    "dapAn": "A",
+    "loiGiai": "Từ góc trên trái đi sang phải rồi men theo bậc thang. Các đoạn thẳng tới góc dưới phải dài lần lượt 2, 2, 2, 1, 1, 1, 2, 1 cm. Hai hàng đầu bằng nhau nên đi xuống liền 2 cm. Thêm cạnh đáy 7 cm và cạnh trái 5 cm là 10 đoạn, cần 10 cờ tại 10 chỗ rẽ. Cạnh đáy cần ít nhất 4 khoảng nên thêm 3 cờ. Cạnh trái cần ít nhất 3 khoảng nên thêm 2 cờ. Chia đáy thành các khoảng 2, 2, 2, 1 cm và cạnh trái thành 2, 2, 1 cm thì mọi khoảng đều đạt yêu cầu. Ít nhất cần 10 + 3 + 2 = 15 cờ."
+  },
+  {
+    "id": "M1-L03-12-035",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Nâng cao",
+    "coChe": "suy diện tích thứ tư qua hai dải cùng chiều cao",
+    "deBai": "Trên giấy ô vuông, vẽ một hình chữ nhật có các cạnh theo đường lưới. Dùng một đường kẻ dọc và một đường kẻ ngang của lưới xuyên suốt hình đó để chia thành bốn hình chữ nhật nhỏ. Hai phần phía trên có diện tích lần lượt từ trái sang phải là 6 và 9 ô vuông. Phần dưới bên trái có diện tích 10 ô vuông. Phần dưới bên phải có diện tích bao nhiêu ô vuông?",
+    "phuongAn": {
+      "A": "12",
+      "B": "13",
+      "C": "18",
+      "D": "15"
+    },
+    "dapAn": "D",
+    "loiGiai": "Hai phần trên cao bằng nhau. Nếu chia phần 6 ô thành hai dải dọc bằng nhau thì mỗi dải có diện tích 3 ô. Phần 9 ô rộng bằng ba dải như vậy. Kéo các đường chia xuống dưới, bên trái có hai dải tổng 10 ô nên mỗi dải dưới có 5 ô. Bên phải có ba dải dưới, diện tích là 15 ô."
+  },
+  {
+    "id": "M1-L03-12-036",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Nâng cao",
+    "coChe": "đổi màu ít nhất để có hai trục",
+    "deBai": "Một bảng có 3 hàng, 5 cột. Từ trên xuống, các ô đen nằm ở cột 1, 2, 5 trên hàng đầu, cột 1, 3 trên hàng giữa và cột 2, 4 trên hàng cuối. Cột đếm từ trái, các ô khác trắng. Mỗi lần đổi màu một ô. Ít nhất mấy lần để bảng đối xứng qua cả đường ngang và đường dọc đi qua tâm?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "dapAn": "C",
+    "loiGiai": "Bốn góc phải cùng màu. Hiện có hai đen, hai trắng nên cần ít nhất hai lần đổi. Bốn ô ở cột 2 và 4 của hàng trên và dưới cũng phải cùng màu, cần thêm một lần. Hai đầu hàng giữa khác màu, cần thêm một lần nữa. Các nhóm khác đã khớp. Tô đen hai góc dưới, ô trên cột 4 và đầu phải hàng giữa là vừa đủ 4 lần."
+  },
+  {
+    "id": "M1-L03-12-037",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "chia đôi chồng giấy theo từng lượt",
+    "deBai": "Tấm giấy có 2 hàng và 4 cột ô vuông. Muốn tách thành từng ô rời. Mỗi lượt được chồng khít các mảnh cùng kích thước, được xoay hoặc lật, rồi cắt một đường thẳng theo đường lưới xuyên suốt chồng, mỗi lớp thành hai mảnh. Được cắt tiếp các mảnh ở lượt sau, không gấp giấy. Ít nhất cần mấy lượt?",
+    "phuongAn": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "7"
+    },
+    "dapAn": "B",
+    "loiGiai": "Mỗi lượt một mảnh chỉ thành nhiều nhất hai mảnh, nên sau hai lượt nhiều nhất có 4 mảnh, chưa đủ 8. Cắt giữa cột thứ hai và thứ ba để được hai hình vuông. Chồng chúng, cắt đôi thành bốn dải dài hai ô. Chồng bốn dải, cắt mỗi dải làm đôi. Ba lượt đủ và là ít nhất."
+  },
+  {
+    "id": "M1-L03-12-038",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "buộc mảnh chữ L ở mỗi góc rồi phân phối hai ô giữa",
+    "deBai": "Dùng bốn miếng chữ L giống nhau, mỗi miếng là một khối 2 × 2 ô bỏ đi một ô góc. Lát kín bảng 3 hàng, 4 cột theo đường lưới, không chồng, không cắt, không vượt mép. Được xoay và lật từng miếng. Giữ bảng cố định, chỉ tính cách chia ô thành các miếng, bỏ qua thứ tự đặt. Có bao nhiêu cách lát?",
+    "phuongAn": {
+      "A": "2",
+      "B": "6",
+      "C": "8",
+      "D": "4"
+    },
+    "dapAn": "D",
+    "loiGiai": "Mỗi miếng chỉ trải trên hai hàng và hai cột liền nhau nên không thể phủ hai góc của bảng. Có bốn miếng và bốn góc, vì thế mỗi miếng phải phủ đúng một góc. Ô thứ hai hàng trên chỉ có thể cùng miếng với góc trên trái, vì ba góc khác quá xa. Tương tự, mỗi hàng trên và dưới chia thành hai cặp nằm ngang. Mỗi miếng còn phải lấy một ô ở hàng giữa, ngay dưới hoặc trên cặp của nó. Ở hai cột trái, hai miếng chia nhau hai ô giữa theo 2 cách. Hai cột phải cũng có 2 cách độc lập. Mỗi cách đều tạo đủ bốn chữ L, nên có 2 × 2 = 4 cách."
+  },
+  {
+    "id": "M1-L03-12-039",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Nâng cao",
+    "coChe": "mất một dải và thêm một dải có cùng diện tích",
+    "deBai": "Một hình chữ nhật có chiều rộng 4 cm. Nếu tăng chiều dài thêm 3 cm và đồng thời giảm chiều rộng đi 1 cm thì diện tích không đổi. Chiều dài ban đầu bằng bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "9",
+      "B": "7",
+      "C": "8",
+      "D": "12"
+    },
+    "dapAn": "A",
+    "loiGiai": "Hãy giảm chiều rộng trước. Dải mất đi rộng 1 cm và dài bằng chiều dài cũ. Sau đó tăng chiều dài, dải mới rộng 3 cm và dài 3 cm nên có diện tích 9 cm². Hai dải phải bằng diện tích. Dải mất rộng 1 cm nên chiều dài cũ bằng 9 cm."
+  },
+  {
+    "id": "M1-L03-12-040",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "tìm phần ba lớp sau hai nếp gấp lệch",
+    "deBai": "Một tờ giấy rộng 12 cm theo chiều ngang và cao 6 cm. Kẻ hai nếp dọc, một nếp cách mép trái 4 cm, nếp kia cách mép phải 3 cm. Gấp vạt trái sang phải, rồi gấp vạt phải sang trái theo hai nếp đó, ép các lớp sát nhau. Không cắt. Phần có đúng ba lớp giấy có diện tích bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {
+      "A": "6",
+      "B": "18",
+      "C": "12",
+      "D": "24"
+    },
+    "dapAn": "C",
+    "loiGiai": "Phần giữa hai nếp rộng 12 − 4 − 3 = 5 cm. Vạt trái phủ 4 cm từ bên trái, vạt phải phủ 3 cm từ bên phải. Cả hai đều nằm trong phần giữa. Chỗ hai vạt phủ chung rộng 4 + 3 − 5 = 2 cm. Kể thêm lớp nền ở đó là ba lớp, diện tích 2 × 6 = 12 cm²."
+  },
+  {
+    "id": "M1-L03-12-041",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Nâng cao",
+    "coChe": "khử mép cắt chung khi so chu vi hai mảnh",
+    "deBai": "Một tờ giấy hình chữ nhật gồm các ô vuông cạnh 1 cm, có 8 cột và 5 hàng. Cắt một nét liên tục theo đường lưới từ mép trên, cách góc trên trái 2 cm, đến mép dưới, cách góc dưới trái 4 cm. Nét cắt chỉ đi xuống hoặc đi ngang, không đi lại đoạn đã cắt và chỉ chạm biên ở hai đầu. Giữ giấy phẳng, không chồng, không cắt thêm. Chu vi mảnh bên phải dài hơn chu vi mảnh bên trái bao nhiêu xăng-ti-mét?",
+    "phuongAn": {
+      "A": "2",
+      "B": "4",
+      "C": "6",
+      "D": "8"
+    },
+    "dapAn": "B",
+    "loiGiai": "Dù nét cắt đi thế nào, cả hai mảnh đều có một mép dài bằng nét cắt ấy. Hai cạnh bên của tờ giấy cũng bằng nhau. Trên mép dưới, mỗi mảnh có 4 cm. Chỉ mép trên tạo ra chênh lệch. Bên trái có 2 cm, bên phải có 8 − 2 = 6 cm. Chu vi bên phải dài hơn 6 − 2 = 4 cm."
+  },
+  {
+    "id": "M1-L03-12-042",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Nâng cao",
+    "coChe": "cận phần phủ chung theo hai chiều",
+    "deBai": "Trên bảng 8 cột, 6 hàng, đặt một tấm bìa rộng 5 ô cao 4 ô và một tấm rộng 6 ô cao 5 ô. Cạnh bìa theo đường lưới, không ra ngoài bảng. Được đặt chồng lên nhau, không được xoay, lật hoặc cắt. Ít nhất bao nhiêu ô của bảng bị cả hai tấm che?",
+    "phuongAn": {
+      "A": "3",
+      "B": "6",
+      "C": "9",
+      "D": "12"
+    },
+    "dapAn": "C",
+    "loiGiai": "Hai tấm chiếm tổng cộng 5 + 6 = 11 lượt cột trong 8 cột, nên chung ít nhất 3 cột. Tương tự 4 + 5 = 9 lượt hàng trong 6 hàng nên chung ít nhất 3 hàng. Mỗi giao của cột chung với hàng chung đều bị che hai lần. Có ít nhất 3 × 3 = 9 ô như thế. Đặt tấm nhỏ sát góc trên trái, tấm lớn sát góc dưới phải thì chung đúng 3 cột và 3 hàng, đạt 9 ô."
+  },
+  {
+    "id": "M1-L03-12-043",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Nâng cao",
+    "coChe": "đếm cách hoàn thiện hoa văn đối xứng",
+    "deBai": "Một hàng gồm 7 ô vuông để tô đen hoặc để trắng. Phải tô đúng 3 ô đen sao cho hình đối xứng qua đường dọc đi qua tâm ô giữa. Sau khi tô, hai ô đen không được chung cạnh. Có bao nhiêu cách tô khác nhau nếu giữ hàng cố định?",
+    "phuongAn": {
+      "A": "2",
+      "B": "1",
+      "C": "3",
+      "D": "4"
+    },
+    "dapAn": "A",
+    "loiGiai": "Các ô ngoài tâm phải đen từng đôi, nên muốn có số lẻ ô đen thì bắt buộc tô ô 4. Cặp ô 3 và 5 sát ô giữa nên bị loại. Chỉ còn chọn cặp 1 và 7 hoặc cặp 2 và 6. Cả hai cách đều thỏa, nên có 2 cách."
+  },
+  {
+    "id": "M1-L03-12-044",
+    "phan": "I",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "đường cắt mới đi qua nhiều miền",
+    "deBai": "Một tờ giấy hình vuông được giữ phẳng, các mảnh luôn ở nguyên vị trí, không chồng, không gấp, không xoay hay lật. Kẻ đúng 3 đoạn thẳng, mỗi đoạn có hai đầu trên biên và phần giữa nằm trong tờ giấy. Cắt hết theo ba đoạn đó, kể cả qua các phần đã tách. Nhiều nhất có mấy mảnh giấy rời?",
+    "phuongAn": {
+      "A": "5",
+      "B": "7",
+      "C": "6",
+      "D": "8"
+    },
+    "dapAn": "B",
+    "loiGiai": "Nét đầu thêm nhiều nhất một mảnh. Nét thứ hai gặp nét đầu nhiều nhất một lần nếu không trùng nên thêm nhiều nhất hai mảnh. Nét thứ ba cũng chỉ bị chia thành nhiều nhất ba đoạn mới. Có nhiều nhất 1 + 1 + 2 + 3 = 7 mảnh. Kẻ hai đường chéo rồi một đường ngang ở giữa tâm và mép trên. Đường ngang cắt hai đường chéo ở hai điểm khác nhau bên trong, nên đạt 7 mảnh."
+  },
+  {
+    "id": "M1-L03-12-045",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Nâng cao",
+    "coChe": "tính cạnh từ số điểm trên lưới",
+    "deBai": "Một hình chữ nhật có các cạnh theo đường kẻ của giấy ô vuông cạnh 1 cm. Trên một cạnh của hình có 5 giao điểm lưới kể cả hai đầu. Bên trong hình có đúng 18 giao điểm lưới, không tính điểm nào trên biên. Cạnh kề với cạnh đã biết dài bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "7",
+    "loiGiai": "Bỏ hai đầu của cạnh đã biết còn 3 giao điểm. Mỗi hàng điểm bên trong song song với cạnh ấy cũng có 3 điểm. Có 18 : 3 = 6 hàng điểm bên trong. Hai mép ngoài và sáu hàng ở giữa tạo 7 khoảng dài 1 cm, nên cạnh kề dài 7 cm."
+  },
+  {
+    "id": "M1-L03-12-046",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Hình đối xứng",
+    "mucDo": "Nâng cao",
+    "coChe": "so hai thứ tự đối xứng khi chưa biết vị trí ban đầu",
+    "deBai": "Trên đường ngang có các vạch từ 0 đến 30 cách nhau 1 cm. Một chấm ở một trong các vạch từ 6 đến 8, kể cả hai đầu. Lấy đối xứng chấm đó qua đường thẳng đứng đi qua vạch 12, rồi lấy đối xứng chấm vừa nhận được qua đường thẳng đứng đi qua vạch 15. Làm lại từ đúng chấm ban đầu nhưng đổi thứ tự hai đường đối xứng. Hai vị trí cuối cùng cách nhau bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "12",
+    "loiGiai": "Mỗi lần lấy đối xứng, đi sang phía kia của trục một khoảng đúng bằng khoảng cách từ chấm đến trục. Nếu bắt đầu ở 6, hai đường đi là 6 → 18 → 12 và 6 → 24 → 0. Bắt đầu ở 7 thì có 7 → 17 → 13 và 7 → 23 → 1. Bắt đầu ở 8 thì có 8 → 16 → 14 và 8 → 22 → 2. Cả ba trường hợp đều cho khoảng cách 12 cm."
+  },
+  {
+    "id": "M1-L03-12-047",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "cắt dải sao cho hai phần có số chấm bằng nhau",
+    "deBai": "Một dải gồm 6 ô vuông thành hàng. Từ trái sang phải, số chấm trong các ô là 1, 4, 2, 3, 5, 1. Muốn lấy riêng một đoạn gồm các ô liền nhau có đúng một nửa tổng số chấm, cắt theo hai đường phân cách giữa các ô, mỗi đường ngang hết bề rộng. Hai đầu dải gốc đều phải nằm ngoài đoạn lấy ra. Không gấp, chồng, xoay, lật hoặc cắt thêm. Đoạn lấy ra có mấy ô?",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Cả dải có 16 chấm, đoạn cần lấy có 8 chấm. Chỉ xét bốn ô bên trong. Bắt đầu ở ô có 4 chấm thì các tổng là 4, 6, 9, 14. Bắt đầu ở ô có 2 chấm thì được 2, 5, 10. Bắt đầu ở ô có 3 chấm thì thêm ô có 5 chấm vừa đủ 8. Bắt đầu ở ô có 5 chấm thì không đủ. Vậy đoạn duy nhất gồm 2 ô."
+  },
+  {
+    "id": "M1-L03-12-048",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Chu vi hình ghép từ ô vuông",
+    "mucDo": "Nâng cao",
+    "coChe": "đếm hai đầu của từng đoạn tô",
+    "deBai": "Một hình trên lưới ô vuông cạnh 1 cm gồm các ô tô liền nhau theo cạnh. Hình chiếm đúng 6 hàng và 8 cột. Trong mỗi hàng, các ô tô tạo thành một đoạn liền. Trong mỗi cột cũng vậy, trừ đúng một cột có hai đoạn tô cách nhau bởi một khoảng trắng. Tính tổng độ dài các cạnh ô ngăn phần tô với phần không tô, theo xăng-ti-mét.",
+    "phuongAn": {},
+    "dapAn": "30",
+    "loiGiai": "Mỗi đoạn tô trong hàng có một cạnh trái và một cạnh phải lộ ra. Sáu hàng cho 12 cạnh dọc. Bảy cột chỉ có một đoạn, cột còn lại có hai đoạn, tức tất cả 9 đoạn. Mỗi đoạn có hai đầu, được 18 cạnh ngang. Tổng độ dài là 12 + 18 = 30 cm."
+  },
+  {
+    "id": "M1-L03-12-049",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "đảo thứ tự các lớp khi gấp cả chồng",
+    "deBai": "Một dải giấy có 4 ô bằng nhau, đánh số 1, 2, 3, 4 từ trái sang phải. Gấp nửa trái lên trên nửa phải theo đường phân cách ô 2 và ô 3. Tiếp tục gấp cả chồng ở ô bên phải của dải mới lên trên ô bên trái theo đường phân cách hai ô. Không cắt hay lật cả dải. Trên chồng cuối, tính từ trên xuống, lớp thứ ba là ô nào của dải gốc? Ghi số ô, kể cả khi mặt có số bị úp xuống.",
+    "phuongAn": {},
+    "dapAn": "2",
+    "loiGiai": "Sau nếp thứ nhất, chồng trái có ô 2 trên ô 3, chồng phải có ô 1 trên ô 4. Khi gấp chồng phải qua trái, hai lớp của nó đổi thứ tự, ô 4 lên trên ô 1. Chồng trái nằm yên ở dưới. Thứ tự cuối từ trên xuống là 4, 1, 2, 3, nên lớp thứ ba là ô 2."
+  },
+  {
+    "id": "M1-L03-12-050",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Tìm cạnh hình chữ nhật",
+    "mucDo": "Nâng cao",
+    "coChe": "vừa khít khi lát hai kiểu",
+    "deBai": "Một tấm bảng chữ nhật có chiều ngang lớn hơn 10 cm và nhỏ hơn 25 cm. Có thể lát kín bảng bằng những hình vuông cạnh 4 cm. Cũng có thể bỏ hết chúng và lát kín bằng những hình vuông cạnh 6 cm. Mọi cạnh miếng lát song song với cạnh bảng, không cắt, không để hở hay chồng lấn. Chiều ngang hơn chiều cao 12 cm. Chiều ngang bảng bằng bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "24",
+    "loiGiai": "Dọc mép trên, chiều ngang phải chia hết cho cả 4 và 6. Trong khoảng đã cho, các số chia hết cho 6 là 12, 18, 24. Chỉ 12 và 24 chia hết cho 4. Nếu ngang 12 thì cao bằng 0, vô lý. Ngang 24 thì cao 12, lát được 6 cột và 3 hàng hình nhỏ hoặc 4 cột và 2 hàng hình lớn. Vậy chiều ngang bằng 24 cm."
+  },
+  {
+    "id": "M1-L03-12-051",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Diện tích trên giấy kẻ ô",
+    "mucDo": "Nâng cao",
+    "coChe": "đếm ô kín dưới đường chéo qua số ô bị cắt",
+    "deBai": "Một bảng ô vuông có 4 hàng, 8 cột, mỗi ô có diện tích 1 cm². Kẻ đường chéo từ góc trên trái tới góc dưới phải. Chỉ tô những ô nằm trọn phía dưới đường chéo. Ô có góc chạm đường chéo vẫn được tô nếu đường chéo không đi qua phần trong của ô đó. Tổng diện tích đã tô là bao nhiêu xăng-ti-mét vuông?",
+    "phuongAn": {},
+    "dapAn": "12",
+    "loiGiai": "Cứ đi xuống một hàng thì đường chéo đi sang phải hai cột. Trong hàng đầu, chưa có ô nào nằm trọn phía dưới. Ở hàng thứ hai, hai ô đầu nằm trọn phía dưới. Hai hàng tiếp theo lần lượt có 4 và 6 ô như vậy. Tổng là 0 + 2 + 4 + 6 = 12 ô, tức 12 cm²."
+  },
+  {
+    "id": "M1-L03-12-052",
+    "phan": "III",
+    "chuyenDe": "12",
+    "dangBai": "Cắt, ghép và gấp giấy",
+    "mucDo": "Nâng cao",
+    "coChe": "dựng hình mới bằng một nhát cắt duy nhất",
+    "deBai": "Một tấm bìa hình chữ nhật dài 8 cm, rộng 3 cm, đặt cạnh dài nằm ngang. Cắt đúng một đường thẳng từ mép trên đến mép dưới, song song với cạnh ngắn, thành hai hình chữ nhật. Nét cắt cách đầu trái một số nguyên xăng-ti-mét. Được xoay hoặc lật từng mảnh, không được cắt thêm. Ghép cả hai mảnh thành hình chữ nhật 6 cm × 4 cm, không hở, không chồng lấn, các cạnh song song với cạnh hình mới. Nét cắt phải cách đầu trái tấm bìa ban đầu bao nhiêu xăng-ti-mét?",
+    "phuongAn": {},
+    "dapAn": "4",
+    "loiGiai": "Hai mảnh chữ nhật ghép thành một hình chữ nhật thì đường ráp phải chạy suốt từ mép này sang mép đối diện. Nếu không, chỗ hết đường ráp còn thiếu một góc hoặc phải có thêm mảnh. Đường ráp dài 6 cm hoặc 4 cm. Mỗi mảnh có một cạnh 3 cm, nên cạnh kia của cả hai đều phải dài bằng đường ráp. Hai cạnh kia cộng lại bằng 8 cm, vậy mỗi cạnh là 4 cm. Cắt ở giữa rồi đặt hai mảnh 4 cm × 3 cm sát nhau theo cạnh 4 cm thì được hình cần ghép."
+  }
+]
