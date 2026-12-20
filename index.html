@@ -151,6 +151,67 @@ footer{position:relative;z-index:1;text-align:center;padding:6px 18px 26px;color
 footer b{color:var(--tx)}
 
 /* ---- hoạt hình thẻ Bảng D1: kéo thả khối Scratch, bấm lá cờ ---- */
+.anim-d{width:100%}
+.anim-d .win-bg{fill:#f4f9ff}
+.anim-d .win-bar{fill:#ffffff}
+.anim-d .pal-bg{fill:#e8f1fd}
+.anim-d .scr-bg{fill:#ffffff}
+.anim-d .stage-bg{fill:#d9f2ff}
+.anim-d .win-tx{fill:#4d5f7d}
+html[data-theme="dark"] .anim-d .win-bg{fill:#13233f}
+html[data-theme="dark"] .anim-d .win-bar{fill:#1a2f52}
+html[data-theme="dark"] .anim-d .pal-bg{fill:#182c4c}
+html[data-theme="dark"] .anim-d .scr-bg{fill:#101f3a}
+html[data-theme="dark"] .anim-d .stage-bg{fill:#173a5c}
+html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
+.anim-d .dblk{transform-box:fill-box;transform-origin:0 0;filter:drop-shadow(0 3px 4px rgba(20,50,110,.28))}
+.anim-d .db1{animation:drag1 11s ease-in-out infinite}
+.anim-d .db2{animation:drag2 11s ease-in-out infinite}
+.anim-d .db3{animation:drag3 11s ease-in-out infinite}
+.anim-d .db4{animation:drag4 11s ease-in-out infinite}
+.anim-d .db5{animation:drag5 11s ease-in-out infinite}
+@keyframes drag1{0%,3%{transform:translate(-140px,2px) scale(.62);opacity:1}13%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
+@keyframes drag2{0%,17%{transform:translate(-140px,2px) scale(.62);opacity:1}27%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
+@keyframes drag3{0%,31%{transform:translate(-140px,2px) scale(.62);opacity:1}41%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
+@keyframes drag4{0%,45%{transform:translate(-140px,2px) scale(.62);opacity:1}55%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
+@keyframes drag5{0%,59%{transform:translate(-140px,2px) scale(.62);opacity:1}69%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
+.anim-d .cursor-d{transform:translate(476px,37px);animation:cursorDrag 11s ease-in-out infinite}
+@keyframes cursorDrag{
+ 0%,3%{transform:translate(96px,109px);opacity:1}
+ 13%{transform:translate(269px,114px)}
+ 17%{transform:translate(96px,151px)}
+ 27%{transform:translate(269px,156px)}
+ 31%{transform:translate(96px,189px)}
+ 41%{transform:translate(269px,194px)}
+ 45%{transform:translate(96px,227px)}
+ 55%{transform:translate(269px,232px)}
+ 59%{transform:translate(96px,265px)}
+ 69%{transform:translate(269px,270px)}
+ 74%,78%{transform:translate(476px,37px)}
+ 80%{transform:translate(478px,39px)}
+ 83%,93%{transform:translate(476px,37px);opacity:1}
+ 97%,100%{transform:translate(476px,37px);opacity:0}}
+.anim-d .click-ring{transform-box:fill-box;transform-origin:50% 50%;animation:clickRing 11s ease-out infinite}
+@keyframes clickRing{0%,78%{transform:scale(.3);opacity:0}80%{opacity:.9}86%,100%{transform:scale(1.9);opacity:0}}
+.anim-d .flag-btn{transform-box:fill-box;transform-origin:50% 50%;animation:flagPress 11s ease-in-out infinite}
+@keyframes flagPress{0%,78%{transform:scale(1)}80%{transform:scale(.86)}83%,100%{transform:scale(1)}}
+.anim-d .flag-wave{transform-box:fill-box;transform-origin:8% 90%;animation:flagWave 11s ease-in-out infinite}
+@keyframes flagWave{0%,80%{transform:rotate(0deg)}84%{transform:rotate(-13deg)}88%{transform:rotate(10deg)}92%,100%{transform:rotate(0deg)}}
+.anim-d .cat-jump{transform-box:fill-box;transform-origin:50% 92%;animation:catJump 11s ease-in-out infinite}
+@keyframes catJump{0%,80%{transform:translateY(0) rotate(0deg)}
+ 84%{transform:translateY(-24px) rotate(-5deg)}
+ 87%{transform:translateY(0) rotate(0deg)}
+ 90%{transform:translateY(-16px) rotate(5deg)}
+ 93%,100%{transform:translateY(0) rotate(0deg)}}
+.anim-d .bubble{transform-box:fill-box;transform-origin:18% 100%;animation:bubblePop 11s cubic-bezier(.2,.9,.3,1.4) infinite}
+@keyframes bubblePop{0%,80%{transform:scale(0);opacity:0}84%,93%{transform:scale(1);opacity:1}97%,100%{transform:scale(.5);opacity:0}}
+.anim-d .spark-d{transform-box:fill-box;transform-origin:50% 50%;animation:sparkD 11s ease-out infinite}
+.anim-d .spark-d.sd2{animation-delay:.15s}.anim-d .spark-d.sd3{animation-delay:.3s}
+@keyframes sparkD{0%,81%{transform:scale(0);opacity:0}86%{transform:scale(1.3);opacity:1}93%,100%{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .anim-d *{animation:none!important}
+}
+
 /* ---- điện thoại ---- */
 @media (max-width:960px){.cards{grid-template-columns:1fr;max-width:540px;margin-left:auto;margin-right:auto;width:100%}}
 @media (max-width:680px){
@@ -178,7 +239,6 @@ footer b{color:var(--tx)}
 }
 </style>
 <link rel="stylesheet" href="assets/landing-bang-a.css?v=loop1">
-<link rel="stylesheet" href="assets/landing-bang-d1.css?v=loop1">
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -338,100 +398,100 @@ footer b{color:var(--tx)}
     </a>
 
     <a class="card d" href="tht-d1/" aria-label="Mở Soạn đề Tin học trẻ Bảng D1">
-      <span class="art"><span class="chip">Scratch sáng tạo</span><svg class="d1-lab" viewBox="0 0 540 374" role="img" aria-label="Các khối Scratch ghép lại; bấm cờ xanh, mèo bước tới và nói Xin chào!" focusable="false">
- <defs>
-  <linearGradient id="d1-shell" x2="1" y2="1"><stop stop-color="var(--d-lab-top)"/><stop offset="1" stop-color="var(--d-lab-bottom)"/></linearGradient>
-  <linearGradient id="d1-sky" x2="0" y2="1"><stop stop-color="#8ddbf8"/><stop offset="1" stop-color="#effbff"/></linearGradient>
-  <linearGradient id="d1-hill" x2="0" y2="1"><stop stop-color="#70d5a5"/><stop offset="1" stop-color="#3ba98a"/></linearGradient>
-  <linearGradient id="d1-gold" x2="0" y2="1"><stop stop-color="#ffd560"/><stop offset="1" stop-color="#ffbb16"/></linearGradient>
-  <linearGradient id="d1-blue" x2="0" y2="1"><stop stop-color="#397edc"/><stop offset="1" stop-color="#2462bc"/></linearGradient>
-  <linearGradient id="d1-purple" x2="0" y2="1"><stop stop-color="#9160dd"/><stop offset="1" stop-color="#6f45b9"/></linearGradient>
-  <pattern id="d1-grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="var(--d-lab-ink)" opacity=".19"/></pattern>
-  <clipPath id="d1-crop"><rect x="268" y="110" width="238" height="226" rx="22"/></clipPath>
- </defs>
- <rect x="17" y="59" width="506" height="301" rx="29" fill="#76470f" opacity=".13"/>
- <rect x="17" y="50" width="506" height="302" rx="29" fill="url(#d1-shell)" stroke="var(--d-lab-edge)" stroke-width="2"/>
- <circle cx="43" cy="81" r="5" fill="#ff9275"/><circle cx="59" cy="81" r="5" fill="#ffd05e"/><circle cx="75" cy="81" r="5" fill="#51c994"/>
- <text x="96" y="87" class="d1-ink d1-title">Xưởng Scratch</text>
- <g class="d1-flag">
-   <rect x="414" y="65" width="93" height="33" rx="16.5" fill="#dcfae9" stroke="#73d7a4"/>
-   <path d="M429 88V74m0 0q6-3 14 1v8q-9-4-14 0" fill="#158257" stroke="#158257" stroke-width="2" stroke-linecap="round"/>
-   <text x="450" y="87" fill="#146240" font-size="15" font-weight="800">Chạy</text>
- </g>
- <rect x="33" y="110" width="222" height="226" rx="22" fill="var(--d-lab-board)" stroke="var(--d-lab-edge)"/>
- <rect x="34" y="111" width="220" height="224" rx="21" fill="url(#d1-grid)"/>
- <text class="d1-ink" x="51" y="137" font-size="15" font-weight="750">Ghép lệnh</text>
- <g transform="translate(50 153)"><g class="d1-block d1-first">
-   <path d="M0 15Q0 0 23 0h142q16 0 16 14v28H50l-7 7h-12l-7-7H0Z" fill="url(#d1-gold)" stroke="#d88c00" stroke-width="1.4"/>
-   <path d="M14 30V15m0 0q6-3 14 0v8q-8-3-14 0" fill="#146240" stroke="#146240" stroke-width="2" stroke-linecap="round"/>
-   <text x="36" y="28" fill="#4b2b00">Khi bấm cờ xanh</text>
- </g></g>
- <g transform="translate(50 195)"><g class="d1-block d1-second">
-   <path d="M0 0h24l7 7h12l7-7h131v42H50l-7 7h-12l-7-7H0Z" fill="url(#d1-blue)" stroke="#1e56a8" stroke-width="1.4"/>
-   <text x="12" y="28" fill="#fff">Di chuyển 10 bước</text>
- </g></g>
- <g transform="translate(50 237)"><g class="d1-block d1-third">
-   <path d="M0 0h24l7 7h12l7-7h131v36q0 6-6 6H6q-6 0-6-6Z" fill="url(#d1-purple)" stroke="#603aa3" stroke-width="1.4"/>
-   <text x="12" y="28" fill="#fff">Nói “Xin chào!”</text>
- </g></g>
- <text class="d1-ink" x="53" y="316" font-size="14" font-weight="750">Từ ý tưởng đến trò chơi</text>
- <g clip-path="url(#d1-crop)">
-   <rect x="268" y="110" width="238" height="226" fill="url(#d1-sky)"/>
-   <circle cx="466" cy="160" r="22" fill="#fff6b7"/>
-   <path d="M278 185q20-23 39-5 8-7 20 3 8 7 0 11h-59zM453 192q10-12 21-6 10-12 21 1 7 8-2 12h-40q-5-3 0-7" fill="#fff" opacity=".84"/>
-   <path d="M268 249q41-44 100-19t138-22v128H268z" fill="#a4e8cc"/>
-   <path d="M268 281q47-43 104-20t134-9v84H268z" fill="url(#d1-hill)"/>
-   <path d="M276 317q32 4 59-19t61-12q37 9 77-3" fill="none" stroke="#d9f7bd" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
-   <g class="d1-character">
-    <ellipse cx="397" cy="309" rx="58" ry="7" fill="#246e61" opacity=".25"/>
-    <svg x="339" y="190" width="118" height="120" viewBox="0 0 96 101" aria-hidden="true"><g>
-    
-    
-    <g stroke="none" fill-rule="evenodd">
-      <g>
-        <g>
-          <g>
+      <span class="art"><span class="chip">Scratch sáng tạo</span><svg class="anim-d" viewBox="0 0 540 390" role="img" aria-label="Màn hình Scratch: con trỏ chuột kéo thả từng khối lệnh rồi bấm lá cờ xanh, mèo Scratch nhảy lên nói Xin chào">
+<rect class="win-bg" x="18" y="24" width="504" height="342" rx="20"/>
+<rect x="18" y="24" width="504" height="342" rx="20" fill="none" stroke="#b9d2f2" stroke-width="2"/>
+<path class="win-bar" d="M18 44a20 20 0 0 1 20-20h464a20 20 0 0 1 20 20v14H18Z"/>
+<circle cx="42" cy="42" r="6" fill="#ff5f57"/><circle cx="62" cy="42" r="6" fill="#febc2e"/><circle cx="82" cy="42" r="6" fill="#28c840"/>
+<text x="352" y="50" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="17" fill="#f59e0b">Scratch</text>
+<!-- bảng khối lệnh -->
+<rect class="pal-bg" x="32" y="72" width="120" height="278" rx="14"/>
+<text class="win-tx" x="92" y="92" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="13.5">Khối lệnh</text>
+<!-- vùng kịch bản -->
+<rect class="scr-bg" x="164" y="72" width="200" height="278" rx="14"/>
+<rect x="164" y="72" width="200" height="278" rx="14" fill="none" stroke="#9fc0ea" stroke-width="2" stroke-dasharray="6 6"/>
+<text class="win-tx" x="264" y="92" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="13.5">Kịch bản của em</text>
+<g transform="translate(182 96)"><g class="dblk db1"><path d="M0,36 L0,18 Q0,2 34,0 Q82,-3 128,2 Q174,6 174,20 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 Z" fill="#ffbf00"/><path d="M0,36 L0,18 Q0,2 34,0 Q82,-3 128,2 Q174,6 174,20 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/><path d="M14 12 V30" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 12 L30 16 L14 21 Z" fill="#4cbf56" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><text x="38" y="24" font-family="'Baloo 2',Lexend,sans-serif" font-weight="700" font-size="14.5" fill="#fff">khi bấm lá cờ</text></g></g><g transform="translate(182 138)"><g class="dblk db2"><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="#4c97ff"/><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/><text x="14" y="24" font-family="'Baloo 2',Lexend,sans-serif" font-weight="700" font-size="14.5" fill="#fff">di chuyển 10 bước</text></g></g><g transform="translate(182 176)"><g class="dblk db3"><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="#9966ff"/><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/><text x="14" y="24" font-family="'Baloo 2',Lexend,sans-serif" font-weight="700" font-size="14.5" fill="#fff">nói Xin chào!</text></g></g><g transform="translate(182 214)"><g class="dblk db4"><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="#cf63cf"/><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/><text x="14" y="24" font-family="'Baloo 2',Lexend,sans-serif" font-weight="700" font-size="14.5" fill="#fff">phát âm thanh Meo</text></g></g><g transform="translate(182 252)"><g class="dblk db5"><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="#ffab19"/><path d="M8,0 L28,0 Q32,0 34,5 Q38,12 46,12 Q54,12 58,5 Q60,0 64,0 L166,0 Q174,0 174,8 L174,36 L64,36 Q60,36 58,41 Q54,48 46,48 Q38,48 34,41 Q32,36 28,36 L8,36 Q0,36 0,28 L0,8 Q0,0 8,0 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/><text x="14" y="24" font-family="'Baloo 2',Lexend,sans-serif" font-weight="700" font-size="14.5" fill="#fff">đợi 1 giây</text></g></g>
+<!-- sân khấu -->
+<rect class="stage-bg" x="378" y="72" width="130" height="172" rx="14"/>
+<rect x="378" y="72" width="130" height="172" rx="14" fill="none" stroke="#b9d2f2" stroke-width="2"/>
+<circle cx="488" cy="96" r="13" fill="#ffe27a"/>
+<ellipse cx="412" cy="98" rx="20" ry="9" fill="#fff" opacity=".9"/><ellipse cx="428" cy="92" rx="14" ry="8" fill="#fff" opacity=".9"/>
+<path d="M378 216Q420 198 458 212Q492 224 508 214L508 230Q508 244 494 244H392Q378 244 378 230Z" fill="#7ed491"/>
+<g class="cat-jump" aria-hidden="true">
+<svg x="399" y="136" width="88" height="92.5" viewBox="0.3210171699523926 0.3000000357627869 95.17898101806641 100.04156036376953" aria-hidden="true">
+<!-- mèo Scratch gốc nhúng trực tiếp từ tht-d1/assets/scratch-cat.svg -->
+<!-- Generator: Sketch 52.5 (67469) - http://www.bohemiancoding.com/sketch -->
+  <g>
+    <title>costume1.1</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Page-1" stroke="none" fill-rule="evenodd">
+      <g id="costume1">
+        <g id="costume1.1">
+          <g id="tail">
             <path d="M 21.9 73.8 C 19.5 73.3 16.6 72.5 14.2 70.3 C 8.7 65.4 7 57.3 3.2 59.4 C -0.7 61.5 -0.6 74.6 11.6 78.6 C 15.8 80 19.6 80 22.7 79.9 C 23.5 79.9 30.4 79.2 32.8 75.8 C 35.2 72.4 33.5 71.5 32.7 71.1 C 31.8 70.6 25.3 74.4 21.9 73.8 Z " stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 3.8 59.6 C 1.8 60.2 0.8 64.4 1.8 67.9 C 2.8 71.4 4.4 73.2 5.7 74.5 C 5.5 73.8 5.1 71.6 6.8 70.3 C 8.9 68.6 12.6 69.5 12.6 69.5 C 12.6 69.5 9.5 65.7 7.9 63 C 6.3 60.7 5.8 59.2 3.8 59.6 Z " fill="#FFFFFF" stroke-width="1"/>
+            <path d="M 3.8 59.6 C 1.8 60.2 0.8 64.4 1.8 67.9 C 2.8 71.4 4.4 73.2 5.7 74.5 C 5.5 73.8 5.1 71.6 6.8 70.3 C 8.9 68.6 12.6 69.5 12.6 69.5 C 12.6 69.5 9.5 65.7 7.9 63 C 6.3 60.7 5.8 59.2 3.8 59.6 Z " id="detail" fill="#FFFFFF" stroke-width="1"/>
           </g>
-          <path d="M37.7,81.5 C35.9,82.7 29.7,87.1 21.8,89.6 L21.4,89.7 C21,89.8 20.8,90.3 21,90.7 C22.7,93.1 25.8,97.9 20.3,99.6 C15,101.3 5.1,87.2 9.3,83.5 C11.2,82.1 12.9,82.8 13.8,83.2 C14.3,83.4 14.8,83.4 15.3,83.3 C16.5,82.9 18.7,82.1 20.4,81.2 C24.7,79 25.7,78.1 27.7,76.6 C29.7,75.1 34.3,71.4 38,74.6 C41.2,77.3 39.4,80.3 37.7,81.5 Z" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M53.6,60.7 C54.1,61.1 60.2,68.3 62.2,66.5 C64.6,64.4 67.9,60.3 71.5,63.6 C75.1,66.9 68.3,72.5 65.4,74 C58.5,77.1 52.9,71.2 51.7,69.6 C50.5,68 48.4,65.3 48.4,62.7 C48.5,59.9 51.9,59.2 53.6,60.7 Z" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
-          <g>
-            <path d="M 46.2 76.7 C 47.4 75.8 48.6 74.3 50.2 72 C 51.5 70.1 52.9 66.4 52.9 66.4 C 53.8 63.9 54.4 59.1 51.1 59.2 C 48.9 59.3 46.9 59 43.5 58.5 C 37.5 57.3 36.4 56.5 33.9 60.6 C 31.2 65.4 24.3 68.9 32.8 77.2 C 32.8 77.2 37.7 81 43.6 86.8 C 47.6 90.7 53.9 96.3 56.1 98.2 C 56.6 98.6 57.2 98.8 57.8 98.9 C 67.5 99.8 74.7 98.8 74.7 94.5 C 74.7 87.3 60.4 89.8 60.4 89.8 C 60.4 89.8 55.8 85.9 53.7 84 L 46.2 76.7 Z " stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 50.6 70 C 50.6 70 52.5 67.5 48.2 64.8 C 43.7 61.9 42 65.1 40.2 67.5 C 38.2 70.6 40.2 72.1 42.2 73.9 C 43.8 75.4 45.3 76.6 45.3 76.6 C 45.3 76.6 48.4 74.5 50.6 70 Z " fill="#FFFFFF" stroke-width="1"/>
+          <path d="M37.7,81.5 C35.9,82.7 29.7,87.1 21.8,89.6 L21.4,89.7 C21,89.8 20.8,90.3 21,90.7 C22.7,93.1 25.8,97.9 20.3,99.6 C15,101.3 5.1,87.2 9.3,83.5 C11.2,82.1 12.9,82.8 13.8,83.2 C14.3,83.4 14.8,83.4 15.3,83.3 C16.5,82.9 18.7,82.1 20.4,81.2 C24.7,79 25.7,78.1 27.7,76.6 C29.7,75.1 34.3,71.4 38,74.6 C41.2,77.3 39.4,80.3 37.7,81.5 Z" id="leg" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M53.6,60.7 C54.1,61.1 60.2,68.3 62.2,66.5 C64.6,64.4 67.9,60.3 71.5,63.6 C75.1,66.9 68.3,72.5 65.4,74 C58.5,77.1 52.9,71.2 51.7,69.6 C50.5,68 48.4,65.3 48.4,62.7 C48.5,59.9 51.9,59.2 53.6,60.7 Z" id="arm" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="body-and-leg">
+            <path d="M 46.2 76.7 C 47.4 75.8 48.6 74.3 50.2 72 C 51.5 70.1 52.9 66.4 52.9 66.4 C 53.8 63.9 54.4 59.1 51.1 59.2 C 48.9 59.3 46.9 59 43.5 58.5 C 37.5 57.3 36.4 56.5 33.9 60.6 C 31.2 65.4 24.3 68.9 32.8 77.2 C 32.8 77.2 37.7 81 43.6 86.8 C 47.6 90.7 53.9 96.3 56.1 98.2 C 56.6 98.6 57.2 98.8 57.8 98.9 C 67.5 99.8 74.7 98.8 74.7 94.5 C 74.7 87.3 60.4 89.8 60.4 89.8 C 60.4 89.8 55.8 85.9 53.7 84 L 46.2 76.7 Z " id="body" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 50.6 70 C 50.6 70 52.5 67.5 48.2 64.8 C 43.7 61.9 42 65.1 40.2 67.5 C 38.2 70.6 40.2 72.1 42.2 73.9 C 43.8 75.4 45.3 76.6 45.3 76.6 C 45.3 76.6 48.4 74.5 50.6 70 Z " id="tummy" fill="#FFFFFF" stroke-width="1"/>
           </g>
-          <path d="M30.2,68.4 C32.4,71.2 35.8,74.7 31.5,77.6 C25.6,80.9 20.7,70.9 19.7,67.4 C18.8,64.3 21.4,62.3 23.6,60.6 C27.9,57.5 31.5,54.7 35.5,56.2 C40.5,58 36.9,62 34.4,63.8 C32.9,64.9 31.4,66.1 30.3,66.8 C30,67.3 29.9,67.9 30.2,68.4 Z" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
-          <g>
+          <path d="M30.2,68.4 C32.4,71.2 35.8,74.7 31.5,77.6 C25.6,80.9 20.7,70.9 19.7,67.4 C18.8,64.3 21.4,62.3 23.6,60.6 C27.9,57.5 31.5,54.7 35.5,56.2 C40.5,58 36.9,62 34.4,63.8 C32.9,64.9 31.4,66.1 30.3,66.8 C30,67.3 29.9,67.9 30.2,68.4 Z" id="arm" stroke="#001026" stroke-width="1.2" fill="#FFAB19" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="head">
             <path d="M 53.1 9 C 50.8 8.6 48.4 8.4 45.6 8.6 C 40.9 8.8 36.4 10.5 36.4 10.5 L 24.3 2.6 C 23.9 2.4 23.4 2.7 23.5 3.1 L 25.6 21 C 26.2 20.2 15 33.8 22.1 45.2 C 29.2 56.6 44.3 61.7 63.1 58 C 81.9 54.3 86.3 43.5 85.1 37.8 C 83.9 32.1 76.8 30 76.8 30 C 76.8 30 76.7 25.5 73.5 20 C 71.6 16.7 65.2 12 65.2 12 L 62.6 1.3 C 62.5 0.9 62 0.8 61.7 1 L 53.1 9 Z " stroke="#001026" stroke-width="1.2" fill="#FFAB19"/>
-            <path d="M 76.5 30.4 C 76.5 30.4 83.4 32.2 84.6 37.9 C 85.8 43.6 81 53.9 62.4 57.5 C 38.2 62.5 26.7 48.1 33.4 37.5 C 40.1 26.8 51.6 35.9 60 35.3 C 67.2 34.8 68 28.5 76.5 30.4 Z " fill="#FFFFFF" stroke-width="1"/>
-            <path d="M 45 41.1 C 45 40.7 45.4 40.4 45.8 40.5 C 47.7 41.2 53.1 42.8 59.1 43.2 C 64.5 43.5 67.7 43.2 69.2 42.9 C 69.7 42.8 70.1 43.3 69.9 43.8 C 69 46.5 65.2 54 54.7 53.4 C 45.6 52.4 44.7 46 45 41.1 Z " stroke="#001026" stroke-width="1.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 83 35.4 C 83 35.4 90.2 35.3 94.9 31.5 " stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M 83.4 41.3 C 83.4 41.3 87.3 43.2 93.6 42.7 " stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M 59.6 32.7 C 61.7 32.7 63.9 32.9 64 33.6 C 64.1 35 62.6 37.8 61 37.9 C 59.2 38.1 55 35.6 55 34 C 54.9 32.8 57.6 32.7 59.6 32.7 Z " stroke="#001026" stroke-width="1.2" fill="#001026" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 14.6 31.2 C 14.6 31.2 23.2 34 26.7 37.1 " stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M 15.3 41.2 C 15.3 41.2 22.7 42.3 27 40.6 " stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <g>
-              <path d="M 71.4 21 C 74.3 25.5 74.4 30.6 71.6 32.4 C 68.8 34.2 64.2 32.1 61.2 27.6 C 58.3 23.1 58.2 18 61 16.2 C 63.8 14.3 68.5 16.5 71.4 21 Z " stroke="#001026" stroke-width="1.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M 71 26.7 C 71 27.8 70.2 28.7 69.2 28.7 C 68.2 28.7 67.4 27.8 67.4 26.7 C 67.4 25.6 68.2 24.7 69.2 24.7 C 70.2 24.7 71 25.6 71 26.7 " fill="#001026" stroke-width="1"/>
+            <path d="M 76.5 30.4 C 76.5 30.4 83.4 32.2 84.6 37.9 C 85.8 43.6 81 53.9 62.4 57.5 C 38.2 62.5 26.7 48.1 33.4 37.5 C 40.1 26.8 51.6 35.9 60 35.3 C 67.2 34.8 68 28.5 76.5 30.4 Z " id="face" fill="#FFFFFF" stroke-width="1"/>
+            <path d="M 45 41.1 C 45 40.7 45.4 40.4 45.8 40.5 C 47.7 41.2 53.1 42.8 59.1 43.2 C 64.5 43.5 67.7 43.2 69.2 42.9 C 69.7 42.8 70.1 43.3 69.9 43.8 C 69 46.5 65.2 54 54.7 53.4 C 45.6 52.4 44.7 46 45 41.1 Z " id="mouth" stroke="#001026" stroke-width="1.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 83 35.4 C 83 35.4 90.2 35.3 94.9 31.5 " id="whisker" stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M 83.4 41.3 C 83.4 41.3 87.3 43.2 93.6 42.7 " id="whisker" stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M 59.6 32.7 C 61.7 32.7 63.9 32.9 64 33.6 C 64.1 35 62.6 37.8 61 37.9 C 59.2 38.1 55 35.6 55 34 C 54.9 32.8 57.6 32.7 59.6 32.7 Z " id="nose" stroke="#001026" stroke-width="1.2" fill="#001026" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 14.6 31.2 C 14.6 31.2 23.2 34 26.7 37.1 " id="whisker" stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M 15.3 41.2 C 15.3 41.2 22.7 42.3 27 40.6 " id="whisker" stroke="#001026" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <g id="eye">
+              <path d="M 71.4 21 C 74.3 25.5 74.4 30.6 71.6 32.4 C 68.8 34.2 64.2 32.1 61.2 27.6 C 58.3 23.1 58.2 18 61 16.2 C 63.8 14.3 68.5 16.5 71.4 21 Z " id="pupil" stroke="#001026" stroke-width="1.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 71 26.7 C 71 27.8 70.2 28.7 69.2 28.7 C 68.2 28.7 67.4 27.8 67.4 26.7 C 67.4 25.6 68.2 24.7 69.2 24.7 C 70.2 24.7 71 25.6 71 26.7 " id="pupil" fill="#001026" stroke-width="1"/>
             </g>
-            <g>
+            <g id="eye">
               <path d="M 46.6 23.8 C 49.6 28.2 49.4 33.6 46.7 35.5 C 43.4 37.4 39 36 36 31.6 C 32.9 27.2 32.7 21.5 35.8 19.3 C 38.9 17 43.6 19.4 46.6 23.8 Z " stroke="#001026" stroke-width="1.2" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M 46 29.6 C 46 30.7 45.2 31.6 44.2 31.6 C 43.2 31.6 42.4 30.7 42.4 29.6 C 42.4 28.5 43.2 27.6 44.2 27.6 C 45.2 27.7 46 28.5 46 29.6 " fill="#001026" stroke-width="1"/>
+              <path d="M 46 29.6 C 46 30.7 45.2 31.6 44.2 31.6 C 43.2 31.6 42.4 30.7 42.4 29.6 C 42.4 28.5 43.2 27.6 44.2 27.6 C 45.2 27.7 46 28.5 46 29.6 " id="pupil" fill="#001026" stroke-width="1"/>
             </g>
           </g>
         </g>
       </g>
     </g>
-  </g></svg>
-   </g>
-   <g class="d1-hello">
-    <path d="M329 159q0-11 12-11h90q12 0 12 12v17q0 12-12 12h-31l-11 11v-11h-48q-12 0-12-12z" fill="#fff" stroke="#83b9d2" stroke-width="1.5"/>
-    <text x="386" y="174" text-anchor="middle" fill="#213a62" font-size="18" font-weight="800">Xin chào!</text>
-   </g>
-   <rect x="280" y="119" width="97" height="22" rx="11" fill="#f5fcff" opacity=".94"/>
-   <text x="328" y="135" text-anchor="middle" fill="#20406a" font-size="13.5" font-weight="800">Sân khấu</text>
- </g>
- <rect x="268" y="110" width="238" height="226" rx="22" fill="none" stroke="var(--d-lab-edge)" stroke-width="1.5"/>
+  </g>
+</svg>
+</g>
+<g class="bubble">
+<path d="M392 128Q388 104 414 102L466 102Q490 102 488 124Q486 144 462 144L424 144L406 158L408 144Q394 142 392 128Z" fill="#fff" stroke="#c9d9f2" stroke-width="2"/>
+<text x="440" y="130" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="16" fill="#1d4aa8">Xin chào!</text>
+</g>
+<g fill="#f5b921">
+<path class="spark-d" d="M392 160Q394 170 403 172Q394 174 392 184Q390 174 381 172Q390 170 392 160Z"/>
+<path class="spark-d sd2" d="M496 150Q498 159 506 161Q498 163 496 172Q494 163 486 161Q494 159 496 150Z"/>
+<path class="spark-d sd3" d="M470 196Q472 204 479 206Q472 208 470 216Q468 208 461 206Q468 204 470 196Z"/>
+</g>
+<!-- nút lá cờ -->
+<g class="flag-btn">
+<circle cx="478" cy="42" r="16" fill="#e8f8ec" stroke="#4cbf56" stroke-width="2.4"/>
+<g class="flag-wave">
+<path d="M472 30V54" stroke="#2e7d32" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M472 31L490 36.5L472 43Z" fill="#4cbf56"/>
+</g>
+</g>
+<circle class="click-ring" cx="478" cy="42" r="17" fill="none" stroke="#4cbf56" stroke-width="3"/>
+<!-- gợi ý dưới sân khấu -->
+<g font-family="'Baloo 2',Lexend,sans-serif" font-weight="700" font-size="13">
+<rect x="378" y="262" width="130" height="34" rx="17" fill="#ffedd5"/>
+<text x="443" y="284" text-anchor="middle" fill="#c2620a">60–120 phút</text>
+<rect x="378" y="306" width="130" height="34" rx="17" fill="#dbeafe"/>
+<text x="443" y="328" text-anchor="middle" fill="#1d4aa8">Tệp .sb3 + đáp án</text>
+</g>
+<!-- con trỏ chuột -->
+<g class="cursor-d">
+<path d="M0 0L0 30L8.5 23L13 34L18 32L13.5 21.5L24 21.5Z" fill="#17233b" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
 </svg></span>
       <h2>Bảng D1</h2>
       <div class="stat"><b>2.000</b><span>đề Scratch 60–120 phút</span></div>
@@ -789,6 +849,5 @@ applyTheme();
   observer.observe(scene);
 }());
 </script>
-<script src="assets/landing-bang-d1.js?v=loop1" defer></script>
 </body>
 </html>
