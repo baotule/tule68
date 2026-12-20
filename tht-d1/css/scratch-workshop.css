@@ -1,0 +1,56 @@
+.d1-workshop .d1-lab {
+  --d-lab-top:#fffdf9;--d-lab-bottom:#f8eedb;--d-lab-board:#fff9ed;
+  --d-lab-edge:#e5cfa9;--d-lab-ink:#594736;
+  display:block;width:100%;height:auto;font-family:'Be Vietnam Pro',system-ui,sans-serif;
+}
+html[data-theme="dark"] .d1-workshop .d1-lab {
+  --d-lab-top:#32394e;--d-lab-bottom:#222b41;--d-lab-board:#26324c;
+  --d-lab-edge:#586783;--d-lab-ink:#f3e8d6;
+}
+.d1-lab .d1-ink{fill:var(--d-lab-ink)}
+.d1-lab .d1-title{font-size:19px;font-weight:800}
+.d1-lab .d1-block{font-size:16px;font-weight:770}
+.d1-lab .d1-flag,.d1-lab .d1-hello{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+ .d1-lab.d1-play .d1-first{animation:d1-snap-first 7.2s ease infinite}
+ .d1-lab.d1-play .d1-second{animation:d1-snap-second 7.2s ease infinite}
+ .d1-lab.d1-play .d1-third{animation:d1-snap-third 7.2s ease infinite}
+ .d1-lab.d1-play .d1-flag{animation:d1-press 7.2s ease infinite}
+ .d1-lab.d1-play .d1-character{animation:d1-walk 7.2s ease infinite}
+ .d1-lab.d1-play .d1-hello{animation:d1-hello 7.2s ease infinite}
+}
+@keyframes d1-snap-first{
+ 0%,1.1%{opacity:.18;transform:translate(13px,-7px)}
+ 5.5%{opacity:1;transform:translateY(1px)}
+ 7%,100%{opacity:1;transform:none}
+}
+@keyframes d1-snap-second{
+ 0%,8.3%{opacity:.18;transform:translate(13px,-7px)}
+ 13.3%{opacity:1;transform:translateY(1px)}
+ 15%,100%{opacity:1;transform:none}
+}
+@keyframes d1-snap-third{
+ 0%,16%{opacity:.18;transform:translate(13px,-7px)}
+ 21%{opacity:1;transform:translateY(1px)}
+ 22.7%,100%{opacity:1;transform:none}
+}
+@keyframes d1-press{
+ 0%,26.4%,31.3%,100%{transform:none}
+ 28.8%{transform:scale(.92)}
+}
+@keyframes d1-walk{
+ 0%,29.4%{transform:translateX(-39px)}
+ 32.6%{transform:translate(-25px,-6px)}
+ 34.4%{transform:translateX(-17px)}
+ 36%{transform:translate(-9px,-5px)}
+ 38.1%,100%{transform:none}
+}
+@keyframes d1-hello{
+ 0%,37.8%{opacity:0;transform:translateY(6px) scale(.94)}
+ 43.6%,100%{opacity:1;transform:none}
+}
+
+.d1-workshop{width:100%;max-width:460px;min-width:0}
+.d1-lab .d1-copy-en{display:none}
+html:lang(en) .d1-lab .d1-copy-en{display:inline}
+html:lang(en) .d1-lab .d1-copy-vi{display:none}

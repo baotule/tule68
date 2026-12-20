@@ -1,8 +1,6 @@
-# Minh họa Xưởng Scratch cho thẻ Bảng D1
+# Hai minh họa của Bảng D1
 
-Chỉ dùng ở trang cổng `index.html`; không sửa trang `tht-d1/`, ngân hàng đề hoặc khóa PIN. Giữ ý tưởng của mẫu: ghép khối → bấm cờ xanh → mèo Scratch di chuyển và nói lời chào.
-
-- **Hình và chữ:** tìm `class="d1-lab"` trong `index.html` để sửa SVG. Hình mèo giữ các nét từ `tht-d1/assets/scratch-cat.svg` của kho hiện có.
-- **Màu và chuyển động:** `assets/landing-bang-d1.css`. Lệnh Sự kiện màu vàng, Chuyển động màu xanh, Hiển thị (nói) màu tím. Các mốc nằm ở khối `@media (prefers-reduced-motion:no-preference)`.
-- **Kích hoạt:** `assets/landing-bang-d1.js` lặp mỗi 7,2 giây khi ít nhất nửa hình lọt vào màn hình, và dừng khi cuộn ra. Khi tắt JavaScript hoặc bật Giảm chuyển động, hình hiển thị ở trạng thái cuối.
-- **Thử lại:** mở trang cổng ở 390 px và 1.280 px, thử cả Sáng/Tối. Cuộn tới thẻ D1 để xem trình tự, rồi bấm thẻ để xác nhận vẫn mở `tht-d1/`. Xem qua hai vòng để kiểm tra lặp; cuộn ra ngoài để kiểm tra dừng.
+- **Sảnh Tin học trẻ** (`index.html` ở gốc): dùng hoạt ảnh kéo thả chuột của M. SVG `.anim-d` và các mốc kéo thả nằm ngay trong tệp này; chuyển động lặp sau 11 giây.
+- **Trang đón riêng Bảng D1** (`tht-d1/index.html`): dùng Xưởng Scratch. Ba khối ghép lại, cờ xanh được bấm, mèo tiến lên rồi chào. SVG nằm trong `.d1-workshop`; CSS ở `tht-d1/css/scratch-workshop.css`, cơ chế bật khi ảnh vào vùng xem ở `tht-d1/js/scratch-workshop.js`. Chu kỳ 7,2 giây, dừng khi cuộn ra.
+- Cả hai giữ hình tĩnh khi bật Giảm chuyển động. Tệp nguồn thầy giáo vẫn được giữ trong kho.
+- Không thay các nút, PIN hay dữ liệu đề. Kiểm tra lại liên kết từ sảnh, 390 px và 1.280 px, cả Sáng/Tối.
