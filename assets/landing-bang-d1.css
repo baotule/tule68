@@ -1,0 +1,38 @@
+.card.d .d1-lab {
+  --d-lab-top:#fffdf9;--d-lab-bottom:#f8eedb;--d-lab-board:#fff9ed;
+  --d-lab-edge:#e5cfa9;--d-lab-ink:#594736;
+  width:100%;font-family:Lexend,system-ui,sans-serif;
+}
+html[data-theme="dark"] .card.d .d1-lab {
+  --d-lab-top:#32394e;--d-lab-bottom:#222b41;--d-lab-board:#26324c;
+  --d-lab-edge:#586783;--d-lab-ink:#f3e8d6;
+}
+.d1-lab .d1-ink{fill:var(--d-lab-ink)}
+.d1-lab .d1-title{font-size:19px;font-weight:800}
+.d1-lab .d1-block{font-size:16px;font-weight:770}
+.d1-lab .d1-flag,.d1-lab .d1-hello{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+ .d1-lab.d1-play .d1-first{animation:d1-snap .42s .08s both}
+ .d1-lab.d1-play .d1-second{animation:d1-snap .48s .60s both}
+ .d1-lab.d1-play .d1-third{animation:d1-snap .48s 1.15s both}
+ .d1-lab.d1-play .d1-flag{animation:d1-press .35s 1.90s both}
+ .d1-lab.d1-play .d1-character{animation:d1-walk .62s 2.12s both}
+ .d1-lab.d1-play .d1-hello{animation:d1-hello .42s 2.72s both}
+}
+@keyframes d1-snap{
+ from{opacity:.18;transform:translate(13px,-7px)}
+ 75%{opacity:1;transform:translateY(1px)}
+ to{opacity:1;transform:none}
+}
+@keyframes d1-press{50%{transform:scale(.92)}}
+@keyframes d1-walk{
+ 0%{transform:translateX(-39px)}
+ 37%{transform:translate(-25px,-6px)}
+ 57%{transform:translateX(-17px)}
+ 76%{transform:translate(-9px,-5px)}
+ 100%{transform:none}
+}
+@keyframes d1-hello{
+ from{opacity:0;transform:translateY(6px) scale(.94)}
+ to{opacity:1;transform:none}
+}
