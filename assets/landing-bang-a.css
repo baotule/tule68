@@ -1,0 +1,27 @@
+/* Minh họa thẻ Bảng A. Chỉ opacity/transform; không đổi kích thước thẻ. */
+.card.a .art .a-python-scene{
+  width:100%;max-height:100%;height:auto;filter:none;pointer-events:none;
+  --a-py-halo-one:#cee7fd;--a-py-halo-two:#a9dfdb;--a-py-orbit:#769bd1;
+  --a-py-shadow:#224d7733;--a-py-edge:#577fae;
+}
+html[data-theme="dark"] .card.a .art .a-python-scene{
+  --a-py-halo-one:#2a4b72;--a-py-halo-two:#25615e;--a-py-orbit:#628eae;
+  --a-py-shadow:#09162870;--a-py-edge:#7596bd;
+}
+.a-py-playing .a-py-code-1{animation:aPyLine1 7.2s both}
+.a-py-playing .a-py-code-2{animation:aPyLine2 7.2s both}
+.a-py-playing .a-py-caret{animation:aPyCaret 7.2s both}
+.a-py-playing .a-py-output{animation:aPyResult 7.2s both}
+.a-py-playing .a-py-run{transform-box:fill-box;transform-origin:center;animation:aPyRun 7.2s both}
+.a-py-playing .a-py-pressing{animation:aPyPointer 7.2s both}
+.a-py-playing .a-py-eyes{transform-box:fill-box;transform-origin:center;animation:aPyBlink 7.2s both}
+.a-py-playing .a-py-hand{animation:aPyHand 7.2s both}
+@keyframes aPyLine1{0%,9%{opacity:.1} 19%,100%{opacity:1}}
+@keyframes aPyLine2{0%,22%{opacity:.1} 35%,100%{opacity:1}}
+@keyframes aPyCaret{0%,24%,35%,44%,54%,100%{opacity:0} 28%,39%,48%{opacity:1}}
+@keyframes aPyResult{0%,60%{opacity:0;transform:translateY(3px)} 70%,100%{opacity:1;transform:translateY(0)}}
+@keyframes aPyRun{0%,52%,63%,100%{transform:scale(1)} 57%{transform:scale(.92)}}
+@keyframes aPyPointer{0%,43%{opacity:0;transform:translate(302px,203px)} 53%,58%{opacity:1;transform:translate(274px,174px)} 66%,100%{opacity:0;transform:translate(285px,189px)}}
+@keyframes aPyBlink{0%,36%,41%,79%,84%,100%{transform:scaleY(1)} 39%,82%{transform:scaleY(.12)}}
+@keyframes aPyHand{0%,14%,22%,29%,37%,100%{transform:translateY(0)} 18%,33%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.a-python-scene *{animation:none!important}}
