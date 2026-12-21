@@ -8,5 +8,5 @@
 ## Thử giao diện Phiến Thước
 
 - Link thử: `tht-m1/?giao-dien=phien`. Bỏ tham số này để dùng giao diện thường. Hai link dùng chung kho, lịch sử và cơ chế hiện có của M1; không phải kho thử riêng.
-- `phien-thuoc.js` chỉ gắn lớp giao diện qua tham số URL. Phiến vector đọc hai số câu đang nhập; không can thiệp logic soạn và xuất đề. `phien-thuoc.css` giữ màu xanh ngọc M1, chỉ chạy hiệu ứng tia sáng nhẹ khi không bật Nhẹ hoặc giảm chuyển động.
+- `phien-thuoc.js` chỉ gắn lớp giao diện qua tham số URL. Phiến vector đọc hai số câu đang nhập; không can thiệp logic soạn và xuất đề. `phien-thuoc.css` giữ màu xanh ngọc M1, thêm lớp màu nổi trên thước và vệt sáng quét ngắt quãng trên thước, nút chính. Mức Nhẹ và tùy chọn giảm chuyển động đều tắt vệt sáng.
 - Rà nhanh trên màn Soạn đề: đổi 12 + 8 sang 15 + 5, bật Sáng/Tối, tích Ưu tiên hiệu năng; rà trên điện thoại ngang/dọc và màn lớn. CSS và phiến đồ họa không lên đề in.
