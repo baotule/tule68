@@ -13,3 +13,9 @@
 - **Đầy đủ:** nền chuyển sắc hai tông, viền kính có chiều sâu, blur giới hạn ở thanh trên.
 
 Chỉ áp dụng trong bản thử; nội dung đề, bản in và chức năng vẫn giữ nguyên.
+
+### Nhánh thử Bàn Chung #1
+
+- Khi bật **Ưu tiên hiệu năng**, chỉ nút **Nhẹ** sáng và dòng **Đang chạy: Nhẹ** giải thích lý do. Các nút khác vẫn cho chọn mức dùng sau; dòng bên dưới báo mức đã lưu.
+- Tắt ưu tiên thì mức đã lưu có hiệu lực ngay. Tải lại trang giữ cả tùy chọn ưu tiên và mức đã lưu.
+- Xem trên nhánh này: từ thư mục gốc chạy `python3 -m http.server 8000`, mở [Bảng A bản thử cục bộ](http://localhost:8000/tht-a/?giao-dien=python&v=3). Dùng hồ sơ trình duyệt sạch để không đụng dữ liệu đang làm. Chưa cập nhật GitHub Pages.
