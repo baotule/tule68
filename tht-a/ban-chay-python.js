@@ -27,12 +27,13 @@
    button.addEventListener('click',()=>{mode=key;paint(true)});row.append(button);
   }
   const status=document.createElement('small');status.className='a-bench-current';
+  const hint=document.createElement('p');hint.className='a-bench-current';hint.textContent=words('Nhẹ: nền đặc, tĩnh. Cân bằng: có ánh màu, không làm mờ. Đầy đủ: kính trong, viền bắt sáng và nền xanh–vàng.','Lightweight: solid and still. Balanced: tinted, no blur. Full: translucent glass, edge highlights and blue–gold depth.');
   const label=document.createElement('label'), input=document.createElement('input');
   label.className='a-bench-fast';input.type='checkbox';label.append(input,words('Ưu tiên hiệu năng','Prioritize performance'));
   input.addEventListener('change',()=>{fast=input.checked;paint(true)});
-  box.append(label,status);selected=box;panel.append(box);paint(false);
+  box.append(label,status,hint);selected=box;panel.append(box);paint(false);
  }
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('ban-chay-python.css?v=1',asset);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('ban-chay-python.css?v=2',asset);
  css.addEventListener('load',()=>{
   const make=(tag,name)=>{const x=document.createElement(tag);x.className=name;return x;};
   const badge=make('div','a-bench-preview no-print');
