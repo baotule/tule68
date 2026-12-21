@@ -71,7 +71,7 @@
  look.querySelectorAll('[name="r-profile"]').forEach(n=>n.addEventListener('change',()=>{if(known.includes(n.value)){profile=n.value;apply(true);}}));
  get('r-fast').addEventListener('change',e=>{override=e.target.checked;apply(true);});
  switches.forEach(n=>n.addEventListener('click',()=>{localize();if(!look.open)look.showModal();}));
- get('r-close').addEventListener('click',()=>look.close());
+
  [a,b].forEach(el=>['input','change','focus','blur'].forEach(evt=>el.addEventListener(evt,syncRuler)));
  // Existing app may reset the same inputs during a tab change or history restore.
  get('app')?.addEventListener('click',()=>requestAnimationFrame(syncRuler));
