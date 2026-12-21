@@ -7,7 +7,7 @@
  const info=compose?.querySelector('.m-exam-info'), topics=compose?.querySelector('.m-allocation');
  if (!rv || !a || !b || !info || !topics) return;
  const css=document.createElement('link');
- css.rel='stylesheet';css.href=new URL('phien-thuoc.css?v=1',document.currentScript.src);
+ css.rel='stylesheet';css.href=new URL('phien-thuoc.css?v=2',document.currentScript.src);
  const badge=document.createElement('span');
  badge.className='phien-beta-label';
  document.querySelector('.welcome .w-title')?.before(badge);
