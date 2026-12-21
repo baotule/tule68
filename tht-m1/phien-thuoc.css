@@ -13,7 +13,7 @@ html[data-phien] .phien-beta-label{
  display:inline-block;padding:5px 9px;border:1px solid var(--ph-rule);border-radius:5px;
  background:var(--ph-paper);color:var(--ph-ink);font-size:.72rem;font-weight:700;margin:4px 0 2px;
 }
-html[data-phien] .m-frame .topbar-title{display:none}
+html[data-phien] .m-frame :is(.topbar-title,.topbar-sep){display:none}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  html[data-phien][data-profile=full]:not([data-override]) .m-frame .topbar{
   background:var(--ph-header);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);
