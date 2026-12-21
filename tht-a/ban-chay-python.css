@@ -95,3 +95,12 @@ html[data-a-bench=lite] :is(.welcome,.app-shell) { background:var(--v2-page); }
 html[data-a-bench=lite] .welcome::before,html[data-a-bench=lite] .welcome .aurora {display:none}
 html[data-a-bench=lite] :is(.welcome .rise,.d1-workshop,.d1-workshop *) {animation:none!important;transition:none!important}
 }
+
+/* Phân biệt mức đang chạy với mức lưu để dùng sau khi tắt ưu tiên hiệu năng. */
+@media screen{
+html[data-a-bench] .a-bench-status{margin-block:6px 5px;padding:7px 10px;min-width:0;border:1px solid var(--bench-border);border-radius:8px;background:var(--bench-surface);color:var(--bench-ink);line-height:1.45;overflow-wrap:anywhere}
+html[data-a-bench] .a-bench-status strong{display:block}
+html[data-a-bench] .a-bench-status small:not([hidden]){display:block;margin-top:2px}
+html[data-a-bench] .a-bench-effects button[data-bench-choice][aria-pressed=true]{background:var(--bench-soft);color:var(--bench-ink);border-color:var(--bench-ink);box-shadow:inset 0 0 0 1px var(--bench-ink)}
+html[data-a-bench] .a-bench-effects[data-bench-override] button[data-bench-choice][aria-pressed=false]{background:var(--bench-surface);color:var(--ink2);box-shadow:none}
+}
