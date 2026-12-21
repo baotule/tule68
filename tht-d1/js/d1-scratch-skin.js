@@ -7,7 +7,7 @@
  const pane=get('#pane-compose');
  if(!barSets.length||!pane||!head)return;
  const css=document.createElement('link');
- css.rel='stylesheet';css.href=new URL('../css/d1-scratch-skin.css?v=1',head.src).href;
+ css.rel='stylesheet';css.href=new URL('../css/d1-scratch-skin.css?v=2',head.src).href;
  css.onload=init;
  document.head.append(css);
  function init(){
@@ -38,8 +38,8 @@
   pane.prepend(strip);
   const run=get('#d1s-run-demo'), blocks=[...strip.querySelectorAll('.d1s-block')];
   const copy={
-   vi:{beta:'Đang thử · Xưởng Scratch',settings:'Cài đặt giao diện',close:'Đóng',mode:'Mức hiệu ứng',modes:['Nhẹ','Cân bằng','Đầy đủ'],help:'Đầy đủ làm trong nhẹ thanh đầu trang. Nhẹ không chạy tia sáng hay chuyển động mèo.',kicker:'MINH HỌA TƯƠNG TÁC · D1',name:'Xưởng Scratch',info:['60 phút · biên tập kịch bản','120 phút · chọn đề có sẵn'],run:'⚑ Chạy thử',blocks:['Khi bấm cờ xanh','Di chuyển 10 bước','Đợi 0,5 giây'],status:['Minh họa thứ tự lệnh, không ảnh hưởng đề đang soạn.','Đã bấm cờ xanh.','Mèo di chuyển 10 bước.','Hoàn tất · mèo đã di chuyển 10 bước.'],done:'Xong rồi!'},
-   en:{beta:'Preview · Scratch Workshop',settings:'Appearance',close:'Close',mode:'Effects',modes:['Lightweight','Balanced','Full'],help:'Full makes the top bar translucent. Lightweight disables shimmer and cat movement.',kicker:'INTERACTIVE DEMO · D1',name:'Scratch Workshop',info:['60 minutes · edit a scenario','120 minutes · choose a prepared exam'],run:'⚑ Run demo',blocks:['When green flag clicked','Move 10 steps','Wait 0.5 seconds'],status:['This demo does not modify your exam.','Green flag clicked.','Cat moves 10 steps.','Done · the cat moved 10 steps.'],done:'Done!'}
+   vi:{beta:'Đang thử · Xưởng Scratch',settings:'Cài đặt giao diện',close:'Đóng',mode:'Mức hiệu ứng',modes:['Nhẹ','Cân bằng','Đầy đủ'],help:'Nhẹ: nền đặc, tĩnh. Cân bằng: ánh màu, không làm mờ. Đầy đủ: kính trong, viền bắt sáng và nền xanh–hổ phách.',kicker:'MINH HỌA TƯƠNG TÁC · D1',name:'Xưởng Scratch',info:['60 phút · biên tập kịch bản','120 phút · chọn đề có sẵn'],run:'⚑ Chạy thử',blocks:['Khi bấm cờ xanh','Di chuyển 10 bước','Đợi 0,5 giây'],status:['Minh họa thứ tự lệnh, không ảnh hưởng đề đang soạn.','Đã bấm cờ xanh.','Mèo di chuyển 10 bước.','Hoàn tất · mèo đã di chuyển 10 bước.'],done:'Xong rồi!'},
+   en:{beta:'Preview · Scratch Workshop',settings:'Appearance',close:'Close',mode:'Effects',modes:['Lightweight','Balanced','Full'],help:'Lightweight: solid and still. Balanced: tinted, no blur. Full: translucent glass, edge highlights and green–amber depth.',kicker:'INTERACTIVE DEMO · D1',name:'Scratch Workshop',info:['60 minutes · edit a scenario','120 minutes · choose a prepared exam'],run:'⚑ Run demo',blocks:['When green flag clicked','Move 10 steps','Wait 0.5 seconds'],status:['This demo does not modify your exam.','Green flag clicked.','Cat moves 10 steps.','Done · the cat moved 10 steps.'],done:'Done!'}
   };
   const tr=()=>copy[root.lang.toLowerCase().startsWith('en')?'en':'vi'];
   function currentMode(){return get('#edDuration')?.value==='120'||get('#composeLayout')?.hidden?1:0;}
