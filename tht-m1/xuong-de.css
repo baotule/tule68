@@ -75,10 +75,8 @@ body:has(.m-frame:not([hidden])){background:radial-gradient(ellipse at 79% 0,var
 .m-workhead .m-kicker{display:flex;align-items:center;gap:8px;color:var(--m-mint);font-size:10px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;margin:0 0 8px}
 .m-workhead .m-kicker:before{content:"";width:15px;height:3px;border-radius:3px;background:var(--m-chart)}
 .m-art{position:absolute;right:0;top:1%;height:98%;width:52%;z-index:-1;overflow:visible;color:var(--m-mint);pointer-events:none}
-.m-frame #compose{grid-template-columns:minmax(250px,.63fr) minmax(390px,1.27fr);gap:15px;align-items:start}
-.m-frame #compose>.quick-compose{grid-column:1;grid-row:1;border-color:var(--m-strong);background:linear-gradient(130deg,var(--m-paper),var(--m-cel));box-shadow:inset 0 1px 0 var(--m-lit),0 5px 14px var(--m-frame)}
-.m-frame #compose>.card:nth-child(2){grid-column:2;grid-row:1 / span 2}
-.m-frame #compose>.card:nth-child(3){grid-column:1;grid-row:2}
+.m-frame #compose{grid-template-columns:minmax(0,1fr);gap:15px;align-items:start}
+.m-frame #compose>.quick-compose{border-color:var(--m-strong);background:linear-gradient(130deg,var(--m-paper),var(--m-cel));box-shadow:inset 0 1px 0 var(--m-lit),0 5px 14px var(--m-frame)}
 .m-frame #compose .card,.m-frame #bank>.card,.m-frame #samples>.card,.m-frame #examHistory .card{margin-bottom:0;border-color:var(--m-line);box-shadow:inset 0 1px 0 var(--m-lit),0 6px 17px var(--m-frame);padding:18px 18px;background-color:var(--m-paper)}
 .m-frame #compose h2{font-size:1.01rem;letter-spacing:-.019em;color:var(--m-ink);display:flex;align-items:center;gap:8px}
 .m-frame #compose h2:before{content:"";width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--m-mint);background:var(--m-cel);border-radius:2px;flex:none}
@@ -104,10 +102,9 @@ html:is([data-profile=lite],[data-override]) .m-frame .nav-tabs,
 html:is([data-profile=lite],[data-override]) .m-frame #compose .card{box-shadow:none;background:var(--m-paper);backdrop-filter:none;-webkit-backdrop-filter:none}
 html:is([data-profile=lite],[data-override]) .m-frame .m-workhead:before{display:none}
 html[data-profile=full]:not([data-override]) .m-frame .m-workhead{box-shadow:inset 0 2px 0 var(--m-lit),0 9px 24px var(--m-frame);background:linear-gradient(125deg,var(--m-paper),var(--m-cel),var(--m-glint))}
-@media(max-width:980px){.m-frame #compose{grid-template-columns:minmax(220px,.75fr) minmax(285px,1.25fr)}.m-frame .topbar-title{display:flex}}
+@media(max-width:980px){.m-frame .topbar-title{display:flex}}
 @media(max-width:700px){
 .m-frame #compose{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.m-frame #compose>.card{grid-column:1!important;grid-row:auto!important}
 .m-frame #compose .card{padding:15px}
 .m-frame .topbar{padding:6px 10px;min-height:59px}
 .m-frame .topbar-title{display:none}
@@ -124,7 +121,6 @@ html[data-profile=full]:not([data-override]) .m-frame .m-workhead{box-shadow:ins
 @media print{.m-workhead{display:none!important}}
 
 @media screen{
-.m-frame #compose{grid-template-rows:min-content 1fr}
 .m-welcome{background:linear-gradient(126deg,var(--m-paper),var(--m-cel),var(--m-back))}
 .m-welcome .w-pill,.m-welcome .w-author-card,.m-welcome .w-stat,.m-welcome .w-quote,.m-welcome .w-quick-btn{background:var(--m-paper);border-color:var(--m-line);box-shadow:inset 0 1px 0 var(--m-lit),0 5px 12px var(--m-frame)}
 .m-welcome button.round{background:var(--m-layer);border-color:var(--m-line)}
@@ -146,7 +142,7 @@ html[data-theme=dark] :is(.m-frame,#review) option:checked{background-color:var(
 #r-settings .r-head{margin-bottom:9px}
 .m-frame .m-badge{font-size:11px;display:inline-block;color:var(--m-amber);background:var(--m-amberbg);font-weight:680;padding:2px 6px;border-radius:6px}
 html[data-theme=dark] .m-frame #viewer .page,html[data-theme=dark] .m-frame #viewer .page :is(h1,h2,h3){background:#fff;color:#111}
-@media(max-width:700px){.m-frame #compose{grid-template-rows:none}.m-frame #compose .quick-compose{grid-row:auto}.m-frame #compose>.card:nth-child(2){grid-row:auto}.m-frame #compose>.card:nth-child(3){grid-row:auto}.m-welcome .w-hero-box{padding:9px}}
+@media(max-width:700px){.m-welcome .w-hero-box{padding:9px}}
 }
 @media print{#answers{display:none!important}}
 @media screen{
@@ -184,4 +180,28 @@ html:is([data-profile=lite],[data-override]) .m-frame .main-wrap>section,html:is
 #r-settings #m-look-help{color:var(--m-muted)}
 #r-settings .r-actions{display:flex;justify-content:flex-end;margin-top:12px}
 #r-settings .r-actions button{min-height:44px}
+}
+/* The allocation card uses the whole workspace, not a narrow sidebar. */
+@media screen{
+.m-frame #compose>.card{min-width:0}
+.m-frame #compose #topics{--m-topic-gap:clamp(16px,2.5vw,32px);grid-template-columns:repeat(auto-fill,minmax(min(100%,max(280px,calc((100% - var(--m-topic-gap) - var(--m-topic-gap)) / 3 - 0.5px))),1fr));gap:0 var(--m-topic-gap);margin:12px 0 16px}
+.m-frame #compose #topics label{display:grid;grid-template-columns:auto minmax(0,1fr) 60px;gap:9px;min-width:0}
+.m-frame #compose #topics label>div{min-width:0;overflow-wrap:break-word}
+.m-frame #compose #topics input{width:100%;min-height:44px;padding-inline:8px}
+.m-frame #compose #topics .topic-name{font-weight:650}
+.m-frame #compose #topics label span{margin-top:2px;color:var(--m-muted)}
+.m-frame #compose .m-allocation>.bar{flex-wrap:wrap;gap:8px}
+.m-frame #compose .m-exam-info .fields>*{min-width:0}
+}
+@media screen and (min-width:760px){
+.m-frame #compose>.quick-compose{display:grid;grid-template-columns:minmax(245px,1fr) minmax(0,1.65fr);align-items:center;column-gap:20px}
+.m-frame #compose>.quick-compose h2{grid-column:1;grid-row:1}
+.m-frame #compose>.quick-compose .quick-create{grid-column:1;grid-row:2;justify-self:start}
+.m-frame #compose>.quick-compose .fields{grid-column:2;grid-row:1 / span 2;margin:0}
+.m-frame #compose>.quick-compose small{grid-column:1 / -1}
+.m-frame #compose>.m-exam-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.m-frame #compose>.m-exam-info>:is(h2,.fields,.rv,.exam-unit,#available){grid-column:1 / -1}
+}
+@media screen and (min-width:960px){
+.m-frame #compose>.m-exam-info .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

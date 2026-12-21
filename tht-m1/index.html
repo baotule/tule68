@@ -58,7 +58,7 @@
 <small id="quickHint">Tự lấy mã đề tiếp theo và phân bổ câu. Dùng năm học, thời lượng, số câu và nguồn ở bên dưới.</small>
 <small id="quickError" role="alert"></small>
 </section>
-<div class="card"><h2>Thông tin đề thi</h2><div class="fields">
+<div class="card m-exam-info"><h2>Thông tin đề thi</h2><div class="fields">
 <label>Mã đề<input id="code" maxlength="12" value="001"></label><label>Năm học<input id="year" value="2026-2027" maxlength="12"></label>
 <label>Thời gian (phút)<input id="minutes" type="number" min="1" max="999" value="90"></label>
 <label>Mức độ<select id="difficulty"></select></label>
@@ -80,7 +80,7 @@
 <button type="button" id="changeUnit" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Đổi / Ẩn tên đơn vị</span></button>
 <small>Chỉ áp dụng cho đề sắp tạo.</small>
 </div><p id="available"></p></div>
-<div class="card"><div class="bar"><h2>Phân bổ chuyên đề</h2><button id="even">Tự phân bổ đều</button></div>
+<div class="card m-allocation"><div class="bar"><h2>Phân bổ chuyên đề</h2><button id="even">Tự phân bổ đều</button></div>
 <div id="topics"></div>
 <div class="bar"><b id="sum"></b><button class="primary" id="create">Tạo đề thi →</button></div><small id="error" role="alert"></small>
 <div id="duplicateExam" class="row exam-notice" hidden><span>Mã đề này đã được lưu trong năm học đã nhập.</span><button type="button" id="openDuplicate">Mở đề đã lưu</button></div></div>
