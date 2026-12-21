@@ -1,0 +1,88 @@
+/* Phiến Thước, thử qua ?giao-dien=phien. Màu chính lấy theo xanh ngọc M1. */
+@media screen {
+html[data-phien] {
+ --ph-back:#e9f2eb;--ph-paper:#f6faf5;--ph-control:#fff;
+ --ph-ink:#12362c;--ph-rule:#c0d7ca;--ph-dark:#0e352c;
+ --ph-accent:#0f9f7b;--ph-button:#08745a;--ph-mint:#50d5ac;
+ --ph-hint:#b9dcce;--ph-amber:#e8b871;
+}
+html[data-phien][data-theme=dark] {
+ --ph-back:#12231e;--ph-paper:#1a3028;--ph-control:#203930;
+ --ph-ink:#e7f7ec;--ph-rule:#456b5c;--ph-dark:#0e2a23;
+ --ph-button:#08745a;--ph-hint:#bbdace;
+}
+html[data-phien] .phien-beta-label{
+ display:inline-block;padding:5px 9px;border:1px solid var(--ph-rule);border-radius:5px;
+ background:var(--ph-paper);color:var(--ph-ink);font-size:.72rem;font-weight:700;margin:4px 0 2px;
+}
+html[data-phien] .m-frame {background:var(--ph-back)}
+html[data-phien] .m-workhead{
+ background:transparent;box-shadow:none;border:0;border-bottom:1px solid var(--ph-rule);
+ padding:9px 0 14px;min-height:0;border-radius:0;grid-template-columns:minmax(0,1fr);
+}
+html[data-phien] .m-workhead :is(.m-art){display:none}
+html[data-phien] .m-workhead::before{display:none}
+html[data-phien] .m-workhead h1{color:var(--ph-ink);letter-spacing:-.055em}
+html[data-phien] .m-frame .nav-tabs{border-radius:5px}
+html[data-phien] .m-frame #compose{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-rows:auto auto auto;grid-template-areas:"quick plate" "info plate" "topics topics";gap:12px;align-items:start;
+}
+html[data-phien] .m-frame #compose>.quick-compose{grid-area:quick}
+html[data-phien] .m-frame #compose>.m-exam-info{grid-area:info}
+html[data-phien] .m-frame #compose>.m-allocation{grid-area:topics}
+html[data-phien] .m-frame #compose>.card{
+ padding:clamp(12px,1.5vw,19px);border-color:var(--ph-rule);
+ color:var(--ph-ink);background:var(--ph-paper);box-shadow:none;border-radius:9px;
+}
+html[data-phien] .m-frame #compose .fields :is(input,select),
+html[data-phien] .m-frame #compose :is(.exam-unit,#topics) input,
+html[data-phien] .m-frame #compose> .m-exam-info p select{
+ background:var(--ph-control);border-color:var(--ph-rule);color:var(--ph-ink);
+}
+html[data-phien] .m-frame #compose :is(#quickCreate,#create),
+html[data-phien] .welcome [data-go=compose]{
+ position:relative;overflow:hidden;isolation:isolate;
+ background:linear-gradient(145deg,var(--ph-button),#075b48);
+ color:#fff;border:1px solid var(--ph-accent);box-shadow:inset 0 1px 0 #aef2dc47;
+}
+html[data-phien] .m-frame #compose :is(#quickCreate,#create)::after,
+html[data-phien] .welcome [data-go=compose]::after{
+ position:absolute;inset:-28% auto -28% -50%;width:34%;content:"";pointer-events:none;
+ background:linear-gradient(90deg,transparent,#d5fff0a6,transparent);
+ transform:translateX(0) skewX(-22deg);opacity:0;
+}
+@media(prefers-reduced-motion:no-preference){
+html[data-phien][data-ruler]:not([data-fast]) .m-frame #compose :is(#quickCreate,#create)::after,
+html[data-phien][data-ruler]:not([data-fast]) .welcome [data-go=compose]::after{
+ animation:m1-phien-sheen .8s .36s cubic-bezier(.3,.65,.35,1) 1;
+}}
+@keyframes m1-phien-sheen{0%{opacity:0;transform:translateX(0) skewX(-22deg)}25%,65%{opacity:.72}100%{opacity:0;transform:translateX(520%) skewX(-22deg)}}
+html[data-phien] .m-frame #compose>#rv{
+ grid-area:plate;align-self:stretch;min-width:0;display:flex;flex-direction:column;
+ padding:clamp(13px,1.75vw,23px);margin:0;border-radius:9px;background:var(--ph-dark);box-shadow:none;
+ --rv-ink:#eefbf5;--rv-rule:var(--ph-hint);--rv-gold:#ffdda8;--rv-mint:#9cf1d0;
+ --rv-one:var(--ph-mint);--rv-two:var(--ph-amber);
+ --rv-border:#72a493;--rv-glare:#c9f7e7a1;--rv-rail:#1d493d;
+}
+html[data-phien] #rv .rv-top{position:relative}
+html[data-phien] #rv .rv-name{font-size:clamp(17px,2vw,24px);letter-spacing:-.025em}
+html[data-phien] #rv .rv-total output{font-size:clamp(24px,4vw,50px);letter-spacing:-.06em}
+html[data-phien] #rv .rv-tag{font-size:11px;font-weight:650}
+html[data-phien] #rv .rv-track{height:28px}
+html[data-phien] #rv .rv-track:after{background:repeating-linear-gradient(90deg,transparent 0 calc(var(--rv-step,5%) - 1px),#10392d87 calc(var(--rv-step,5%) - 1px) var(--rv-step,5%));height:12px}
+html[data-phien] #rv .rv-grid{display:none}
+html[data-phien] #rv .rv-legend{margin-top:auto}
+html[data-phien] #rv .phien-figure{display:flex;align-items:center;flex:1 1 auto;padding:8px 0}
+html[data-phien] #rv .phien-figure svg{width:100%;height:auto;max-height:270px}
+html[data-phien] #rv .phien-figure[data-phien-empty]{opacity:.36}
+html[data-phien][data-fast] :is(.glare,.phien-figure){display:none!important}
+html[data-phien][data-fast] .m-frame #compose>#rv .rv-legend{margin-top:12px}
+@media(max-width:840px){
+html[data-phien] .m-frame #compose{grid-template-columns:minmax(0,1fr);grid-template-areas:"quick" "info" "plate" "topics";grid-template-rows:auto}
+html[data-phien] #rv .phien-figure svg{max-height:185px}
+}
+@media(max-width:760px){
+html[data-phien] .m-workhead{padding:8px 0 11px}
+}
+}
