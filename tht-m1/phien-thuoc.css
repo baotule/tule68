@@ -46,18 +46,38 @@ html[data-phien] .welcome [data-go=compose]{
  background:linear-gradient(145deg,var(--ph-button),#075b48);
  color:#fff;border:1px solid var(--ph-accent);box-shadow:inset 0 1px 0 #aef2dc47;
 }
-html[data-phien] .m-frame #compose :is(#quickCreate,#create)::after,
-html[data-phien] .welcome [data-go=compose]::after{
- position:absolute;inset:-28% auto -28% -50%;width:34%;content:"";pointer-events:none;
- background:linear-gradient(90deg,transparent,#d5fff0a6,transparent);
- transform:translateX(0) skewX(-22deg);opacity:0;
+/* A soft copy-progress style sweep. It is decorative, not an activity indicator. */
+html[data-phien] :is(.m-frame button.primary:not(.danger),.welcome [data-go=compose]){
+ position:relative;overflow:hidden;isolation:isolate;
+}
+html[data-phien] :is(.m-frame button.primary:not(.danger),.welcome [data-go=compose])::after,
+html[data-phien] #rv:not([data-empty]) .rv-track::before{
+ position:absolute;inset:0 auto 0 -38%;width:36%;content:"";pointer-events:none;
+ background:linear-gradient(105deg,transparent 4%,#bafbe58a 49%,#f4fff6a6 57%,transparent 96%);
+ transform:translateX(0);opacity:0;
+}
+html[data-phien] #rv .rv-track::before{z-index:2}
+html[data-phien] #rv .rv-track:after{z-index:3}
+html[data-phien][data-ruler]:not([data-fast]) #rv .rv-seg{
+ background:linear-gradient(180deg,#d6ffec 0%,#8ceac6 18%,#54d6a8 44%,#27b88a 59%,#147957 100%);
+}
+html[data-phien][data-ruler]:not([data-fast]) #rv .rv-fill{
+ background:linear-gradient(180deg,#fff0c6 0%,#f9dfa1 18%,#f4c779 44%,#dfa553 59%,#ae702d 100%);
 }
 @media(prefers-reduced-motion:no-preference){
-html[data-phien][data-ruler]:not([data-fast]) .m-frame #compose :is(#quickCreate,#create)::after,
-html[data-phien][data-ruler]:not([data-fast]) .welcome [data-go=compose]::after{
- animation:m1-phien-sheen .8s .36s cubic-bezier(.3,.65,.35,1) 1;
-}}
-@keyframes m1-phien-sheen{0%{opacity:0;transform:translateX(0) skewX(-22deg)}25%,65%{opacity:.72}100%{opacity:0;transform:translateX(520%) skewX(-22deg)}}
+ html[data-phien][data-ruler]:not([data-fast]) :is(.m-frame button.primary:not(.danger),.welcome [data-go=compose]):not(:disabled)::after{
+  animation:m1-phien-copylight 5.8s .44s linear infinite;
+ }
+ html[data-phien][data-ruler]:not([data-fast]) #rv:not([data-empty]) .rv-track::before{
+  animation:m1-phien-copylight 7.2s 1.18s linear infinite;
+ }
+}
+@keyframes m1-phien-copylight{
+ 0%{opacity:0;transform:translateX(0)}
+ 3%{opacity:.47}
+ 13%{opacity:.47}
+ 17%,100%{opacity:0;transform:translateX(390%)}
+}
 html[data-phien] .m-frame #compose>#rv{
  grid-area:plate;align-self:stretch;min-width:0;display:flex;flex-direction:column;
  padding:clamp(13px,1.75vw,23px);margin:0;border-radius:9px;background:var(--ph-dark);box-shadow:none;
