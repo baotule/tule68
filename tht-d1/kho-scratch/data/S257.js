@@ -1,0 +1,57 @@
+makeLesson('S257', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['go', 0, 0],
+      ['set', 'Bán kính', 130],
+      ['set', 'Bình phương', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
+      ['set', 'Bình phương', ['+', ['×', ['mx'], ['mx']], ['×', ['my'], ['my']]]],
+      ['glide', 0.55, ['mx'], ['my']],
+      [
+        'either',
+        ['<', ['var', 'Bình phương'], ['×', ['var', 'Bán kính'], ['var', 'Bán kính']]],
+        [['say', 'Trong']],
+        [['say', 'Ngoài']],
+      ],
+      ['send', 'Đích'],
+    ],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+  ],
+  vars: ['Bán kính', 'Bình phương'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [
+    {
+      path: [1, 4, 1],
+      kind: 'condition',
+      wrong: ['>', ['var', 'Bình phương'], ['×', ['var', 'Bán kính'], ['var', 'Bán kính']]],
+    },
+  ],
+  count: 1,
+  tests: { 'Bình phương': '13600', say: 'Trong' },
+  hint: 'Đổi tâm:Trừ tọa độ tâm trước khi bình phương.',
+  positions: [
+    [0, -10],
+    [100, 60],
+    [0, 0],
+  ],
+  sizes: [27, 140, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Cộng x nhân x với y nhân y rồi so với 130 nhân 130.',
+    call: 'Trong vòng hay ngoài?',
+    alt: 4,
+  },
+});

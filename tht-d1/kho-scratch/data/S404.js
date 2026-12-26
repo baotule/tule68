@@ -1,0 +1,40 @@
+makeLesson('S404', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['wear', 'Hai'],
+      ['set', 'Cm', 4],
+      ['set', 'Mét', 'Thả 4, giữ 6'],
+      ['wait', 2],
+      ['if', ['pressed'], [['set', 'Cm', 6]]],
+      ['wear', ['var', 'Cm']],
+      ['set', 'Cm', ['×', ['var', 'Cm'], 1000]],
+      ['set', 'Mét', ['/', ['var', 'Cm'], 100]],
+      ['say', ['join', ['var', 'Mét'], 'm']],
+    ],
+  ],
+  vars: ['Cm', 'Mét'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [0, 9], kind: 'variable', wrong: ['set', 'Cm', ['/', ['var', 'Cm'], 100]] }],
+  count: 1,
+  tests: { Cm: '6000', Mét: '60', wear: '3' },
+  hint: 'Đổi tỉ lệ:Thay hệ số bằng biến.',
+  positions: [
+    [0, 0],
+    [28, -112],
+    [-154, -109],
+  ],
+  sizes: [100, 100, 22],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 0,
+    guide:
+      'Thả tay để đo 4 cm, giữ để đo 6 cm. Đổi hình bản đồ theo số đo, nhân 1000 rồi chia 100 để ra mét.',
+    call: 'Đọc đường trên bản đồ',
+    alt: 4,
+  },
+});

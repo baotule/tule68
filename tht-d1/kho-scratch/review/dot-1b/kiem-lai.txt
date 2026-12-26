@@ -1,0 +1,237 @@
+PR #58 · Đối chiếu sau c74f302
+
+S201-1-canh-mau.sb3 38777e6f20040b9aa35a9d9f9028757a19b18a0bbc96f5f91395bce7c2f6dcc4
+S201-2-hoan-chinh.sb3 5ec9ee6561c9ad3cd98dcf8da2e0d8e6aa14d30c5d9ff54a224c5eda6b483c75
+S201-3-tim-loi.sb3 f3235dc4172b9d4036ce29b3c2a78a4005b8015fac8dea183260be581ce95f48
+c74f302 · 300/300 SB3 · project.json và tài nguyên trùng từng byte sau giải nén · CRC đạt
+
+Bộ lọc và gói tải ngoại tuyến trên Chromium
+
+1120 Tất cả · 100/100 đã hoàn thiện 100 dự án
+1120 Đợt 1 và 1b · 90 90 dự án
+1120 Mẫu đã nâng cấp · 10 10 dự án
+1120 Bài cũ · 0 0 dự án
+390 Tất cả · 100/100 đã hoàn thiện 100 dự án
+390 Đợt 1 và 1b · 90 90 dự án
+390 Mẫu đã nâng cấp · 10 10 dự án
+390 Bài cũ · 0 0 dự án
+ZIP 1 · 25 + 25 + 25 + 15 · đủ 90 mã · 10 bài 1b khớp c74f302
+ZIP 2 · 25 + 25 + 25 + 15 · đủ 90 mã · 10 bài 1b khớp c74f302
+ZIP 3 · 25 + 25 + 25 + 15 · đủ 90 mã · 10 bài 1b khớp c74f302
+
+Scratch GUI · S201 hoàn chỉnh
+
+S201 eight-100 8 24 {'Cam': '24 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '8 quả'}
+S201 empty-100 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': 'Giỏ trống rồi!', 'Giỏ': '0 quả'}
+S201 settled-100 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '0 quả'}
+S201 eight-50 8 24 {'Cam': '24 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '8 quả'}
+S201 empty-50 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': 'Giỏ trống rồi!', 'Giỏ': '0 quả'}
+S201 settled-50 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '0 quả'}
+S201 PASS {'Số quả': 4, 'Giá': '3', 'Tiền': 12} ['12 nghìn đồng']
+
+Scratch Blocks · S201 tự ráp từ cảnh trống
+
+Blockly S201 {'Cam': 2, 'Giỏ': 2, 'Thêm': 1, 'Bớt': 1}
+S201 eight-100 8 24 {'Cam': '24 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '8 quả'}
+S201 empty-100 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': 'Giỏ trống rồi!', 'Giỏ': '0 quả'}
+S201 settled-100 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '0 quả'}
+S201 eight-50 8 24 {'Cam': '24 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '8 quả'}
+S201 empty-50 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': 'Giỏ trống rồi!', 'Giỏ': '0 quả'}
+S201 settled-50 0 0 {'Cam': '0 nghìn đồng', 'Thêm': '', 'Bớt': '', 'Giỏ': '0 quả'}
+S201 PASS {'Số quả': 4, 'Giá': '3', 'Tiền': 12} ['12 nghìn đồng']
+
+npm test · mã thoát 0 · 100 bài · 358 điều kiện và kiểm bổ sung S201
+
+> test
+> node vat-the.cjs --check && node test.cjs && python3 tests/print.py
+
+S001 15 5 điều kiện
+S002 15 5 điều kiện
+S003 12 3 điều kiện
+S004 15 3 điều kiện
+S005 15 3 điều kiện
+S006 15 3 điều kiện
+S007 17 3 điều kiện
+S008 26 3 điều kiện
+S009 25 3 điều kiện
+S010 29 3 điều kiện
+S051 15 5 điều kiện
+S052 12 3 điều kiện
+S053 15 3 điều kiện
+S054 11 3 điều kiện
+S055 20 3 điều kiện
+S056 18 3 điều kiện
+S057 20 3 điều kiện
+S058 28 3 điều kiện
+S059 39 6 điều kiện
+S060 25 3 điều kiện
+S101 15 5 điều kiện
+Translation for "music.drumSnare" in "en" is missing
+Translation for "music.drumBass" in "en" is missing
+Translation for "music.drumSideStick" in "en" is missing
+Translation for "music.drumCrashCymbal" in "en" is missing
+Translation for "music.drumOpenHiHat" in "en" is missing
+Translation for "music.drumClosedHiHat" in "en" is missing
+Translation for "music.drumTambourine" in "en" is missing
+Translation for "music.drumHandClap" in "en" is missing
+Translation for "music.drumClaves" in "en" is missing
+Translation for "music.drumWoodBlock" in "en" is missing
+Translation for "music.drumCowbell" in "en" is missing
+Translation for "music.drumTriangle" in "en" is missing
+Translation for "music.drumBongo" in "en" is missing
+Translation for "music.drumConga" in "en" is missing
+Translation for "music.drumCabasa" in "en" is missing
+Translation for "music.drumGuiro" in "en" is missing
+Translation for "music.drumVibraslap" in "en" is missing
+Translation for "music.drumCuica" in "en" is missing
+Translation for "music.instrumentPiano" in "en" is missing
+Translation for "music.instrumentElectricPiano" in "en" is missing
+Translation for "music.instrumentOrgan" in "en" is missing
+Translation for "music.instrumentGuitar" in "en" is missing
+Translation for "music.instrumentElectricGuitar" in "en" is missing
+Translation for "music.instrumentBass" in "en" is missing
+Translation for "music.instrumentPizzicato" in "en" is missing
+Translation for "music.instrumentCello" in "en" is missing
+Translation for "music.instrumentTrombone" in "en" is missing
+Translation for "music.instrumentClarinet" in "en" is missing
+Translation for "music.instrumentSaxophone" in "en" is missing
+Translation for "music.instrumentFlute" in "en" is missing
+Translation for "music.instrumentWoodenFlute" in "en" is missing
+Translation for "music.instrumentBassoon" in "en" is missing
+Translation for "music.instrumentChoir" in "en" is missing
+Translation for "music.instrumentVibraphone" in "en" is missing
+Translation for "music.instrumentMusicBox" in "en" is missing
+Translation for "music.instrumentSteelDrum" in "en" is missing
+Translation for "music.instrumentMarimba" in "en" is missing
+Translation for "music.instrumentSynthLead" in "en" is missing
+Translation for "music.instrumentSynthPad" in "en" is missing
+Translation for "music.categoryName" in "en" is missing
+Translation for "music.playDrumForBeats" in "en" is missing
+Translation for "music.midiPlayDrumForBeats" in "en" is missing
+Translation for "music.restForBeats" in "en" is missing
+Translation for "music.playNoteForBeats" in "en" is missing
+Translation for "music.setInstrument" in "en" is missing
+Translation for "music.midiSetInstrument" in "en" is missing
+Translation for "music.setTempo" in "en" is missing
+Translation for "music.changeTempo" in "en" is missing
+Translation for "music.getTempo" in "en" is missing
+S102 13 3 điều kiện
+S103 14 3 điều kiện
+S104 15 3 điều kiện
+S105 17 3 điều kiện
+S106 17 3 điều kiện
+S107 15 3 điều kiện
+S108 29 3 điều kiện
+S109 30 3 điều kiện
+S110 26 3 điều kiện
+Translation for "pen.categoryName" in "en" is missing
+Translation for "pen.clear" in "en" is missing
+Translation for "pen.stamp" in "en" is missing
+Translation for "pen.penDown" in "en" is missing
+Translation for "pen.penUp" in "en" is missing
+Translation for "pen.setColor" in "en" is missing
+Translation for "pen.changeColorParam" in "en" is missing
+Translation for "pen.setColorParam" in "en" is missing
+Translation for "pen.changeSize" in "en" is missing
+Translation for "pen.setSize" in "en" is missing
+Translation for "pen.setShade" in "en" is missing
+Translation for "pen.changeShade" in "en" is missing
+Translation for "pen.setHue" in "en" is missing
+Translation for "pen.changeHue" in "en" is missing
+Translation for "pen.colorMenu.color" in "en" is missing
+Translation for "pen.colorMenu.saturation" in "en" is missing
+Translation for "pen.colorMenu.brightness" in "en" is missing
+Translation for "pen.colorMenu.transparency" in "en" is missing
+S151 27 6 điều kiện
+S152 15 5 điều kiện
+S153 15 3 điều kiện
+S154 14 3 điều kiện
+S155 19 3 điều kiện
+S156 21 3 điều kiện
+S157 23 3 điều kiện
+S158 27 3 điều kiện
+S159 26 3 điều kiện
+S160 29 4 điều kiện
+S201 24 7 điều kiện
+S202 15 4 điều kiện
+S203 15 3 điều kiện
+S204 15 4 điều kiện
+S205 24 3 điều kiện
+S206 23 3 điều kiện
+S207 21 4 điều kiện
+S208 30 3 điều kiện
+S209 41 3 điều kiện
+S210 25 3 điều kiện
+S251 25 6 điều kiện
+S252 15 3 điều kiện
+S253 15 4 điều kiện
+S254 15 3 điều kiện
+S255 20 3 điều kiện
+S256 22 3 điều kiện
+S257 28 3 điều kiện
+S258 26 3 điều kiện
+S259 26 3 điều kiện
+S260 38 3 điều kiện
+S301 45 8 điều kiện
+S302 20 3 điều kiện
+S303 26 3 điều kiện
+S304 28 3 điều kiện
+S305 50 6 điều kiện
+S306 32 3 điều kiện
+S307 30 3 điều kiện
+S308 42 3 điều kiện
+S309 40 4 điều kiện
+S310 53 3 điều kiện
+S351 74 6 điều kiện
+S352 39 6 điều kiện
+S353 27 3 điều kiện
+S354 28 3 điều kiện
+S355 35 3 điều kiện
+S356 27 3 điều kiện
+S357 37 3 điều kiện
+S358 40 4 điều kiện
+S359 43 4 điều kiện
+S360 46 4 điều kiện
+S401 42 5 điều kiện
+S402 15 3 điều kiện
+S403 12 3 điều kiện
+S404 15 4 điều kiện
+S405 28 3 điều kiện
+S406 27 3 điều kiện
+S407 28 3 điều kiện
+S408 44 3 điều kiện
+S409 27 3 điều kiện
+S410 44 6 điều kiện
+S451 82 8 điều kiện
+S452 34 3 điều kiện
+S453 32 3 điều kiện
+S454 36 3 điều kiện
+S455 55 3 điều kiện
+S456 60 3 điều kiện
+S457 47 3 điều kiện
+S458 62 3 điều kiện
+S459 65 3 điều kiện
+S460 92 4 điều kiện
+{ weak: [], repeated: [], quiet: [], failed: [], bugCount: 148 }
+webkit-light-0.pdf S001,S002,S003,S004,S005,S006,S007,S008,S009,S010
+webkit-light-1.pdf S051,S052,S053,S054,S055,S056,S057,S058,S059,S060
+webkit-light-2.pdf S101,S102,S103,S104,S105,S106,S107,S108,S109,S110
+webkit-light-3.pdf S151,S152,S153,S154,S155,S156,S157,S158,S159,S160
+webkit-light-4.pdf S201,S202,S203,S204,S205,S206,S207,S208,S209,S210
+webkit-light-5.pdf S251,S252,S253,S254,S255,S256,S257,S258,S259,S260
+webkit-light-6.pdf S301,S302,S303,S304,S305,S306,S307,S308,S309,S310
+webkit-light-7.pdf S351,S352,S353,S354,S355,S356,S357,S358,S359,S360
+webkit-light-8.pdf S401,S402,S403,S404,S405,S406,S407,S408,S409,S410
+webkit-light-9.pdf S451,S452,S453,S454,S455,S456,S457,S458,S459,S460
+webkit-dark-0.pdf S001,S002,S003,S004,S005,S006,S007,S008,S009,S010
+webkit-dark-1.pdf S051,S052,S053,S054,S055,S056,S057,S058,S059,S060
+webkit-dark-2.pdf S101,S102,S103,S104,S105,S106,S107,S108,S109,S110
+webkit-dark-3.pdf S151,S152,S153,S154,S155,S156,S157,S158,S159,S160
+webkit-dark-4.pdf S201,S202,S203,S204,S205,S206,S207,S208,S209,S210
+webkit-dark-5.pdf S251,S252,S253,S254,S255,S256,S257,S258,S259,S260
+webkit-dark-6.pdf S301,S302,S303,S304,S305,S306,S307,S308,S309,S310
+webkit-dark-7.pdf S351,S352,S353,S354,S355,S356,S357,S358,S359,S360
+webkit-dark-8.pdf S401,S402,S403,S404,S405,S406,S407,S408,S409,S410
+webkit-dark-9.pdf S451,S452,S453,S454,S455,S456,S457,S458,S459,S460
+chromium · 400 trang A4 đạt
+webkit · 400 trang A4 đạt

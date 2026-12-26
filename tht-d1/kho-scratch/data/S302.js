@@ -1,0 +1,51 @@
+makeLesson('S302', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['go', 0, -10],
+      ['set', 'Điểm', 0],
+      ['say', 'Giữ giữa ô hồng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
+      ['go', ['mx'], ['my']],
+      [
+        'if',
+        ['touch', 'Ô hồng'],
+        [
+          ['add', 'Điểm', 1],
+          ['send', 'Đích'],
+        ],
+      ],
+      ['say', ['var', 'Điểm']],
+    ],
+    [1, ['receive', 'Đích'], ['hide']],
+    [1, ['flag'], ['show']],
+  ],
+  vars: ['Điểm'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [1, 4], kind: 'omit' }],
+  count: 1,
+  tests: { Điểm: '1', say: '1' },
+  hint: 'Phạt trượt:Dùng nhánh nếu không.',
+  positions: [
+    [0, -10],
+    [100, 60],
+  ],
+  sizes: [27, 100],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Đi tới điểm chạm rồi xem có gặp ô hồng trước khi tăng điểm.',
+    call: 'Tìm ô hồng',
+    alt: 4,
+  },
+});

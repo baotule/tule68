@@ -1,0 +1,45 @@
+makeLesson('S203', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['set', 'Giây', 0],
+      ['set', 'Phút', 0],
+      ['dir', 90],
+      ['say', 'Trái 2 phút, phải 6 phút'],
+      ['wait', 2],
+      ['either', ['>', ['mx'], 0], [['set', 'Phút', 6]], [['set', 'Phút', 2]]],
+      [
+        'repeat',
+        ['var', 'Phút'],
+        [
+          ['add', 'Giây', 60],
+          ['turn', 60],
+        ],
+      ],
+      ['say', ['var', 'Giây']],
+    ],
+  ],
+  vars: ['Giây', 'Phút'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [0, 8, 2, 0], kind: 'variable', wrong: ['add', 'Phút', 60] }],
+  count: 1,
+  tests: { Giây: '360', Phút: '6' },
+  hint: 'Đổi giờ:Nhân thêm 60.',
+  positions: [
+    [0, -45],
+    [-122, 60],
+    [122, 60],
+  ],
+  sizes: [27, 100, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 2,
+    guide: 'Đọc phía tay giữ sau hai giây. Mỗi phút xoay đồng hồ một nấc và cộng 60 giây.',
+    call: 'Đổi phút ra giây',
+    alt: 2,
+  },
+});

@@ -820,139 +820,158 @@
     return new Blob(chunks, { type: 'application/pdf' });
   }
 
-  function sliceHasInk(ctx, w, h) {
-    if (w <= 0 || h <= 0) return false;
-    const data = ctx.getImageData(0, 0, w, h).data;
-    const step = Math.max(4, Math.floor(data.length / 24000) * 4);
-    let nonWhite = 0;
-    for (let i = 0; i < data.length; i += step) {
-      if (data[i] < 246 || data[i + 1] < 246 || data[i + 2] < 246) {
-        nonWhite++;
-        if (nonWhite >= 12) return true;
+  // Work in the actual html2canvas clone, not the responsive preview DOM.
+  // The clone is rendered at 960px even if the preview is on a phone/tablet.
+  // Coordinates from a different layout must never be used to cut a raster.
+  function measurePdfBlocks(root, scale) {
+    const rect = root.getBoundingClientRect();
+    const nodes = Array.from(root.querySelectorAll('.ep-top, .ep-exam-title, .ep-exam-sub, .ep-student-box, .ep-sec-title, .ep-p, .ep-illust-grid, .ep-list > li, .ep-table tr, .ep-end, .ep-foot-note'));
+    const blocks = nodes.map(function (nd) {
+      const r = nd.getBoundingClientRect();
+      return {
+        top: Math.max(0, Math.floor((r.top - rect.top) * scale)),
+        bottom: Math.ceil((r.bottom - rect.top) * scale),
+        heading: nd.classList.contains('ep-sec-title') ||
+          (nd.classList.contains('ep-p') && nd.children.length === 1 &&
+           nd.firstElementChild.tagName === 'B' && nd.textContent.trim() === nd.firstElementChild.textContent.trim()),
+        end: nd.classList.contains('ep-end'),
+        row: nd.tagName === 'TR',
+        splittable: nd.tagName === 'P' || nd.tagName === 'LI',
+        headerRow: nd.tagName === 'TR' && nd.parentElement.tagName === 'THEAD'
+      };
+    }).filter(b => b.bottom > b.top).sort((a, b) => a.top - b.top);
+    // Keep headings with following content, header rows with first data row,
+    // and HẾT with the footer. Rows otherwise remain independently breakable.
+    const keep = blocks.map(function (b, i) {
+      const next = blocks[i + 1];
+      return {top: b.top, bottom: next && (b.heading || b.headerRow || b.end) ? next.bottom : b.bottom};
+    });
+    return {blocks: blocks, keep: keep};
+  }
+
+  // A cut must preserve an entire measured block. For adjacent table rows
+  // allow their common border; a blank raster band is preferred everywhere else.
+  function choosePdfCut(curY, limitY, totalH, layout, blankRows) {
+    if (limitY >= totalH) return totalH;
+    const minY = curY + 1;
+    const legal = y => !layout.keep.some(b => b.top < y && y < b.bottom);
+    const clear = y => blankRows[y - 1] && blankRows[y] && blankRows[y + 1];
+    // Scan only backwards; prefer a reasonably filled page, then an earlier
+    // valid boundary if a large illustration needs to move as one block.
+    for (let y = limitY; y >= minY; y--) {
+      if (legal(y) && clear(y)) return y;
+      // Rounded borders of consecutive table rows can overlap by one pixel.
+      if (layout.blocks.some(b => b.row && (y === b.top || y === b.bottom)) &&
+          !layout.keep.some(b => b.top + 2 < y && y < b.bottom - 2)) return y;
+    }
+    // An unusually long paragraph may be taller than one A4 page. It can be
+    // split between complete lines, but never across visible ink.
+    const oversized = layout.blocks.find(b => b.top <= curY + 4 && b.bottom > limitY);
+    if (oversized && oversized.splittable) {
+      for (let y = limitY; y >= minY + 8; y--) if (clear(y)) return y;
+    }
+    throw new Error('Không tìm được điểm ngắt trang an toàn; chưa xuất PDF để tránh mất chữ.');
+  }
+
+  function rasterBlankRows(canvas) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    const rows = new Uint8Array(h + 1);
+    // Scan every pixel (not just sampled columns), in small bands to bound
+    // memory. Off-white anti-aliased glyphs are treated as ink.
+    for (let y = 0; y < h; y += 128) {
+      const n = Math.min(128, h - y), data = ctx.getImageData(0, y, w, n).data;
+      for (let j = 0; j < n; j++) {
+        let blank = 1;
+        for (let x = j * w * 4, end = x + w * 4; x < end; x += 4) {
+          if (data[x] < 250 || data[x + 1] < 250 || data[x + 2] < 250) { blank = 0; break; }
+        }
+        rows[y + j] = blank;
       }
     }
-    return false;
+    rows[h] = 1;
+    return rows;
   }
 
   async function renderElementToPdfBlob(el) {
-    if (typeof global.html2canvas !== 'function') {
-      throw new Error('Không tìm thấy thư viện html2canvas.');
-    }
-
-    // Đo vị trí các khối không được cắt ngang (hàng bảng, mục danh sách, đoạn văn, tiêu đề, khung hình)
-    const origPadTop = el.style.paddingTop;
-    const origPadBot = el.style.paddingBottom;
-    const origBorder = el.style.border;
-    const origShadow = el.style.boxShadow;
-    el.style.paddingTop = '0px';
-    el.style.paddingBottom = '0px';
-    el.style.border = 'none';
-    el.style.boxShadow = 'none';
-
-    let canvas;
-    let blocks = [];
+    if (typeof global.html2canvas !== 'function') throw new Error('Không tìm thấy thư viện html2canvas.');
+    // A separate fixed-width sheet leaves the user's preview untouched.
+    const sheet = el.cloneNode(true);
+    sheet.removeAttribute('id');
+    sheet.classList.add('d1-pdf-export-sheet');
+    const is120 = el.classList.contains('d120-export-sheet');
+    Object.assign(sheet.style, {
+      position: 'absolute', left: '-10000px', top: '0px',
+      width: '794px', minWidth: '794px', maxWidth: '794px',
+      minHeight: '0', height: 'auto', display: 'flow-root',
+      padding: is120 ? '0 24px' : '0 16mm 0 18mm',
+      margin: '0', border: 'none', boxShadow: 'none',
+      boxSizing: 'border-box', background: '#fff', fontSize: '13pt',
+      colorScheme: 'light', transform: 'none'
+    });
+    document.body.append(sheet);
+    let canvas, layout;
+    const scale = 2;
     try {
-      const rootRect = el.getBoundingClientRect();
-      const rootH = Math.max(1, el.scrollHeight || rootRect.height);
-      const nodes = el.querySelectorAll('.ep-top, .ep-exam-title, .ep-exam-sub, .ep-student-box, .ep-sec-title, .ep-p, .ep-illust-grid, .ep-list > li, .ep-table tr, .ep-end, .ep-foot-note');
-      nodes.forEach(function (nd) {
-        const r = nd.getBoundingClientRect();
-        if (r.height < 2) return;
-        const top = Math.max(0, r.top - rootRect.top);
-        const bottom = Math.max(top, r.bottom - rootRect.top);
-        const isHeading = nd.classList.contains('ep-sec-title') ||
-          (nd.classList.contains('ep-p') && nd.children.length === 1 && nd.firstElementChild.tagName === 'B' && r.height < 36);
-        blocks.push({ top: top, bottom: bottom, isHeading: isHeading });
-      });
-
-      canvas = await global.html2canvas(el, {
-        scale: 2,
-        backgroundColor: '#ffffff',
-        logging: false,
-        windowWidth: 960
-      });
-
-      const scaleY = canvas.height / rootH;
-      blocks = blocks.map(function (b) {
-        return {
-          top: Math.max(0, Math.floor(b.top * scaleY)),
-          bottom: Math.min(canvas.height, Math.ceil(b.bottom * scaleY)),
-          isHeading: b.isHeading
-        };
-      }).sort(function (a, b) { return a.top - b.top; });
-    } finally {
-      el.style.paddingTop = origPadTop;
-      el.style.paddingBottom = origPadBot;
-      el.style.border = origBorder;
-      el.style.boxShadow = origShadow;
-    }
-
-    const pageW = canvas.width;
-    const W = 595.28, H = 841.89, marginY = 28;
-    const maxSliceH = Math.floor(pageW * ((H - marginY * 2) / W));
-    const totalH = canvas.height;
-    const pageImgs = [];
-
-    // Tính điểm cắt trang thông minh: không cắt ngang chữ, hàng bảng, hình minh họa, không bỏ rơi tiêu đề hay dòng HẾT ở cuối trang
-    let curY = 0;
-    while (curY < totalH - 6) {
-      let limitY = Math.min(totalH, curY + maxSliceH);
-      let cutY = limitY;
-
-      // Nếu phần còn lại chỉ nhỉnh hơn 1 trang một chút (<= 10%, ví dụ 2 dòng cuối hoặc ----- HẾT -----), gộp gọn giữ đúng tỉ lệ 1:1
-      if (totalH - curY <= Math.round(maxSliceH * 1.10)) {
-        cutY = totalH;
-      } else if (limitY < totalH) {
-        let bestCut = limitY;
-        // 1. Tránh cắt ngang bất kỳ khối nguyên vẹn nào (tr, li, p, illust-grid...)
-        for (let i = 0; i < blocks.length; i++) {
-          const b = blocks[i];
-          if (b.top < bestCut && b.bottom > bestCut && b.top > curY + Math.floor(maxSliceH * 0.22)) {
-            bestCut = Math.max(curY + 40, b.top - 4);
-          }
-        }
-        // 2. Tránh để tiêu đề mục mồ côi ở cuối trang
-        let changed = true;
-        while (changed) {
-          changed = false;
-          for (let i = blocks.length - 1; i >= 0; i--) {
-            const b = blocks[i];
-            if (b.top >= curY && b.bottom <= bestCut + 4) {
-              if (b.isHeading && b.top > curY + Math.floor(maxSliceH * 0.22)) {
-                bestCut = Math.max(curY + 40, b.top - 4);
-                changed = true;
-              }
-              break;
-            }
-          }
-        }
-        cutY = bestCut;
-      }
-
-      const sliceH = Math.max(1, cutY - curY);
-      const sub = document.createElement('canvas');
-      sub.width = pageW;
-      sub.height = sliceH;
-      const ctx = sub.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, pageW, sliceH);
-      ctx.drawImage(canvas, 0, curY, pageW, sliceH, 0, 0, pageW, sliceH);
-
-      if (sliceHasInk(ctx, pageW, sliceH)) {
-        pageImgs.push({
-          w: pageW,
-          h: sliceH,
-          hFrac: sliceH / maxSliceH,
-          bytes: dataUrlBytes(sub.toDataURL('image/jpeg', 0.94))
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      // html2canvas can clip nested inline SVGs at their intrinsic dimensions.
+      // Rasterize the complete 4:3 scene first and let the full PNG fit the frame.
+      await Promise.all(Array.from(sheet.querySelectorAll('.ep-illust-frame > svg')).map(async function (svg) {
+        const bytes = await global.D1Illust.svgToPngBytes(svg.outerHTML, 960, 720);
+        const img = new Image();
+        img.alt = 'Hình minh họa sản phẩm';
+        img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
+        const reader = new FileReader();
+        img.src = await new Promise((resolve, reject) => {
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(new Blob([bytes], {type: 'image/png'}));
         });
+        await img.decode();
+        svg.replaceWith(img);
+      }));
+      await Promise.all(Array.from(sheet.querySelectorAll('img')).map(img => img.decode()));
+      canvas = await global.html2canvas(sheet, {
+        scale: scale, backgroundColor: '#ffffff', logging: false, windowWidth: 960,
+        onclone: function (doc, clonedSheet) {
+          // Measurements use exactly the same fixed layout and scale as the capture.
+          layout = measurePdfBlocks(clonedSheet, scale);
+        }
+      });
+      if (!layout || !layout.blocks.length || !canvas.width || !canvas.height ||
+          layout.blocks.some(b => b.bottom > canvas.height + 2)) {
+        throw new Error('Khung PDF chưa được đo đầy đủ; không xuất tệp bị mất chữ.');
       }
-      sub.width = sub.height = 0;
-      if (cutY <= curY) break;
-      curY = cutY;
+      const pageW = canvas.width;
+      const maxSliceH = Math.floor(pageW * ((841.89 - 56) / 595.28));
+      const totalH = canvas.height;
+      const blankRows = rasterBlankRows(canvas);
+      const pageImgs = [];
+      let curY = 0;
+      while (curY < totalH) {
+        const cutY = choosePdfCut(curY, Math.min(totalH, curY + maxSliceH), totalH, layout, blankRows);
+        const sliceH = cutY - curY;
+        if (sliceH <= 0 || sliceH > maxSliceH) throw new Error('Khoảng trang PDF không hợp lệ.');
+        const sub = document.createElement('canvas');
+        sub.width = pageW; sub.height = sliceH;
+        const ctx = sub.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pageW, sliceH);
+        ctx.drawImage(canvas, 0, curY, pageW, sliceH, 0, 0, pageW, sliceH);
+        // Do not discard faint/sparse content. Only skip truly blank slices.
+        if (blankRows.subarray(curY, cutY).some(v => !v)) {
+          pageImgs.push({w: pageW, h: sliceH, hFrac: sliceH / maxSliceH,
+            bytes: dataUrlBytes(sub.toDataURL('image/jpeg', 0.94))});
+        }
+        sub.width = sub.height = 0;
+        curY = cutY;
+      }
+      if (!pageImgs.length) throw new Error('PDF không có nội dung.');
+      return buildPdfBlob(pageImgs);
+    } finally {
+      sheet.remove();
+      if (canvas) canvas.width = canvas.height = 0;
     }
-
-    canvas.width = canvas.height = 0;
-    return buildPdfBlob(pageImgs);
   }
 
   /* ===== 4. TẢI TRỌN BỘ (.ZIP KÈM 2 HÌNH MINH HỌA) ===== */

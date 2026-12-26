@@ -1,0 +1,65 @@
+makeLesson('S452', {
+  scripts: [
+    [0, ['flag'], ['wipe', 'Dãy'], ['set', 'Tổng', 0], ['say', 'Chạm giỏ 3 rồi giỏ 7']],
+    [0, ['receive', 'Giỏ đầu'], ['use', 'Ghi', 3]],
+    [0, ['def', 'Ghi', 'Số'], ['push', ['param', 'Số'], 'Dãy'], ['add', 'Tổng', ['param', 'Số']]],
+    [1, ['receive', 'Đọc'], ['say', ['var', 'Tổng']]],
+    [0, ['receive', 'Giỏ sau'], ['use', 'Ghi', 7], ['send', 'Đọc']],
+    [2, ['flag'], ['go', -118, -85]],
+    [
+      2,
+      ['click'],
+      [
+        'either',
+        ['=', ['length', 'Dãy'], 0],
+        [
+          ['glide', 0.55, -120, 5],
+          ['send', 'Giỏ đầu'],
+        ],
+        [['tell', 'Xem lại thứ tự!', 0.7]],
+      ],
+    ],
+    [3, ['flag'], ['go', 118, -85]],
+    [
+      3,
+      ['click'],
+      [
+        'either',
+        ['=', ['length', 'Dãy'], 1],
+        [
+          ['glide', 0.55, 120, 5],
+          ['send', 'Giỏ sau'],
+        ],
+        [['tell', 'Xem lại thứ tự!', 0.7]],
+      ],
+    ],
+  ],
+  vars: ['Tổng'],
+  lists: { Dãy: [] },
+  pen: false,
+  music: false,
+  bugs: [
+    { path: [4, 2], kind: 'omit' },
+    { path: [4, 3], kind: 'message', wrong: ['send', 'Nghỉ'] },
+  ],
+  count: 2,
+  tests: { Tổng: '10', say: '10', list: '3,7' },
+  hint: 'Giỏ thứ ba:Gọi Ghi thêm một lần.',
+  positions: [
+    [-120, 98],
+    [120, 98],
+    [-118, -85],
+    [118, -85],
+  ],
+  sizes: [27, 27, 100, 100],
+  layers: [4, 1, 2, 3],
+  round: {
+    mode: 'click',
+    target: 2,
+    guide: 'Giỏ tới tay bạn mới ghi số quả. Sau lần ghi thứ hai, gửi tin Đọc để báo tổng.',
+    call: 'Đếm cả hai giỏ',
+    alt: 4,
+    actions: [2, 3],
+    wrong: 3,
+  },
+});

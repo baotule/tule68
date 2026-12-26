@@ -1,0 +1,209 @@
+/* Kho Scratch — Glass Liquid cam vàng, đồng bộ tht-d1 (chuẩn chốt 21/12/2026).
+   Lớp áo riêng: gỡ glass.css + glass.js (và 2 dòng gắn trong index.html) là về gốc,
+   không đụng logic/lọc/chi tiết/in A4/màu khối lệnh. Nhẹ (gốc) = không blur. */
+:root {
+  --g-ink: #16244a; --g-muted: #47587c; --g-pri: #b47206;
+  --g-glass: rgba(255,252,244,.46); --g-glass2: rgba(255,250,238,.28);
+  --g-brd: rgba(255,255,255,.82); --g-input: rgba(255,255,255,.55);
+  --g-top: 251,224,172; --g-shadow: 0 12px 32px rgba(146,84,4,.16);
+  --g-bgimg:
+    radial-gradient(560px 380px at 6% -4%, rgba(245,158,11,.68), transparent 65%),
+    radial-gradient(640px 420px at 97% 4%, rgba(251,191,36,.62), transparent 65%),
+    radial-gradient(520px 520px at 50% 110%, rgba(249,115,22,.48), transparent 65%),
+    radial-gradient(420px 320px at 88% 92%, rgba(96,165,250,.28), transparent 65%),
+    linear-gradient(160deg, #fde0a8, #fef0cd 48%, #ffda8f);
+  --ink: var(--g-ink); --sub: var(--g-muted); --accent: #a85a06;
+  --surface: var(--g-glass); --border: var(--g-brd); --wash: rgba(255,244,214,.55);
+  --line: rgba(217,154,30,.35); --bg: #fbe0ac;
+}
+html[data-theme='dark'] {
+  --g-ink: #eef2fb; --g-muted: #b6c2dc; --g-pri: #f4cc72;
+  --g-glass: rgba(34,40,62,.52); --g-glass2: rgba(34,40,62,.34);
+  --g-brd: rgba(244,204,114,.30); --g-input: rgba(13,20,38,.55);
+  --g-top: 23,17,6; --g-shadow: 0 12px 32px rgba(0,0,0,.38);
+  --g-bgimg:
+    radial-gradient(560px 380px at 6% -4%, rgba(180,83,9,.55), transparent 65%),
+    radial-gradient(640px 420px at 97% 4%, rgba(217,119,6,.42), transparent 65%),
+    radial-gradient(520px 520px at 50% 110%, rgba(154,52,18,.40), transparent 65%),
+    radial-gradient(420px 320px at 88% 92%, rgba(37,99,235,.30), transparent 65%),
+    linear-gradient(160deg, #1d1408, #0f1729 55%, #241a08);
+  --accent: #ffba68; --wash: rgba(244,204,114,.16); --bg: #171106;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] {
+    --g-ink: #eef2fb; --g-muted: #b6c2dc; --g-pri: #f4cc72;
+    --g-glass: rgba(34,40,62,.52); --g-glass2: rgba(34,40,62,.34);
+    --g-brd: rgba(244,204,114,.30); --g-input: rgba(13,20,38,.55);
+    --g-top: 23,17,6; --g-shadow: 0 12px 32px rgba(0,0,0,.38);
+    --g-bgimg:
+      radial-gradient(560px 380px at 6% -4%, rgba(180,83,9,.55), transparent 65%),
+      radial-gradient(640px 420px at 97% 4%, rgba(217,119,6,.42), transparent 65%),
+      radial-gradient(520px 520px at 50% 110%, rgba(154,52,18,.40), transparent 65%),
+      radial-gradient(420px 320px at 88% 92%, rgba(37,99,235,.30), transparent 65%),
+      linear-gradient(160deg, #1d1408, #0f1729 55%, #241a08);
+    --accent: #ffba68; --wash: rgba(244,204,114,.16); --bg: #171106;
+  }
+}
+html { background: #fbe0ac; }
+html[data-theme='dark'] { background: #171106; }
+body { background: var(--g-bgimg); background-attachment: fixed; color: var(--g-ink); overflow-x: clip; }
+.hero:before { background: transparent; } /* bỏ dải kem phẳng, để vệt sáng xuyên qua */
+
+/* Thanh trên tràn hai góc, chân tan vào nền; logo không khung; tên trường 2 dòng Baloo 2 */
+header {
+  background: linear-gradient(180deg, rgba(var(--g-top),.94), rgba(var(--g-top),.58) 72%, rgba(var(--g-top),0));
+  border: 0; margin-bottom: -1px; padding-top: env(safe-area-inset-top);
+}
+.brand { font-family: Baloo, BVP, sans-serif; background: transparent; border: 0; box-shadow: none; color: var(--g-ink); }
+.brand img { border: 0; box-shadow: none; background: transparent; }
+.brand strong { color: var(--g-ink); }
+footer {
+  background: linear-gradient(150deg, var(--g-glass), var(--g-glass2) 62%);
+  border: 0; border-top: 1px solid var(--g-brd); color: var(--g-muted);
+}
+#mode { display: none; } /* chọn giao diện chuyển vào Cài đặt; gỡ glass là hiện lại */
+
+/* Thẻ kính trong thấy nền xuyên qua */
+.card, article, #filters, .check {
+  background: linear-gradient(150deg, var(--g-glass), var(--g-glass2) 62%);
+  border: 1px solid var(--g-brd); color: var(--g-ink);
+  box-shadow: inset 0 1px 0 var(--g-brd), var(--g-shadow);
+}
+.card { background: var(--g-input); }
+.card:hover { border-color: #d99a1e; }
+html[data-glass='light'] .card, html[data-glass='light'] article,
+html[data-glass='light'] #filters { background: var(--g-input); }
+html[data-glass='full'] header, html[data-glass='full'] #filters,
+html[data-glass='full'] article, html[data-glass='full'] #setDlg, html[data-glass='full'] footer {
+  backdrop-filter: blur(16px) saturate(1.55); -webkit-backdrop-filter: blur(16px) saturate(1.55);
+}
+html[data-glass='balanced'] header, html[data-glass='balanced'] #filters, html[data-glass='balanced'] #setDlg {
+  backdrop-filter: blur(8px) saturate(1.4); -webkit-backdrop-filter: blur(8px) saturate(1.4);
+}
+.code { background: rgba(255,255,255,.85); box-shadow: 0 2px 8px rgba(146,84,4,.18); }
+.arrow { background: var(--g-glass2); border: 1px solid var(--g-brd); color: var(--g-pri); }
+th, .check { background: var(--wash); }
+td, th, details { border-color: var(--g-brd); }
+.inner { background: var(--g-input); } /* ruột khối lệnh, màu khối giữ nguyên */
+
+/* Ô nhập/lọc kính, trạng thái chọn sáng rõ */
+input, select {
+  background: var(--g-input); color: var(--g-ink); border: 1px solid var(--g-brd);
+  border-radius: 999px; box-shadow: inset 0 1px 0 var(--g-brd);
+}
+input::placeholder { color: var(--g-muted); }
+button:where(:not(#bundle):not(.primary):not(#project):not(.set-open):not(.theme-btn):not(#setClose)) {
+  background: var(--g-glass2); color: var(--g-ink); border: 1px solid var(--g-brd); border-radius: 999px;
+}
+#reset { background: none; border: 0; color: var(--g-pri); }
+.tools a {
+  background: var(--g-glass2); border: 1px solid var(--g-brd); border-radius: 999px; padding: 0 14px; color: var(--g-ink);
+}
+
+/* Nút chính cam chuyển sắc + tia sáng lướt 3,2 giây */
+#bundle, .primary, #project, nav [aria-pressed='true'], #setClose {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #c67b08, #e59d1c); border: 1px solid transparent;
+  color: #fff; border-radius: 999px; box-shadow: 0 8px 20px rgba(198,123,8,.35);
+}
+html[data-sweep='on'] #bundle::after, html[data-sweep='on'] .primary::after,
+html[data-sweep='on'] #project::after, html[data-sweep='on'] nav [aria-pressed='true']::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.42) 50%, transparent 60%);
+  transform: translateX(-120%); animation: g-sweep 3.2s ease-in-out infinite;
+}
+@keyframes g-sweep { 0%,55% { transform: translateX(-120%); } 85%,100% { transform: translateX(120%); } }
+
+/* Tab viên kính, không cắt chữ */
+nav button { border-radius: 999px; white-space: nowrap; color: var(--g-muted); padding: 0 16px; }
+nav [aria-pressed='true'] { color: #fff; }
+
+/* Nút tròn sáng/tối + bánh răng, SVG rõ cả hai nền */
+.set-open, .theme-btn {
+  width: 46px; height: 46px; min-height: 46px; padding: 0; border-radius: 50%; flex: none;
+  background: var(--g-glass2); border: 1px solid var(--g-brd); color: #8a5603;
+  box-shadow: inset 0 1px 0 var(--g-brd), 0 6px 16px rgba(146,84,4,.14);
+}
+html[data-theme='dark'] .set-open, html[data-theme='dark'] .theme-btn { color: #f4cc72; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .set-open, html[data-theme='auto'] .theme-btn { color: #f4cc72; }
+}
+.set-open svg, .theme-btn svg {
+  display: block; width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
+}
+.theme-btn svg [data-fill] { fill: currentColor; stroke: none; }
+.g-tools { display: flex; gap: 9px; align-items: center; }
+
+/* Kính dẫn lối: thẻ/ô đang thao tác sáng viền cam */
+.card, article, #filters { transition: box-shadow .18s, border-color .18s, transform .17s; }
+html[data-guide='on'] .card:focus-visible, html[data-guide='on'] .card:hover,
+html[data-guide='on'] #filters:focus-within, html[data-guide='on'] article:focus-within {
+  border-color: #d99a1e;
+  box-shadow: 0 0 0 2px rgba(217,154,30,.42), inset 0 1px 0 var(--g-brd), var(--g-shadow);
+}
+.show .controls { background: linear-gradient(180deg, rgba(var(--g-top),.92), rgba(var(--g-top),0)); }
+
+/* Hộp Cài đặt gọn 6 dòng */
+#setDlg {
+  width: min(400px, 94vw); padding: 18px; border: 1px solid var(--g-brd); border-radius: 22px;
+  color: var(--g-ink); box-shadow: var(--g-shadow);
+  background: linear-gradient(150deg, rgba(255,253,247,.98), rgba(254,243,214,.97));
+}
+html[data-theme='dark'] #setDlg { background: linear-gradient(150deg, rgba(34,40,62,.98), rgba(23,17,6,.97)); }
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] #setDlg { background: linear-gradient(150deg, rgba(34,40,62,.98), rgba(23,17,6,.97)); }
+}
+#setDlg::backdrop { background: rgba(40,24,4,.45); }
+#setDlg h2 { margin-bottom: 4px; }
+.set-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 11px 0; border-bottom: 1px solid var(--g-brd);
+}
+.set-row:last-of-type { border-bottom: 0; }
+.set-row > b { flex: 1 1 90px; color: var(--g-ink); }
+.set-row > span { color: var(--g-muted); font-weight: 600; }
+.set-running { flex-basis: 100%; text-align: right; color: var(--g-muted); font-size: 13px; font-weight: 600; }
+.set-running b { color: var(--g-pri); }
+.seg {
+  display: flex; gap: 3px; background: var(--g-glass2); border: 1px solid var(--g-brd);
+  border-radius: 999px; padding: 3px; flex-wrap: wrap; justify-content: flex-end;
+}
+.seg button {
+  white-space: nowrap; border: 0; background: transparent; color: var(--g-muted);
+  border-radius: 999px; padding: 5px 9px; min-height: 0; font-size: .8rem; font-weight: 600; box-shadow: none;
+}
+.seg button.on {
+  background: linear-gradient(135deg, #c67b08, #e59d1c); color: #fff; font-weight: 800;
+  box-shadow: 0 2px 8px rgba(198,123,8,.35);
+}
+.sw {
+  appearance: none; -webkit-appearance: none; width: 44px; height: 25px; min-height: 25px; flex: none;
+  border-radius: 999px; background: rgba(150,130,100,.45); position: relative; cursor: pointer;
+  margin: 0; border: 0; padding: 0;
+}
+.sw::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%;
+  background: #fff; transition: left .18s; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.sw:checked { background: #d98a06; }
+.sw:checked::after { left: 22px; }
+#setClose { width: 100%; margin-top: 14px; }
+
+@media (max-width: 680px) {
+  .set-open, .theme-btn { width: 42px; height: 42px; min-height: 42px; }
+  #setDlg { padding: 16px; }
+  .seg button { padding: 5px 7px; font-size: .74rem; }
+  .set-row > b { flex-basis: 74px; }
+  nav button { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bundle::after, .primary::after, #project::after, nav [aria-pressed='true']::after { animation: none; }
+}
+/* Phiếu in A4 trắng tuyệt đối, không kính */
+@media print {
+  header, footer, #setDlg, .g-tools { display: none !important; }
+  body { background: #fff !important; }
+  #paper, #paper article { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  .card, article, #filters { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}

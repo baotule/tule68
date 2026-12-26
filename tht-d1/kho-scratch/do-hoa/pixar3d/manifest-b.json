@@ -1,0 +1,621 @@
+[
+  {
+    "file": "nhan-vat/den-1-dung-vay.svg",
+    "name": "Đèn — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 17897,
+    "svg_bytes": 24021,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.7,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/den-2-buoc.svg",
+    "name": "Đèn — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 16205,
+    "svg_bytes": 21765,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 67.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/den-3-nhay-vui.svg",
+    "name": "Đèn — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 17346,
+    "svg_bytes": 23285,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 67.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/gio-sao-1-dung-vay.svg",
+    "name": "Giỏ sao — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 25711,
+    "svg_bytes": 34441,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 52.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/gio-sao-2-buoc.svg",
+    "name": "Giỏ sao — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 21236,
+    "svg_bytes": 28473,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/gio-sao-3-nhay-vui.svg",
+    "name": "Giỏ sao — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 21442,
+    "svg_bytes": 28749,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/vien-ngoc-1-dung-vay.svg",
+    "name": "Viên ngọc — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 23091,
+    "svg_bytes": 30945,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 53.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/vien-ngoc-2-buoc.svg",
+    "name": "Viên ngọc — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 17298,
+    "svg_bytes": 23221,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 69.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/vien-ngoc-3-nhay-vui.svg",
+    "name": "Viên ngọc — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 18255,
+    "svg_bytes": 24497,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 68.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/mat-troi-1-dung-vay.svg",
+    "name": "Mặt Trời — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 18241,
+    "svg_bytes": 24481,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 48.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/mat-troi-2-buoc.svg",
+    "name": "Mặt Trời — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 17972,
+    "svg_bytes": 24121,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 50.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/mat-troi-3-nhay-vui.svg",
+    "name": "Mặt Trời — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 17342,
+    "svg_bytes": 23281,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 57.9,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/mam-cay-1-dung-vay.svg",
+    "name": "Mầm cây — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 19121,
+    "svg_bytes": 25653,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 59.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/mam-cay-2-buoc.svg",
+    "name": "Mầm cây — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 17099,
+    "svg_bytes": 22957,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/mam-cay-3-nhay-vui.svg",
+    "name": "Mầm cây — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 18886,
+    "svg_bytes": 25341,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/dong-ho-1-dung-vay.svg",
+    "name": "Đồng hồ — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 22341,
+    "svg_bytes": 29945,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 49.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/dong-ho-2-buoc.svg",
+    "name": "Đồng hồ — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 21732,
+    "svg_bytes": 29133,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 51.9,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/dong-ho-3-nhay-vui.svg",
+    "name": "Đồng hồ — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 19868,
+    "svg_bytes": 26649,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 59.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/o-khoa-1-dung-vay.svg",
+    "name": "Ổ khóa — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 18758,
+    "svg_bytes": 25169,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 57.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/o-khoa-2-buoc.svg",
+    "name": "Ổ khóa — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 18536,
+    "svg_bytes": 24873,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 60.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/o-khoa-3-nhay-vui.svg",
+    "name": "Ổ khóa — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 19447,
+    "svg_bytes": 26089,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 60.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/not-nhac-1-dung-vay.svg",
+    "name": "Nốt nhạc — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 15434,
+    "svg_bytes": 20737,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 68.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/not-nhac-2-buoc.svg",
+    "name": "Nốt nhạc — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 14697,
+    "svg_bytes": 19753,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 70.7,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/not-nhac-3-nhay-vui.svg",
+    "name": "Nốt nhạc — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 15231,
+    "svg_bytes": 20465,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 70.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/the-so-1-dung-vay.svg",
+    "name": "Thẻ số — đứng vẫy",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 16686,
+    "svg_bytes": 22405,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 47.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/the-so-2-buoc.svg",
+    "name": "Thẻ số — bước",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 16247,
+    "svg_bytes": 21821,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 49.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/the-so-3-nhay-vui.svg",
+    "name": "Thẻ số — nhảy vui",
+    "type": "nhan-vat",
+    "size": "320x320",
+    "png_bytes": 16877,
+    "svg_bytes": 22661,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 52.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "phong-nen/san-truong.svg",
+    "name": "Sân trường",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 39576,
+    "svg_bytes": 52926
+  },
+  {
+    "file": "phong-nen/duong-pho.svg",
+    "name": "Đường phố",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 45425,
+    "svg_bytes": 60726
+  },
+  {
+    "file": "phong-nen/vu-tru.svg",
+    "name": "Vũ trụ",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 29597,
+    "svg_bytes": 39622
+  },
+  {
+    "file": "phong-nen/duoi-bien.svg",
+    "name": "Dưới biển",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 38462,
+    "svg_bytes": 51442
+  },
+  {
+    "file": "phong-nen/bo-song.svg",
+    "name": "Bờ sông",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 44390,
+    "svg_bytes": 59346
+  },
+  {
+    "file": "phong-nen/nui-rung.svg",
+    "name": "Núi rừng",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 43666,
+    "svg_bytes": 58382
+  },
+  {
+    "file": "phong-nen/cho-que.svg",
+    "name": "Chợ quê",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 46958,
+    "svg_bytes": 62770
+  },
+  {
+    "file": "phong-nen/thu-vien.svg",
+    "name": "Thư viện",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 39454,
+    "svg_bytes": 52766
+  },
+  {
+    "file": "phong-nen/phong-thi-nghiem.svg",
+    "name": "Phòng thí nghiệm",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 33980,
+    "svg_bytes": 45466
+  },
+  {
+    "file": "phong-nen/san-choi.svg",
+    "name": "Sân chơi",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 42919,
+    "svg_bytes": 57386
+  },
+  {
+    "file": "phong-nen/trang-trai.svg",
+    "name": "Trang trại",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 42334,
+    "svg_bytes": 56606
+  },
+  {
+    "file": "phong-nen/thanh-pho-dem.svg",
+    "name": "Thành phố đêm",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 39236,
+    "svg_bytes": 52474
+  },
+  {
+    "file": "phong-nen/bien-dao.svg",
+    "name": "Biển đảo",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 28773,
+    "svg_bytes": 38522
+  },
+  {
+    "file": "phong-nen/dong-co.svg",
+    "name": "Đồng cỏ",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 35791,
+    "svg_bytes": 47882
+  },
+  {
+    "file": "phong-nen/bai-bien.svg",
+    "name": "Bãi biển",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 29925,
+    "svg_bytes": 40058
+  },
+  {
+    "file": "phong-nen/nha-ga.svg",
+    "name": "Nhà ga",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 35771,
+    "svg_bytes": 47854
+  },
+  {
+    "file": "phong-nen/ao-sen.svg",
+    "name": "Ao sen",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 38056,
+    "svg_bytes": 50902
+  },
+  {
+    "file": "phong-nen/duong-den-truong.svg",
+    "name": "Đường đến trường",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 35420,
+    "svg_bytes": 47386
+  },
+  {
+    "file": "phong-nen/phong-nhac.svg",
+    "name": "Phòng nhạc",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 31313,
+    "svg_bytes": 41910
+  },
+  {
+    "file": "phong-nen/bang-lop-hoc.svg",
+    "name": "Bảng lớp học",
+    "type": "phong-nen",
+    "size": "480x360",
+    "jpg_bytes": 23346,
+    "svg_bytes": 31286
+  }
+]
