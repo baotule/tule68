@@ -1,0 +1,53 @@
+makeLesson('S058', {
+  scripts: [
+    [0, ['flag'], ['back', 'Đêm'], ['set', 'Số', 3], ['say', 'Bấm Rô-bốt'], ['set', 'Thời gian', 0]],
+    [
+      0,
+      ['click'],
+      ['reset'],
+      [
+        'repeat',
+        3,
+        [
+          ['send', 'Nhịp'],
+          ['say', ['var', 'Số']],
+          ['wait', 0.5],
+          ['add', 'Số', -1],
+        ],
+      ],
+      ['back', 'Ngày'],
+      ['say', 'Bắt đầu'],
+      ['set', 'Thời gian', ['/', ['round', ['×', ['timer'], 10]], 10]],
+      ['send', 'Đích'],
+    ],
+    [1, ['flag'], ['go', -145, -68]],
+    [1, ['receive', 'Nhịp'], ['dy', 56]],
+    [2, ['receive', 'Đích'], ['hide']],
+    [2, ['flag'], ['show']],
+  ],
+  vars: ['Số', 'Thời gian'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [
+    { path: [1, 3], kind: 'out' },
+    { path: [1, 4], kind: 'omit' },
+  ],
+  count: 2,
+  tests: { Số: '0', back: '1', say: 'Bắt_đầu' },
+  hint: 'Tạm dừng:Đợi em chạm sân khấu.',
+  positions: [
+    [0, -10],
+    [-145, -68],
+    [-145, 100],
+  ],
+  sizes: [27, 25, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Đọc số trước khi trừ một. Đếm tới 0 mới mở màn ngày.',
+    call: 'Cùng đếm ngược',
+    alt: 4,
+  },
+});

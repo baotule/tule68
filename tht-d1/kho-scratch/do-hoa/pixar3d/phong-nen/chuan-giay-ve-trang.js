@@ -1,0 +1,1 @@
+Object.assign(pixarCache,{"do-hoa/pixar3d/phong-nen/chuan-giay-ve-trang.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f7f5e9\" rx=\"0\"/><rect x=\"4\" y=\"4\" width=\"472\" height=\"352\" rx=\"10\" fill=\"none\" stroke=\"#ced7cf\" stroke-width=\"5\"/></svg>\n"});

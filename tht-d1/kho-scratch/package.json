@@ -1,0 +1,14 @@
+{
+  "name": "kho-scratch-d1",
+  "private": true,
+  "scripts": {
+    "test": "node vat-the.cjs --check && node test.cjs && python3 tests/print.py",
+    "test:vm": "node test.cjs",
+    "test:sample": "node vat-the.cjs --check && node test.cjs --sample && python3 tests/print.py"
+  },
+  "devDependencies": {
+    "jszip": "3.10.2",
+    "scratch-storage": "6.2.1",
+    "scratch-vm": "5.0.300"
+  }
+}

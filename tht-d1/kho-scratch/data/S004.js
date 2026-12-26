@@ -1,0 +1,42 @@
+makeLesson('S004', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['go', -100, 60],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
+      ['go', ['mx'], ['my']],
+      ['wait', 1],
+      ['dy', ['×', -2, ['height']]],
+      ['say', 'Đây là ảnh của mình!'],
+    ],
+  ],
+  vars: [],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [1, 4], kind: 'omit' }],
+  count: 1,
+  tests: { x: '100', y: '-60' },
+  hint: 'Soi dọc:Đảo dấu x.',
+  positions: [
+    [-100, 60],
+    [100, 60],
+  ],
+  sizes: [27, 140],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Giữ nguyên x và bớt hai lần độ cao để sang bờ đối diện.',
+    call: 'Soi qua mặt nước',
+    alt: 4,
+  },
+});
