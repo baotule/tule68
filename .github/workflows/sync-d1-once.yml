@@ -1,0 +1,43 @@
+name: One-time verified D1 sync
+on:
+  push:
+    branches: [codex/sync-bootstrap-2026-12-26]
+    paths: [.github/workflows/sync-d1-once.yml]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6bfe0923ee667e838feba8d8ee8e813c96f859b1
+          fetch-depth: 1
+          sparse-checkout: |
+            README.md
+          sparse-checkout-cone-mode: false
+      - name: Copy pinned public source into separate branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          OLD=6bfe0923ee667e838feba8d8ee8e813c96f859b1
+          SRC=728f73fee7b56b57cb48a399f6c5804662e9ae25
+          [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$OLD" ]]
+          [[ "$(git rev-parse HEAD)" == "$OLD" ]]
+          git fetch --depth=1 https://github.com/lebaotu/tule68.git "$SRC"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$SRC" ]]
+          [[ "$(git rev-parse "$SRC^{tree}")" == 24d35a1dae17b6512776269bf66103d0be2452e2 ]]
+          export GIT_INDEX_FILE="$RUNNER_TEMP/sync-exact-index"
+          git -c core.sparseCheckout=false read-tree "$OLD"
+          git ls-files -z tht-d1 tht-d1-120 | python -c 'import sys; p=sys.stdin.buffer.read().split(b"\0");sys.stdout.buffer.write(b"".join(b"0 "+b"0"*40+b"\t"+x+b"\0" for x in p if x))' | git update-index -z --index-info
+          git ls-tree -r -z "$SRC" tht-d1 tht-d1-120 | git update-index -z --index-info
+          TREE=$(git write-tree)
+          [[ "$TREE" == 521da1bab196e456b7c5ee03cd1e9800b2326c2f ]]
+          [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$OLD" ]]
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SNAP=$(printf '%s\n' 'Snapshot exact lebaotu/tule68 728f73f (26/12/2026)' | git commit-tree "$SRC^{tree}" -p "$OLD")
+          SYNC=$(printf '%s\n' 'Sync D1 and D1-120 exact 728f73f; preserve A/M1 and baotule root' | git commit-tree "$TREE" -p "$OLD")
+          git push --atomic origin "$SNAP:refs/heads/backup/lebaotu-snapshot-2026-12-26" "$SYNC:refs/heads/codex/sync-d1-728f73f-2026-12-26"
+          printf 'Snapshot %s\nSync %s\n' "$SNAP" "$SYNC"
