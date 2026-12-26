@@ -1,0 +1,38 @@
+makeLesson('S103', {
+  scripts: [
+    [0, ['flag'], ['tempo', 90], ['say', 'Bấm Bạn đồng hành']],
+    [
+      0,
+      ['click'],
+      ['note', 60, 1],
+      ['send', 'Cao'],
+      ['note', 64, 1],
+      ['send', 'Cao'],
+      ['note', 67, 1],
+      ['say', 'Son'],
+    ],
+    [1, ['flag'], ['go', -120, -80]],
+    [1, ['receive', 'Cao'], ['dy', 48]],
+  ],
+  vars: [],
+  lists: {},
+  pen: false,
+  music: true,
+  bugs: [{ path: [1, 7], kind: 'omit' }],
+  count: 1,
+  tests: { tempo: '90', say: 'Son' },
+  hint: 'Lên quãng tám:Thêm nốt 72.',
+  positions: [
+    [-30, 30],
+    [-120, -80],
+  ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Đặt nhịp độ 90. Chơi nốt 60, 64 rồi 67 với thời lượng bằng nhau.',
+    call: 'Nghe nốt cuối',
+    alt: 4,
+  },
+});

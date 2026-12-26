@@ -25,7 +25,7 @@
   const failHistory = () => toast('Lỗi lưu lịch sử đề trên máy này.', true);
   const examProblem = id => (!external(state.currentExam)&&state.currentExam?.items.find(it => it.problem.id === id)?.problem) || state.bankMap[id];
 
-  const appearance = global.THTAppearance;
+  const LS_THEME = 'tht-a1-theme';
   const LS_USED = 'tht-a1-used-ids';
   const LS_HIST = 'tht-a1-history';
   const LS_SETTINGS = 'tht-a1-settings';
@@ -178,25 +178,32 @@
   }
 
   /* ===== THEME ===== */
-  const THEME_MODES = appearance.modes;
-  const THEME_NAMES = appearance.names;
+  const THEME_MODES = ['auto', 'light', 'dark'];
+  const THEME_NAMES = ['Tự động', 'Sáng', 'Tối'];
   let themeSwap = null;
 
-  function applyTheme(pref, animateIcon = false, persist = true) {
-    pref = appearance.paint(pref);
-    if (persist) appearance.save(pref);
+  function resolvedTheme(pref) {
+    return pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      ? 'dark' : 'light';
+  }
+
+  function applyTheme(pref, animateIcon = false) {
+    if (!THEME_MODES.includes(pref)) pref = 'auto';
+    try { localStorage.setItem(LS_THEME, pref); } catch (_) {}
+    const root = document.documentElement;
+    root.dataset.theme = resolvedTheme(pref);
+    root.dataset.themePref = pref;
     const button = $('aTheme');
     const index = THEME_MODES.indexOf(pref);
-    label(button, t('Giao diện') + ': ' + t(THEME_NAMES[index]));
-    const glyph = appearance.glyph(pref);
-    if (button.dataset.mode !== glyph) {
+    label(button, t('Giao diện: {0}. Bấm để chuyển sang {1}', t(THEME_NAMES[index]), t(THEME_NAMES[(index + 1) % 3])));
+    if (button.dataset.mode !== pref) {
       button.toggleAttribute('data-animate-glyph', animateIcon);
       button.dataset.previous = button.dataset.mode;
-      button.dataset.mode = glyph;
+      button.dataset.mode = pref;
     }
   }
 
-  function switchTheme(pref, persist = true) {
+  function switchTheme(pref) {
     const root = document.documentElement;
     const canMove = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (themeSwap) {
@@ -206,15 +213,15 @@
     }
     // Chỉ trộn hai ảnh chụp nếu màu thực sự đổi; không chạy chuyển cảnh khi khởi động.
     // Trình duyệt cũ vẫn đổi màu ngay và xoay biểu tượng bằng CSS.
-    if (!canMove || root.dataset.theme === appearance.resolve(pref) || !document.startViewTransition || document.hidden) {
-      applyTheme(pref, canMove, persist);
+    if (!canMove || root.dataset.theme === resolvedTheme(pref) || !document.startViewTransition || document.hidden) {
+      applyTheme(pref, canMove);
       return;
     }
     root.classList.add('a-theme-crossfade');
     const swap = { pref, transition: null };
     themeSwap = swap;
     swap.transition = document.startViewTransition(() => {
-      if (themeSwap === swap) applyTheme(pref, false, persist);
+      if (themeSwap === swap) applyTheme(pref);
     });
     // ready có thể bị từ chối khi người dùng bấm tiếp hoặc chuyển sang tab khác.
     swap.transition.ready.catch(() => {});
@@ -231,13 +238,15 @@
   function refreshAutoTheme() {
     const root = document.documentElement;
     const pref = themeSwap?.pref || root.dataset.themePref || 'auto';
-    if (pref === 'auto' && !themeSwap && root.dataset.theme !== appearance.resolve(pref)) switchTheme(pref);
+    if (pref === 'auto' && !themeSwap && root.dataset.theme !== resolvedTheme(pref)) switchTheme(pref);
   }
   function watchSystemTheme() {
-    appearance.watch(pref => {
-      const current = themeSwap?.pref || document.documentElement.dataset.themePref;
-      if (pref !== current) switchTheme(pref, false);
-    }, refreshAutoTheme);
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    try {
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', refreshAutoTheme);
+      else if (typeof mq.addListener === 'function') mq.addListener(refreshAutoTheme);
+    } catch (_) {}
     window.addEventListener('pageshow', refreshAutoTheme);
     window.addEventListener('focus', refreshAutoTheme);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAutoTheme(); });
@@ -685,7 +694,7 @@
     }
     html += '<optgroup label="' + U.esc(t('Toàn bộ ngân hàng ({0} bài)',state.bank.length)) + '">';
     state.bank.forEach(function (p) {
-      html += '<option data-topic= + U.esc(M.catMap[p.category]||p.category) +  value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>[' + U.esc(p.id) + '] ' + U.esc(p.title) + ' (' + U.esc(p.filename) + ')</option>';
+      html += '<option value="' + U.esc(p.id) + '"' + (p.id === curId ? ' selected' : '') + '>[' + U.esc(p.id) + '] ' + U.esc(p.title) + ' (' + U.esc(p.filename) + ')</option>';
     });
     html += '</optgroup>';
     sel.innerHTML = html;
@@ -715,17 +724,6 @@
     let out = '';
     for (let i = 1; i <= lines; i++) out += i + '\n';
     gut.textContent = out;
-    const ink = $('teacherInk');
-    if (ink && global.THTPythonInk) {
-      global.THTPythonInk.paint(ink, ta.value, ta.value.endsWith('\n') ? ' ' : '');
-      ta.parentElement.classList.add('ink-ready');
-      syncTeacherInk();
-    }
-  }
-
-  function syncTeacherInk() {
-    const ta=$('studentCode'), ink=$('teacherInk');
-    if(ink){ink.scrollTop=ta.scrollTop;ink.scrollLeft=ta.scrollLeft;$('codeGutter').scrollTop=ta.scrollTop;}
   }
 
   async function loadStarterForCurrent() {
@@ -792,17 +790,16 @@
       report.results.forEach(function (r) {
         let detail = '';
         if (r.verdict === 'AC') {
-          detail = '<code class="run-output">' + U.esc(r.actual || '(không có kết quả)') + '</code>';
+          detail = '<span class="sub-note">Khớp hoàn toàn</span>';
         } else if (r.verdict === 'WA') {
           const expShort = r.expected.length > 90 ? r.expected.slice(0, 90) + '...' : r.expected;
           const gotShort = r.actual.length > 90 ? r.actual.slice(0, 90) + '...' : (r.actual || '(rỗng)');
-          detail = '<div class="run-compare"><div><strong>Kết quả mong đợi</strong><pre>' + U.esc(expShort) + '</pre></div><div><strong>Kết quả của em</strong><pre>' + U.esc(gotShort) + '</pre></div></div>';
+          detail = '<div><strong>Mong đợi:</strong> <code>' + U.esc(expShort) + '</code></div><div><strong>Thực tế:</strong> <code>' + U.esc(gotShort) + '</code></div>';
         } else {
-          detail = (r.verdict==='RE'&&global.THTPythonInk ? '<p class="run-hint">'+ U.esc(global.THTPythonInk.hint(r.error,code))+'</p>' : '') +
-            '<code class="run-hint">' + U.esc(String(r.error||'').slice(-450)) + '</code>';
+          detail = '<code style="color:var(--red);font-size:0.8rem">' + U.esc(r.error.slice(0, 220)) + '</code>';
         }
         html += '<tr><td><strong>' + U.esc(r.label) + '</strong></td><td>ST' + r.subtest + '</td>' +
-          '<td><span class="run-badge st-' + r.verdict + '">' + (r.verdict==='AC'?(global.THTPythonInk?.check||'')+'Đúng':r.verdict==='WA'?'Chưa đúng':r.verdict==='RE'?'Lỗi Python':r.verdict) + '</span></td>' +
+          '<td><span class="st-badge st-' + r.verdict + '">' + r.verdict + '</span></td>' +
           '<td>' + r.ms + ' ms</td><td>' + detail + '</td></tr>';
       });
       html += '</tbody></table></div>';
@@ -1356,7 +1353,10 @@
   }
 
   function bindEvents() {
-    appearance.menu($('aTheme'), switchTheme);
+    $('aTheme').addEventListener('click',()=>{
+      const pref = themeSwap?.pref || document.documentElement.dataset.themePref;
+      switchTheme(THEME_MODES[(THEME_MODES.indexOf(pref) + 1) % 3]);
+    });
     $('aLanguage').addEventListener('click',()=>{
       toggle();applyTheme(document.documentElement.dataset.themePref);updateLockUI();
       renderAll(); sync.paint();
@@ -1645,8 +1645,15 @@
     const ta = document.getElementById('studentCode');
     if (ta) {
       ta.addEventListener('input', updateEditorGutter);
-      ta.addEventListener('scroll',syncTeacherInk);
-      global.THTCodeEdit.bind(ta);
+      ta.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = ta.selectionStart, end = ta.selectionEnd;
+          ta.value = ta.value.substring(0, s) + '    ' + ta.value.substring(end);
+          ta.selectionStart = ta.selectionEnd = s + 4;
+          updateEditorGutter();
+        }
+      });
     }
     const btnStarter = document.getElementById('btnLoadStarter');
     if (btnStarter) btnStarter.addEventListener('click', loadStarterForCurrent);
@@ -1834,7 +1841,8 @@
 
   let ready;
   document.addEventListener('DOMContentLoaded', function () {
-    applyTheme(appearance.load(), false, false);
+    const savedTheme = (function () { try { return localStorage.getItem(LS_THEME) || 'auto'; } catch (_) { return 'auto'; } })();
+    applyTheme(savedTheme);
     ready=loadStorage().then(openHistory).then(migrateHistory).then(reloadHistory);
     ready.catch(failHistory);
     sync.init({ db:()=>db, active:isPinUnlocked, update:async()=>{

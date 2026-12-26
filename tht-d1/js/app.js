@@ -972,6 +972,9 @@
     document.querySelectorAll('#navTabs button[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
     });
+    document.querySelectorAll('#navTabs button[data-href]').forEach(function (btn) {
+      btn.addEventListener('click', function () { window.location.href = btn.getAttribute('data-href'); });
+    });
 
     // Reuse the same teacher verifier, but require a fresh PIN for each unit edit.
     const unitDialog = $('unitDialog'), unitInput = $('unitInput');

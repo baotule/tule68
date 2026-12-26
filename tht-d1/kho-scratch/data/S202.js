@@ -1,0 +1,38 @@
+makeLesson('S202', {
+  scripts: [
+    [0, ['flag'], ['set', 'Mỗi', 0], ['say', 'Bao nhiêu viên?'], ['wear', 'Một']],
+    [
+      0,
+      ['receive', 'Đã chọn'],
+      ['set', 'Mỗi', ['/', ['var', 'Mỗi'], 2]],
+      ['say', ['var', 'Mỗi']],
+      ['wear', ['var', 'Mỗi']],
+    ],
+    [1, ['click'], ['set', 'Mỗi', 10], ['send', 'Đã chọn']],
+    [2, ['click'], ['set', 'Mỗi', 6], ['send', 'Đã chọn']],
+  ],
+  vars: ['Mỗi'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [1, 2], kind: 'swap' }],
+  count: 1,
+  tests: { Mỗi: '3', say: '3', wear: '3' },
+  hint: 'Chia ba:Thử số chia mới.',
+  positions: [
+    [0, -12],
+    [-82, -122],
+    [82, -122],
+    [-116, 72],
+    [116, 72],
+  ],
+  sizes: [100, 100, 100, 28, 28],
+  layers: [5, 1, 2, 3, 4],
+  round: {
+    mode: 'cards',
+    target: 2,
+    guide: 'Chia đôi số viên. Nói số kẹo mỗi bạn nhận rồi hiện hai đĩa đúng số viên.',
+    call: 'Mỗi bạn mấy viên?',
+    alt: 10,
+  },
+});

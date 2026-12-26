@@ -1,0 +1,88 @@
+makeLesson('S260', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['set', 'Khóa', 0],
+      ['back', 'Ngày'],
+      ['say', 'Chọn mã mở hai chốt'],
+      ['wear', 'Một'],
+      ['set', 'Thẻ', 0],
+    ],
+    [
+      0,
+      ['receive', 'Đã chọn'],
+      ['set', 'Khóa', 1],
+      ['send', 'Chốt đầu'],
+      ['wait', 0.65],
+      ['if', ['=', ['var', 'Thẻ'], 6], [['add', 'Khóa', 1]]],
+      [
+        'either',
+        ['=', ['var', 'Khóa'], 2],
+        [
+          ['back', 'Đêm'],
+          ['say', 'Mở'],
+          ['wear', 'Hai'],
+          ['send', 'Đích'],
+        ],
+        [['say', 'Sai mã! Bấm cờ để thử lại.']],
+      ],
+    ],
+    [
+      1,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 4],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [
+      2,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 6],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [3, ['flag'], ['wear', 'Một']],
+    [4, ['flag'], ['wear', 'Một']],
+    [3, ['receive', 'Chốt đầu'], ['wear', 'Hai']],
+    [4, ['receive', 'Đích'], ['wear', 'Hai']],
+  ],
+  vars: ['Khóa', 'Thẻ'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [
+    { path: [1, 5, 1], kind: 'condition', wrong: ['>', ['var', 'Thẻ'], 6] },
+    { path: [1, 6, 2, 2], kind: 'omit' },
+  ],
+  count: 2,
+  tests: { Khóa: '2', back: '2', wear: '2' },
+  hint: 'Ba khóa:Kiểm tra thêm vị trí chuột.',
+  positions: [
+    [0, 86],
+    [-82, -122],
+    [82, -122],
+    [-80, -15],
+    [80, -15],
+  ],
+  sizes: [27, 100, 100, 100, 100],
+  layers: [5, 1, 2, 3, 4],
+  round: {
+    mode: 'cards',
+    target: 2,
+    guide: 'Mở chốt đầu bằng thao tác chọn. Mã đúng mới mở chốt thứ hai.',
+    call: 'Mở hai chốt',
+    alt: 4,
+    lock: true,
+  },
+});

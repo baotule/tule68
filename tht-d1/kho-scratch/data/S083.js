@@ -1,0 +1,301 @@
+makeLesson("S083", {
+  "scripts": [
+    [
+      0,
+      [
+        "flag"
+      ],
+      [
+        "set",
+        "Khóa",
+        0
+      ],
+      [
+        "set",
+        "Chỗ",
+        0
+      ],
+      [
+        "wear",
+        "Một"
+      ],
+      [
+        "go",
+        -80,
+        30
+      ],
+      [
+        "say",
+        "Đèn còn tắt"
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Khóa"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Khóa",
+            1
+          ],
+          [
+            "wear",
+            "Hai"
+          ],
+          [
+            "set",
+            "Sẵn",
+            [
+              "length",
+              "Dãy"
+            ]
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "item",
+                1,
+                "Dãy"
+              ],
+              "Mưa"
+            ],
+            [
+              [
+                "set",
+                "Dòng",
+                "Mưa"
+              ]
+            ],
+            [
+              [
+                "set",
+                "Dòng",
+                "Thiếu"
+              ]
+            ]
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "item",
+                2,
+                "Dãy"
+              ],
+              "Nắng"
+            ],
+            [
+              [
+                "set",
+                "Sẵn",
+                2
+              ]
+            ],
+            [
+              [
+                "set",
+                "Sẵn",
+                0
+              ]
+            ]
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "item",
+                3,
+                "Dãy"
+              ],
+              "Gió"
+            ],
+            [
+              [
+                "set",
+                "Sẵn",
+                3
+              ]
+            ],
+            [
+              [
+                "set",
+                "Sẵn",
+                0
+              ]
+            ]
+          ],
+          [
+            "add",
+            "Chỗ",
+            1
+          ],
+          [
+            "set",
+            "Dòng",
+            [
+              "item",
+              [
+                "var",
+                "Chỗ"
+              ],
+              "Dãy"
+            ]
+          ],
+          [
+            "say",
+            [
+              "var",
+              "Dòng"
+            ]
+          ],
+          [
+            "wear",
+            "Một"
+          ],
+          [
+            "send",
+            "Đọc"
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Đọc"
+      ],
+      [
+        "say",
+        [
+          "var",
+          "Dòng"
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Đọc"
+      ],
+      [
+        "wear",
+        "Hai"
+      ]
+    ],
+    [
+      3,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      3,
+      [
+        "receive",
+        "Đọc"
+      ],
+      [
+        "wear",
+        "Hai"
+      ]
+    ]
+  ],
+  "vars": [
+    "Khóa",
+    "Chỗ",
+    "Dòng",
+    "Sẵn"
+  ],
+  "lists": {
+    "Dãy": [
+      "Mưa",
+      "Nắng",
+      "Gió"
+    ]
+  },
+  "hiddenVars": [
+    "Khóa",
+    "Sẵn"
+  ],
+  "bugs": [
+    {
+      "path": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "kind": "omit"
+    }
+  ],
+  "count": 1,
+  "tests": {
+    "Chỗ": 1,
+    "Khóa": 1,
+    "Dòng": "Mưa",
+    "say": "Mưa",
+    "wear": 1
+  },
+  "hint": "Mất chốt chỗ:Bỏ khối đặt Khóa thành 1.",
+  "positions": [
+    [
+      -80,
+      30
+    ],
+    [
+      40,
+      50
+    ],
+    [
+      130,
+      -20
+    ],
+    [
+      -10,
+      -40
+    ]
+  ],
+  "upright": true,
+  "sizes": [
+    36,
+    36,
+    36,
+    80
+  ],
+  "layers": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "round": {
+    "mode": "click",
+    "target": 0,
+    "taps": 2,
+    "guide": "Bấm Đèn một lần. Sách mở đúng một dòng rồi Đèn tắt nhưng giữ chỗ. Lần bấm sau không nhảy sang dòng kế.",
+    "call": "Cú đọc tiếp đúng dòng dở",
+    "alt": 4
+  }
+});

@@ -1,0 +1,14 @@
+node vat-the.cjs --check
+node test.cjs
+# thư mục tht-d1/kho-scratch, PATH có Node 24.12.0
+# sau commit gộp 85db192 (cha 80dffce và e2d7dc5)
+
+150 bài, 747 điều kiện, 198 lỗi cài sẵn.
+{ weak: [], repeated: [], quiet: [], failed: [], bugCount: 198 }
+EXIT:0
+
+Năm mươi bài mới: 1896 khối không tính bóng, 389 điều kiện.
+Phiếu Chromium sáng và tối, nhóm 1–10, đã đạt trước lần gộp: 200 trang A4.
+PDF: /tmp/dot2-print/chromium-dot2-{light,dark}-{0..9}.pdf
+GUI: /tmp/dot2-stage, /tmp/dot2-stage-20, /tmp/dot2-stage-30, /tmp/dot2-stage-40, /tmp/dot2-stage-50
+WebKitGTK không chạy trên máy macOS này.

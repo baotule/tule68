@@ -1,0 +1,138 @@
+sample('S460', {
+  positions: [
+    [-92, -18],
+    [126, -18],
+    [-156, -113],
+    [-52, -113],
+    [52, -113],
+    [156, -113],
+  ],
+  sizes: [34, 36, 100, 100, 100, 100],
+  vars: ['Trùng', 'Lượt', 'Có', 'Vị trí'],
+  hiddenVars: ['Lượt', 'Có', 'Vị trí'],
+  lists: { Dãy: [] },
+  given: [2, 3, 4, 5],
+  notes: ['Chỉ nhận mỗi mã một lần. Báo lại vé trùng.', 'Tổng kết số vé hợp lệ và số vé trùng.'],
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['wipe', 'Dãy'],
+      ['set', 'Lượt', 0],
+      ['set', 'Trùng', 0],
+      ['set', 'Có', 0],
+      ['set', 'Vị trí', 1],
+      ['say', 'Bấm mình để soát vé!'],
+    ],
+    [
+      0,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Lượt'], 0],
+        [
+          ['use', 'Nhận', 'B'],
+          ['use', 'Nhận', 'A'],
+          ['use', 'Nhận', 'B'],
+          ['use', 'Nhận', 'C'],
+          ['say', ''],
+          ['send', 'Tổng'],
+        ],
+      ],
+    ],
+    [
+      0,
+      ['def', 'Nhận', 'Mã'],
+      ['add', 'Lượt', 1],
+      ['say', ['join', 'Đang xem vé ', ['param', 'Mã']]],
+      ['send', 'Quét'],
+      ['set', 'Có', 0],
+      ['set', 'Vị trí', 1],
+      [
+        'repeat',
+        ['length', 'Dãy'],
+        [
+          ['if', ['=', ['item', ['var', 'Vị trí'], 'Dãy'], ['param', 'Mã']], [['set', 'Có', 1]]],
+          ['add', 'Vị trí', 1],
+        ],
+      ],
+      [
+        'either',
+        ['=', ['var', 'Có'], 0],
+        [
+          ['push', ['param', 'Mã'], 'Dãy'],
+          ['say', 'Mời qua cửa!'],
+          ['send', 'Qua'],
+        ],
+        [
+          ['add', 'Trùng', 1],
+          ['say', 'Vé trùng, xin giữ lại!'],
+          ['send', 'Trả'],
+        ],
+      ],
+      ['wait', 0.35],
+    ],
+    [1, ['flag'], ['wear', 'Một'], ['say', '']],
+    [
+      1,
+      ['receive', 'Tổng'],
+      ['wear', 'Ba'],
+      ['say', ['join', ['join', ['length', 'Dãy'], ' vé mới, '], ['join', ['var', 'Trùng'], ' vé trùng']]],
+    ],
+    ...[-156, -52, 52, 156].flatMap((x, i) => [
+      [i + 2, ['flag'], ['go', x, -113]],
+      [i + 2, ['receive', 'Quét'], ['if', ['=', ['var', 'Lượt'], i + 1], [['glide', 0.4, 6, -20]]]],
+      [
+        i + 2,
+        ['receive', i === 2 ? 'Trả' : 'Qua'],
+        ['if', ['=', ['var', 'Lượt'], i + 1], [['glide', 0.45, x, i === 2 ? -113 : 100]]],
+      ],
+    ]),
+  ],
+  guide: [
+    [0, 'Xóa danh sách Dãy và đưa bộ đếm về đầu ca.', 'Rô-bốt mời em soát vé.'],
+    [2, 'Tạo khối Nhận có ô nhập Mã. Tăng lượt rồi gọi vé đến máy.', 'Đúng một vé đi lên.', 4],
+    [2, 'Đặt Có bằng 0 và bắt đầu từ vị trí đầu tiên.', 'Không mang kết quả vé cũ sang vé mới.', 6],
+    [
+      2,
+      'Xem từng mã có trong Dãy. Gặp mã giống thì đánh dấu Có bằng 1.',
+      'Nhớ tăng Vị trí sau mỗi lần xem.',
+      7,
+    ],
+    [
+      2,
+      'Vé mới được thêm vào Dãy và đi qua. Với vé cũ, tăng Trùng rồi trả vé.',
+      'Vé B thứ hai trở về hàng dưới.',
+    ],
+    [1, 'Khi bấm Rô-bốt lần đầu, gọi khối Nhận theo thứ tự trên bốn vé.', 'Lượt cuối là 4.'],
+    [3, 'Đưa Nhân viên về dáng chờ.', 'Không còn lời tổng kết cũ.'],
+    [
+      4,
+      'Khi nhận tin Tổng, ghép số vé mới và số vé trùng thành một câu.',
+      'Dãy còn B, A, C. Có một vé trùng.',
+    ],
+  ],
+  score: [
+    'Bốn vé vào máy theo thứ tự B, A, B, C',
+    'Chỉ ba vé B, A, C được qua cửa',
+    'Vé B thứ hai trở về hàng dưới',
+    'Nhân viên báo 3 vé mới và 1 vé trùng',
+  ],
+  extra: [
+    ['Lập sổ trả vé', 'Lưu Mã vào danh sách Trả lại mỗi khi Có bằng 1.'],
+    ['Thử đổi vé cuối thành A', 'Đổi cả hình vé và lời gọi, cho mọi vé nghe hai tin Qua và Trả.'],
+  ],
+  bugs: [
+    {
+      path: [2, 7, 2, 0, 1],
+      kind: 'condition',
+      wrong: ['>', ['item', ['var', 'Vị trí'], 'Dãy'], ['param', 'Mã']],
+      fix: 'Vé A bị nhầm là vé cũ. So sánh bằng giữa từng phần tử của Dãy và Mã.',
+    },
+    {
+      path: [1, 2, 2, 5],
+      kind: 'omit',
+      fix: 'Nhân viên không báo kết quả. Phát tin Tổng sau lần gọi Nhận cuối.',
+    },
+  ],
+});

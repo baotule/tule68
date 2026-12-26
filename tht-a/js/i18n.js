@@ -334,15 +334,6 @@ Mã đề đã tồn tại trong năm học này. Hãy đổi mã đề.|This co
 20 + 20 + 30 + 30 = 100 điểm|20 + 20 + 30 + 30 = 100 points
 10 điểm|10 points
 100 điểm|100 points
-Phòng làm bài cho học sinh|Student coding room
-Chấm bài Phòng làm bài|Grade coding-room submissions
-Chọn tệp JSON|Choose JSON files
-Chọn đề trong Lịch sử|Choose an exam from History
-Chấm bài đã nạp|Grade loaded submissions
-Dừng chấm|Stop grading
-Xuất CSV|Export CSV
-In / Lưu PDF|Print / Save PDF
-Xóa bài và kết quả|Clear submissions and results
 Cấp trường|School level`;
  const dictionary=new Map(entries.split('\n').map(line=>line.split('|')));
  const key='tht-a1-language', textNodes=new WeakMap(), attributes=new WeakMap();

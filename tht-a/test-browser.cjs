@@ -84,26 +84,12 @@ async function run(){
   for(const width of [390,1280]){
    await p.setViewportSize({width,height:900});
    for(const theme of ['light','dark']){
-    await p.locator('#aTheme').click();await p.locator('[data-mode-choice='+theme+']').click();
-    await p.waitForFunction(m=>document.documentElement.dataset.themePref===m,theme);
+    while(await p.locator('html').getAttribute('data-theme-pref')!==theme)await p.locator('#aTheme').click();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await image(p,'de-mau-'+width+'-'+theme);
    }
   }
   okay('Đề mẫu đúng 4 bài, 2–3–3–2, đủ yêu cầu chung; sáng/tối 390 và 1280 px');
-  await p.locator('#makeStudentRoom').click();
-  await p.locator('#roomMode').selectOption('exam');
-  assert.equal(await p.locator('#roomMinutes').inputValue(),'60');
-  assert.equal(await p.locator('#roomMakeLink').isVisible(),false);
-  const roomDownload=p.waitForEvent('download');
-  await p.locator('#roomDownload').click();
-  const studentRoom=JSON.parse(fs.readFileSync(await (await roomDownload).path(),'utf8'));
-  assert.equal(studentRoom.format,'tht-a-phong-lam-bai');
-  assert.equal(studentRoom.tasks.length,4);
-  assert(studentRoom.tasks.every(t=>!('solution' in t)&&!('tests' in t)&&t.examples.length));
-  await p.locator('#studentRoomDialog form button').click();
-  okay('Phát đề 03/12 từ màn giáo viên: đúng 60 phút, không xuất lời giải/test chấm cuối');
-
   await doc(p,'#pane-view [data-act=dl-exam-docx]','de-mau.docx','PK');
   await doc(p,'[data-act=pdf-exam]','de-mau.pdf','%PDF-');
   await p.evaluate(()=>{window.didPrint=false});

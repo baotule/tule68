@@ -1,0 +1,108 @@
+makeLesson('S310', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['wipe', 'Dãy'],
+      ['set', 'Điểm', 0],
+      ['say', '2 4 ? 8'],
+      ['set', 'Thẻ', 0],
+      ['set', 'I', 0],
+      ['set', 'Thời gian', 0],
+    ],
+    [
+      0,
+      ['receive', 'Đã chọn'],
+      ['reset'],
+      ['push', 2, 'Dãy'],
+      ['push', 4, 'Dãy'],
+      ['push', ['var', 'Thẻ'], 'Dãy'],
+      ['push', 8, 'Dãy'],
+      ['set', 'I', 1],
+      [
+        'repeat',
+        3,
+        [
+          [
+            'if',
+            ['=', ['-', ['item', ['+', ['var', 'I'], 1], 'Dãy'], ['item', ['var', 'I'], 'Dãy']], 2],
+            [['add', 'Điểm', 1]],
+          ],
+          ['add', 'I', 1],
+        ],
+      ],
+      ['set', 'Thời gian', ['/', ['round', ['×', ['timer'], 10]], 10]],
+      ['send', 'Đích'],
+      ['say', ['var', 'Điểm']],
+    ],
+    [
+      1,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 4],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [
+      2,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 6],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [3, ['click'], ['tell', 'Chèn thẻ vào giữa 4 và 8 rồi kiểm tra cả ba khoảng cách.', 3]],
+    [
+      4,
+      ['click'],
+      [
+        'either',
+        ['=', ['var', 'Thời gian'], 0],
+        [['tell', 'Nối dãy cách hai', 1]],
+        [['tell', ['join', ['var', 'Thời gian'], ' giây'], 2]],
+      ],
+    ],
+    [3, ['flag'], ['say', '2, 4, ?, 8']],
+    [3, ['receive', 'Đích'], ['say', ['join', 'Số ở giữa: ', ['var', 'Thẻ']]]],
+  ],
+  vars: ['Điểm', 'I', 'Thẻ', 'Thời gian'],
+  lists: { Dãy: [] },
+  pen: false,
+  music: false,
+  bugs: [
+    {
+      path: [1, 8, 2, 0, 1],
+      kind: 'condition',
+      wrong: ['>', ['-', ['item', ['+', ['var', 'I'], 1], 'Dãy'], ['item', ['var', 'I'], 'Dãy']], 2],
+    },
+    { path: [1, 11], kind: 'omit' },
+  ],
+  count: 2,
+  tests: { Điểm: '3', I: '4', say: '3' },
+  hint: 'Cách ba:Đổi dãy và hiệu cần tìm.',
+  positions: [
+    [0, -10],
+    [-82, -122],
+    [82, -122],
+    [0, 88],
+    [164, -120],
+  ],
+  sizes: [27, 100, 100, 100, 21],
+  layers: [5, 1, 2, 3, 4],
+  round: {
+    mode: 'cards',
+    target: 2,
+    guide: 'Chèn thẻ vào giữa 4 và 8 rồi kiểm tra cả ba khoảng cách.',
+    call: 'Nối dãy cách hai',
+    alt: 4,
+    lock: true,
+  },
+});

@@ -1,0 +1,278 @@
+[
+  {
+    "file": "nhan-vat/ban-nho-1-dung-vay.svg",
+    "png_bytes": 16510,
+    "svg_bytes": 22173,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 73.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ban-dong-hanh-1-dung-vay.svg",
+    "png_bytes": 15375,
+    "svg_bytes": 20657,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 76.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/tho-1-dung-vay.svg",
+    "png_bytes": 15818,
+    "svg_bytes": 21249,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 71.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/rua-1-dung-vay.svg",
+    "png_bytes": 19524,
+    "svg_bytes": 26189,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 59.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/chim-se-1-dung-vay.svg",
+    "png_bytes": 23908,
+    "svg_bytes": 32037,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 57.2,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ro-bot-nho-1-dung-vay.svg",
+    "png_bytes": 17041,
+    "svg_bytes": 22881,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 67.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ban-nho-2-buoc.svg",
+    "png_bytes": 16909,
+    "svg_bytes": 22705,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 72.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ban-dong-hanh-2-buoc.svg",
+    "png_bytes": 16340,
+    "svg_bytes": 21945,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 74.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/tho-2-buoc.svg",
+    "png_bytes": 14615,
+    "svg_bytes": 19645,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 72.9,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/rua-2-buoc.svg",
+    "png_bytes": 20554,
+    "svg_bytes": 27565,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 57.7,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/chim-se-2-buoc.svg",
+    "png_bytes": 22305,
+    "svg_bytes": 29897,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 60.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ro-bot-nho-2-buoc.svg",
+    "png_bytes": 17310,
+    "svg_bytes": 23237,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 68.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ban-nho-3-nhay-vui.svg",
+    "png_bytes": 17913,
+    "svg_bytes": 24041,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 70.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ban-dong-hanh-3-nhay-vui.svg",
+    "png_bytes": 15596,
+    "svg_bytes": 20953,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 75.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/tho-3-nhay-vui.svg",
+    "png_bytes": 15233,
+    "svg_bytes": 20469,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 72.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/rua-3-nhay-vui.svg",
+    "png_bytes": 20612,
+    "svg_bytes": 27641,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 56.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/chim-se-3-nhay-vui.svg",
+    "png_bytes": 23534,
+    "svg_bytes": 31537,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 60.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "nhan-vat/ro-bot-nho-3-nhay-vui.svg",
+    "png_bytes": 18283,
+    "svg_bytes": 24537,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 68.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "phong-nen/lop-hoc.svg",
+    "jpg_bytes": 31369,
+    "svg_bytes": 41986,
+    "size": "480x360"
+  },
+  {
+    "file": "phong-nen/ben-cang.svg",
+    "jpg_bytes": 37228,
+    "svg_bytes": 49798,
+    "size": "480x360"
+  },
+  {
+    "file": "phong-nen/khu-vuon.svg",
+    "jpg_bytes": 43186,
+    "svg_bytes": 57742,
+    "size": "480x360"
+  },
+  {
+    "file": "phong-nen/san-khau-nhac.svg",
+    "jpg_bytes": 33817,
+    "svg_bytes": 45250,
+    "size": "480x360"
+  }
+]

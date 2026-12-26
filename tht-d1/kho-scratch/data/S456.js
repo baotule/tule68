@@ -1,0 +1,113 @@
+makeLesson('S456', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['wipe', 'Dãy'],
+      ['set', 'Chuỗi', 'M'],
+      ['say', 'Thu vé từ cuối hàng'],
+      ['set', 'Thời gian', 0],
+      ['push', 1, 'Dãy'],
+      ['push', 2, 'Dãy'],
+      ['push', 3, 'Dãy'],
+      ['reset'],
+    ],
+    [
+      0,
+      ['receive', 'Thu'],
+      ['use', 'Lấy', ['length', 'Dãy']],
+      [
+        'if',
+        ['=', ['length', 'Dãy'], 0],
+        [
+          ['set', 'Thời gian', ['/', ['round', ['×', ['timer'], 10]], 10]],
+          ['send', 'In'],
+        ],
+      ],
+    ],
+    [
+      0,
+      ['def', 'Lấy', 'Vị'],
+      ['set', 'Chuỗi', ['join', ['var', 'Chuỗi'], ['item', ['param', 'Vị'], 'Dãy']]],
+      ['del', ['param', 'Vị'], 'Dãy'],
+    ],
+    [
+      1,
+      ['receive', 'In'],
+      ['say', ['join', ['var', 'Thời gian'], ' giây']],
+      ['wait', 1],
+      ['say', ['var', 'Chuỗi']],
+    ],
+    [2, ['flag'], ['go', -100, 0]],
+    [
+      2,
+      ['click'],
+      [
+        'either',
+        ['=', ['length', 'Dãy'], 1],
+        [
+          ['glide', 0.35, -100, -104],
+          ['send', 'Thu'],
+        ],
+        [['tell', 'Xem lại thứ tự!', 0.7]],
+      ],
+    ],
+    [3, ['flag'], ['go', 0, 0]],
+    [
+      3,
+      ['click'],
+      [
+        'either',
+        ['=', ['length', 'Dãy'], 2],
+        [
+          ['glide', 0.35, 0, -104],
+          ['send', 'Thu'],
+        ],
+        [['tell', 'Xem lại thứ tự!', 0.7]],
+      ],
+    ],
+    [4, ['flag'], ['go', 100, 0]],
+    [
+      4,
+      ['click'],
+      [
+        'either',
+        ['=', ['length', 'Dãy'], 3],
+        [
+          ['glide', 0.35, 100, -104],
+          ['send', 'Thu'],
+        ],
+        [['tell', 'Xem lại thứ tự!', 0.7]],
+      ],
+    ],
+  ],
+  vars: ['Chuỗi', 'Thời gian'],
+  lists: { Dãy: [] },
+  pen: false,
+  music: false,
+  bugs: [
+    { path: [1, 3, 2, 1], kind: 'message', wrong: ['send', 'Nghỉ'] },
+    { path: [2, 3], kind: 'omit' },
+  ],
+  count: 2,
+  tests: { Chuỗi: 'M321', say: 'M321' },
+  hint: 'Giữ thứ tự:Lấy vé đầu thay vì vé cuối.',
+  positions: [
+    [-90, 100],
+    [120, 100],
+    [-100, 0],
+    [0, 0],
+    [100, 0],
+  ],
+  sizes: [27, 27, 100, 100, 100],
+  layers: [5, 1, 2, 3, 4],
+  round: {
+    mode: 'click',
+    target: 4,
+    guide: 'So số vé với độ dài Dãy. Chỉ vé cuối được chuyển xuống. Ghép số trước khi xóa vé.',
+    call: 'Thu vé từ cuối',
+    alt: 4,
+    actions: [4, 3, 2],
+    wrong: 2,
+  },
+});

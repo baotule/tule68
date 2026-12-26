@@ -2,24 +2,34 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#bed8f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07142c">
   <title>Soạn Đề Tin Học Trẻ Bảng A – Trường Tiểu học Huỳnh Ngọc Huệ</title>
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Lê Bảo Tú">
   <link rel="icon" href="assets/logo-truong.png">
-  <script src="js/theme.js?v=dot-3"></script>
-  <link rel="stylesheet" href="css/theme.css?v=dot-3">
-  <link rel="stylesheet" href="css/app.css?v=dot-3">
+  <script>
+    (function () {
+      var t = 'auto';
+      try { t = localStorage.getItem('tht-a1-theme') || 'auto'; } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = 'auto';
+      var d = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme-pref', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css?v=theme-motion-1">
+  <link rel="stylesheet" href="css/glass.css?v=a-glass1">
 </head>
-<body class="a-grid">
+<body>
 
   <!-- ===== MÀN CHÀO ===== -->
-  <section class="welcome a-grid" id="welcomeScreen" aria-label="Màn chào">
+  <section class="welcome" id="welcomeScreen" aria-label="Màn chào">
     <div class="aurora a1" aria-hidden="true"></div>
     <div class="aurora a2" aria-hidden="true"></div>
     <div class="aurora a3" aria-hidden="true"></div>
 
-    <header class="w-head a-head" style="animation-delay:.05s">
+    <header class="w-head rise" style="animation-delay:.05s">
       <a class="brand brand-hero" href="../index.html" title="Về trang mục lục">
         <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
         <div class="hnh">
@@ -30,7 +40,7 @@
       <div class="sp"></div>
       <div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
       <div class="a-tools-slot" data-tools-slot>
-        <div class="a-tools a-controls" id="aTools"><a class="btn round guide-link" href="huong-dan/Huong-dan-Phong-lam-bai-Bang-A.pdf" target="_blank" rel="noopener" aria-label="Hướng dẫn" title="Hướng dẫn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg></a>
+        <div class="a-tools" id="aTools">
           <button type="button" class="btn round language" id="aLanguage"><span>VI</span></button>
           <button type="button" class="btn round theme" id="aTheme" data-mode="auto" aria-label="Chế độ màu">
             <span class="a-theme-glyph" aria-hidden="true">
@@ -39,7 +49,9 @@
               <svg class="ic" data-glyph="dark" viewBox="0 0 24 24"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
             </span>
           </button>
-
+          <button type="button" class="btn round set-open" aria-label="Cài đặt" title="Cài đặt">
+            <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
           <button type="button" class="btn round" id="btnLockPin" aria-label="Mở khóa">
             <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           </button>
@@ -361,11 +373,6 @@
             </button>
           </div>
 
-          <div class="room-entry-row"><a class="btn room-entry" href="hocsinh/index.html" target="_blank" rel="noopener noreferrer">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
-              <span>Phòng làm bài cho học sinh</span>
-            </a></div>
-
           <div class="w-quick rise" style="animation-delay:.48s">
             <span>Soạn nhanh:</span>
             <button type="button" class="w-quick-btn" data-quick-level="phuong">Cấp phường (10đ)</button>
@@ -449,7 +456,7 @@
 
   <!-- ===== ỨNG DỤNG CHÍNH ===== -->
   <div class="app-shell hidden" id="appShell">
-    <header class="topbar a-head">
+    <header class="topbar">
       <div class="brand" id="topBrand" role="button" tabindex="0" title="Về màn chào">
         <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
         <div class="hnh">
@@ -607,7 +614,6 @@
             </button>
           </div>
         </div>
-        <div class="room-publish"><button type="button" class="btn" id="makeStudentRoom">Phát đề cho học sinh</button></div>
         <div class="paper-stage">
           <div id="examPaperContainer"></div>
         </div>
@@ -644,22 +650,6 @@
 
       <!-- TAB 4: CHẤM BÀI -->
       <section class="tab-pane" id="pane-grade">
-        <section class="card batch-grader" id="batchGrader" aria-labelledby="batchTitle">
-          <h2 class="card-title" id="batchTitle">Chấm bài Phòng làm bài</h2>
-          <p class="sub-note">Nạp các bài làm và tệp đề học sinh (.json). Mở đề tương ứng trước khi chấm. Bài và điểm chỉ giữ trong tab này; xuất kết quả trước khi đóng.</p>
-          <div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
-          <input id="batchFiles" type="file" multiple accept=".json,application/json" aria-label="Chọn bài làm và đề học sinh"></div>
-          <div class="toolbar-group">
-            <button type="button" class="btn" id="batchHistory">Chọn đề trong Lịch sử</button>
-            <button type="button" class="btn btn-pri" id="batchRun">Chấm bài đã nạp</button>
-            <button type="button" class="btn" id="batchStop">Dừng chấm</button>
-            <button type="button" class="btn" id="batchCsv">Xuất CSV</button>
-            <button type="button" class="btn" id="batchPrint">In / Lưu PDF</button>
-            <button type="button" class="btn" id="batchClear">Xóa bài và kết quả</button>
-          </div>
-          <p id="batchStatus" class="sub-note" role="status"></p><div class="test-table-wrap" id="batchTable"></div>
-          <dialog id="batchDetail" aria-labelledby="batchDetailTitle"><h2 id="batchDetailTitle"></h2><div id="batchDetailBody"></div><form method="dialog"><button class="btn">Đóng</button></form></dialog>
-        </section>
         <div class="toolbar">
           <div class="toolbar-group">
             <div class="py-status" id="pyStatusBadge">
@@ -689,7 +679,7 @@
               <label for="studentCode">Mã nguồn Python của học sinh</label>
               <div class="code-editor-wrap">
                 <pre class="code-gutter" id="codeGutter" aria-hidden="true">1</pre>
-                <div class="teacher-ink"><pre id="teacherInk" aria-hidden="true"></pre><textarea wrap="off" id="studentCode" class="code-textarea" spellcheck="false" placeholder="# Dán mã Python của học sinh hoặc bấm 'Nạp khung bài mẫu' / 'Mở tệp .py'..."></textarea></div>
+                <textarea id="studentCode" class="code-textarea" spellcheck="false" placeholder="# Dán mã Python của học sinh hoặc bấm 'Nạp khung bài mẫu' / 'Mở tệp .py'..."></textarea>
               </div>
             </div>
 
@@ -906,8 +896,18 @@
     </div>
   </div>
 
+  <dialog id="setDlg" aria-labelledby="setTitle"><h2 id="setTitle">Cài đặt</h2>
+<div class="set-row"><b>Giao diện</b><div class="seg" id="segTheme"><button type="button" data-v="auto">Tự động</button><button type="button" data-v="light">Sáng</button><button type="button" data-v="dark">Tối</button></div></div>
+<div class="set-row"><b>Kính</b><div class="seg" id="segGlass"><button type="button" data-v="auto">Tự động</button><button type="button" data-v="full">Đầy đủ</button><button type="button" data-v="balanced">Cân bằng</button><button type="button" data-v="light">Nhẹ (gốc)</button></div></div>
+<div class="set-row"><b>Kính dẫn lối</b><input type="checkbox" class="sw" id="swGuide"></div>
+<div class="set-row"><b>Tia sáng nút</b><input type="checkbox" class="sw" id="swSweep"></div>
+<div class="set-row"><b>Tự hạ máy yếu</b><input type="checkbox" class="sw" id="swAuto"></div>
+<div class="set-row"><b>Đồng bộ</b><span>Sắp có</span></div>
+<button type="button" class="btn btn-pri" id="setClose" autofocus style="width:100%;margin-top:14px">Đóng</button></dialog>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
+  <script src="js/glass.js?v=a-glass1"></script>
   <script src="data/bank_loader.js"></script>
   <!-- BANK_BATCHES_START -->
   <script src="data/meta/meta_01.js"></script>
@@ -942,7 +942,6 @@
   <script src="js/print.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/grader.js"></script>
-  <script src="hocsinh/python-ink.js?v=dot-3"></script><script src="js/code-edit.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/exam.js"></script>
   <script src="data/de_mau_0312.js"></script>
@@ -951,35 +950,6 @@
   <script src="js/history.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/sync-ui.js"></script>
-  <dialog id="studentRoomDialog" class="product-dialog" aria-labelledby="studentRoomTitle">
-    <header class="dialog-head"><h2 id="studentRoomTitle">Phát đề cho học sinh</h2><form method="dialog"><button class="btn round" aria-label="Đóng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></header>
-    <p class="sub-note">Chỉ phát đề và ví dụ. Không phát lời giải, bộ test chấm cuối hay thông tin đồng bộ.</p>
-    <div class="room-fields">
-      <label>Chế độ<select id="roomMode" class="select"><option value="practice">Luyện tập</option><option value="exam">Vào thi</option></select></label>
-      <div id="roomTiming" class="room-fields" hidden><label>Số phút<input class="input" type="number" id="roomMinutes" min="1" max="240" value="60"></label><label>Giờ mở đề (chỉ dùng cho tệp JSON)<input class="input" type="datetime-local" id="roomStarts"></label></div>
-      <label>Mã phiên của tệp JSON<input class="input" id="roomKey" readonly></label>
-    </div>
-    <div class="room-controls"><button type="button" class="btn btn-pri" id="roomMakeLink">Tạo mã phòng</button><button type="button" class="btn" id="roomDownload">Tải tệp đề học sinh</button><button type="button" class="btn" id="roomNewKey">Đổi mã phiên JSON</button></div>
-    <div id="roomResult" class="room-result card" hidden>
-      <div><small>MÃ PHÒNG</small><strong id="roomDisplayCode"></strong><a id="roomShort"></a><div class="room-controls"><button type="button" class="btn btn-pri" id="roomProject">Chiếu lên màn hình</button><a class="btn" id="roomLink" target="_blank" rel="noopener">Mở phòng</a></div></div>
-      <svg id="roomQr" role="img" aria-label="Mã QR vào phòng làm bài"></svg>
-    </div>
-    <p class="sub-note" id="roomNote" role="status"></p>
-  </dialog>
-  <dialog id="roomProjector" class="product-dialog projector-dialog" aria-labelledby="projectTitle">
-    <header class="dialog-head"><h2 id="projectTitle">Vào Phòng làm bài Bảng A</h2><form method="dialog"><button class="btn round" aria-label="Đóng màn chiếu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></header>
-    <div class="projector-content"><p>Gõ địa chỉ ngắn rồi nhập mã phòng</p><p id="projectShort"></p><strong id="projectCode"></strong><svg id="projectQr" role="img" aria-label="Mã QR vào phòng"></svg></div>
-  </dialog>
-  <script src="js/app.js?v=dot-3"></script>
-  <script src="hocsinh/room.js"></script>
-  <script src="hocsinh/short-room.js"></script>
-  <script src="hocsinh/public-room.js"></script>
-  <script src="js/vendor/qrcode-generator.js"></script>
-  <script src="hocsinh/batch-format.js"></script>
-  <script src="hocsinh/batch-runner.js"></script>
-  <script src="hocsinh/teacher-room.js"></script>
-  <script src="hocsinh/batch-ui.js"></script>
-  <script src="js/select-bank.js"></script>
-  <script src="ban-chay-python.js?v=3" defer></script>
+  <script src="js/app.js?v=theme-motion-1"></script>
 </body>
 </html>

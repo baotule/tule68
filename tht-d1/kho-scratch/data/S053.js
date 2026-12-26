@@ -1,0 +1,38 @@
+makeLesson('S053', {
+  scripts: [
+    [0, ['flag'], ['wear', 'Một'], ['show'], ['say', 'Bấm Bạn đồng hành']],
+    [
+      0,
+      ['click'],
+      ['hide'],
+      ['wait', 1],
+      ['wear', 'Hai'],
+      ['show'],
+      ['say', 'Áo mới đây!'],
+      ['send', 'Đích'],
+    ],
+    [1, ['flag'], ['go', 95, -10]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, 185, -10]],
+  ],
+  vars: [],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [1, 5], kind: 'omit' }],
+  count: 1,
+  tests: { visible: '1', wear: '2' },
+  hint: 'Đổi chỗ:Di chuyển khi đang ẩn.',
+  positions: [
+    [0, -10],
+    [95, -10],
+  ],
+  sizes: [27, 100],
+  layers: [1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Ẩn bạn diễn trước, đổi áo trong lúc khuất rồi bước ra.',
+    call: 'Áo nào sẽ hiện?',
+    alt: 4,
+  },
+});

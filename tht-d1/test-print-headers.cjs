@@ -35,11 +35,11 @@ const check = (html, exam, unit) => {
   const datadir = path.join(__dirname,'../tht-d1-120/data');
   const long = fs.readdirSync(datadir).filter(f=>/^exams_.*\.json$/.test(f))
     .flatMap(f=>JSON.parse(fs.readFileSync(path.join(datadir,f),'utf8')));
-  assert.equal(long.length,750);
+  assert.equal(long.length,1250);
   for (const exam of long) for (const unit of names) {
     const sheet={innerHTML:'',querySelectorAll:()=>[]};
     await context.D1Paper120.render({...exam,year,unitName:unit},sheet);
     check(sheet.innerHTML,exam,unit);
   }
-  console.log('PASS: 1,500 exam headers × 3 unit modes, title, metadata, and footer.');
+  console.log('PASS: 2,000 exam headers × 3 unit modes, title, metadata, and footer.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,38 @@
+makeLesson('S006', {
+  scripts: [
+    [0, ['flag'], ['go', -150, 100], ['say', 'Bấm Bạn nhỏ'], ['wear', 'Một']],
+    [
+      0,
+      ['click'],
+      ['glide', 1, 20, -100],
+      ['dx', 120],
+      ['wait', 0.25],
+      ['wear', 'Hai'],
+      ['say', 'Trượt tới đích!'],
+      ['send', 'Đích'],
+    ],
+    [1, ['receive', 'Đích'], ['effect', 'BRIGHTNESS', 20]],
+    [1, ['click'], ['tell', 'Bám theo mặt dốc trước khi chạy ngang.', 2]],
+  ],
+  vars: [],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [{ path: [1, 2], kind: 'swap' }],
+  count: 1,
+  tests: { x: '140', y: '-100', wear: '2' },
+  hint: 'Quay về:Lướt ngược hai đoạn.',
+  positions: [
+    [0, -10],
+    [-65, -35],
+  ],
+  sizes: [27, 100],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Lướt hết dốc mới chạy ngang sang bên phải và đổi dáng.',
+    call: 'Đích ở cuối dốc',
+    alt: 4,
+  },
+});

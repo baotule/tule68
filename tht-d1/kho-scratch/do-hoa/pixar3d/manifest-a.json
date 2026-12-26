@@ -1,0 +1,572 @@
+[
+  {
+    "file": "pixar3d/nhan-vat/cao-1-dung-vay.svg",
+    "character": "Cáo",
+    "slug": "cao",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 23971,
+    "svg_bytes": 32120,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 52.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/cao-2-buoc.svg",
+    "character": "Cáo",
+    "slug": "cao",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 20596,
+    "svg_bytes": 27620,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 61.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/cao-3-nhay-vui.svg",
+    "character": "Cáo",
+    "slug": "cao",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 22834,
+    "svg_bytes": 30604,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 56.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ech-1-dung-vay.svg",
+    "character": "Ếch",
+    "slug": "ech",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 24011,
+    "svg_bytes": 32172,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 52.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ech-2-buoc.svg",
+    "character": "Ếch",
+    "slug": "ech",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 20460,
+    "svg_bytes": 27436,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 61.9,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ech-3-nhay-vui.svg",
+    "character": "Ếch",
+    "slug": "ech",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 20501,
+    "svg_bytes": 27492,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 62.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ong-1-dung-vay.svg",
+    "character": "Ong",
+    "slug": "ong",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 20965,
+    "svg_bytes": 28112,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 54.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ong-2-buoc.svg",
+    "character": "Ong",
+    "slug": "ong",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 18436,
+    "svg_bytes": 24740,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 61.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ong-3-nhay-vui.svg",
+    "character": "Ong",
+    "slug": "ong",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 18797,
+    "svg_bytes": 25220,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 61.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/buom-1-dung-vay.svg",
+    "character": "Bướm",
+    "slug": "buom",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 29091,
+    "svg_bytes": 38944,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 48.7,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/buom-2-buoc.svg",
+    "character": "Bướm",
+    "slug": "buom",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 26535,
+    "svg_bytes": 35536,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 55.2,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/buom-3-nhay-vui.svg",
+    "character": "Bướm",
+    "slug": "buom",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 27341,
+    "svg_bytes": 36612,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 53.9,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ca-1-dung-vay.svg",
+    "character": "Cá",
+    "slug": "ca",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 24309,
+    "svg_bytes": 32568,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 52.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ca-2-buoc.svg",
+    "character": "Cá",
+    "slug": "ca",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 21937,
+    "svg_bytes": 29408,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 57.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/ca-3-nhay-vui.svg",
+    "character": "Cá",
+    "slug": "ca",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 23687,
+    "svg_bytes": 31740,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 55.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/cu-1-dung-vay.svg",
+    "character": "Cú",
+    "slug": "cu",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 27049,
+    "svg_bytes": 36224,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 53.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/cu-2-buoc.svg",
+    "character": "Cú",
+    "slug": "cu",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 23961,
+    "svg_bytes": 32104,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 57.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/cu-3-nhay-vui.svg",
+    "character": "Cú",
+    "slug": "cu",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 26529,
+    "svg_bytes": 35528,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 54.3,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/xe-nho-1-dung-vay.svg",
+    "character": "Xe nhỏ",
+    "slug": "xe-nho",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 16165,
+    "svg_bytes": 21712,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/xe-nho-2-buoc.svg",
+    "character": "Xe nhỏ",
+    "slug": "xe-nho",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 16576,
+    "svg_bytes": 22260,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.7,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/xe-nho-3-nhay-vui.svg",
+    "character": "Xe nhỏ",
+    "slug": "xe-nho",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 18054,
+    "svg_bytes": 24228,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 64.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/thuyen-buom-1-dung-vay.svg",
+    "character": "Thuyền buồm",
+    "slug": "thuyen-buom",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 15370,
+    "svg_bytes": 20652,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 60.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/thuyen-buom-2-buoc.svg",
+    "character": "Thuyền buồm",
+    "slug": "thuyen-buom",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 15980,
+    "svg_bytes": 21464,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 60.5,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/thuyen-buom-3-nhay-vui.svg",
+    "character": "Thuyền buồm",
+    "slug": "thuyen-buom",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 17251,
+    "svg_bytes": 23160,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 59.1,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/but-ve-1-dung-vay.svg",
+    "character": "Bút vẽ",
+    "slug": "but-ve",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 14661,
+    "svg_bytes": 19704,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 75.9,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/but-ve-2-buoc.svg",
+    "character": "Bút vẽ",
+    "slug": "but-ve",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 14061,
+    "svg_bytes": 18904,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 77.2,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/but-ve-3-nhay-vui.svg",
+    "character": "Bút vẽ",
+    "slug": "but-ve",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 16414,
+    "svg_bytes": 22044,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 72.6,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/chuong-1-dung-vay.svg",
+    "character": "Chuông",
+    "slug": "chuong",
+    "pose": "đứng vẫy",
+    "pose_index": 1,
+    "size": "320x320",
+    "png_bytes": 22011,
+    "svg_bytes": 29504,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 56.7,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/chuong-2-buoc.svg",
+    "character": "Chuông",
+    "slug": "chuong",
+    "pose": "bước",
+    "pose_index": 2,
+    "size": "320x320",
+    "png_bytes": 20381,
+    "svg_bytes": 27332,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 61.8,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "pixar3d/nhan-vat/chuong-3-nhay-vui.svg",
+    "character": "Chuông",
+    "slug": "chuong",
+    "pose": "nhảy vui",
+    "pose_index": 3,
+    "size": "320x320",
+    "png_bytes": 23164,
+    "svg_bytes": 31044,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 56.0,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

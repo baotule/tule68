@@ -1,0 +1,107 @@
+/* M1 Glass Liquid — port mẫu duyệt 21/12/2026. Nhẹ = gốc (không blur). */
+:root{--g-ink:#12244d;--g-muted:#3f5580;--g-glass:rgba(255,255,255,.42);--g-glass2:rgba(255,255,255,.26);--g-brd:rgba(255,255,255,.78);--g-input:rgba(255,255,255,.5);--g-pri:#0b8a6d}
+html[data-theme=dark]{--g-ink:#eef4ff;--g-muted:#b9c9e6;--g-glass:rgba(24,42,72,.48);--g-glass2:rgba(24,42,72,.3);--g-brd:rgba(170,210,240,.32);--g-input:rgba(16,30,54,.55);--g-pri:#2fd3a6}
+body{background:
+ radial-gradient(560px 380px at 8% -4%,rgba(45,212,191,.5),transparent 65%),
+ radial-gradient(640px 420px at 96% 6%,rgba(96,165,250,.5),transparent 65%),
+ radial-gradient(520px 520px at 50% 108%,rgba(251,191,36,.42),transparent 65%),
+ linear-gradient(160deg,#d7f3e8,#dbeafe 48%,#fef3c7);background-attachment:fixed;color:var(--g-ink)}
+html[data-theme=dark] body{background:
+ radial-gradient(560px 380px at 8% -4%,rgba(13,148,136,.5),transparent 65%),
+ radial-gradient(640px 420px at 96% 6%,rgba(37,99,235,.5),transparent 65%),
+ radial-gradient(520px 520px at 50% 108%,rgba(217,119,6,.4),transparent 65%),
+ linear-gradient(160deg,#07231f,#0b1c38 52%,#241a3d);background-attachment:fixed}
+.welcome{background:transparent}
+.card,.w-author-card,.w-hero-box,.w-quote,.app-foot,dialog,.history-item{
+ background:linear-gradient(150deg,var(--g-glass),var(--g-glass2) 62%)!important;
+ border:1px solid var(--g-brd)!important;color:var(--g-ink);
+ box-shadow:inset 0 1px 0 var(--g-brd),0 12px 32px rgba(15,55,90,.16)!important}
+html[data-glass=full] .card,html[data-glass=full] .w-author-card,html[data-glass=full] .w-hero-box,html[data-glass=full] .w-quote,html[data-glass=full] dialog{
+ backdrop-filter:blur(16px) saturate(1.55);-webkit-backdrop-filter:blur(16px) saturate(1.55)}
+html[data-glass=balanced] .topbar,html[data-glass=balanced] .w-head{
+ backdrop-filter:blur(8px) saturate(1.4);-webkit-backdrop-filter:blur(8px) saturate(1.4)}
+/* Thanh trên cùng tràn hai góc, không viền trái phải */
+.topbar{margin:0;border-left:0!important;border-right:0!important;border-top:0!important;border-radius:0!important;
+ background:linear-gradient(150deg,var(--g-glass),var(--g-glass2) 62%)!important;border-bottom:1px solid var(--g-brd)!important;color:var(--g-ink)}
+html[data-glass=full] .topbar{backdrop-filter:blur(16px) saturate(1.55);-webkit-backdrop-filter:blur(16px) saturate(1.55)}
+.w-head{margin:0;width:100%;border-left:0;border-right:0;border-top:0;border-radius:0;
+ background:linear-gradient(150deg,var(--g-glass),var(--g-glass2) 62%);border-bottom:1px solid var(--g-brd)}
+html[data-glass=full] .w-head{backdrop-filter:blur(16px) saturate(1.55);-webkit-backdrop-filter:blur(16px) saturate(1.55)}
+.nav-wrap{background:transparent!important;border:0!important}
+.nav-tabs{flex-wrap:wrap;overflow:visible}
+.nav-tabs button{border:1px solid var(--g-brd)!important;background:var(--g-glass2)!important;color:var(--g-muted)!important;border-radius:999px!important}
+.nav-tabs button.on{background:linear-gradient(135deg,#10a37f,#0b7a8a)!important;color:#fff!important;border-color:transparent!important}
+input,select,textarea{background:var(--g-input)!important;color:var(--g-ink)!important;border:1px solid var(--g-brd)!important}
+label,small,p,.topic-name{color:var(--g-ink)}
+small,p{color:var(--g-muted)}
+h1,h2,h3,b,strong{color:var(--g-ink)}
+button.round{border:1px solid var(--g-brd)!important;background:var(--g-glass2)!important;color:var(--g-ink)!important}
+button:not(.primary):not(.round){background:var(--g-glass2);color:var(--g-ink);border:1px solid var(--g-brd)}
+.primary{position:relative;overflow:hidden;color:#fff!important}
+html[data-sweep=on] .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);transform:translateX(-120%);animation:g-sweep 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes g-sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+html[data-guide=on] .card:focus-within{border-color:var(--g-pri)!important;box-shadow:0 0 0 2px rgba(16,163,127,.35),inset 0 1px 0 var(--g-brd),0 14px 34px rgba(15,55,90,.2)!important;transition:box-shadow .18s,border-color .18s}
+.app-foot{border-left:5px solid #d99a16!important;text-align:center}
+.w-quote{border-left:5px solid #d99a16!important}
+#viewer,#pages,.page{background:#fff!important;color:#111!important}
+#pages *{color:#111!important}
+@media print{.topbar,.nav-wrap,.app-foot{display:none!important}body{background:#fff!important}.card{backdrop-filter:none!important;background:#fff!important}}
+@media(prefers-reduced-motion:reduce){.primary::after{animation:none!important}.aurora{animation:none!important}}
+/* Hộp Cài đặt gọn */
+#setDlg{width:min(380px,94vw);padding:18px}
+#setDlg::backdrop{background:rgba(8,20,40,.45)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--g-brd)}
+.set-row:last-of-type{border-bottom:0}
+.seg{display:flex;gap:3px;background:var(--g-glass2);border-radius:999px;padding:3px;flex-wrap:wrap;justify-content:flex-end}
+.seg button{white-space:nowrap;border:0!important;background:transparent!important;color:var(--g-muted)!important;border-radius:999px;padding:5px 9px;font:inherit;font-size:.8rem;cursor:pointer}
+.seg button.on{background:var(--g-input)!important;color:var(--g-pri)!important;font-weight:800}
+.sw{appearance:none;width:44px;height:25px;flex:none;border-radius:999px;background:rgba(120,140,170,.45)!important;position:relative;cursor:pointer;margin:0;border:0!important}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:left .18s}
+.sw:checked{background:#10a37f!important}.sw:checked::after{left:22px}
+#setDlg{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(235,248,255,.88))!important}
+html[data-theme=dark] #setDlg{background:linear-gradient(150deg,rgba(24,42,72,.94),rgba(16,30,54,.92))!important}
+.set-row{flex-wrap:wrap}
+.set-row>b{flex:1 1 90px}
+@media(max-width:760px){.w-pill{display:none!important}.w-head{flex-wrap:nowrap;padding:10px 12px}.brand-hero img{width:44px!important;height:44px!important}.brand-hero .hnh1{font-size:.62rem!important}.brand-hero .hnh2{font-size:.92rem!important}}
+/* 21/12 sửa khoanh: logo không khung, thanh trên liền nền/status bar */
+html{background:#cdeee4}
+html[data-theme=dark]{background:#07231f}
+.brand,.brand-hero,.brand-home,.topbar .brand-home{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.brand img{border:0!important;box-shadow:none!important;background:transparent!important}
+.topbar,.w-head{border-bottom:0!important;box-shadow:none!important;margin-bottom:-1px;
+ background:linear-gradient(180deg,rgba(205,238,228,.92),rgba(205,238,228,.55) 72%,rgba(205,238,228,0))!important}
+html[data-theme=dark] .topbar,html[data-theme=dark] .w-head{
+ background:linear-gradient(180deg,rgba(7,35,31,.94),rgba(7,35,31,.6) 72%,rgba(7,35,31,0))!important}
+.topbar{padding-top:calc(8px + env(safe-area-inset-top))}
+.w-head{padding-top:calc(14px + env(safe-area-inset-top))}
+
+/* 21/12 biểu tượng sáng/tối luôn rõ, kể cả trước khi app.js chạy */
+button.round.theme{color:#0b5f4c!important}
+html[data-theme=dark] button.round.theme{color:#8ff0d2!important}
+button.round.theme svg.ic{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:2.1;fill:none;opacity:1}
+
+/* 21/12 iPad: hai thẻ trên cân cột, Phân bổ tràn hết hàng dưới */
+@media(min-width:761px){
+ #compose{grid-template-columns:minmax(320px,5fr) minmax(0,7fr);align-items:start}
+ #compose>.card:nth-child(3){grid-column:1/-1}
+ #compose>.quick-compose{display:flex;flex-direction:column}
+ #compose>.quick-compose #quickHint{margin-top:auto;padding-top:14px}
+ #topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+ #topics label{min-width:0}
+ #topics .topic-name{min-width:0;overflow-wrap:break-word}
+}
+@media(min-width:761px) and (max-width:1060px){
+ #compose{grid-template-columns:minmax(0,1fr)}
+ #topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(min-width:1061px){
+ #compose{grid-template-columns:minmax(340px,5fr) minmax(0,7fr);grid-template-areas:"quick info" "alloc alloc";align-items:stretch}
+ #compose>.quick-compose{grid-area:quick}
+ #compose>.card:nth-child(2){grid-area:info}
+ #compose>.card:nth-child(3){grid-area:alloc}
+ #compose>.quick-compose .fields{grid-template-columns:1fr}
+ #compose>.card:nth-child(2) .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+ #topics input{width:66px}
+}

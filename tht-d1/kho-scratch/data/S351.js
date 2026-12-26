@@ -1,0 +1,147 @@
+sample('S351', {
+  vars: ['Tầng', 'Điểm', 'Còn lại'],
+  positions: [
+    [-130, -70],
+    [158, -8],
+    [177, 135],
+    [0, 0],
+  ],
+  sizes: [75, 78, 60, 70],
+  layers: [4, 3, 2, 1],
+  hints: ['clone', 'distance', 'timer'],
+  notes: [
+    'Tạo ba ngọc mỗi tầng và khóa điểm đúng hạn.',
+    'Báo kết quả chung.',
+    'Theo dõi số giây còn lại.',
+    'Chỉ mở khi kịp qua tầng.',
+  ],
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['hide'],
+      ['set', 'Điểm', 0],
+      ['set', 'Tầng', 1],
+      ['set', 'Còn lại', 20],
+      ['back', 'Tầng dưới'],
+      ['reset'],
+      ['send', 'Rải ngọc'],
+      ['waitFor', ['hoặc', ['=', ['var', 'Điểm'], 3], ['>', ['timer'], 20]]],
+      [
+        'if',
+        ['<', ['timer'], 20],
+        [
+          ['set', 'Tầng', 2],
+          ['back', 'Tầng trên'],
+          ['send', 'Mở cổng'],
+          ['send', 'Rải ngọc'],
+          ['waitFor', ['hoặc', ['=', ['var', 'Điểm'], 6], ['>', ['timer'], 20]]],
+        ],
+      ],
+      ['send', 'Chốt điểm'],
+    ],
+    [
+      0,
+      ['receive', 'Rải ngọc'],
+      ['go', -130, ['-', ['×', 140, ['var', 'Tầng']], 210]],
+      [
+        'repeat',
+        3,
+        [
+          ['clone', '_myself_'],
+          ['dx', 130],
+        ],
+      ],
+    ],
+    [
+      0,
+      ['start'],
+      ['show'],
+      ['waitFor', ['hoặc', ['>', ['timer'], 20], ['<', ['distance', '_mouse_'], 25]]],
+      ['if', ['<', ['timer'], 20], [['add', 'Điểm', 1]]],
+      ['remove'],
+    ],
+    [1, ['flag'], ['say', 'Chạm ba ngọc bên dưới!']],
+    [3, ['flag'], ['wear', 'Một']],
+    [3, ['receive', 'Mở cổng'], ['wear', 'Hai']],
+    [
+      2,
+      ['flag'],
+      ['wait', 0.1],
+      [
+        'until',
+        ['hoặc', ['=', ['var', 'Điểm'], 6], ['>', ['timer'], 20]],
+        [
+          ['set', 'Còn lại', ['-', 20, ['math', 'floor', ['timer']]]],
+          ['wait', 0.05],
+        ],
+      ],
+      ['if', ['<', ['var', 'Điểm'], 6], [['set', 'Còn lại', 0]]],
+    ],
+    [1, ['receive', 'Mở cổng'], ['say', 'Tiếp tục ở tầng trên!']],
+    [
+      1,
+      ['receive', 'Chốt điểm'],
+      ['either', ['=', ['var', 'Điểm'], 6], [['say', 'Đủ sáu viên!']], [['say', 'Hết giờ!']]],
+    ],
+  ],
+  guide: [
+    [
+      0,
+      'Chọn Ngọc. Ẩn bản gốc, đặt lại ba biến, chọn phông dưới và đặt lại đồng hồ. Chỉ dùng một hạn cho cả hai tầng.',
+      'Bấm cờ, Điểm là 0 và còn 20 giây.',
+      7,
+    ],
+    [
+      1,
+      'Tạo tin Rải ngọc. Lấy tầng nhân 140 rồi trừ 210 để chọn hàng. Tạo ba bản sao cách nhau 130 bước.',
+      'Ở tầng 1, hàng ngọc có y = −70. Bản gốc đang ẩn.',
+    ],
+    [
+      2,
+      'Cho mỗi bản sao hiện lên. Chờ đến khi con trỏ cách tâm dưới 25 bước hoặc hết giờ. Kiểm tra đồng hồ lần nữa trước khi tính điểm rồi xóa bản sao.',
+      'Khi thử phát Rải ngọc, giữ tay trên một viên chỉ được một điểm.',
+    ],
+    [4, 'Đóng Cổng bằng trang phục Một khi bấm cờ.', 'Cửa chắn lối đi.'],
+    [5, 'Tạo tin Mở cổng và đổi sang trang phục Hai.', 'Thử chạy chồng lệnh, thấy lối đi mở.'],
+    [3, 'Để Bạn máy chỉ hàng cần tìm lúc bắt đầu.', 'Lời nhắc hướng về tầng dưới.'],
+    [
+      7,
+      'Khi cổng mở, đổi lời nhắc để người chơi chuyển tay lên trên.',
+      'Thử phát tin Mở cổng và đọc lời mới.',
+    ],
+    [
+      6,
+      'Ở Đồng hồ, lấy 20 trừ số giây đã trôi qua, bỏ phần lẻ. Dừng đếm khi đủ sáu viên hoặc hết giờ.',
+      'Hết hạn khi chưa đủ điểm, ô Còn lại hiện 0.',
+    ],
+    [
+      8,
+      'Tạo tin Chốt điểm. Bạn máy chỉ chúc mừng khi đã nhặt đủ sáu viên.',
+      'Thử với Điểm bằng 5 và 6, lời báo phải khác nhau.',
+    ],
+    [
+      0,
+      'Nối tiếp chồng cờ của Ngọc. Rải ba viên, chờ đủ ba hoặc hết giờ. Chỉ lên tầng nếu còn hạn. Rải tiếp, chờ rồi chốt điểm ngoài nhánh nếu.',
+      'Thử để hết giờ ở tầng 1. Bấm cờ và nhặt cả sáu trước hạn.',
+    ],
+  ],
+  bugs: [
+    { path: [1, 3, 1], wrong: 2, fix: 'Lặp tạo bản sao 3 lần thay vì 2 để đủ ngọc mỗi tầng.' },
+    {
+      path: [0, 10, 2, 0, 2],
+      wrong: 1,
+      fix: 'Khi qua cổng, đặt Tầng thành 2 để ba viên mới xuất hiện ở hàng trên.',
+    },
+  ],
+  extra: [
+    ['Xếp ngọc sát nhau hơn', 'Giảm khoảng cách còn 100 và đặt viên đầu ở x = −100.'],
+    ['Báo sắp hết giờ', 'Khi còn năm giây, đổi màu đồng hồ đúng một lần.'],
+  ],
+  score: [
+    'Ba ngọc mỗi tầng, mỗi viên tính một lần',
+    'Kịp ba điểm mới lên tầng trên',
+    'Sau 20 giây không thể nhặt thêm',
+    'Nhặt đủ sáu trước hạn thì thắng',
+  ],
+});

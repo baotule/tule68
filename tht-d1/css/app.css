@@ -1339,6 +1339,17 @@ html[data-theme="dark"] .toast { background: var(--d1); color: #16244a; }
   .tab-pane { display: none !important; }
   .tab-pane.print-active { display: block !important; }
   .paper-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: #ffffff !important; color: #111111 !important; }
+  .paper-sheet .ep-top { grid-template-columns: 47% 53%; gap: 0; break-inside: avoid; }
+  .paper-sheet .ep-illust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
+  .paper-sheet .ep-illust-grid.ep-illust-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paper-sheet .ep-student-box, .paper-sheet .ep-p, .paper-sheet .ep-list > li,
+  .paper-sheet .ep-table tr, .paper-sheet .ep-foot-note { break-inside: avoid; page-break-inside: avoid; }
+  .paper-sheet .ep-sec-title, .paper-sheet .ep-exam-title, .paper-sheet .ep-end {
+    break-after: avoid; page-break-after: avoid;
+  }
+  .paper-sheet .ep-table thead { display: table-header-group; }
+  .paper-sheet { font-size: 13pt; }
+  .paper-sheet p, .paper-sheet li { orphans: 2; widows: 2; }
 }
 
 /* Hai chế độ Soạn đề dùng cùng hệ lưới. */

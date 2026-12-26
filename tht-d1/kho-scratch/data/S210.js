@@ -1,0 +1,58 @@
+makeLesson('S210', {
+  scripts: [
+    [
+      0,
+      ['flag'],
+      ['set', 'A', 0],
+      ['set', 'B', 1],
+      ['say', 'Bấm mình 6 lần'],
+      ['set', 'Lượt', 0],
+      ['set', 'T', 0],
+      ['go', -146, -24],
+    ],
+    [
+      0,
+      ['click'],
+      [
+        'if',
+        ['<', ['var', 'Lượt'], 6],
+        [
+          ['set', 'T', ['+', ['var', 'A'], ['var', 'B']]],
+          ['set', 'A', ['var', 'B']],
+          ['set', 'B', ['var', 'T']],
+          ['add', 'Lượt', 1],
+          ['dx', 50],
+          ['say', ['var', 'A']],
+        ],
+      ],
+    ],
+    [1, ['click'], ['tell', ['join', ['join', ['var', 'A'], ' + '], ['var', 'B']], 1]],
+    [2, ['click'], ['tell', ['join', 'Còn ', ['-', 6, ['var', 'Lượt']]], 1]],
+  ],
+  vars: ['A', 'B', 'T', 'Lượt'],
+  lists: {},
+  pen: false,
+  music: false,
+  bugs: [
+    { path: [1, 2, 2, 1], kind: 'swap' },
+    { path: [1, 2, 2, 5], kind: 'omit' },
+  ],
+  count: 2,
+  tests: { A: '8', B: '13', say: '8' },
+  hint: 'Ghi dãy:Lưu A ở từng lượt.',
+  positions: [
+    [-146, -24],
+    [0, 84],
+    [154, -24],
+  ],
+  sizes: [27, 100, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Mỗi lần bấm Chim, cộng A và B vào T, chuyển B sang A rồi thay B bằng T. Dừng sau sáu lượt.',
+    call: 'Theo dõi cặp số',
+    alt: 4,
+    taps: 6,
+  },
+});

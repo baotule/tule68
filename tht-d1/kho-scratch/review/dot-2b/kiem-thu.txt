@@ -1,0 +1,68 @@
+node vat-the.cjs --check
+node test.cjs
+# thư mục tht-d1/kho-scratch, PATH có Node 24.12.0
+# nhánh grok/kho-scratch-dot-2b, mốc bài cụm 5 d398dba065acbae9f7bb283144990f666ba5da75
+
+200 bài, 1225 điều kiện, 248 lỗi cài sẵn.
+{ weak: [], repeated: [], quiet: [], failed: [], bugCount: 248 }
+EXIT:0
+
+Năm mươi bài mới Đợt 2B: 1963 khối không tính bóng, 478 điều kiện.
+
+S012 12 khối, 6 điều kiện
+S018 24 khối, 8 điều kiện
+S025 40 khối, 10 điều kiện
+S034 49 khối, 12 điều kiện
+S044 75 khối, 16 điều kiện
+S062 15 khối, 4 điều kiện
+S068 28 khối, 8 điều kiện
+S075 45 khối, 11 điều kiện
+S084 54 khối, 13 điều kiện
+S094 68 khối, 12 điều kiện
+S112 15 khối, 6 điều kiện
+S118 27 khối, 9 điều kiện
+S125 45 khối, 9 điều kiện
+S134 46 khối, 12 điều kiện
+S144 75 khối, 12 điều kiện
+S162 15 khối, 6 điều kiện
+S169 26 khối, 9 điều kiện
+S175 40 khối, 10 điều kiện
+S184 58 khối, 13 điều kiện
+S194 62 khối, 17 điều kiện
+S212 15 khối, 6 điều kiện
+S219 25 khối, 10 điều kiện
+S225 41 khối, 7 điều kiện
+S234 43 khối, 9 điều kiện
+S244 77 khối, 14 điều kiện
+S262 15 khối, 5 điều kiện
+S269 28 khối, 7 điều kiện
+S275 31 khối, 8 điều kiện
+S284 50 khối, 12 điều kiện
+S294 65 khối, 11 điều kiện
+S312 12 khối, 4 điều kiện
+S322 28 khối, 8 điều kiện
+S329 39 khối, 7 điều kiện
+S338 49 khối, 10 điều kiện
+S344 62 khối, 12 điều kiện
+S362 13 khối, 5 điều kiện
+S372 24 khối, 8 điều kiện
+S380 39 khối, 9 điều kiện
+S388 47 khối, 9 điều kiện
+S394 64 khối, 11 điều kiện
+S412 15 khối, 7 điều kiện
+S419 27 khối, 7 điều kiện
+S426 36 khối, 9 điều kiện
+S434 41 khối, 13 điều kiện
+S444 65 khối, 14 điều kiện
+S462 15 khối, 7 điều kiện
+S472 27 khối, 10 điều kiện
+S482 36 khối, 10 điều kiện
+S491 53 khối, 11 điều kiện
+S498 62 khối, 15 điều kiện
+
+Phiếu Chromium sáng và tối, nhóm 1 đến nhóm 10: 400 trang A4, mỗi bài 2 trang.
+PDF: /tmp/dot2-print/chromium-dot2-{light,dark}-{0..9}.pdf
+GUI: /tmp/dot2b-stage-10, /tmp/dot2b-stage-20, /tmp/dot2b-stage-30, /tmp/dot2b-stage-40, /tmp/dot2b-stage-50
+Ráp từ cảnh mẫu: /tmp/dot2b-assemble (S012, S062, S212)
+WebKitGTK không chạy trên máy macOS này.
+node vat-the.cjs --check EXIT:0
