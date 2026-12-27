@@ -8,7 +8,7 @@
 if(/\.pages\.dev$/i.test(location.hostname)&&/^\/tule68(\/|$)/.test(location.pathname))location.replace('/'+location.search+location.hash);</script>
 <title>Tin học trẻ – Trường Tiểu học Huỳnh Ngọc Huệ</title>
 <meta name="author" content="Lê Bảo Tú">
-<meta name="description" content="Cổng soạn đề và bồi dưỡng Hội thi Tin học trẻ bậc Tiểu học: Bảng A Python, Bảng D1 Scratch sáng tạo, Bảng M1 toán – logic. Trường Tiểu học Huỳnh Ngọc Huệ.">
+<meta name="description" content="Cổng soạn đề và bồi dưỡng Hội thi Tin học trẻ bậc Tiểu học: Bảng A Python, Bảng D1 Scratch sáng tạo, Bảng M1 toán – logic, COSPUTER và ALGOVERSE. Trường Tiểu học Huỳnh Ngọc Huệ.">
 <link rel="icon" href="assets/logo-truong.png">
 <script>
 (function(){var t='auto';try{t=localStorage.getItem('tht-a1-theme')||'auto'}catch(e){}
@@ -241,6 +241,7 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 }
 </style>
 <link rel="stylesheet" href="assets/landing-bang-a.css?v=loop1">
+<link rel="stylesheet" href="assets/universes/lobby.css?v=demo1">
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -275,7 +276,8 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 
   <section class="hero">
     <h1>Tin học trẻ</h1>
-    <p>Cổng soạn đề và bồi dưỡng Hội thi Tin học trẻ bậc Tiểu học — ba bảng, một sân chơi sáng tạo cho các bạn nhỏ yêu công nghệ.</p>
+    <p>Cổng soạn đề và bồi dưỡng Hội thi Tin học trẻ bậc Tiểu học — ba bảng luyện thi, hai vũ trụ khám phá cho các bạn nhỏ yêu công nghệ.</p>
+    <a class="universe-jump" href="#universes">Khám phá hai vũ trụ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
     <div class="quote" id="quote" aria-live="polite"></div>
   </section>
 
@@ -509,6 +511,45 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
       <span class="open">Mở Bảng M1 <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
     </a>
   </main>
+
+  <section class="universe-section" id="universes" aria-labelledby="universes-title">
+    <div class="universe-head">
+      <div>
+        <div class="universe-kicker">Trạm khám phá</div>
+        <h2 id="universes-title">Hai vũ trụ tri thức</h2>
+        <p>Học bản chất máy tính, hiểu cách thuật toán hoạt động, rồi vận dụng vào luyện thi.</p>
+      </div>
+      <span class="universe-count">200 nút tri thức</span>
+    </div>
+    <div class="universe-grid">
+      <a class="universe-card cos" href="cosputer/" aria-label="Khám phá COSPUTER, Vũ trụ máy tính">
+        <span class="universe-cover">
+          <img src="assets/universes/cosputer-cover.svg" width="720" height="344" alt="Lõi vi xử lý, mạch điện và các vệ tinh bộ nhớ, màn hình, mạng máy tính" loading="lazy" decoding="async">
+          <span class="universe-cover-chip">VŨ TRỤ 01 · MÁY TÍNH</span>
+        </span>
+        <div class="universe-body">
+          <span class="universe-id">COSPUTER</span>
+          <h3>Vũ Trụ Máy Tính</h3>
+          <div class="universe-meta"><span><b>100</b> nút khám phá</span><span><b>10</b> miền tri thức</span><span>Mô phỏng tương tác</span></div>
+          <p>Đi vào bên trong máy tính: từ điện, dữ liệu, phần cứng đến mạng, AI và phòng thí nghiệm. Tự dự đoán, thao tác, quan sát và tìm hiểu.</p>
+          <span class="universe-cta">Khám phá máy tính <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="universe-card algo" href="algoverse/" aria-label="Khám phá ALGOVERSE, Vũ trụ thuật toán">
+        <span class="universe-cover">
+          <img src="assets/universes/algoverse-cover.svg" width="720" height="344" alt="Tinh thể thuật toán kết nối đồ thị, các cột sắp xếp và cây rẽ nhánh" loading="lazy" decoding="async">
+          <span class="universe-cover-chip">VŨ TRỤ 02 · THUẬT TOÁN</span>
+        </span>
+        <div class="universe-body">
+          <span class="universe-id">ALGOVERSE</span>
+          <h3>Vũ Trụ Thuật Toán</h3>
+          <div class="universe-meta"><span><b>100</b> nút tri thức</span><span><b>8</b> miền</span><span><b>400</b> bài luyện tập</span></div>
+          <p>Khám phá tư duy giải bài toán, sắp xếp, tìm kiếm, đồ thị và tối ưu qua mô hình từng bước, Python, Scratch và các thử thách sáng tạo.</p>
+          <span class="universe-cta">Khám phá thuật toán <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </section>
 
   <section class="panel" aria-label="Ba bảng Tin học trẻ">
     <h2>Ba bảng — <span class="g">một sân chơi Tin học trẻ</span></h2>
