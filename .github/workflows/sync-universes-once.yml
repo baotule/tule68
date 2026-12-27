@@ -1,0 +1,42 @@
+name: One-time verified COSPUTER ALGOVERSE sync
+on:
+  push:
+    branches: [codex/sync-universes-bootstrap-2026-12-27]
+    paths: [.github/workflows/sync-universes-once.yml]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2356ed2896386785dcd52338660af8658a6367af
+          fetch-depth: 1
+          sparse-checkout: |
+            README.md
+          sparse-checkout-cone-mode: false
+      - name: Copy only pinned approved package trees to review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          OLD=2356ed2896386785dcd52338660af8658a6367af
+          SRC=ae415c7cddf225acba745fdc1f4c4b79046d73bc
+          [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$OLD" ]]
+          [[ "$(git ls-remote origin refs/heads/backup/before-universes-2026-12-27 | cut -f1)" == "$OLD" ]]
+          [[ "$(git rev-parse HEAD)" == "$OLD" ]]
+          [[ -z "$(git ls-tree "$OLD" -- cosputer algoverse)" ]]
+          git fetch --depth=1 https://github.com/lebaotu/tule-hnh.git "$SRC"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$SRC" ]]
+          [[ "$(git rev-parse "$SRC:cosputer")" == eb5cb6656eda77bcc70487484457d1f659b0f692 ]]
+          [[ "$(git rev-parse "$SRC:algoverse")" == 6263824076113acae6e87ce3cd3cd15b01531e77 ]]
+          git show "$SRC:cosputer/assets/models.js" | grep 'Số bí mật đổi ngẫu nhiên' >/dev/null
+          TREE=$({ git ls-tree "$OLD"; git ls-tree "$SRC" -- cosputer algoverse; } | git mktree --missing)
+          [[ "$TREE" == b30fbb28584ac02b3b83a61cb95ac2042122a339 ]]
+          [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$OLD" ]]
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SYNC=$(printf '%s\n' 'Sync 100-node COSPUTER and ALGOVERSE from ae415c7; preserve A/M1/D1 and all existing paths' | git commit-tree "$TREE" -p "$OLD")
+          git push origin "$SYNC:refs/heads/codex/sync-universes-100-2026-12-27"
+          printf 'Sync %s, exact root tree %s\n' "$SYNC" "$TREE"
