@@ -17,13 +17,14 @@ function store(key,fallback){ try{ var v=localStorage.getItem(key); return v?JSO
 function save(key,v){ try{ localStorage.setItem(key,JSON.stringify(v)); }catch(e){} }
 var settings=Object.assign({theme:"bang",bg:"oli",mode:"auto",few:false,big:false,reduce:false},
   store("algoverse-settings-v1",{}));
+if(["oli","thuoc","vanla","kengang","canhphuong","saotroi"].indexOf(settings.bg)<0)settings.bg="oli";
 var progress=Object.assign({visited:{},done:{}},store("algoverse-progress-v1",{}));
 function entered(){ try{ return sessionStorage.getItem("algoverse-entered")==="1"; }catch(e){ return false; } }
 function setEntered(v){ try{ v?sessionStorage.setItem("algoverse-entered","1"):sessionStorage.removeItem("algoverse-entered"); }catch(e){} }
 
 function applySettings(){
-  var dark=settings.mode==="dark"||(settings.mode==="auto"&&window.matchMedia&&
-    window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var dark=(typeof verseClassroom!=="undefined"&&verseClassroom)?false:(settings.mode==="dark"||(settings.mode==="auto"&&window.matchMedia&&
+    window.matchMedia("(prefers-color-scheme: dark)").matches));
   var html=document.documentElement;
   html.setAttribute("data-theme",settings.theme);
   html.setAttribute("data-bg",settings.bg);
@@ -98,7 +99,7 @@ function themePanel(){
     p.appendChild(row);
   }
   group("Chủ đề",[["bang","Lá bàng"],["phuong","Lá phượng"],["ubuntu","Lá Ubuntu"]],"theme");
-  group("Nền trang",[["oli","Giấy ô li"],["thuoc","Thước kẻ"],["vienthong","Viễn thông"]],"bg");
+  group("Nền trang",[["oli","Giấy ô li"],["thuoc","Thước kẻ"],["vanla","Vân lá"],["kengang","Vở kẻ ngang"],["canhphuong","Cánh phượng"],["saotroi","Sao trời"]],"bg");
   group("Sáng / tối",[["auto","Tự động"],["light","Sáng"],["dark","Tối"]],"mode");
   return p;
 }
@@ -1263,5 +1264,117 @@ if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)")
   .addEventListener&&window.matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change",function(){ if(settings.mode==="auto")applySettings(); });
 window.addEventListener("hashchange",function(){ if(entered()&&ROUTE===""){ render(); window.scrollTo(0,0); } });
+
+/* ===== Thanh Vũ trụ gọn COSPUTER/ALGOVERSE/ROBOVERSE (27/12/2026) =====
+   Chỉ hiện cần thiết: liên thông sản phẩm + Chiếu lớp. Thầy Tú bỏ cụm lọc
+   Tất cả/Cơ bản/Bồi dưỡng và dòng phụ bên phải; vào trong tự khám phá. */
+var VERSE_CURRENT="algoverse";
+function verseStore(k,v){
+  try{ if(v===undefined)return localStorage.getItem(k); localStorage.setItem(k,v); }
+  catch(e){ return null; }
+}
+var verseClassroom=verseStore("verse-classroom-v1")==="1";
+var verseOpen=verseStore("verse-bar-open-v1")==="1";
+
+var verseBar=h("nav","verse-bar");
+verseBar.setAttribute("aria-label","Chuyển nhanh giữa các vũ trụ và chiếu lớp");
+var verseToggle=h("button","verse-toggle",
+  "<svg class='verse-orbit' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><circle cx='12' cy='12' r='3.2' fill='currentColor' stroke='none'/><ellipse cx='12' cy='12' rx='10' ry='4.6' transform='rotate(-24 12 12)'/><circle cx='20.6' cy='7.4' r='1.7' fill='currentColor' stroke='none'/></svg>"+
+  "<span>Vũ trụ</span><span class='verse-dot' aria-hidden='true'></span>"+
+  "<svg class='verse-chev' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9.5 12 15.5 18 9.5'/></svg>");
+verseToggle.type="button";
+verseToggle.title="Mở liên thông Vũ trụ và Chiếu lớp";
+verseToggle.setAttribute("aria-expanded","false");
+verseToggle.setAttribute("aria-controls","verse-panel");
+var versePanel=h("div","verse-panel"); versePanel.id="verse-panel";
+var versePanelInner=h("div","verse-panel-inner");
+var versePanelCard=h("div","verse-panel-card");
+versePanelInner.appendChild(versePanelCard);
+versePanel.appendChild(versePanelInner);
+verseBar.appendChild(verseToggle);
+verseBar.appendChild(versePanel);
+verseToggle.addEventListener("click",function(){ verseApplyOpen(!verseOpen); });
+function verseApplyOpen(open){
+  verseOpen=!!open; verseStore("verse-bar-open-v1",verseOpen?"1":"0");
+  verseBar.classList.toggle("open",verseOpen);
+  verseToggle.setAttribute("aria-expanded",verseOpen?"true":"false");
+  verseToggle.title=verseOpen?"Thu gọn thanh Vũ trụ":
+    "Mở liên thông Vũ trụ và Chiếu lớp";
+  versePanel.setAttribute("aria-hidden",verseOpen?"false":"true");
+  if("inert" in versePanel)versePanel.inert=!verseOpen;
+}
+function verseUpdateDot(){
+  var dot=verseToggle.querySelector(".verse-dot");
+  if(dot)dot.classList.toggle("show",verseClassroom);
+}
+(function(){
+  var sw=h("span","verse-group verse-switch");
+  sw.appendChild(h("span","verse-label","Vũ trụ:"));
+  /* Danh sách Vũ trụ lấy từ tệp dùng chung ../vu-tru.js nhúng ở vỏ trang;
+     thêm sản phẩm mới chỉ cần thêm 1 dòng vào vu-tru.js. */
+  var VERSE_FALLBACK=[{slug:"cosputer",name:"COSPUTER"},{slug:"algoverse",name:"ALGOVERSE"},
+    {slug:"roboverse",name:"ROBOVERSE"},{slug:"dataverse",name:"DATAVERSE"},
+    {slug:"codeverse",name:"CODEVERSE"}];
+  function cleanVerseList(list){
+    var seen={},clean=[];
+    (list||[]).forEach(function(it){
+      if(it&&/^[a-z0-9-]+$/.test(it.slug||"")&&it.name&&!seen[it.slug]){
+        seen[it.slug]=1;clean.push({slug:it.slug,name:String(it.name)});
+      }
+    });
+    return clean;
+  }
+  function verseRenderSwitch(list){
+    sw.querySelectorAll(".verse-link").forEach(function(a){a.remove();});
+    list.forEach(function(it){
+      var a=h("a","verse-link"+(it.slug===VERSE_CURRENT?" on":""),it.name);
+      a.href=BASE+"../"+it.slug+"/"+FILE_INDEX;
+      if(it.slug===VERSE_CURRENT)a.setAttribute("aria-current","page");
+      sw.appendChild(a);
+    });
+  }
+  verseRenderSwitch(cleanVerseList(window.TULE_VU_TRU).length?cleanVerseList(window.TULE_VU_TRU):VERSE_FALLBACK);
+  (function(){
+    var sc=document.createElement("script");
+    sc.src=BASE+"../vu-tru.js?v=20261227-mg7";
+    sc.onload=function(){
+      var clean=cleanVerseList(window.TULE_VU_TRU);
+      if(clean.length)verseRenderSwitch(clean);
+    };
+    sc.onerror=function(){/* giữ danh sách dự phòng nhúng sẵn */};
+    document.head.appendChild(sc);
+  })();
+  versePanelCard.appendChild(sw);
+  var cb=h("button","verse-chip verse-classroom-btn",
+    "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M12 16v3M8 21h8'/></svg><span>Chiếu lớp</span>");
+  cb.type="button"; cb.title="Ẩn thanh phụ, phóng chữ và khung mô phỏng cho máy chiếu (Esc để thoát)";
+  cb.addEventListener("click",function(){
+    verseApplyClassroom(!verseClassroom);
+    if(verseClassroom)verseApplyOpen(false);
+  });
+  versePanelCard.appendChild(cb);
+})();
+wrap.insertBefore(verseBar,mainEl);
+
+function verseApplyClassroom(on){
+  verseClassroom=!!on; verseStore("verse-classroom-v1",on?"1":"0");
+  document.body.classList.toggle("verse-classroom",verseClassroom);
+  if(verseClassroom)document.documentElement.setAttribute("data-mode","light");
+  else if(typeof applySettings==="function")applySettings();
+  var b=verseBar.querySelector(".verse-classroom-btn");
+  if(b){ b.classList.toggle("on",verseClassroom);
+    b.setAttribute("aria-pressed",verseClassroom?"true":"false");
+    b.querySelector("span").textContent=verseClassroom?"Thoát chiếu lớp":"Chiếu lớp"; }
+  verseUpdateDot();
+}
+document.addEventListener("keydown",function(ev){
+  if(ev.key!=="Escape")return;
+  if(verseOpen){ verseApplyOpen(false); verseToggle.focus(); }
+  else if(verseClassroom&&!document.body.classList.contains("projector"))
+    verseApplyClassroom(false);
+});
+verseApplyOpen(verseOpen);
+verseApplyClassroom(verseClassroom);
+
 render();
 })();
