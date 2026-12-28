@@ -1,0 +1,158 @@
+/* CHÂN TRỜI SỐ — lớp nhận diện sảnh, không thay đổi nội dung các ứng dụng. */
+.horizon-hero{width:100%;max-width:none;margin:26px 0 0;text-align:left}
+.horizon-banner{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:center;gap:12px;min-height:240px;overflow:hidden;padding:26px 36px;border:1px solid #76b8d979;border-radius:32px;background:radial-gradient(ellipse at 83% 38%,#1b668369,transparent 60%),linear-gradient(120deg,#162b50 0%,#19476b 52%,#1b586a 100%);box-shadow:inset 0 1px 1px #e1f8ff6b,0 17px 39px #1c456a3d;color:#eafaff}
+.horizon-banner::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#a8e3ff0b 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,#a8e3ff0b 0 1px,transparent 1px 34px);mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000)}
+.horizon-banner::after{content:"";position:absolute;height:1px;left:9%;right:8%;bottom:0;background:linear-gradient(90deg,transparent,#ace8ec88,#ffdc9970,transparent)}
+.horizon-copy{position:relative;z-index:1;min-width:0}
+.horizon-label{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.78rem;letter-spacing:.12em;color:#c6edf2;text-transform:uppercase;margin:0 0 9px}
+.horizon-label svg{width:17px;height:17px;flex:none;fill:#f7d990;filter:drop-shadow(0 1px 5px #f9d88360)}
+.horizon-hero h1{margin:0;color:#f8fdff;background:none;-webkit-background-clip:initial;background-clip:initial;font-family:'Baloo 2','Lexend','Be Vietnam Pro',system-ui,sans-serif;font-size:clamp(2.75rem,5.55vw,4.5rem);letter-spacing:-.035em;line-height:1.02;font-weight:800;white-space:normal;filter:none;text-shadow:0 4px 16px #092e4c80}
+html[data-theme="dark"] .horizon-hero h1{filter:none}
+.horizon-hero h1 span{color:#ffda88;text-shadow:0 5px 15px #05263c70}
+.horizon-hero .horizon-copy p{margin:12px 0 0;max-width:610px;font-size:clamp(.94rem,1.5vw,1.12rem);font-weight:600;line-height:1.58;color:#d8ecf4}
+.horizon-metrics{display:flex;align-items:center;gap:15px;margin-top:17px;color:#d0e8f0;font-size:.86rem;font-weight:650}
+.horizon-metrics b{font-family:'Baloo 2','Lexend',sans-serif;font-size:1.56rem;line-height:1;color:#fff;vertical-align:baseline;margin-right:4px}
+.horizon-metrics i{width:1px;height:22px;background:#b8e6ee47}
+.horizon-art{display:block;align-self:center;width:100%;max-height:245px;overflow:visible}
+.horizon-art .hz-flow{animation:hz-dash 6s linear infinite}.horizon-art .hz-twinkle{animation:hz-twinkle 3.4s ease-in-out infinite}.horizon-art .hz-late{animation-delay:-1.5s}.horizon-art .hz-book{animation:hz-float 5.8s ease-in-out infinite}.horizon-art .hz-sun{animation:hz-sun 4.7s ease-in-out infinite;transform-origin:210px 99px}
+@keyframes hz-dash{to{stroke-dashoffset:-174}}@keyframes hz-twinkle{0%,100%{opacity:.68}50%{opacity:1}}@keyframes hz-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes hz-sun{0%,100%{opacity:.78}50%{opacity:1}}
+.horizon-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.horizon-route{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;align-items:center;gap:13px;text-decoration:none;border-radius:24px;border:1px solid var(--glass-bd);background:var(--card-fallback);box-shadow:var(--glass-sh);padding:13px 16px;color:var(--tx);min-width:0;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.horizon-route::after{content:"";position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--route-accent)}
+.challenge-route{--route-accent:#a86a19;--route-soft:#fdf0d6;--route-icon:#a46112;background:linear-gradient(125deg,#fffaf1df,#f6eddb95)}
+.explore-route{--route-accent:#176e91;--route-soft:#e3f6ff;--route-icon:#19779a;background:linear-gradient(125deg,#f2fbffdf,#cbe9f995)}
+html[data-theme=dark] .challenge-route{--route-accent:#f9d189;--route-soft:#4b3625;--route-icon:#ffdc9b;background:linear-gradient(125deg,#29334c,#3d302e)}
+html[data-theme=dark] .explore-route{--route-accent:#94e4f4;--route-soft:#173b51;--route-icon:#a7edfa;background:linear-gradient(125deg,#1d354d,#17434f)}
+.horizon-route-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:var(--route-soft);color:var(--route-icon);border:1px solid color-mix(in srgb,var(--route-accent) 32%,transparent)}
+.horizon-route svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5}
+.horizon-route-icon svg{width:37px;height:37px}
+.horizon-route-text{display:flex;flex-direction:column;min-width:0;color:var(--tx)}
+.horizon-route-text small{font-weight:800;font-size:.68rem;line-height:1.25;letter-spacing:.075em;color:var(--route-accent);white-space:normal}
+.horizon-route-text strong{font-family:'Baloo 2','Lexend',sans-serif;font-size:1.6rem;line-height:1.1;color:var(--tx);font-weight:800;margin-top:3px}
+.horizon-route-text>span{font-size:.82rem;color:var(--mut);line-height:1.3;font-weight:650;margin-top:3px}
+.horizon-route-arrow{height:34px;width:34px;display:grid;place-items:center;background:var(--route-soft);border:1px solid color-mix(in srgb,var(--route-accent) 25%,transparent);border-radius:50%;color:var(--route-icon)}
+.horizon-route-arrow svg{width:18px;height:18px}
+.horizon-route:focus-visible,.horizon-footer-brand a:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+.horizon-route:hover{transform:translateY(-3px);box-shadow:0 14px 28px #1a4f7334}
+.horizon-route:active{transform:scale(.985)}
+.horizon-quote{margin:13px 0 0;width:100%;max-width:none;padding:9px 18px;font-size:clamp(.91rem,1.35vw,1.03rem);line-height:1.38;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;box-shadow:none;border-left-width:4px;text-align:center;border-radius:16px;background:var(--card-fallback)}
+.horizon-quote small{display:inline;margin:0;font-size:.78em;white-space:normal}
+.horizon-main{width:100%;min-width:0}
+.horizon-station{--station:#ad701b;--station-soft:#fcf0d9;--station-line:#dba64f70;margin-top:34px;scroll-margin-top:16px;min-width:0}
+.explore-station{--station:#187897;--station-soft:#e4f6fd;--station-line:#65bdd866;margin-top:42px}
+html[data-theme=dark] .challenge-station{--station:#f6d291;--station-soft:#483421;--station-line:#b18b4d70}
+html[data-theme=dark] .explore-station{--station:#9ce3f5;--station-soft:#183a50;--station-line:#6bc0d770}
+.station-heading{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:13px;align-items:center;position:relative;border-bottom:1px solid var(--station-line);padding:0 0 15px;margin:0 0 17px}
+.station-number{font-family:'Baloo 2','Lexend',sans-serif;font-size:1.64rem;line-height:1;display:grid;place-items:center;width:55px;height:55px;font-weight:800;border-radius:18px;color:var(--station);background:var(--station-soft);border:1px solid var(--station-line);box-shadow:0 5px 13px #143a5012}
+.station-title{min-width:0}
+.station-kicker{display:block;color:var(--station);font-weight:800;letter-spacing:.13em;font-size:.77rem;line-height:1.25}
+.station-title h2{margin:4px 0 0;color:var(--tx);font-family:'Baloo 2','Lexend',sans-serif;font-weight:800;font-size:clamp(1.55rem,3.2vw,2.22rem);line-height:1.14;letter-spacing:-.02em}
+.station-title p{margin:5px 0 0;color:var(--mut);font-size:.92rem;font-weight:600;line-height:1.5}
+.station-count{justify-self:end;align-self:center;display:inline-flex;align-items:center;gap:5px;color:var(--station);background:var(--station-soft);border:1px solid var(--station-line);border-radius:999px;font-size:.8rem;font-weight:700;padding:9px 13px;white-space:nowrap}
+.station-count b{font-size:1rem;font-weight:800}
+.challenge-station .cards{margin:0;max-width:none;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.horizon-station .universe-grid{margin:0;max-width:none;width:100%}
+.horizon-footer-brand a{display:inline-flex;align-items:center;gap:9px;color:var(--tx);font-family:'Baloo 2','Lexend',sans-serif;font-size:1.02rem;font-weight:800;text-decoration:none}
+.horizon-footer-brand svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:960px) and (min-width:761px){
+ .horizon-banner{padding:22px 25px;min-height:205px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ .horizon-hero h1{font-size:clamp(2.65rem,6.1vw,3.35rem)}
+ .challenge-station .cards{gap:14px}
+ .challenge-station .card{padding:11px;border-radius:23px}
+ .challenge-station .card .art{border-radius:15px;padding:7px}
+ .challenge-station .card h2{font-size:1.43rem}
+ .challenge-station .card .stat{flex-wrap:wrap;gap:2px 5px}
+ .challenge-station .card .stat b{font-size:1.64rem}
+ .challenge-station .card .stat span,.challenge-station .card p{font-size:.83rem}
+ .challenge-station .card .open{padding:10px 12px;font-size:.91rem}
+ .horizon-route{grid-template-columns:51px minmax(0,1fr) 29px;gap:9px;padding:12px 12px}
+ .horizon-route-icon{width:49px;height:49px;border-radius:15px}
+ .horizon-route-icon svg{width:31px;height:31px}
+ .horizon-route-arrow{width:29px;height:29px}
+}
+@media(max-width:760px){
+ .horizon-hero{margin-top:17px}
+ .horizon-banner{grid-template-columns:minmax(0,1fr);gap:0;padding:21px 19px 11px;border-radius:27px;min-height:auto;text-align:left}
+ .horizon-copy{z-index:2}
+ .horizon-label{font-size:.66rem;letter-spacing:.09em;margin-bottom:8px}
+ .horizon-label svg{width:15px;height:15px}
+ .horizon-hero h1{font-size:clamp(2.42rem,8.8vw,3.6rem);letter-spacing:-.033em;white-space:normal}
+ .horizon-hero .horizon-copy p{font-size:.94rem;line-height:1.48;margin-top:8px;max-width:430px}
+ .horizon-metrics{gap:13px;margin-top:11px;font-size:.78rem}
+ .horizon-metrics b{font-size:1.35rem}
+ .horizon-art{width:min(100%,340px);max-height:151px;justify-self:center;margin-top:-2px}
+ .horizon-art .hz-book{animation:none}
+ .horizon-routes{gap:9px;margin-top:10px}
+ .horizon-route{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;padding:12px 10px 11px;border-radius:19px;min-height:123px}
+ .horizon-route-icon{width:37px;height:37px;border-radius:12px}
+ .horizon-route-icon svg{width:25px;height:25px}
+ .horizon-route-text small{font-size:.59rem;letter-spacing:.025em}
+ .horizon-route-text strong{font-size:1.25rem;margin-top:2px}
+ .horizon-route-text>span{font-size:.73rem;margin-top:2px}
+ .horizon-route-arrow{position:absolute;right:10px;top:12px;height:26px;width:26px}
+ .horizon-route-arrow svg{width:15px;height:15px}
+ .horizon-quote{margin-top:10px;font-size:.91rem;min-height:53px;gap:2px 7px;line-height:1.36;padding:9px 12px}
+ .horizon-station{margin-top:28px}
+ .explore-station{margin-top:36px}
+ .station-heading{grid-template-columns:40px minmax(0,1fr);gap:9px;padding-bottom:12px;margin-bottom:13px;align-items:start}
+ .station-number{width:39px;height:39px;border-radius:13px;font-size:1.19rem}
+ .station-kicker{font-size:.68rem;letter-spacing:.085em}
+ .station-title h2{font-size:1.63rem;margin:3px 0 0}
+ .station-title p{font-size:.86rem;margin-top:5px;line-height:1.47}
+ .station-count{grid-column:2;justify-self:start;font-size:.72rem;padding:6px 10px}
+ .station-count b{font-size:.87rem}
+ .challenge-station .cards{grid-template-columns:1fr;max-width:540px;margin:0 auto;gap:18px}
+ .horizon-station .universe-grid{max-width:540px;margin:0 auto}
+}
+@media(max-width:350px){.horizon-banner{padding:19px 14px 10px}.horizon-hero h1{font-size:2.1rem}.horizon-route-text small{font-size:.55rem}.horizon-route-text strong{font-size:1.13rem}.horizon-route-text>span{font-size:.68rem}.horizon-route{padding:10px 8px}.horizon-route-arrow{right:8px;top:10px}}
+@media(prefers-reduced-motion:reduce){.horizon-art *{animation:none!important}.horizon-route{transition:none}.horizon-route:hover,.horizon-route:active{transform:none}}
+
+/* Hành trình học tập: nối hai trạm bằng bốn bước gợi ý. */
+.journey-panel{margin-top:40px;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--glass-bd);border-radius:30px;padding:24px 26px 22px;background:radial-gradient(ellipse at 10% 0%,#caf3f68c,transparent 47%),radial-gradient(ellipse at 95% 86%,#ffe0a88c,transparent 48%),var(--card-fallback);box-shadow:var(--glass-sh);color:var(--tx)}
+html[data-theme=dark] .journey-panel{background:radial-gradient(ellipse at 8% 0%,#1c59634f,transparent 55%),radial-gradient(ellipse at 95% 86%,#624c2749,transparent 55%),#17243b}
+.journey-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+.journey-head>div{min-width:0}
+.journey-kicker{display:inline-flex;align-items:center;gap:8px;color:#16748d;font-size:.76rem;font-weight:800;letter-spacing:.12em;line-height:1.2}
+html[data-theme=dark] .journey-kicker{color:#9eeaf2}
+.journey-kicker svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.journey-head h2{margin:5px 0 0;font-family:'Baloo 2','Lexend',sans-serif;font-weight:800;font-size:clamp(1.75rem,3.3vw,2.42rem);letter-spacing:-.026em;line-height:1.12}
+.journey-head h2 span{color:#a66b19}
+html[data-theme=dark] .journey-head h2 span{color:#f6d291}
+.journey-head p{margin:7px 0 0;color:var(--mut);font-size:.94rem;font-weight:600;line-height:1.54;max-width:690px}
+.journey-badge{flex:none;align-self:flex-start;border:1px solid var(--glass-bd);border-radius:999px;background:var(--chip-bg);padding:8px 13px;font-weight:750;color:var(--tx);font-size:.8rem;white-space:nowrap}
+.journey-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;position:relative;padding:0;margin:30px 0 0}
+.journey-route{position:absolute;left:12%;right:12%;top:164px;height:3px;background:linear-gradient(90deg,#25a8c0,#28b7ad 37%,#a2a2e9 67%,#e7ac44);border-radius:999px;opacity:.72;z-index:-1}
+.journey-route i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 9px #46cee7;animation:journey-travel 6.5s linear infinite}
+@keyframes journey-travel{0%{left:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.journey-step{--step:#177b94;--step-soft:#e7f8fc;--step-edge:#9ad6e0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:15px 13px 17px;min-width:0;background:var(--card-fallback);border:1px solid var(--step-edge);border-radius:20px;box-shadow:0 8px 21px #223e6012}
+.j-practice{--step:#167461;--step-soft:#e7f8ef;--step-edge:#a0d9c7}
+.j-apply{--step:#6551a7;--step-soft:#f0ecff;--step-edge:#c5b5ed}
+.j-conquer{--step:#a26717;--step-soft:#fff1da;--step-edge:#e7bd7d}
+html[data-theme=dark] .j-discover{--step:#94e6f4;--step-soft:#203f54;--step-edge:#4e99b0}
+html[data-theme=dark] .j-practice{--step:#a0f2d3;--step-soft:#1c4239;--step-edge:#39836e}
+html[data-theme=dark] .j-apply{--step:#d6c6ff;--step-soft:#333052;--step-edge:#7061a4}
+html[data-theme=dark] .j-conquer{--step:#ffda9d;--step-soft:#47372a;--step-edge:#977147}
+.journey-symbol{position:relative;display:grid;place-items:center;width:59px;height:59px;color:var(--step);border:1px solid var(--step-edge);border-radius:18px;background:var(--step-soft)}
+.journey-symbol svg{width:39px;height:39px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.journey-symbol b{display:grid;place-items:center;position:absolute;top:-9px;right:-12px;height:24px;min-width:24px;padding:0 5px;font-size:.72rem;color:var(--step);border:1px solid var(--step-edge);border-radius:9px;background:var(--step-soft);font-family:'Baloo 2','Lexend',sans-serif;font-weight:800}
+.journey-step-copy{min-width:0}
+.journey-step-copy small{color:var(--step);font-size:.65rem;font-weight:800;letter-spacing:.07em;line-height:1.3}
+.journey-step-copy h3{font-family:'Baloo 2','Lexend',sans-serif;font-size:1.45rem;font-weight:800;line-height:1.15;margin:3px 0 4px;color:var(--tx)}
+.journey-step-copy p{font-size:.85rem;font-weight:600;line-height:1.55;color:var(--mut);margin:0}
+.journey-bottom{margin-top:16px;border-top:1px solid var(--glass-bd);padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.journey-bottom p{color:var(--mut);font-size:.86rem;font-weight:600;line-height:1.45;margin:0;max-width:540px}
+.journey-bottom p b{color:var(--tx)}
+.journey-actions{display:flex;flex-wrap:wrap;gap:8px}
+.journey-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--tx);text-decoration:none;padding:9px 12px;font-size:.82rem;font-weight:800;line-height:1.25;border-radius:13px;border:1px solid var(--glass-bd);transition:transform .16s ease;min-height:42px}
+.journey-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.j-link-explore{background:#dff5fd;color:#166f91;border-color:#a0d3e5}
+.j-link-challenge{background:#fff0d5;color:#986019;border-color:#e0b879}
+html[data-theme=dark] .j-link-explore{background:#183d53;color:#9de6f7;border-color:#47869f}
+html[data-theme=dark] .j-link-challenge{background:#483522;color:#fbd394;border-color:#986c42}
+.journey-link:hover{transform:translateY(-2px)}
+.journey-link:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+@media(max-width:960px){.journey-panel{padding:22px 19px}.journey-step{padding:13px 10px 15px}.journey-step-copy h3{font-size:1.29rem}.journey-step-copy p{font-size:.8rem}.journey-step-copy small{font-size:.61rem}.journey-symbol{width:51px;height:51px}.journey-symbol svg{width:34px;height:34px}.journey-route{display:none}}
+@media(max-width:760px){.journey-panel{margin-top:32px;padding:18px 14px 16px;border-radius:25px}.journey-head{flex-wrap:wrap;gap:8px}.journey-kicker{font-size:.68rem;letter-spacing:.07em}.journey-head h2{font-size:1.75rem}.journey-head p{font-size:.87rem}.journey-badge{font-size:.72rem;padding:6px 10px}.journey-steps{grid-template-columns:1fr;gap:9px;margin-top:14px}.journey-step{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:13px;padding:13px 11px;border-radius:16px}.journey-symbol{width:47px;height:47px;border-radius:14px}.journey-symbol svg{width:31px;height:31px}.journey-symbol b{right:-9px;top:-6px;min-width:20px;height:20px;border-radius:7px}.journey-step-copy h3{font-size:1.27rem}.journey-step-copy small{font-size:.63rem}.journey-step-copy p{font-size:.83rem;line-height:1.45}.journey-bottom{gap:9px;padding-top:12px;margin-top:13px}.journey-bottom p{font-size:.82rem}.journey-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}.journey-link{font-size:.75rem;padding:8px 6px;gap:4px}.journey-link svg{width:14px;height:14px;flex:none}}
+@media(prefers-reduced-motion:reduce){.journey-route i{animation:none;display:none}.journey-link{transition:none}.journey-link:hover{transform:none}}
+/* Tránh ngắt lẻ chữ “phục” ở cuối tiêu đề trên iPhone. */
+.journey-head h2 span{white-space:nowrap}
