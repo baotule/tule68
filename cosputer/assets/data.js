@@ -932,7 +932,7 @@ window.COS_DATA = {
      ],
      "model": "soc",
      "goal": "Nhận biết SoC gom CPU, GPU, khối AI, xử lí ảnh và modem lên một chip, nhất là trong điện thoại.",
-     "scenario": "Điện thoại mỏng mà làm được nhiều việc: chụp ảnh, chơi game, gọi mạng. Bật từng khối trong SoC và xem nhiệm vụ nào cần khối nào.",
+     "scenario": "Điện thoại mỏng mà làm được nhiều việc: chụp ảnh, chơi trò chơi điện tử, gọi mạng. Bật từng khối trong SoC và xem nhiệm vụ nào cần khối nào.",
      "predict": {
       "q": "Chụp ảnh và làm đẹp ảnh nhanh trên điện thoại nhờ khối nào trong SoC?",
       "options": [
@@ -2055,7 +2055,7 @@ window.COS_DATA = {
       5
      ],
      "model": "civility",
-     "goal": "Lịch sự, tôn trọng bạn bè khi nhắn tin, chơi game và học trực tuyến.",
+     "goal": "Lịch sự, tôn trọng bạn bè khi nhắn tin, chơi trò chơi điện tử và học trực tuyến.",
      "scenario": "Trên mạng không nhìn thấy mặt nhau, nhưng lời nói vẫn làm người thật tổn thương thật.",
      "predict": {
       "q": "Thấy bạn bị chê bai, bắt nạt trên mạng, em nên làm gì?",
@@ -2087,8 +2087,8 @@ window.COS_DATA = {
       5
      ],
      "model": "screentime",
-     "goal": "Chơi game điều độ, nghỉ mắt, vận động và giữ cân bằng học — chơi — ngủ.",
-     "scenario": "Chơi game không xấu — chơi mất cân bằng mới hại mắt, giấc ngủ và việc học. Hãy sắp xếp một ngày của em.",
+     "goal": "Chơi trò chơi điện tử điều độ, nghỉ mắt, vận động và giữ cân bằng học — chơi — ngủ.",
+     "scenario": "Chơi trò chơi điện tử không xấu — chơi mất cân bằng mới hại mắt, giấc ngủ và việc học. Hãy sắp xếp một ngày của em.",
      "predict": {
       "q": "Quy tắc 20-20-20 nghĩa là gì?",
       "options": [

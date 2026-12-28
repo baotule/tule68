@@ -18,7 +18,11 @@ body.few-words .long{display:none!important}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0}
 html[data-bg="oli"] body::before{background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:34px 34px}
 html[data-bg="thuoc"] body::before{background-image:repeating-linear-gradient(0deg,transparent 0 30px,var(--border) 30px 31px),repeating-linear-gradient(90deg,transparent 0 118px,var(--border) 118px 119px)}
-html[data-bg="vienthong"] body::before{background-image:radial-gradient(circle at 18% 28%,var(--glow) 0 2px,transparent 3px),radial-gradient(circle at 82% 18%,var(--glow) 0 2px,transparent 3px),radial-gradient(circle at 65% 75%,var(--glow) 0 2px,transparent 3px),radial-gradient(circle at 30% 85%,var(--glow) 0 2px,transparent 3px);background-size:340px 340px}
+html[data-bg="vanla"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 8C48 20 52 34 36 56 20 34 24 20 36 8Z' fill='none' stroke='%232e9e6b' stroke-opacity='.38' stroke-width='1.6'/%3E%3Cpath d='M36 14V52' stroke='%232e9e6b' stroke-opacity='.30' stroke-width='1.3'/%3E%3C/svg%3E");background-size:72px 72px}
+html[data-bg="kengang"] body::before{background-image:linear-gradient(90deg,transparent 34px,rgba(220,80,80,.45) 34px,rgba(220,80,80,.45) 35px,transparent 35px),repeating-linear-gradient(transparent 0,transparent 25px,rgba(90,140,200,.38) 25px,rgba(90,140,200,.38) 26px)}
+html[data-bg="canhphuong"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='%23e8503a' fill-opacity='.30'%3E%3Cellipse cx='24' cy='26' rx='11' ry='6' transform='rotate(-32 24 26)'/%3E%3Cellipse cx='58' cy='52' rx='12' ry='6.5' transform='rotate(24 58 52)' fill='%23f07a2e' fill-opacity='.30'/%3E%3Cellipse cx='66' cy='16' rx='8' ry='4.5' transform='rotate(-12 66 16)'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 84px}
+html[data-bg="saotroi"][data-mode][data-theme]{--bg:#0b1226;--bg2:#16204a;--surface:rgba(20,28,54,.74);--surface2:rgba(27,37,70,.95);--text:#eef2ff;--muted:#bcc8ee;--border:rgba(160,180,255,.3);--shadow:0 18px 44px rgba(0,0,0,.5)}
+html[data-bg="saotroi"] body::before{opacity:1;background-image:radial-gradient(circle at 12% 30%,rgba(255,255,255,.95) 1.4px,transparent 1.8px),radial-gradient(circle at 38% 70%,rgba(255,255,255,.8) 1.1px,transparent 1.5px),radial-gradient(circle at 63% 22%,rgba(255,255,255,.9) 1.3px,transparent 1.7px),radial-gradient(circle at 84% 58%,rgba(255,255,255,.75) 1px,transparent 1.4px),radial-gradient(circle at 52% 45%,rgba(160,190,255,.55) 1px,transparent 1.4px),radial-gradient(ellipse 420px 150px at 78% 12%,rgba(110,90,220,.32),transparent 70%),radial-gradient(ellipse 460px 170px at 14% 88%,rgba(30,140,200,.28),transparent 70%);background-size:130px 90px,170px 110px,150px 100px,190px 120px,110px 80px,100% 100%,100% 100%}
 .wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 clamp(14px,3vw,40px) 40px}
 a{color:inherit}
 header{display:flex;align-items:center;gap:14px;padding:16px 0;position:relative}
@@ -694,3 +698,128 @@ body.projector .svgwrap svg{width:auto;height:min(37vh,300px);max-height:none;ma
 body.projector canvas.pix,body.projector canvas.wave{width:min(840px,100%);height:auto;max-height:37vh;display:block;margin:0 auto}
 body.projector .stage{padding:9px 12px;margin-bottom:8px}
 body.projector .notice{padding:9px 14px;margin:8px 0}
+
+/* ===== MG 4 tiện ích đồng bộ verse (27/12/2026): chuyển nhanh + chiếu lớp (gọn) =====
+   Thầy Tú chốt: mặc định gói gọn một nút viên, bấm thì trượt tròn mở ra,
+   bấm nữa / Esc thì trượt tròn thu vào; nhớ trạng thái đóng–mở. */
+.verse-bar{display:flex;flex-direction:column;align-items:flex-end;margin:2px 0 12px;
+ font-size:14px;font-weight:700;position:relative;z-index:5}
+.verse-toggle{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
+ border:1px solid var(--border);border-radius:999px;padding:8px 16px 8px 13px;cursor:pointer;
+ background:var(--surface);backdrop-filter:blur(12px);color:var(--text);box-shadow:var(--shadow);
+ font:inherit;font-size:14.5px;font-weight:800;letter-spacing:.01em;
+ transition:transform .18s,box-shadow .25s,background .25s,color .25s}
+.verse-toggle::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);
+ transform:translateX(-120%);animation:verse-sweep 2.8s ease-in-out infinite}
+@keyframes verse-sweep{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.verse-toggle:hover{transform:translateY(-1px)}
+.verse-toggle:active{transform:scale(.95)}
+.verse-bar.open .verse-toggle{background:linear-gradient(120deg,var(--accent-deep),var(--accent) 55%,var(--accent2));
+ color:#fff;border-color:transparent;box-shadow:0 10px 26px var(--glow)}
+.verse-orbit{width:21px;height:21px;flex:none;color:var(--accent)}
+.verse-bar.open .verse-orbit{color:#fff;animation:verse-orbit-spin 1.1s cubic-bezier(.3,1.4,.4,1)}
+@keyframes verse-orbit-spin{from{transform:rotate(-140deg) scale(.7)}to{transform:rotate(0) scale(1)}}
+.verse-chev{width:16px;height:16px;flex:none;transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.verse-bar.open .verse-chev{transform:rotate(180deg)}
+.verse-dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:none;
+ box-shadow:0 0 0 2px rgba(245,158,11,.3);opacity:0;transform:scale(.4);
+ transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.4,1)}
+.verse-dot.show{opacity:1;transform:scale(1)}
+.verse-panel{display:grid;grid-template-rows:0fr;width:100%;opacity:0;visibility:hidden;
+ transition:grid-template-rows .55s cubic-bezier(.32,1.12,.36,1),opacity .3s ease,visibility 0s .55s}
+.verse-bar.open .verse-panel{grid-template-rows:1fr;opacity:1;visibility:visible;
+ transition:grid-template-rows .55s cubic-bezier(.32,1.12,.36,1),opacity .3s ease,visibility 0s}
+.verse-panel-inner{overflow:hidden;min-height:0}
+.verse-panel-card{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;
+ padding:9px 12px;border:1px solid var(--border);border-radius:22px 22px 22px 9px;
+ background:var(--surface);backdrop-filter:blur(12px);box-shadow:var(--shadow);
+ clip-path:circle(0% at calc(100% - 58px) 0%);
+ transition:clip-path .62s cubic-bezier(.32,1.05,.36,1)}
+.verse-bar.open .verse-panel-card{clip-path:circle(145% at calc(100% - 58px) 0%)}
+.verse-panel .verse-link,.verse-panel .verse-chip{opacity:0;transform:translateY(9px) scale(.9);
+ transition:opacity .32s ease,transform .42s cubic-bezier(.3,1.55,.4,1),box-shadow .15s}
+.verse-bar.open .verse-panel .verse-link,.verse-bar.open .verse-panel .verse-chip{
+ opacity:1;transform:translateY(0) scale(1)}
+.verse-bar.open .verse-switch .verse-link:nth-child(2){transition-delay:.06s}
+.verse-bar.open .verse-switch .verse-link:nth-child(3){transition-delay:.12s}
+.verse-bar.open .verse-switch .verse-link:nth-child(4){transition-delay:.18s}
+.verse-bar.open .verse-switch .verse-link:nth-child(5){transition-delay:.24s}
+.verse-bar.open .verse-classroom-btn{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+ .verse-panel,.verse-panel-card,.verse-chev,.verse-dot,
+ .verse-panel .verse-link,.verse-panel .verse-chip{transition:none!important}
+ .verse-toggle::after,.verse-bar.open .verse-orbit{animation:none!important}
+}
+body.reduce-motion .verse-panel,body.reduce-motion .verse-panel-card,
+body.reduce-motion .verse-chev,body.reduce-motion .verse-dot,
+body.reduce-motion .verse-panel .verse-link,
+body.reduce-motion .verse-panel .verse-chip{transition:none!important}
+body.reduce-motion .verse-toggle::after,
+body.reduce-motion .verse-bar.open .verse-orbit{animation:none!important}
+.verse-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.verse-label{color:var(--muted);font-size:13px}
+.verse-link,.verse-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);
+ background:var(--surface2);color:var(--text);border-radius:999px;padding:5px 12px;
+ font:inherit;font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;
+ transition:transform .15s,box-shadow .15s,opacity .15s}
+.verse-link:hover,.verse-chip:hover{transform:translateY(-1px)}
+.verse-link:active,.verse-chip:active{transform:scale(.96)}
+.verse-link.on,.verse-chip.on{background:linear-gradient(120deg,var(--accent-deep),var(--accent) 55%,var(--accent2));
+ color:#fff;border-color:transparent;box-shadow:0 8px 20px var(--glow)}
+.verse-classroom-btn svg{width:17px;height:17px;flex:none}
+html[data-mode="dark"] html[data-mode="dark"] html[data-mode="dark"] html[data-mode="dark"] /* Chiếu lớp: ẩn thanh phụ, phóng chữ + khung mô phỏng */
+body.verse-classroom{font-size:20px}
+body.verse-classroom .wrap{max-width:1600px}
+body.verse-classroom .toolbar,body.verse-classroom .crumbs,body.verse-classroom footer,
+body.verse-classroom .verse-switch,body.verse-classroom .mm-toolbar{display:none!important}
+body.verse-classroom .verse-bar{margin-bottom:6px}
+body.verse-classroom .verse-panel-card{background:transparent;border-color:transparent;box-shadow:none;
+ backdrop-filter:none;justify-content:flex-end;padding:0}
+body.verse-classroom header{padding:8px 0}
+body.verse-classroom .nodehead h1{font-size:clamp(40px,5.5vw,64px)}
+body.verse-classroom h2.sec{font-size:clamp(28px,3.6vw,40px)}
+body.verse-classroom .lead{font-size:clamp(19px,2.4vw,24px);max-width:72ch}
+body.verse-classroom main p,body.verse-classroom main li{font-size:1.08em}
+body.verse-classroom .card h3{font-size:1.22em}
+body.verse-classroom .btn{font-size:1.06em;padding-top:14px;padding-bottom:14px}
+body.verse-classroom .lab,body.verse-classroom .model-lab{font-size:1.1em}
+body.verse-classroom .lab svg,body.verse-classroom .model-lab svg,
+body.verse-classroom .lab canvas,body.verse-classroom .model-lab canvas{width:100%;height:auto}
+body.verse-classroom .arena-frame{height:84vh!important;min-height:560px}
+body.verse-classroom .grid{gap:22px}
+@media(max-width:640px){
+ .verse-bar{font-size:12.5px;margin-bottom:10px}
+ .verse-toggle{padding:7px 13px 7px 11px;font-size:13.5px}
+ .verse-panel-card{gap:6px;padding:8px}
+ .verse-label{display:none} .verse-switch{order:1}.verse-classroom-btn{order:2;margin-left:auto}
+ .verse-link,.verse-chip{padding:4px 8px;font-size:11.5px}
+ body.verse-classroom{font-size:18px}
+ body.verse-classroom .arena-frame{min-height:480px}
+}
+
+/* MG 7 điểm chốt bộ 5 Verse (27/12/2026): hết tràn ngang iPhone + Chiếu lớp sáng tương phản cao */
+.prevnext .btn{flex:1 1 220px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.prevnext .btn:last-child{justify-content:flex-end;text-align:right}
+body.verse-classroom{--bg:#ffffff;--bg2:#eaf4ff;--surface:rgba(255,255,255,.97);--surface2:#ffffff;
+ --text:#07131f;--muted:#243b4d;--border:rgba(7,19,31,.38);background:linear-gradient(160deg,#ffffff,#eaf4ff);color:#07131f}
+body.verse-classroom h1,body.verse-classroom .school .l2{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent-deep)}
+body.verse-classroom .crumbs a,body.verse-classroom .kicker,body.verse-classroom .goalbox b,body.verse-classroom .iconbtn{color:var(--accent-deep)}
+body.verse-classroom .wrap{width:100%;max-width:1600px}
+body.verse-classroom main,body.verse-classroom .card,body.verse-classroom .stage,
+body.verse-classroom .lab,body.verse-classroom .model-lab{min-width:0;max-width:100%}
+body.verse-classroom .btn,body.verse-classroom .chip,body.verse-classroom .pill,
+body.verse-classroom .verse-link,body.verse-classroom .verse-chip{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+body.verse-classroom img,body.verse-classroom svg,body.verse-classroom canvas,
+body.verse-classroom iframe,body.verse-classroom table{max-width:100%}
+body.verse-classroom pre{max-width:100%;overflow-x:auto}
+body.verse-classroom .grid>*{min-width:0}
+@media(max-width:640px){
+ body.verse-classroom{font-size:17px}
+ body.verse-classroom .wrap{padding-left:10px;padding-right:10px}
+ body.verse-classroom .nodehead h1{font-size:clamp(30px,10vw,40px);overflow-wrap:anywhere}
+ body.verse-classroom h2.sec{font-size:clamp(24px,8vw,32px)}
+ .prevnext{flex-direction:column}
+ .prevnext .btn{flex:none;width:100%;justify-content:flex-start;text-align:left}
+ .prevnext .btn:last-child{justify-content:flex-end;text-align:right}
+}

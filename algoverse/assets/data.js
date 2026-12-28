@@ -2313,7 +2313,7 @@ window.ALG_DATA = {
       {
        "hint": "Dùng từ điển chuyển đổi theo (trạng thái, sự kiện); sự kiện không có cạnh thì giữ nguyên trạng thái và báo không hợp lệ.",
        "level": "Trung bình",
-       "task": "Viết chương trình Python mô phỏng nhân vật game với trạng thái Đứng, Chạy, Nhảy và các chuyển đổi hợp lệ, in dãy trạng thái sau 5 sự kiện cho trước."
+       "task": "Viết chương trình Python mô phỏng nhân vật trò chơi điện tử với trạng thái Đứng, Chạy, Nhảy và các chuyển đổi hợp lệ, in dãy trạng thái sau 5 sự kiện cho trước."
       },
       {
        "hint": "Xe đang chạy không kịp dừng. Trong code, trạng thái tiếp theo chỉ lấy từ bảng chuyển đổi, nên dù bộ đếm hay nút bấm có lỗi, Xanh vẫn chỉ sang được Vàng.",
@@ -2610,7 +2610,7 @@ window.ALG_DATA = {
       },
       "variant": "Thêm trạng thái Nháy vàng ban đêm và sự kiện bấm nút qua đường: cạnh nào được thêm, trạng thái nào bị cấm vào ban đêm? Vẽ sơ đồ trước khi viết code."
      },
-     "scenario": "Đèn giao thông ở ngã tư chỉ có ba trạng thái: Xanh 30 giây, Vàng 3 giây, Đỏ 25 giây, rồi quay lại Xanh. Không bao giờ có chuyện Xanh nhảy thẳng sang Đỏ, vì xe đang chạy cần đèn vàng báo trước. Đây là máy trạng thái: tại mỗi thời điểm hệ thống ở đúng một trạng thái, và chỉ được chuyển theo các cạnh đã định sẵn. Nút bấm qua đường, máy bán nước, nhân vật game đứng–chạy–nhảy đều là máy trạng thái.",
+     "scenario": "Đèn giao thông ở ngã tư chỉ có ba trạng thái: Xanh 30 giây, Vàng 3 giây, Đỏ 25 giây, rồi quay lại Xanh. Không bao giờ có chuyện Xanh nhảy thẳng sang Đỏ, vì xe đang chạy cần đèn vàng báo trước. Đây là máy trạng thái: tại mỗi thời điểm hệ thống ở đúng một trạng thái, và chỉ được chuyển theo các cạnh đã định sẵn. Nút bấm qua đường, máy bán nước, nhân vật trò chơi điện tử đứng–chạy–nhảy đều là máy trạng thái.",
      "slug": "may-trang-thai",
      "status": "sau",
      "tht": [
@@ -6234,7 +6234,7 @@ window.ALG_DATA = {
       },
       {
        "bang": "D1",
-       "why": "Trò chơi đoán số trong Scratch dùng biến lo, hi và khối hỏi – đáp, rất hợp để dựng thành game tương tác."
+       "why": "Trò chơi đoán số trong Scratch dùng biến lo, hi và khối hỏi – đáp, rất hợp để dựng thành trò chơi tương tác."
       }
      ],
      "title": "Tìm kiếm nhị phân"
@@ -19275,7 +19275,7 @@ window.ALG_DATA = {
       },
       {
        "bang": "D1",
-       "why": "Túi đồ nhân vật trong trò chơi Scratch cũng có giới hạn sức chứa: chọn vật phẩm nào mang theo là bài toán ba lô ngay trong thiết kế game."
+       "why": "Túi đồ nhân vật trong trò chơi Scratch cũng có giới hạn sức chứa: chọn vật phẩm nào mang theo là bài toán ba lô ngay trong thiết kế trò chơi."
       }
      ],
      "title": "Ba lô chọn đồ"

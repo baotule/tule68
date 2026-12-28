@@ -346,7 +346,7 @@ M.ram=function(el){
       warn.innerHTML="RAM vật lý gần đầy ("+f(phys)+"/8 GB), chưa phải mượn bộ nhớ ảo nhưng chuyển chương trình bắt đầu chậm.";
     } else { speed.set(0,"Mượt"); warn.className="notice good";
       warn.innerHTML="Nhu cầu "+f(need)+" GB nằm gọn trong RAM vật lý 8 GB, chưa cần bộ nhớ ảo: chuyển chương trình rất nhanh."; }
-    var short=["Duyệt","Vẽ","Game","Họp","Soạn","Nhạc"],cols=["#2563eb","#7c3aed","#dc2626","#0ea5e9","#16a34a","#d97706"];
+    var short=["Duyệt","Vẽ","Trò chơi","Họp","Soạn","Nhạc"],cols=["#2563eb","#7c3aed","#dc2626","#0ea5e9","#16a34a","#d97706"];
     var segs="",sx=60;
     apps.forEach(function(a,i){if(!on[i])return;var w=Math.min(a[1],Math.max(0,total-(sx-60)/58.75))*58.75;
       if(w>4){segs+='<rect x="'+sx.toFixed(0)+'" y="104" width="'+w.toFixed(0)+'" height="92" fill="'+cols[i]+'"/>'+
@@ -523,7 +523,7 @@ M.build=function(el){
    ram:[["RAM 4 GB",0.8,1],["RAM 8 GB",1.4,2],["RAM 16 GB",2.6,3]],
    disk:[["HDD 500 GB",0.9,1],["SSD 256 GB",1.2,3],["SSD 1 TB",2.4,3]]};
   var pick={cpu:1,ram:1,disk:1}, need="hoc";
-  var needs={hoc:"Học tập, soạn thảo",ve:"Vẽ và làm video nhẹ",game:"Chơi game"};
+  var needs={hoc:"Học tập, soạn thảo",ve:"Vẽ và làm video nhẹ",game:"Chơi trò chơi điện tử"};
   var st=stats([["—","Tổng chi phí"],["—","Đánh giá"],["—","Điểm cân bằng"]]);
   var verdict=notice("","");
   function upd(){
@@ -537,7 +537,7 @@ M.build=function(el){
     else if(lv.disk===1){ msg="Ổ HDD là điểm nghẽn: máy mở chậm dù CPU mạnh. Ưu tiên SSD trước."; cls="warn"; }
     else if(lv.ram===1){ msg="RAM 4 GB quá chật: mở vài chương trình là chậm. Nâng RAM lên 8 GB."; cls="warn"; }
     else if(cost>9&&need==="hoc"){ msg="Mạnh nhưng lãng phí cho nhu cầu học tập; số tiền thừa nên để dành nâng cấp sau."; cls="warn"; }
-    else if(need==="game"){ msg="Chơi game còn cần card đồ họa rời — cấu hình này mới là nền tảng CPU/RAM/ổ cứng."; cls=""; }
+    else if(need==="game"){ msg="Chơi trò chơi điện tử còn cần card đồ họa rời — cấu hình này mới là nền tảng CPU/RAM/ổ cứng."; cls=""; }
     else msg="Cấu hình cân bằng, dùng tốt cho nhu cầu đã chọn.";
     st.set(1,cls==="good"?"Hợp lí":cls==="warn"?"Cần chỉnh":"Tạm ổn");
     verdict.className="notice "+cls; verdict.innerHTML="<b>"+needs[need]+":</b> "+msg;
@@ -549,7 +549,7 @@ M.build=function(el){
     row.appendChild(s); return row;
   }
   var needRow=h("div","btnrow"); needRow.appendChild(h("b",null,"Nhu cầu: "));
-  needRow.appendChild(seg(["Học tập","Vẽ / video nhẹ","Chơi game"],function(i){ need=["hoc","ve","game"][i]; upd(); }));
+  needRow.appendChild(seg(["Học tập","Vẽ / video nhẹ","Chơi trò chơi điện tử"],function(i){ need=["hoc","ve","game"][i]; upd(); }));
   stage.appendChild(needRow);
   stage.appendChild(group("CPU","cpu")); stage.appendChild(group("RAM","ram")); stage.appendChild(group("Ổ cứng","disk"));
   stage.appendChild(st.el); stage.appendChild(verdict);
@@ -1482,7 +1482,7 @@ M.civility=function(el){
    {s:"Bạn cùng lớp đăng bài vẽ, một bạn khác bình luận chê bai nặng lời. Em thấy bình luận đó.",
     opts:["Bấm thích cho vui","Nhắn riêng động viên bạn vẽ, báo thầy cô nếu chê bai tiếp diễn","Chê thêm cho bạn ấy quê"],
     answer:1,why:"Đứng về phía bạn bị tổn thương và báo người lớn là cách dập bắt nạt trên mạng. Im lặng hùa theo làm tổn thương lớn hơn."},
-   {s:"Trong game, một người lạ nhắn tin hỏi em học trường nào, nhà ở đâu.",
+   {s:"Trong trò chơi điện tử, một người lạ nhắn tin hỏi em học trường nào, nhà ở đâu.",
     opts:["Trả lời thật cho lịch sự","Không trả lời thông tin riêng, chặn và báo bố mẹ/thầy cô","Hẹn gặp để làm quen"],
     answer:1,why:"Người lạ trên mạng không cần biết trường và nhà của em. Chặn, báo người lớn và không hẹn gặp."},
    {s:"Em lỡ gửi một tin nhắn làm bạn buồn trong nhóm lớp.",
@@ -1533,7 +1533,7 @@ M.civility=function(el){
 M.screentime=function(el){
   var game=60, move=60, sleep=9;
   var stage=h("div","stage"); var note=notice("",""); var fig=fig100("screentime");
-  var st=stats([["—","Chơi game"],["—","Vận động"],["—","Giấc ngủ"]]);
+  var st=stats([["—","Chơi trò chơi điện tử"],["—","Vận động"],["—","Giấc ngủ"]]);
   var meter=bar("Mức cân bằng trong ngày");
   function render(){
     var score=100;
@@ -1550,7 +1550,7 @@ M.screentime=function(el){
       "<b>Mắt và não đang quá tải.</b> Chơi quá lâu, ít vận động và thiếu ngủ làm giảm tập trung học tập. Hãy sắp xếp lại ngày của em.";
     var other=Math.max(0,24-sleep-game/60-move/60);
     var segs=[["Ngủ "+sleep+" giờ",sleep,"#4f46e5"],["Học & việc khác "+other.toFixed(1).replace(".",",")+" giờ",other,"#cbd5e1"],
-              ["Vận động "+move+" phút",move/60,"#16a34a"],["Chơi game "+game+" phút",game/60,game>120?"#dc2626":"#f59e0b"]];
+              ["Vận động "+move+" phút",move/60,"#16a34a"],["Chơi trò chơi điện tử "+game+" phút",game/60,game>120?"#dc2626":"#f59e0b"]];
     var sx=60,barSvg="",legend="";
     segs.forEach(function(sg,i){var w=sg[1]/24*640;
       if(w>2)barSvg+='<rect x="'+sx.toFixed(0)+'" y="104" width="'+w.toFixed(0)+'" height="56" fill="'+sg[2]+'"/>';
@@ -1565,7 +1565,7 @@ M.screentime=function(el){
       "Kéo ba thanh: dải 24 giờ và điểm cân bằng đổi theo lựa chọn của em");
   }
   var ctl=h("div","controls");
-  var s1=slider("Chơi game mỗi ngày",0,300,60,15,"phút");
+  var s1=slider("Chơi trò chơi điện tử mỗi ngày",0,300,60,15,"phút");
   s1.input.addEventListener("input",function(){ game=+s1.input.value; render(); });
   var s2=slider("Vận động ngoài trời",0,180,60,15,"phút");
   s2.input.addEventListener("input",function(){ move=+s2.input.value; render(); });
@@ -1708,7 +1708,7 @@ M.battery=function(el){
     st.set(2,danger?"Dừng ngay, báo người lớn":charge<=20?"Sạc pin":"Dùng bình thường");
     L.say(wet?"<b>Tay ướt chạm điện là nguy hiểm:</b> nước dẫn điện vào cơ thể. Dừng lại, không chạm vào phích cắm/ổ điện, tránh xa chỗ ướt và báo ngay người lớn.":
       swollen?"<b>Pin phồng là dấu hiệu hỏng nguy hiểm:</b> ngừng dùng, không tự tháo, báo ngay thầy cô/bố mẹ để xử lí đúng cách.":
-      charge<=20?"Pin yếu dần theo thời gian dùng. Sạc bằng bộ sạc đúng loại, không vừa sạc vừa chơi game nặng làm máy nóng.":
+      charge<=20?"Pin yếu dần theo thời gian dùng. Sạc bằng bộ sạc đúng loại, không vừa sạc vừa chơi trò chơi điện tử nặng làm máy nóng.":
       "Điện an toàn khi thiết bị nguyên vẹn, tay khô và dùng đúng bộ sạc. Không tự mở thiết bị điện.","good");
     if(danger)L.note.className="notice bad";
   }
@@ -2083,7 +2083,7 @@ M.buildpc=function(el){
    gpu:[["GPU tích hợp",0,0],["GPU rời yếu",2,1],["GPU rời vừa",4.5,2],["GPU rời mạnh",8,3]]};
   var pick={cpu:1,ram:1,ssd:1,gpu:0}, need=0, budget=12;
   var chain={psu:true,cable:false,screen:true};
-  var needs=["Học tập, soạn bài","Vẽ, làm video nhẹ","Chơi game"];
+  var needs=["Học tập, soạn bài","Vẽ, làm video nhẹ","Chơi trò chơi điện tử"];
   var L=labShell(el,"<b>Chọn nhu cầu, ngân sách và từng linh kiện (kể cả GPU)</b>, nối đủ nguồn/dây phụ/màn hình rồi xem điểm. Giá là <b>minh họa</b> để học cách cân đối, không phải giá thị trường.");
   var st=stats([["—","Trạng thái máy"],["—","Điểm theo nhu cầu"],["—","Chi phí minh họa / ngân sách"],["—","Điểm nghẽn"]]);
   L.stage.appendChild(st.el);
@@ -2117,7 +2117,7 @@ M.buildpc=function(el){
     } else if(cost>budget){
       L.say("<b>Vượt ngân sách minh họa "+f(cost-budget)+" triệu</b> (điểm hiệu năng "+f(score)+"/10). Kỹ sư giỏi cắt chỗ ít ảnh hưởng nhất với nhu cầu “"+needs[need]+"”, không mua mạnh nhất mọi thứ.","warn");
     } else if(need===2&&lv.gpu<=1){
-      L.say("<b>Chơi game mà GPU "+(lv.gpu===0?"chỉ là đồ họa tích hợp":"rời yếu")+" thì điểm nghẽn là GPU</b>: cấu hình này chỉ đạt "+f(score)+"/10 cho game, không thể 10/10 dù CPU/RAM/ổ cứng có mạnh. Muốn chơi game phải dành ngân sách cho GPU rời đủ mạnh.","warn");
+      L.say("<b>Chơi trò chơi điện tử mà GPU "+(lv.gpu===0?"chỉ là đồ họa tích hợp":"rời yếu")+" thì điểm nghẽn là GPU</b>: cấu hình này chỉ đạt "+f(score)+"/10 cho trò chơi điện tử, không thể 10/10 dù CPU/RAM/ổ cứng có mạnh. Muốn chơi trò chơi điện tử phải dành ngân sách cho GPU rời đủ mạnh.","warn");
     } else if(need===0&&lv.gpu>=2){
       L.say("Máy chạy tốt ("+f(score)+"/10 cho học tập) nhưng <b>GPU rời mạnh là lãng phí cho nhu cầu học tập</b> — đồ họa tích hợp đã đủ, tiền thừa nên để dành RAM/SSD hoặc tiết kiệm.","warn");
     } else if(score>=8){
@@ -2182,7 +2182,7 @@ M.classnet=function(el){
 /* 9.4 Tối ưu cấu hình — có GPU, chấm nhu cầu / ngân sách / điểm nghẽn (giá minh họa) */
 M.optimize=function(el){
   var need=0,up={cpu:1,ram:1,ssd:0,gpu:0};
-  var needs=["Học tập, soạn bài, trình duyệt","Vẽ, chỉnh ảnh, làm video ngắn","Chơi game, mô phỏng nặng"];
+  var needs=["Học tập, soạn bài, trình duyệt","Vẽ, chỉnh ảnh, làm video ngắn","Chơi trò chơi điện tử, mô phỏng nặng"];
   var L=labShell(el,"<b>Chọn nhu cầu</b>, rồi phân bổ ngân sách nâng cấp <b>10 triệu minh họa</b> (giá tự đặt để học cách cân đối, không phải giá thị trường). Cùng số tiền, nâng chỗ nào lời nhất — kể cả GPU?");
   var st=stats([["—","Chi phí nâng cấp (minh họa)"],["—","Điểm hiệu quả"],["—","Điểm nghẽn còn lại"]]);
   L.stage.appendChild(st.el);
@@ -2210,7 +2210,7 @@ M.optimize=function(el){
     if(cost>10){
       L.say("<b>Vượt ngân sách minh họa "+(cost-10)+" triệu.</b> Kỹ sư giỏi không mua mạnh nhất mọi thứ — cắt chỗ ít ảnh hưởng nhất với nhu cầu này.","warn");
     } else if(need===2&&up.gpu===0){
-      L.say("<b>Chơi game mà chỉ có GPU tích hợp: điểm bị chặn ở "+si.score+"/100</b> dù CPU/RAM/ổ cứng nâng tối đa. GPU là điểm nghẽn của game — cấu hình yếu game không bao giờ đạt điểm tối đa. Hãy dành ngân sách cho GPU rời trước.","warn");
+      L.say("<b>Chơi trò chơi điện tử mà chỉ có GPU tích hợp: điểm bị chặn ở "+si.score+"/100</b> dù CPU/RAM/ổ cứng nâng tối đa. GPU là điểm nghẽn của trò chơi điện tử — cấu hình yếu trò chơi điện tử không bao giờ đạt điểm tối đa. Hãy dành ngân sách cho GPU rời trước.","warn");
     } else if(need===0&&up.gpu===2){
       L.say("Điểm "+si.score+"/100 nhưng <b>GPU rời mạnh là lãng phí cho học tập</b>: GPU tích hợp đã đủ vẽ màn hình học tập, tiền đó dồn vào RAM/SSD lời hơn nhiều.","warn");
     } else if(si.score>=75){
@@ -3107,7 +3107,7 @@ M.refresh=function(el,ctx){
 
 /* 3.10 Hệ thống trên một chip (SoC) */
 M.soc=function(el,ctx){
-  var blocks=[["CPU",2.5,"xử lí chung"],["GPU",3,"đồ họa, game"],["NPU",1.5,"AI trên máy"],
+  var blocks=[["CPU",2.5,"xử lí chung"],["GPU",3,"đồ họa, trò chơi điện tử"],["NPU",1.5,"AI trên máy"],
     ["ISP",1,"xử lí ảnh"],["Modem",1.2,"mạng di động"],["Bộ nhớ đệm",0.8,"điều khiển RAM"]];
   var on=[true,true,false,false,true,true],fig=fig100("soc");
   var st=stats([["–","Khối đang bật"],["–","Công suất minh họa"],["–","Nhiệm vụ làm được"]]);
@@ -3115,7 +3115,7 @@ M.soc=function(el,ctx){
   function tasks(){
     var t=[];
     if(on[0])t.push("chạy ứng dụng");
-    if(on[0]&&on[1])t.push("chơi game 3D");
+    if(on[0]&&on[1])t.push("chơi trò chơi điện tử 3D");
     if(on[3])t.push("chụp ảnh đẹp");
     if(on[2])t.push("nhận diện AI trên máy");
     if(on[4])t.push("kết nối mạng di động");
