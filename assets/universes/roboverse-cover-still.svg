@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" role="img" aria-labelledby="t d">
+<title id="t">Vũ trụ Robot</title><desc id="d">Robot học tập chạy trên sa bàn, tín hiệu cảm biến và các cổng thử thách.</desc>
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#17233e"/><stop offset=".55" stop-color="#3d334f"/><stop offset="1" stop-color="#805044"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffb75e" stop-opacity=".34"/><stop offset=".55" stop-color="#c97755" stop-opacity=".16"/><stop offset="1" stop-color="#17233e" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1=".08" y1=".02" x2=".9" y2="1"><stop stop-color="#fff9ed"/><stop offset=".4" stop-color="#ffe9bb"/><stop offset="1" stop-color="#c97755"/></linearGradient>
+<linearGradient id="plate" x2=".18" y2="1"><stop stop-color="#c97755"/><stop offset=".52" stop-color="#3d334f"/><stop offset="1" stop-color="#17233e"/></linearGradient>
+<linearGradient id="glint" x2=".3" y2="1"><stop stop-color="#ffe9bb"/><stop offset=".45" stop-color="#ffb75e"/><stop offset="1" stop-color="#c97755"/></linearGradient>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffe9bb" stroke-opacity=".07"/></pattern>
+<filter id="shadow" x="-35%" y="-40%" width="170%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset in="blur" dx="0" dy="7" result="off"/><feFlood flood-color="#08142d" flood-opacity=".62" result="shade"/><feComposite in="shade" in2="off" operator="in" result="shadowed"/><feMerge><feMergeNode in="shadowed"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="2.8" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<style>
+.trace{stroke-dasharray:12 48;animation:flow 2.9s linear infinite}.orbit{stroke-dasharray:3 10;animation:flow 17s linear infinite}.float-a{animation:float 4.2s ease-in-out infinite}.float-b{animation:float 5.1s ease-in-out -2s infinite}.float-c{animation:float 4.7s ease-in-out -1s infinite}.spark{animation:blink 2.4s ease-in-out infinite alternate}.spark2{animation:blink 2.7s ease-in-out -1.2s infinite alternate}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.3s ease-in-out infinite}.scan{animation:scan 3.9s ease-in-out infinite}.step{animation:step 5s ease-in-out infinite}.bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 3.2s ease-in-out infinite}.bar2{animation-delay:-1.1s}.bar3{animation-delay:-2s}
+@keyframes flow{to{stroke-dashoffset:-120}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes blink{from{opacity:.34}to{opacity:1}}@keyframes pulse{0%,100%{transform:scale(.96);opacity:.62}50%{transform:scale(1.04);opacity:1}}@keyframes scan{0%,100%{transform:translateY(-12px);opacity:.25}50%{transform:translateY(28px);opacity:1}}@keyframes step{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}@keyframes bar{0%,100%{transform:scaleY(.76)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+*{animation:none!important;transition:none!important}
+</style></defs>
+<rect width="720" height="344" fill="url(#sky)"/><rect width="720" height="344" fill="url(#grid)"/><ellipse cx="360" cy="173" rx="310" ry="202" fill="url(#halo)"/>
+<g fill="#ffe9bb"><circle cx="40" cy="78" r="1.5" opacity=".6"/><circle cx="91" cy="32" r="1.2"/><circle cx="162" cy="40" r="2" opacity=".6"/><circle cx="241" cy="31" r="1.2"/><circle cx="459" cy="35" r="1.8"/><circle cx="628" cy="43" r="1.3"/><circle cx="686" cy="95" r="1.7"/><circle cx="654" cy="290" r="1.5"/><circle cx="79" cy="291" r="1.6"/><circle cx="301" cy="313" r="1.3"/><path class="spark" d="M107 86v12m-6-6h12M609 108v13m-6.5-6.5h13M566 289v11m-5.5-5.5h11" stroke="#ffe9bb" stroke-width="2" stroke-linecap="round"/></g>
+<g fill="none" stroke="#ffe9bb"><ellipse class="orbit" cx="360" cy="175" rx="278" ry="112" transform="rotate(-13 360 175)" opacity=".45"/><ellipse cx="360" cy="172" rx="224" ry="114" transform="rotate(22 360 172)" opacity=".16"/><circle cx="360" cy="175" r="144" stroke-dasharray="2 9" opacity=".16"/></g>
+
+<!-- isometric training mat -->
+<g filter="url(#shadow)"><path d="M152 199 360 93 570 199v16L360 321 152 215Z" fill="#1e263e" stroke="#d89b62" stroke-width="1.5"/>
+<path d="M152 199 360 93 570 199 360 305Z" fill="url(#plate)" stroke="#ffdfab" stroke-width="2.1"/>
+<path d="M184 198 360 110 538 198 360 287Z" stroke="#f0b76c" stroke-opacity=".6" fill="#292d43"/>
+<g stroke="#ffc282" stroke-opacity=".18" fill="none"><path d="m220 180 176 89m-141-107 176 89m-141-107 176 89m-141-107 176 89M220 217l177-88m-142 106 177-88m-142 106 177-88m-142 106 177-88"/></g>
+<path d="m214 205 78 39 76-39-43-22 82-41 72 36" fill="none" stroke="#ffc77b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path class="trace" d="m214 205 78 39 76-39-43-22 82-41 72 36" fill="none" stroke="#fff6b5" stroke-width="4" filter="url(#glow)" stroke-linecap="round"/>
+<g fill="#ffb978"><circle cx="214" cy="205" r="7"/><circle cx="479" cy="178" r="7"/></g><path d="M480 178v-38h28l-10 10 10 10h-28" fill="#ffdd87" stroke="#fff3bd" stroke-width="2"/></g>
+<!-- friendly wheeled robot -->
+<g transform="translate(333 119)"><g class="step" filter="url(#shadow)">
+<ellipse cx="28" cy="102" rx="66" ry="19" fill="#080e26" opacity=".5"/>
+<g fill="#152337" stroke="#bfa9ad" stroke-width="2"><rect x="-37" y="67" width="24" height="38" rx="10"/><rect x="65" y="67" width="24" height="38" rx="10"/></g>
+<path d="M-19 60 26 37 72 60v32L26 116-19 92Z" fill="#824a43" stroke="#ffce8d" stroke-width="2"/>
+<path d="M-19 60 26 37 72 60 26 83Z" fill="url(#metal)" stroke="#fff4c8" stroke-width="2"/><path d="M26 83v30" stroke="#ffbd7c" stroke-width="1.5"/>
+<rect x="-2" y="1" width="62" height="49" rx="17" fill="url(#metal)" stroke="#fff2d3" stroke-width="2.3"/><rect x="7" y="11" width="45" height="30" rx="10" fill="#1c354a" stroke="#ddad91"/>
+<g fill="#a2fff0" filter="url(#glow)"><circle cx="20" cy="26" r="5"/><circle cx="39" cy="26" r="5"/></g><path d="M25 35q4 3 9 0" fill="none" stroke="#d0fff0" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M29 0v-13" stroke="#ffe9bb" stroke-width="3"/><circle class="spark" cx="29" cy="-15" r="5" fill="#ffd675"/>
+<path d="M-19 68-30 57l-6-14m106 25 11-10 8-15" stroke="#e7bd8e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-42 41h12m54 0h12" stroke="#ffc287" stroke-width="2" opacity=".5"/>
+<circle cx="26" cy="92" r="6" fill="#8affd9" stroke="#e5fff5" stroke-width="1.4"/></g></g>
+<g class="pulse" fill="none" stroke="#ffdfa1" opacity=".7"><path d="M315 118q47-34 94 0M300 105q62-51 124 0M287 90q75-64 150 0" stroke-width="1.8" stroke-dasharray="3 7"/></g>
+<!-- sensor / route satellites -->
+<g transform="translate(80 122)"><g class="float-a" filter="url(#shadow)"><rect width="113" height="78" rx="16" fill="#263b50" stroke="#ffbd7a" stroke-width="1.8"/><g fill="none" stroke="#a1ffe0" stroke-width="2"><path d="M23 56q31-39 64 0M32 56q21-26 45 0M44 56q10-11 20 0"/><circle cx="54" cy="57" r="3" fill="#a1ffe0"/></g><text x="56" y="22" fill="#ffe9bb" font-size="10" font-weight="800" font-family="system-ui" text-anchor="middle" letter-spacing="1">CẢM BIẾN</text></g></g>
+<g transform="translate(518 84)"><g class="float-b" filter="url(#shadow)"><rect width="126" height="78" rx="16" fill="#3b354b" stroke="#ffca9a" stroke-width="1.8"/><path d="m21 52 20-19 20 15 22-24 22 12" stroke="#ffc774" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#b3ffe0"><circle cx="21" cy="52" r="4"/><circle cx="61" cy="48" r="4"/><circle cx="105" cy="36" r="4"/></g><text x="63" y="66" text-anchor="middle" fill="#fff2d4" font-size="10" font-family="system-ui" font-weight="800" letter-spacing="1">SA BÀN ẢO</text></g></g>
+<g transform="translate(510 232)"><g class="float-c"><rect width="125" height="39" rx="13" fill="#282e45" stroke="#e6ab73"/><path d="M15 20h15l5-8 8 16 8-8h18" fill="none" stroke="#a6ffe2" stroke-width="2"/><text x="105" y="24" text-anchor="end" font-family="ui-monospace,monospace" font-size="11" fill="#ffe6ad" font-weight="700">READY</text></g></g>
+<g transform="translate(27 307)" font-family="system-ui,sans-serif" fill="#ffe9bb" font-size="10" font-weight="700" letter-spacing="1.8"><text>ROBOT · CẢM BIẾN · SA BÀN</text><path d="M0 8h100" stroke="#ffe9bb" stroke-opacity=".45"/></g>
+</svg>

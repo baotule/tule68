@@ -33,3 +33,14 @@ html[data-theme="dark"] .universe-card.algo{--uc-accent:#d1b9ff;--uc-soft:#30264
 .universe-card:hover .universe-cta{transform:translateX(3px)}
 @media(max-width:760px){.universe-grid{grid-template-columns:1fr;gap:18px;max-width:540px;margin:0 auto}.universe-head{max-width:540px;margin:0 auto;align-items:start;flex-wrap:wrap;gap:9px}.universe-section{margin-top:30px}.universe-card{padding:12px;border-radius:26px}.universe-cover{border-radius:18px}.universe-head p{font-size:.89rem}.universe-count{font-size:.75rem;padding:7px 11px}.universe-id{font-size:1.8rem}.universe-body p{font-size:.91rem}}
 @media(prefers-reduced-motion:reduce){.universe-card,.universe-cta{transition:none}.universe-card:hover,.universe-card:hover .universe-cta{transform:none}}
+
+/* Bốn cổng mới: mỗi vũ trụ có bảng màu riêng, cùng khung kính đã duyệt. */
+.universe-card.robo{--uc-accent:#9b4b24;--uc-soft:#fff0e0;--uc-line:#f0bf94;--uc-btn:linear-gradient(155deg,#bc6b37,#834322)}
+.universe-card.data{--uc-accent:#126c52;--uc-soft:#e5f8eb;--uc-line:#a8dec3;--uc-btn:linear-gradient(155deg,#238c68,#0c614d)}
+.universe-card.code{--uc-accent:#9d3e69;--uc-soft:#fcebf2;--uc-line:#ecc2d7;--uc-btn:linear-gradient(155deg,#b55b8b,#873b64)}
+.universe-card.ai{--uc-accent:#4e4fa2;--uc-soft:#eeedff;--uc-line:#c9c9f4;--uc-btn:linear-gradient(155deg,#7375ca,#45458f)}
+html[data-theme="dark"] .universe-card.robo{--uc-accent:#ffca9a;--uc-soft:#493028;--uc-line:#91674e}
+html[data-theme="dark"] .universe-card.data{--uc-accent:#92f4c4;--uc-soft:#153d34;--uc-line:#398071}
+html[data-theme="dark"] .universe-card.code{--uc-accent:#ffc0dc;--uc-soft:#472a43;--uc-line:#945b7d}
+html[data-theme="dark"] .universe-card.ai{--uc-accent:#d1caff;--uc-soft:#2b2c54;--uc-line:#6265a5}
+.universe-cover picture{display:block;width:100%;height:100%}
