@@ -913,3 +913,53 @@ body.verse-classroom .grid>*{min-width:0}
  .prevnext .btn{flex:none;width:100%;justify-content:flex-start;text-align:left}
  .prevnext .btn:last-child{justify-content:flex-end;text-align:right}
 }
+
+/* ---------- Bài giảng Bước 0 + Giới thiệu chủ đề (29/12/2026) ---------- */
+.domain-intro,.lesson0{scroll-margin-top:16px}
+.lesson-overview{font-size:1.06em;font-weight:600;line-height:1.65}
+.lesson-fig{margin:16px auto;max-width:760px;text-align:center}
+.lesson-svg{width:100%;height:auto;display:block;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:8px;box-sizing:border-box}
+.lesson-fig figcaption{margin-top:10px;color:var(--muted);font-weight:600;text-align:left}
+.lesson-fig figcaption b{color:var(--text)}
+.roadmap{list-style:none;margin:8px 0 16px;padding:0;display:grid;gap:8px}
+.roadmap li{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:10px 14px}
+.roadmap a{color:var(--accent-deep);text-decoration:none}
+html[data-mode="dark"] .roadmap a{color:var(--accent2)}
+.roadmap span{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.domain-intro h4,.lesson-core-title{font-size:19px;font-weight:800;margin:18px 0 8px}
+.lesson-pre{background:var(--surface2);border:1px dashed var(--border);border-radius:14px;padding:12px 16px;font-weight:600}
+.teacher-details,.share-details{margin-top:16px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:12px 16px}
+.teacher-details summary,.share-details summary{cursor:pointer;font-weight:800;color:var(--accent-deep)}
+html[data-mode="dark"] .teacher-details summary,html[data-mode="dark"] .share-details summary{color:var(--accent2)}
+.teacher-details p{margin:10px 0;font-weight:600}
+.share-details code{word-break:break-all}
+.lesson-where{color:var(--muted);font-weight:700}
+.lesson-open{font-size:1.05em;font-weight:600;line-height:1.6}
+.lesson-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}
+.lesson-point{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:16px}
+.lesson-point h5{font-size:18px;font-weight:800;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.lesson-point h5 span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px}
+.lesson-point p{margin:0;font-weight:600;line-height:1.6}
+.lesson-remember{background:linear-gradient(120deg,var(--accent-deep),var(--accent));color:#fff;border-radius:18px;padding:16px 20px;font-size:1.08em;font-weight:700;line-height:1.55;margin:16px 0}
+.lesson-ask{font-weight:600;color:var(--muted)}
+.node-thumb{margin:-4px 0 12px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.node-thumb .lesson-svg{border:none;border-radius:0;padding:2px}
+.domain-summary p{font-size:1.05em;font-weight:600;line-height:1.65}
+.jumpnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.jumpnav button{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer}
+body.few-words .lesson-points .lp-body{display:none}
+body.few-words .lesson-fig figcaption{display:block}
+body.big-text .lesson-point p,body.big-text .lesson-overview{font-size:1.12em}
+body.verse-classroom .lesson0,body.verse-classroom .domain-intro{font-size:1.15em}
+body.projector .lesson0 .lesson-fig{max-width:920px}
+body.projector .teacher-details,body.projector .share-details{display:none}
+@media(max-width:560px){
+  .lesson-points{grid-template-columns:1fr}
+  .toolbar .searchbox{flex:1 1 100%;max-width:none}
+  .searchbox input{padding:11px 14px 11px 42px}
+  .lesson-remember{padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){.lesson-svg *{animation:none!important;transition:none!important}}
+body.reduce-motion .lesson-svg *{animation:none!important;transition:none!important}
+
+.lesson0 .stepbadge,.domain-intro .stepbadge{white-space:nowrap;flex:none}

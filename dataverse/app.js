@@ -32,7 +32,7 @@ DATA.domains.forEach(function(d,i){
   d.nodes.forEach(function(n,j){
     n.code=n.code||(d.id+"."+(j+1)); n.title=n.title||("Nút "+n.code);
     n.slug=n.slug||slugify(n.title); n.model=n.model||"chart";
-    n.goal=n.goal||""; n.scenario=n.scenario||n.goal||"";
+    n.goal=n.goal||""; n.scenario=n.scenario||n.situation||n.goal||"";
     if(!Array.isArray(n.grades))n.grades=[];
     if(!n.predict||!Array.isArray(n.predict.options)||n.predict.options.length<2)
       n.predict={q:"Trước khi thử sa bàn, em dự đoán điều gì sẽ xảy ra?",
@@ -363,7 +363,7 @@ function renderHeader(){
 function searchToolbar(){
   var bar=h("div","toolbar");
   var box=h("div","searchbox",ICONS.search);
-  var inp=h("input"); inp.type="search"; inp.placeholder="Tìm nút dữ liệu… (ví dụ: biểu đồ cột, trung bình, xác suất, ngoại lai, dự báo)";
+  var inp=h("input"); inp.type="search"; inp.placeholder="Tìm bài học…";
   inp.setAttribute("aria-label","Tìm nút tri thức");
   var res=h("div","searchres");
   box.appendChild(inp); box.appendChild(res); bar.appendChild(box);
@@ -375,7 +375,7 @@ function searchToolbar(){
     var dhits=DATA.domains.filter(function(d){
       return norm(d.name+" "+d.slug.replace(/-/g," ")+" "+(d.tag||"")).indexOf(qn)>=0; });
     var hits=ALL_NODES.filter(function(n){
-      return norm(n.code+" "+n.title+" "+n.slug.replace(/-/g," ")+" "+n.domain.name+" "+n.domain.slug.replace(/-/g," ")+" "+(n.goal||"")).indexOf(qn)>=0; }).slice(0,9);
+      return norm(n.code+" "+n.title+" "+n.slug.replace(/-/g," ")+" "+n.domain.name+" "+n.domain.slug.replace(/-/g," ")+" "+(n.goal||"")+lessonSearchText(n.code)).indexOf(qn)>=0; }).slice(0,9);
     var dhtml=dhits.map(function(d){
       return "<a href='"+hrefDomain(d.id)+"'><span class='code' style='background:"+d.color+"'>Miền "+d.id+"</span>"+
         "<span>"+esc(d.name)+"</span><span style='color:var(--muted);font-size:13px'>/dataverse/"+d.slug+"/</span></a>";
@@ -410,7 +410,8 @@ function statusPill(n){
 }
 function nodeCard(n){
   var a=h("a","card"); a.href=hrefNode(n.code);
-  a.innerHTML="<div class='dicon' style='background:"+n.domain.color+"'>"+ICONS[DOMAIN_ICONS[n.domain.id]]+"</div>"+
+  var __L=lessonOf(n);
+  a.innerHTML=(__L&&__L.svg?"<div class='node-thumb' aria-hidden='true'>"+lessonSvg(__L.svg,n.domain.color,true)+"</div>":"<div class='dicon' style='background:"+n.domain.color+"'>"+ICONS[DOMAIN_ICONS[n.domain.id]]+"</div>")+
     "<h3>"+n.code+" · "+esc(n.title)+"</h3>"+
     "<p class='long'>"+esc(n.goal||"")+"</p>"+
     "<div class='meta'>"+statusPill(n)+"</div>";
@@ -911,6 +912,322 @@ function viewRoot(){
   mainEl.appendChild(mindmapSection());
 }
 
+
+/* ---------- Bài giảng Bước 0 + Giới thiệu chủ đề (nâng cấp 29/12/2026) ---------- */
+var LESSONS=window.DATA_LESSONS||{domains:{},nodes:{}};
+function lessonOf(n){ return LESSONS.nodes[n.code]||null; }
+function domainLessonOf(d){ return LESSONS.domains[d.slug]||null; }
+var __svgUid=0;
+function svgWrapLesson(title,note,h,inner,color,uid){
+  return "<svg class='lesson-svg' viewBox='0 0 640 "+h+"' role='img' aria-labelledby='"+uid+"t "+uid+"d'>"+
+    "<title id='"+uid+"t'>"+esc(title||"Hình minh họa bài học")+"</title>"+
+    "<desc id='"+uid+"d'>"+esc(note||title||"Hình minh họa")+"</desc>"+
+    "<defs><marker id='"+uid+"a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'>"+
+    "<path d='M0 0L10 5L0 10z' fill='"+color+"'/></marker></defs>"+inner+"</svg>";
+}
+function wrapLines(label,maxCh){
+  var out=[];
+  String(label).split("|").forEach(function(part){
+    var words=part.trim().split(/\s+/),line="";
+    words.forEach(function(w){
+      if(line&& (line+" "+w).length>maxCh){ out.push(line); line=w; }
+      else line=line?line+" "+w:w;
+    });
+    if(line)out.push(line);
+  });
+  return out.slice(0,3);
+}
+function svgLabel(x,y,label,maxCh,size,weight,fill,anchor){
+  var lines=wrapLines(label,maxCh),lh=size*1.18,y0=y-(lines.length-1)*lh/2;
+  return lines.map(function(ln,i){
+    return "<text x='"+x+"' y='"+(y0+i*lh)+"' text-anchor='"+(anchor||"middle")+
+      "' dominant-baseline='middle' font-size='"+size+"' font-weight='"+(weight||700)+
+      "' fill='"+(fill||"var(--text)")+"'>"+esc(ln)+"</text>";
+  }).join("");
+}
+function svgBox(x,y,w,h,color,fillOp,rx){
+  return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='"+(rx||16)+
+    "' fill='"+color+"' fill-opacity='"+(fillOp==null?0.13:fillOp)+
+    "' stroke='"+color+"' stroke-width='2.5'/>";
+}
+function svgArrow(x1,y1,x2,y2,color,uid){
+  return "<line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"' stroke='"+color+
+    "' stroke-width='3.5' stroke-linecap='round' marker-end='url(#"+uid+"a)'/>";
+}
+function lessonSvg(spec,color,thumb){
+  if(!spec||!spec.items)return "";
+  __svgUid++; var uid="lsvg"+__svgUid, items=spec.items, inner="", H=300;
+  var T=spec.type;
+  if(T==="flow"){
+    var n=items.length,bw=n>4?104:128,gap=(640-32-n*bw)/(n-1),x=16;H=210;
+    items.forEach(function(it,i){
+      inner+=svgBox(x,55,bw,100,color,i===n-1?0.3:0.13)+
+        "<circle cx='"+(x+bw/2)+"' cy='38' r='15' fill='"+color+"'/>"+
+        svgLabel(x+bw/2,39,String(i+1),3,19,800,"#fff")+
+        svgLabel(x+bw/2,105,it,13,21,750);
+      if(i<n-1)inner+=svgArrow(x+bw+3,105,x+bw+gap-5,105,color,uid);
+      x+=bw+gap;
+    });
+  }else if(T==="steps"){
+    H=40+items.length*74;
+    items.forEach(function(it,i){
+      var y=22+i*74;
+      inner+="<circle cx='52' cy='"+(y+27)+"' r='24' fill='"+color+"'/>"+
+        svgLabel(52,y+28,String(i+1),3,24,800,"#fff")+
+        svgBox(94,y,516,54,color,0.1)+svgLabel(352,y+27,it,42,22,700);
+      if(i<items.length-1)inner+=svgArrow(52,y+54,52,y+70,color,uid);
+    });
+  }else if(T==="cycle"){
+    H=380;var cx=320,cy=190,R=128,pos=[[cx,cy-R],[cx+R,cy],[cx,cy+R],[cx-R,cy]];
+    inner+="<circle cx='"+cx+"' cy='"+cy+"' r='"+R+"' fill='none' stroke='"+color+"' stroke-width='3' stroke-dasharray='8 8'/>";
+    items.slice(0,4).forEach(function(it,i){
+      var p=pos[i];
+      inner+=svgBox(p[0]-96,p[1]-42,192,84,color,0.16)+svgLabel(p[0],p[1],it,17,22,750);
+      var q=pos[(i+1)%4],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+      inner+="<circle cx='"+mx+"' cy='"+my+"' r='7' fill='"+color+"'/>";
+    });
+    inner+=svgLabel(cx,cy,"vòng lặp|phản hồi",14,20,800,color);
+  }else if(T==="compare"){
+    H=300;
+    items.slice(0,2).forEach(function(side,i){
+      var x=i?332:20;
+      inner+=svgBox(x,26,288,248,color,i?0.22:0.08)+
+        svgLabel(x+144,66,side[0],22,24,800,color)+
+        "<line x1='"+(x+24)+"' y1='96' x2='"+(x+264)+"' y2='96' stroke='"+color+"' stroke-width='2.5'/>";
+      side.slice(1).forEach(function(ln,j){
+        inner+="<circle cx='"+(x+36)+"' cy='"+(132+j*52)+"' r='6' fill='"+color+"'/>"+
+          svgLabel(x+52,132+j*52,ln,26,21,650,"var(--text)","start");
+      });
+    });
+    inner+="<circle cx='320' cy='150' r='24' fill='"+color+"'/>"+svgLabel(320,151,"vs",4,20,800,"#fff");
+  }else if(T==="layers"){
+    H=36+items.length*66;
+    items.forEach(function(it,i){
+      var y=18+i*66,w=560-i*36,x=(640-w)/2;
+      inner+=svgBox(x,y,w,52,color,0.1+i*0.07)+svgLabel(320,y+26,it,44,22,750);
+    });
+  }else if(T==="tree"){
+    var kids=items.slice(1),kw=Math.min(150,600/kids.length-12);H=320;
+    inner+=svgBox(230,24,180,66,color,0.28)+svgLabel(320,57,items[0],16,23,800);
+    kids.forEach(function(it,i){
+      var cx=40+(600/kids.length)*(i+0.5);
+      inner+="<path d='M320 90 C320 140 "+cx+" 140 "+cx+" 196' fill='none' stroke='"+color+"' stroke-width='3' marker-end='url(#"+uid+"a)'/>"+
+        svgBox(cx-kw/2,200,kw,86,color,0.13)+svgLabel(cx,243,it,13,21,720);
+    });
+  }else if(T==="parts"){
+    H=360;var labels=items.slice(1),spots=[[128,70],[512,70],[128,290],[512,290],[320,52],[320,316]];
+    inner+="<circle cx='320' cy='180' r='86' fill='"+color+"' fill-opacity='0.2' stroke='"+color+"' stroke-width='3'/>"+
+      svgLabel(320,180,items[0],15,24,800);
+    labels.forEach(function(it,i){
+      var p=spots[i%spots.length];
+      inner+="<line x1='320' y1='180' x2='"+p[0]+"' y2='"+p[1]+"' stroke='"+color+"' stroke-width='2.5' stroke-dasharray='6 5'/>"+
+        svgBox(p[0]-104,p[1]-34,208,68,color,0.12)+svgLabel(p[0],p[1],it,18,21,720);
+    });
+  }else if(T==="chart"){
+    H=340;var max=Math.max.apply(null,items.map(function(it){return +it[1]||0;}))||1;
+    var bw2=Math.min(86,540/items.length-22),step=540/items.length;
+    inner+="<line x1='56' y1='36' x2='56' y2='272' stroke='var(--muted)' stroke-width='3'/>"+
+      "<line x1='56' y1='272' x2='616' y2='272' stroke='var(--muted)' stroke-width='3'/>";
+    items.forEach(function(it,i){
+      var v=+it[1]||0,bh=Math.max(8,214*v/max),x=76+step*i+(step-bw2)/2;
+      inner+="<rect x='"+x+"' y='"+(272-bh)+"' width='"+bw2+"' height='"+bh+"' rx='8' fill='"+color+"' fill-opacity='"+(0.45+0.5*v/max)+"'/>"+
+        svgLabel(x+bw2/2,272-bh-18,String(it[1]),8,22,800,color)+
+        svgLabel(x+bw2/2,298,it[0],12,20,700);
+    });
+  }else if(T==="table"){
+    var cols=items[0].length,cw=600/cols,rh=56;H=36+items.length*rh;
+    items.forEach(function(row,r){
+      row.forEach(function(cell,c){
+        var x=20+c*cw,y=18+r*rh;
+        inner+="<rect x='"+x+"' y='"+y+"' width='"+cw+"' height='"+rh+"' fill='"+color+
+          "' fill-opacity='"+(r===0?0.32:(r%2?0.06:0.13))+"' stroke='"+color+"' stroke-width='2'/>"+
+          svgLabel(x+cw/2,y+rh/2,String(cell),Math.floor(cw/13),21,r===0?800:650);
+      });
+    });
+  }else if(T==="stack"){
+    H=60+items.length*62;
+    items.forEach(function(it,i){
+      var y=H-52-i*62;
+      inner+=svgBox(150,y,340,52,color,0.12+i*0.08)+svgLabel(320,y+26,it,30,22,750);
+    });
+    inner+=svgArrow(540,44,540,104,color,uid)+svgLabel(540,26,"đặt vào",12,19,750,color)+
+      svgArrow(100,104,100,44,color,uid)+svgLabel(100,26,"lấy ra",12,19,750,color);
+  }else if(T==="queue"){
+    H=230;var n2=items.length,qw=Math.min(116,520/n2-10),qgap=(520-n2*qw)/(n2-1||1),qx=60;
+    inner+=svgLabel(320,34,"Đầu hàng — được phục vụ trước",34,20,750,color);
+    items.forEach(function(it,i){
+      inner+=svgBox(qx,66,qw,92,color,i===0?0.32:0.12)+
+        svgLabel(qx+qw/2,96,String(i+1),3,19,800,color)+svgLabel(qx+qw/2,128,it,11,20,720);
+      qx+=qw+qgap;
+    });
+    inner+=svgArrow(60+qw/2,196,60+qw/2,168,color,uid)+svgLabel(60+qw/2,214,"ra trước",12,19,720)+
+      svgArrow(580-qw/2,168,580-qw/2,196,color,uid)+svgLabel(580-qw/2,214,"vào sau",12,19,720);
+  }else if(T==="branch"){
+    H=340;
+    inner+="<path d='M320 26 L486 116 L320 206 L154 116 Z' fill='"+color+"' fill-opacity='0.16' stroke='"+color+"' stroke-width='3'/>"+
+      svgLabel(320,116,items[0],24,23,800);
+    inner+=svgArrow(220,176,150,238,color,uid)+svgArrow(420,176,490,238,color,uid)+
+      svgBox(24,242,252,76,color,0.28)+svgLabel(150,280,items[1],21,21,750)+
+      svgBox(364,242,252,76,color,0.1)+svgLabel(490,280,items[2],21,21,750);
+  }else if(T==="loop"){
+    H=320;
+    inner+=svgBox(170,108,300,96,color,0.18)+svgLabel(320,156,items[0],26,24,800)+
+      "<path d='M470 130 C580 130 580 40 470 40 L250 40' fill='none' stroke='"+color+"' stroke-width='3.5' marker-end='url(#"+uid+"a)'/>"+
+      svgLabel(320,24,items[2]||"",40,20,750,color)+
+      svgArrow(320,204,320,252,color,uid)+
+      svgBox(150,256,340,52,color,0.3)+svgLabel(320,282,items[1],30,21,750);
+  }else if(T==="beforeafter"){
+    H=120+items.length*86;
+    items.forEach(function(row,r){
+      var y=24+r*86;
+      inner+=svgLabel(74,y+32,row[0],10,22,800,color);
+      var chips=row.slice(1),cw3=Math.min(118,460/chips.length-10),x=140;
+      chips.forEach(function(ch){
+        inner+=svgBox(x,y,cw3,64,color,r?0.26:0.1)+svgLabel(x+cw3/2,y+32,ch,11,20,720);
+        x+=cw3+12;
+      });
+      if(r<items.length-1)inner+=svgArrow(320,y+68,320,y+82,color,uid);
+    });
+  }else if(T==="bars"){
+    H=320;var mx=Math.max.apply(null,items.map(Number))||1,step2=540/items.length,bw4=Math.min(70,step2-18);
+    inner+="<line x1='50' y1='272' x2='616' y2='272' stroke='var(--muted)' stroke-width='3'/>";
+    items.forEach(function(v,i){
+      var bh=Math.max(10,220*(+v)/mx),x=70+step2*i+(step2-bw4)/2;
+      inner+="<rect x='"+x+"' y='"+(272-bh)+"' width='"+bw4+"' height='"+bh+"' rx='8' fill='"+color+"' fill-opacity='"+(0.4+0.55*(+v)/mx)+"'/>"+
+        svgLabel(x+bw4/2,272-bh-18,String(v),6,23,800,color)+
+        svgLabel(x+bw4/2,298,"vị trí "+(i+1),10,18,650,"var(--muted)");
+    });
+  }else if(T==="gridpath"){
+    var rows=items.map(function(r){return String(r).trim().split(/\s+/);});
+    var cols2=Math.max.apply(null,rows.map(function(r){return r.length;}));
+    var cell=Math.min(92,560/cols2),gw=cell*cols2,gx=(640-gw)/2;H=44+rows.length*cell;
+    rows.forEach(function(row,r){
+      row.forEach(function(tok,c){
+        var x=gx+c*cell,y=22+r*cell,fill="var(--surface2)",op=1,label="";
+        if(tok==="#"){fill=color;op=0.55;label="vật cản";}
+        else if(tok==="S"){fill=color;op=0.9;label="Bắt đầu";}
+        else if(tok==="G"){fill=color;op=0.35;label="Đích";}
+        else if(tok==="*"){fill=color;op=0.22;label="•";}
+        inner+="<rect x='"+x+"' y='"+y+"' width='"+cell+"' height='"+cell+"' fill='"+fill+
+          "' fill-opacity='"+op+"' stroke='"+color+"' stroke-width='2'/>"+
+          (label?svgLabel(x+cell/2,y+cell/2,label,8,label==="•"?34:19,800,tok==="S"?"#fff":"var(--text)"):"");
+      });
+    });
+  }else if(T==="circuit"){
+    H=360;
+    [[70,"Công tắc mở — đèn tắt",false],[350,"Công tắc đóng — đèn sáng",true]].forEach(function(panel){
+      var x0=panel[0],on=panel[2];
+      inner+=svgLabel(x0+110,34,panel[1],24,20,800,on?color:"var(--muted)")+
+        "<rect x='"+(x0+24)+"' y='78' width='172' height='196' fill='none' stroke='"+color+"' stroke-width='4' stroke-dasharray='"+(on?"0":"10 8")+"'/>"+
+        svgBox(x0+58,244,104,52,color,0.3)+svgLabel(x0+110,270,items[0]||"Pin",12,21,800)+
+        "<circle cx='"+(x0+110)+"' cy='78' r='30' fill='"+(on?"#ffd94d":"var(--surface2)")+"' stroke='"+color+"' stroke-width='3'/>"+
+        svgLabel(x0+110,78,on?"✦":"○",3,26,800,on?"#8a5a00":"var(--muted)")+
+        svgLabel(x0+110,128,items[3]||"Đèn",12,20,750)+
+        svgLabel(x0+110,318,items[1]||"Dây dẫn",16,19,650,"var(--muted)");
+      if(on)inner+="<line x1='"+(x0+24)+"' y1='150' x2='"+(x0+24)+"' y2='210' stroke='"+color+"' stroke-width='7' stroke-linecap='round'/>";
+      else inner+="<line x1='"+(x0+24)+"' y1='210' x2='"+(x0-14)+"' y2='152' stroke='"+color+"' stroke-width='7' stroke-linecap='round'/>";
+      inner+=svgLabel(x0+52,182,items[2]||"Công tắc",12,18,720,"var(--text)","start");
+    });
+  }else{ /* flow dự phòng */
+    return lessonSvg({type:"flow",title:spec.title,items:items.slice(0,5),note:spec.note},color,thumb);
+  }
+  return svgWrapLesson(spec.title,spec.note,H,inner,color,uid);
+}
+function lessonFigure(spec,color){
+  if(!spec)return "";
+  return "<figure class='lesson-fig'>"+lessonSvg(spec,color)+
+    (spec.title?"<figcaption><b>"+esc(spec.title)+".</b> "+esc(spec.note||"")+"</figcaption>":"")+"</figure>";
+}
+function teacherDetails(html){
+  return "<details class='teacher-details'><summary>Dành cho giáo viên</summary><div>"+html+"</div></details>";
+}
+function shareDetails(path){
+  return "<details class='share-details'><summary>Chia sẻ bài học</summary>"+
+    "<p>Đường dẫn bài học: <code>"+esc(path)+"</code></p>"+
+    "<button type='button' class='btn share-copy'>Sao chép đường dẫn</button>"+
+    "<span class='share-done' role='status'></span></details>";
+}
+function bindShare(root){
+  root.querySelectorAll(".share-copy").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var url=window.location.href.split("#")[0],done=btn.parentElement.querySelector(".share-done");
+      function ok(){ if(done)done.textContent=" Đã sao chép."; }
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(ok,function(){ if(done)done.textContent=" "+url; });
+      else if(done)done.textContent=" "+url;
+    });
+  });
+}
+function domainIntroSection(d){
+  var L=domainLessonOf(d); if(!L)return null;
+  var sec=h("section","lab domain-intro");
+  var stages=[["Chặng 1 · Làm quen",0,Math.ceil(d.nodes.length/3)],
+    ["Chặng 2 · Đào sâu",Math.ceil(d.nodes.length/3),Math.ceil(d.nodes.length*2/3)],
+    ["Chặng 3 · Vận dụng",Math.ceil(d.nodes.length*2/3),d.nodes.length]];
+  var roadmap=stages.map(function(st){
+    return "<h4>"+st[0]+"</h4><ol class='roadmap'>"+d.nodes.slice(st[1],st[2]).map(function(n){
+      return "<li><a href='"+hrefNode(n.code)+"'><b>"+n.code+" · "+esc(n.title)+"</b></a>"+
+        "<span>"+esc((L.roadmap&&L.roadmap[n.code])||n.goal||"")+"</span></li>";
+    }).join("")+"</ol>";
+  }).join("");
+  var t=L.teacher||{};
+  sec.innerHTML="<h3><span class='stepbadge'>Giới thiệu chủ đề</span> "+esc(d.name)+"</h3>"+
+    "<p class='lesson-overview long'>"+esc(L.overview)+"</p>"+
+    lessonFigure(L.svg,d.color)+
+    "<h4>Lộ trình kết nối các bài</h4>"+roadmap+
+    "<p class='lesson-pre'><b>Nên biết trước:</b> "+esc(L.pre||"")+
+    "<br><b>Học tiếp:</b> "+esc(L.next||"")+"</p>"+
+    teacherDetails(
+      "<p><b>Khởi động:</b> "+esc(t.warm||"")+"</p>"+
+      "<p><b>Tổ chức đọc hình và thí nghiệm:</b> "+esc(t.organize||"")+"</p>"+
+      "<p><b>Câu hỏi thảo luận:</b> "+esc(t.ask||"")+"</p>"+
+      "<p><b>Thời lượng gợi ý:</b> "+esc(t.time||"")+"</p>"+
+      "<p><b>Tiểu học (lớp 3–5):</b> "+esc(t.primary||"")+"</p>"+
+      "<p><b>Mở rộng THCS:</b> "+esc(t.secondary||"")+"</p>"+
+      "<p><b>Học sinh tự học:</b> "+esc(t.self||"")+"</p>");
+  return sec;
+}
+function domainSummarySection(d){
+  var L=domainLessonOf(d); if(!L||!L.summary)return null;
+  var sec=h("section","lab domain-summary");
+  sec.innerHTML="<h3>Tổng kết chương</h3><p>"+esc(L.summary)+"</p>";
+  return sec;
+}
+function nodeLessonSection(n){
+  var d=n.domain,L=lessonOf(n); if(!L)return null;
+  var idx=d.nodes.indexOf(n);
+  var where="Bài "+n.code+" thuộc chương "+d.id+". "+d.name+"."+
+    (idx>0?" Bài trước là "+d.nodes[idx-1].code+" "+d.nodes[idx-1].title+
+      " — kiến thức đó sẽ được dùng tiếp ở bài này.":" Đây là bài mở đầu của chương.");
+  var sec=h("section","lab lesson0");
+  sec.innerHTML="<h3><span class='stepbadge'>Bước 0</span> Tìm hiểu &amp; Quan sát hình</h3>"+
+    "<p class='lesson-where'>"+esc(where)+"</p>"+
+    "<p class='lesson-open'><b>Tình huống mở đầu:</b> "+esc(L.open)+"</p>"+
+    lessonFigure(L.svg,d.color)+
+    "<h4 class='lesson-core-title'>Khám phá nhanh / Kiến thức cốt lõi</h4>"+
+    "<div class='lesson-points'>"+L.points.map(function(p,i){
+      return "<article class='lesson-point'><h5><span>"+(i+1)+"</span>"+esc(p[0])+"</h5>"+
+        "<p class='lp-body'>"+esc(p[1])+"</p></article>";
+    }).join("")+"</div>"+
+    "<div class='lesson-remember'><b>Điều cần nhớ:</b> "+esc(L.remember)+"</div>"+
+    (L.ask?"<p class='lesson-ask long'><b>Câu hỏi gợi mở:</b> "+esc(L.ask)+"</p>":"")+
+    "<div class='btnrow'><button type='button' class='btn primary lesson-ready'>Em đã sẵn sàng — bắt đầu Dự đoán</button>"+
+    "<button type='button' class='btn lesson-project'>Chiếu phần kiến thức</button></div>";
+  sec.querySelector(".lesson-ready").addEventListener("click",function(){
+    var t=mainEl.querySelector(".lab.predict")||mainEl.querySelector(".flowstepper")||sec.nextElementSibling;
+    if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  sec.querySelector(".lesson-project").addEventListener("click",function(){
+    if(typeof toggleProjector==="function")toggleProjector(true);
+    sec.scrollIntoView({block:"start"});
+  });
+  return sec;
+}
+function lessonSearchText(code){
+  var L=LESSONS.nodes[code]; if(!L)return "";
+  return " "+L.open+" "+L.remember+" "+L.points.map(function(p){return p[0]+" "+p[1];}).join(" ");
+}
+
 /* ---------- trang miền ---------- */
 function viewDomain(d){
   document.title=d.id+". "+d.name+" — DATAVERSE";
@@ -923,9 +1240,11 @@ function viewDomain(d){
     levelPills(d.nodes.map(function(n){return n.code;}))+"</div>";
   mainEl.appendChild(head);
   mainEl.appendChild(searchToolbar());
+  var __di=domainIntroSection(d); if(__di)mainEl.appendChild(__di);
   var grid=h("div","grid nodes");
   d.nodes.forEach(function(n){ grid.appendChild(nodeCard(n)); });
   mainEl.appendChild(grid);
+  var __ds=domainSummarySection(d); if(__ds)mainEl.appendChild(__ds);
   var nav=h("div","prevnext");
   if(d.id>1){ var p=h("a","btn","← Miền "+(d.id-1)+". "+domainById[d.id-1].name); p.href=hrefDomain(d.id-1); nav.appendChild(p); }
   if(d.id<10){ var nx=h("a","btn","Miền "+(d.id+1)+". "+domainById[d.id+1].name+" →"); nx.href=hrefDomain(d.id+1); nav.appendChild(nx); }
@@ -1007,13 +1326,13 @@ function viewNode(n){
     "<h1>"+esc(n.title)+"</h1>"+
     "<div class='meta'><span class='pill'>"+gradeLabel(n.grades)+"</span>"+
     "<span class='node-status'>"+statusPill(n)+"</span>"+
-    "<span class='pill'>Địa chỉ: /dataverse/"+d.slug+"/"+n.slug+"/</span></div>";
+    "</div>";
   mainEl.appendChild(head);
   mainEl.appendChild(searchToolbar());
   mainEl.appendChild(h("div","goalbox","<b>Mục tiêu:</b> "+esc(n.goal||"")));
-  mainEl.appendChild(h("div","teachertip",
-    "<b>Gợi ý giáo viên:</b> khoảng 3–5 phút cho nút này — 1 phút dự đoán, "+
-    "2 phút thao tác + quan sát, 1–2 phút giải thích + vận dụng."));
+  var __L2=lessonOf(n);
+  if(__L2&&__L2.teacher){ var __td=h("div"); __td.innerHTML=teacherDetails("<p>"+esc(__L2.teacher)+"</p>"); mainEl.appendChild(__td.firstChild); }
+  var __l0=nodeLessonSection(n); if(__l0)mainEl.appendChild(__l0);
 
   /* thanh 5 bước */
   var stepDefs=[["predict","Dự đoán"],["acted","Thao tác"],["observed","Quan sát"],
@@ -1325,6 +1644,9 @@ function viewNode(n){
     });
     lk.appendChild(chips); mainEl.appendChild(lk);
   }
+  var __sh=h("div"); __sh.innerHTML=shareDetails("/dataverse/"+d.slug+"/"+n.slug+"/")+
+    ((lessonOf(n)&&lessonOf(n).next)?"<p class='lesson-next'><b>Đi tiếp:</b> "+esc(lessonOf(n).next)+"</p>":"");
+  mainEl.appendChild(__sh); bindShare(__sh);
   /* trước / sau trong miền */
   var idx=d.nodes.indexOf(n); var nav=h("div","prevnext");
   if(idx>0){ var p=h("a","btn","← "+d.nodes[idx-1].code+" "+d.nodes[idx-1].title);
