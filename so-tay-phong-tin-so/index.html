@@ -1060,6 +1060,35 @@ body.reduce .seat,body.reduce .seat:hover,body.reduce .seat:active{transform:non
 /* Hoạt ảnh xuất hiện dùng fill backwards để không khoá transform, nhờ đó hiệu ứng nhấn nhún hoạt động */
 .mapwrap .seat,.pick .seat{animation-fill-mode:backwards}
 
+
+/* --- Thanh đầu trang tự ẩn khi cuộn trên di động --- */
+@media screen and (max-width:768px){
+ body[data-pagebg] #app{position:fixed;inset:0}
+ #app .main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #app .main>header.top{
+   grid-area:1 / 1;align-self:start;min-width:0;
+   position:sticky;top:0;z-index:20;
+   padding:.45rem 1rem .4rem;row-gap:.35rem;column-gap:.5rem;
+   transform:translateY(0);opacity:1;
+   transition:transform 200ms cubic-bezier(0.23,1,0.32,1),opacity 200ms cubic-bezier(0.23,1,0.32,1);
+ }
+ #app .main>header.top .crumb{margin-top:.15rem}
+ #app .main>header.top.top-scrolled{background-color:var(--bg1);background-image:var(--appbg);box-shadow:0 1px 0 var(--line)}
+ #app .main>header.top.top-scrolled::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat}
+ body[data-pagebg=oli] #app .main>header.top.top-scrolled::before{background-image:linear-gradient(var(--pg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--pg-grid) 1px,transparent 1px);background-size:24px 24px}
+ body[data-pagebg=ruler] #app .main>header.top.top-scrolled::before{background-image:linear-gradient(90deg,transparent 0 43px,var(--pg-margin) 43px 44.5px,transparent 44.5px),repeating-linear-gradient(180deg,transparent 0 29px,var(--pg-rule) 29px 30px),repeating-linear-gradient(180deg,var(--pg-tick) 0 1px,transparent 1px 10px),repeating-linear-gradient(180deg,var(--pg-tick) 0 1px,transparent 1px 50px);background-size:auto,auto,7px 10px,13px 50px;background-repeat:no-repeat,repeat,repeat-y,repeat-y}
+ body[data-pagebg=dots] #app .main>header.top.top-scrolled::before{background-image:radial-gradient(var(--pg-dot) 1.35px,transparent 1.7px);background-size:20px 20px}
+ #app .main>header.top.top-hidden:not(.search-open){transform:translateY(-105%);opacity:0;pointer-events:none}
+ #app .main>.view{grid-area:1 / 1;height:100%;width:100%;padding-top:calc(var(--mobile-top-h,130px) + .3rem);scroll-padding-top:var(--mobile-top-h,130px)}
+ #app .main>header.top.top-hidden:not(.search-open)+.view{scroll-padding-top:0}
+ #app .main>header.top:not(.top-hidden)+.view .tbl th{top:var(--mobile-top-h,130px)}
+}
+@media screen and (max-width:768px) and (prefers-reduced-motion:reduce){
+ #app .main>header.top{transition:none}
+}
+@media screen and (max-width:768px){
+ body.reduce #app .main>header.top{transition:none}
+}
 </style>
 </head>
 <body>
@@ -5113,6 +5142,67 @@ function renderWelcome(){const r=S.settings.setup?roomStats():null,nl=live('logs
 const U={screen:'welcome',view:'dash',q:'',invCat:'',invSt:'',invTab:'list',invAvail:'',logMonth:isoDate().slice(0,7),logCls:'',mapSel:null,setTab:'general',rpFrom:'',rpTo:'',arrange:false,arrSel:null,ttWeek:null};
 const VIEWS=[['dash','Tổng quan','home'],['journal','Nhật ký tiết dạy','book'],['map','Sơ đồ phòng máy','map'],['inv','Kiểm kê tài sản','box'],['fix','Hư hỏng, sửa chữa','wrench'],['report','Báo cáo','chart']];
 function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));U.screen=id}
+
+/* ===== Tự ẩn thanh đầu trang trên di động ===== */
+const mobileTopMQ=window.matchMedia('(max-width:768px)');
+const mobileTopPos=new WeakMap(),mobileTopBound=new WeakSet();
+let mobileTopWin=0,mobileTopObserved=null,mobileTopView=null;
+const mobileTopObserver=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>mobileTopMeasure()):null;
+function mobileTopEl(){return document.querySelector('#app .main>header.top')}
+function mobileTopGet(el){return el===window?(window.scrollY||document.documentElement.scrollTop||0):el.scrollTop}
+function mobileTopSet(el,y){if(el===window)mobileTopWin=y;else mobileTopPos.set(el,y)}
+function mobileTopLast(el){return el===window?mobileTopWin:(mobileTopPos.get(el)||0)}
+function mobileTopMeasure(){
+ const top=mobileTopEl();if(!top)return;
+ const main=top.parentElement;
+ if(!mobileTopMQ.matches){main.style.removeProperty('--mobile-top-h');return}
+ const h=top.getBoundingClientRect().height;
+ if(h>0){const v=h+'px';if(main.style.getPropertyValue('--mobile-top-h')!==v)main.style.setProperty('--mobile-top-h',v)}
+}
+function mobileTopScroll(el){
+ const top=mobileTopEl();if(!top||!mobileTopMQ.matches)return;
+ const y=mobileTopGet(el),last=mobileTopLast(el);
+ // Bỏ qua vùng cuộn không hoạt động (window thường đứng yên vì .view là vùng cuộn chính).
+ if(y<=0&&last<=0)return;
+ if(y<=0){mobileTopSet(el,0);top.classList.remove('top-hidden','top-scrolled');return}
+ const box=el===window?document.scrollingElement:el;
+ const max=box?Math.max(0,box.scrollHeight-box.clientHeight):y;
+ // Bỏ qua hiệu ứng nảy quá cuối trang trên iOS Safari.
+ if(y>max+1)return;
+ const pos=Math.min(y,max);
+ top.classList.add('top-scrolled');
+ if(pos<48||top.classList.contains('search-open')){mobileTopSet(el,pos);top.classList.remove('top-hidden');return}
+ const delta=pos-last;
+ if(Math.abs(delta)<=8)return;
+ mobileTopSet(el,pos);
+ top.classList.toggle('top-hidden',delta>8);
+}
+function mobileTopSync(reset){
+ const top=mobileTopEl();if(!top)return;
+ const main=top.parentElement,view=main.querySelector('#view');
+ for(const el of [main,view]){
+  if(el&&!mobileTopBound.has(el)){
+   mobileTopBound.add(el);
+   el.addEventListener('scroll',()=>mobileTopScroll(el),{passive:true});
+  }
+ }
+ if(mobileTopObserver&&mobileTopObserved!==top){mobileTopObserver.disconnect();mobileTopObserver.observe(top);mobileTopObserved=top}
+ if(mobileTopView!==U.view){reset=true;mobileTopView=U.view}
+ mobileTopMeasure();
+ const y=Math.max(mobileTopGet(window),mobileTopGet(main),view?mobileTopGet(view):0);
+ for(const el of [window,main,view])if(el)mobileTopSet(el,Math.max(0,mobileTopGet(el)));
+ if(!mobileTopMQ.matches){top.classList.remove('top-hidden','top-scrolled');return}
+ top.classList.toggle('top-scrolled',y>0);
+ if(reset||y<48||top.classList.contains('search-open'))top.classList.remove('top-hidden');
+}
+window.addEventListener('scroll',()=>mobileTopScroll(window),{passive:true});
+window.addEventListener('resize',()=>mobileTopMeasure(),{passive:true});
+mobileTopMQ.addEventListener('change',()=>mobileTopSync(true));
+document.addEventListener('focusin',e=>{
+ const top=mobileTopEl();
+ if(mobileTopMQ.matches&&top&&top.contains(e.target)&&e.target.matches(':focus-visible'))top.classList.remove('top-hidden');
+});
+
 function renderApp(){const v=U.view,oi=openIssues().length;const meta=VIEWS.find(x=>x[0]===v)||['settings','Cài đặt','gear'];
  if(!$('#app .shell')){$('#app').innerHTML=`${aurora()}<div class="shell"><aside class="side"><div class="brand" data-a="home" title="Về màn hình chào"><img src="${LOGO}" alt="Logo">${BRAND_HTML}</div><div class="prod"><b>${IC.book}</b><span>Sổ Tay<br>Phòng Tin Số</span></div><nav class="nav" id="nav"></nav><div class="side-foot"><button class="syncb" data-a="syncDlg">${IC.sync}<span><b>Đồng bộ</b><small id="syncSub">Tệp và Google Drive</small></span><i class="cdot" data-s="off"></i></button><div class="nav"><button data-a="go" data-v="settings" id="navSet">${IC.gear}Cài đặt</button></div></div></aside>
  <main class="main"><header class="top"><div><h1 id="pgTitle"></h1><div class="crumb" id="pgSub"></div></div><div class="sp"></div><button type="button" class="btn gl ic srch-toggle" id="srchToggle" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="gq">${IC.search}</button><label class="srch"><span class="sr">${IC.search}</span><input class="inp" id="gq" placeholder="Tìm thiết bị, mã, lớp, bài dạy..." autocomplete="off"></label><button class="btn pri" data-a="newLog">${IC.plus}Ghi tiết dạy</button><button class="btn gl ic" data-a="syncDlg" aria-label="Đồng bộ" style="position:relative">${IC.sync}</button></header><div class="view" id="view"></div></main></div><nav class="bnav" id="bnav"></nav><div id="fabHost"></div>`;
@@ -5121,7 +5211,7 @@ function renderApp(){const v=U.view,oi=openIssues().length;const meta=VIEWS.find
   const stg=$('#srchToggle');if(stg)stg.addEventListener('click',()=>{const open=!$('#app .top').classList.contains('search-open');setSearchOpen(open,open)});
   syncSrchToggle()}
 function syncSrchToggle(){const b=$('#srchToggle');if(!b)return;const has=!!(U.q&&U.q.trim());b.classList.toggle('has-q',has);b.setAttribute('aria-label',has?'Tìm kiếm: '+U.q:'Tìm kiếm')}
-function setSearchOpen(open,focus){const top=$('#app .top'),b=$('#srchToggle');if(!top)return;top.classList.toggle('search-open',open);if(b)b.setAttribute('aria-expanded',open?'true':'false');const q=$('#gq');if(q&&focus){q.focus({preventScroll:true});requestAnimationFrame(()=>{if(top.classList.contains('search-open'))q.focus({preventScroll:true})})}}
+function setSearchOpen(open,focus){const top=$('#app .top'),b=$('#srchToggle');if(!top)return;top.classList.toggle('search-open',open);if(mobileTopMQ.matches)mobileTopSync(open);if(b)b.setAttribute('aria-expanded',open?'true':'false');const q=$('#gq');if(q&&focus){q.focus({preventScroll:true});requestAnimationFrame(()=>{if(top.classList.contains('search-open'))q.focus({preventScroll:true})})}}
  $('#nav').innerHTML=VIEWS.map(([k,n,ic])=>`<button class="${k===v?'on':''}" data-a="go" data-v="${k}">${IC[ic]}${n}${k==='fix'&&oi?`<span class="bdg">${oi}</span>`:''}</button>`).join('');
  $('#navSet').classList.toggle('on',v==='settings');
  $('#bnav').innerHTML=VIEWS.filter(x=>x[0]!=='report').map(([k,n,ic])=>`<button class="${k===v?'on':''}" data-a="go" data-v="${k}">${IC[ic]}${n.split(',')[0].split(' ').slice(0,2).join(' ')}</button>`).join('')+`<button class="${v==='settings'?'on':''}" data-a="go" data-v="settings">${IC.gear}Cài đặt</button>`;
@@ -5130,7 +5220,7 @@ function setSearchOpen(open,focus){const top=$('#app .top'),b=$('#srchToggle');i
 function renderView(keepFocus){const el=$('#view');const f={dash:viewDash,journal:viewJournal,map:viewMap,inv:viewInv,fix:viewFix,report:viewReport,settings:viewSettings}[U.view]||viewDash;
  const st=el.scrollTop;el.innerHTML=`<div class="stack ${keepFocus?'':'vin'}">${f()}</div>`;if(keepFocus)el.scrollTop=st;else el.scrollTop=0;
  $('#fabHost').innerHTML=U.view==='inv'?`<button class="fab" data-a="newAsset" aria-label="Thêm thiết bị mới">${IC.plus}<span>Nhận thiết bị mới</span></button>`:'';
- countUp(el);if(U.view==='settings')settingsAfter();if(U.view==='journal'&&typeof wqBind==='function')wqBind();if(U.view==='map'&&U.arrange)bindArrange()}
+ countUp(el);if(U.view==='settings')settingsAfter();if(U.view==='journal'&&typeof wqBind==='function')wqBind();if(U.view==='map'&&U.arrange)bindArrange();mobileTopSync(!keepFocus)}
 function go(v){if(v!=='map'){U.arrange=false;U.arrSel=null}U.view=v;closeDrawer();renderApp()}
 /* ===== Tổng quan ===== */
 function ringSVG(v,tot,lbl){const R=52,C=2*Math.PI*R,p=tot?v/tot:0;return `<div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#2ee6d6"/></linearGradient></defs><circle class="tr" cx="60" cy="60" r="${R}"/><circle class="bar" cx="60" cy="60" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p)}"/></svg><div><b class="num" data-count="${v}">0</b><small>${lbl}</small></div></div>`}
