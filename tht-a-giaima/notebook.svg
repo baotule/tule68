@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 470" role="img" aria-label="Sổ tay thuật toán mở trên bàn nghiên cứu">
+ <defs>
+  <linearGradient id="paper" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fffef6"/><stop offset="1" stop-color="#e7e7d3"/></linearGradient>
+  <linearGradient id="rpaper" x1="0" y1=".5" x2="1" y2=".8"><stop stop-color="#e4e7d3"/><stop offset=".36" stop-color="#f8f6e7"/><stop offset="1" stop-color="#fff9e7"/></linearGradient>
+  <linearGradient id="cover" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#226a64"/><stop offset="1" stop-color="#082f3c"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bb"/><stop offset="1" stop-color="#d8a146"/></linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6dc6bf"/><stop offset="1" stop-color="#376c79"/></linearGradient>
+  <filter id="s"><feGaussianBlur stdDeviation="11"/></filter>
+  <pattern id="lines" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18H18" fill="none" stroke="#74998d" stroke-opacity=".13" stroke-width=".8"/></pattern>
+ </defs>
+ <!-- Desktop compass grid and quiet route marks. -->
+ <g fill="none" stroke="#9de8d7" opacity=".15">
+  <path d="M15 332 322 128 636 281M65 360 354 161 609 311M106 388 386 194 591 341M150 411 414 227 565 367" stroke-width="1"/>
+  <path d="M29 269 367 450M75 239 416 425M122 210 464 397M169 180 510 369M216 149 557 339" stroke-width="1"/>
+ </g>
+ <g fill="#082733" opacity=".75" filter="url(#s)"><path d="M79 205 252 182 326 213 517 172 581 348 374 420 326 398 121 441Z"/></g>
+ <!-- The dark green book binding and layered paper. -->
+ <path d="M58 159Q162 115 272 167L320 195Q407 126 523 138L600 324Q463 350 350 407L327 396Q222 369 118 409Z" fill="url(#cover)" stroke="#76bbae" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M59 159 118 409 133 420 326 409 350 418 600 335 600 324 350 407 327 396 118 409Z" fill="#052a37"/>
+ <path d="M70 156Q174 119 278 170L321 194Q409 135 516 143L588 322Q457 350 347 399L325 389Q221 360 131 407Z" fill="#b9c3b1"/>
+ <path d="M70 151Q175 116 280 164L321 191Q409 130 516 137L588 316Q458 344 347 396L325 385Q222 356 131 401Z" fill="#e9e4cd" stroke="#aab9a4"/>
+ <path d="M70 146Q175 111 280 159L321 185Q409 124 516 131L588 311Q457 340 347 391L325 380Q222 351 131 396Z" fill="#f4ebd4" stroke="#c6ccb4"/>
+ <!-- Open-page surfaces -->
+ <path d="M67 141Q174 106 278 155L321 183 325 376Q220 347 131 391Z" fill="url(#paper)" stroke="#f6fff2" stroke-width="1.5"/>
+ <path d="M321 183Q410 119 516 128L585 306Q458 334 325 376Z" fill="url(#rpaper)" stroke="#f7f6e3" stroke-width="1.5"/>
+ <path d="M321 183 325 376" stroke="#82988e" stroke-width="2.5" opacity=".6"/>
+ <path d="M309 174Q313 240 315 365M327 180Q331 251 336 369" stroke="#788e85" stroke-opacity=".14" fill="none" stroke-width="5"/>
+ <!-- Left page content, in affine perspective. -->
+ <g transform="matrix(.95,-.18,.24,.97,86,153)">
+ <rect width="187" height="190" rx="5" fill="url(#lines)" opacity=".9"/>
+ <text x="10" y="15" fill="#2a7565" font-size="8" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="1.15">CHẶNG 01</text>
+ <text x="10" y="33" fill="#173c48" font-size="17" font-family="system-ui,sans-serif" font-weight="800">GIẢI MÃ DỮ KIỆN</text>
+ <path d="M10 42h164" stroke="#85ae9d" stroke-width="1"/>
+ <g stroke="#6b9b8c" stroke-width="1.3" fill="none" stroke-dasharray="2.5 3"><path d="M42 72h38m33 0h26M94 85v22M94 137v18M47 155h94"/></g>
+ <rect x="10" y="60" width="35" height="24" rx="6" fill="#d9ebe1" stroke="#7cb69e"/>
+ <text x="27.5" y="75" text-anchor="middle" fill="#2c7162" font-size="8" font-family="system-ui" font-weight="700">ĐỀ</text>
+ <rect x="77" y="57" width="36" height="30" rx="5" fill="#3c8a78"/>
+ <text x="95" y="75" text-anchor="middle" fill="#fff" font-size="7" font-family="system-ui" font-weight="700">DỮ LIỆU</text>
+ <rect x="139" y="60" width="35" height="24" rx="6" fill="#f5d99d" stroke="#b79452"/>
+ <text x="156.5" y="75" text-anchor="middle" fill="#705325" font-size="7" font-family="system-ui" font-weight="700">ĐÍCH</text>
+ <path d="M94 102 124 120 94 138 64 120Z" fill="#e6eddc" stroke="#8eb3a0"/>
+ <text x="94" y="122" text-anchor="middle" fill="#416b5c" font-size="7" font-family="system-ui" font-weight="700">QUY LUẬT</text>
+ <rect x="20" y="151" width="50" height="23" rx="5" fill="#d4e4da"/><rect x="120" y="151" width="50" height="23" rx="5" fill="#d4e4da"/>
+ <text x="45" y="165" text-anchor="middle" fill="#2c7162" font-size="8" font-family="system-ui" font-weight="700">THỬ</text>
+ <text x="145" y="165" text-anchor="middle" fill="#2c7162" font-size="8" font-family="system-ui" font-weight="700">KIỂM</text>
+ </g>
+ <!-- Right page: algorithm syntax and visual check. -->
+ <g transform="matrix(.90,-.31,.29,.92,334,186)">
+ <text x="12" y="12" fill="#92733a" font-size="8" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="1.15">CHẶNG 09</text>
+ <text x="12" y="29" fill="#163c48" font-size="17" font-family="system-ui,sans-serif" font-weight="800">KIỂM CHỨNG</text>
+ <path d="M12 36h172" stroke="#a0b6a4" stroke-width="1"/>
+ <rect x="12" y="48" width="170" height="68" rx="7" fill="#153749" stroke="#386b78"/>
+ <circle cx="22" cy="57" r="2.1" fill="#e7ad67"/><circle cx="30" cy="57" r="2.1" fill="#74c6a9"/><circle cx="38" cy="57" r="2.1" fill="#9bb9cc"/>
+ <g font-family="monospace" font-size="10" font-weight="700">
+ <text x="21" y="76" fill="#8fddcb">for</text><text x="44" y="76" fill="#fff5d9"> b </text><text x="66" y="76" fill="#8fddcb">in</text><text x="90" y="76" fill="#fff5d9"> dữ_liệu:</text>
+ <text x="21" y="92" fill="#f1cf88">  kiểm_tra(b)</text>
+ <text x="21" y="108" fill="#b5d1dd">  giải_thích(b)</text>
+ </g>
+ <g transform="translate(14,126)">
+ <rect width="167" height="38" rx="6" fill="#dce8d7" stroke="#bacab2"/>
+ <path d="M10 29V20m10 9V15m10 14V8m10 21V12" stroke="#628d78" stroke-width="4" stroke-linecap="round"/>
+ <path d="m116 18 6 5 12-12" fill="none" stroke="#297d60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="61" y="16" fill="#3d6b59" font-size="8" font-family="system-ui" font-weight="700">ĐỐI CHIẾU</text>
+ <text x="61" y="26" fill="#668473" font-size="7" font-family="system-ui">và giải thích</text>
+ </g>
+ </g>
+ <!-- Brass book corner marker and ribbon. -->
+ <path d="M505 126 520 126 540 178 526 165 520 183Z" fill="#c78d39" stroke="#f9d28b" stroke-width="1"/>
+ <path d="M321 187 328 376 355 413 343 411 337 423 324 379Z" fill="#be8c43" stroke="#edca82" stroke-width="1"/>
+ <!-- Pencil on desk, fixed weight. -->
+ <g transform="translate(490 351) rotate(-18)">
+  <ellipse cx="39" cy="15" rx="66" ry="9" fill="#092f3d" opacity=".35"/>
+  <path d="M-17 0H98V12H-17L-33 6Z" fill="url(#gold)" stroke="#a57634"/>
+  <path d="M-17 1H99V5H-21Z" fill="#f9de96"/>
+  <path d="M-33 6 -18 0 -18 12Z" fill="#e3c599"/><path d="M-33 6 -27 3 -27 9Z" fill="#233d40"/>
+  <rect x="95" y="0" width="9" height="12" rx="2" fill="#81a19e"/>
+  <rect x="103" y="0" width="15" height="12" rx="3" fill="#c87c72"/>
+ </g>
+ <!-- Small embossed index card, static decoration. -->
+ <g transform="translate(395 65) rotate(-4 70 38)">
+  <path d="M3 6h133v70H3Z" fill="#082c38" opacity=".35"/>
+  <rect width="133" height="70" rx="9" fill="url(#card)" stroke="#b5e4d7"/>
+  <path d="M10 10h113v50H10Z" fill="none" stroke="#b5e4d7" stroke-opacity=".6" stroke-dasharray="3 4"/>
+  <text x="16" y="26" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="2" font-size="9" fill="#e8faf1">ATLAS</text>
+  <text x="16" y="49" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff5d6">A / 500</text>
+ </g>
+ <g fill="none" stroke="#8bd4c5" stroke-width="1.6" opacity=".65"><path d="M106 103V64h92"/><circle cx="106" cy="103" r="3" fill="#a8ead9"/><path d="M540 98h36v30"/><circle cx="576" cy="128" r="3"/></g>
+ <g fill="#c4e5d8" font-family="system-ui,sans-serif" font-size="9" opacity=".75"><text x="105" y="56" letter-spacing="2">TƯ DUY</text><text x="557" y="87" letter-spacing="1">A-01</text></g>
+</svg>
