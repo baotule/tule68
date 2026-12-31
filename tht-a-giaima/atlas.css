@@ -1,0 +1,116 @@
+/* Visual+ v0.5 · Atlas học liệu, theo nhận diện A/D1/M1, không phải giao diện mạng xã hội. */
+.atlas-status{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;align-items:center;gap:13px;margin:12px 0;padding:11px 15px;border:1px solid var(--m4-bd);border-radius:15px;background:linear-gradient(105deg,#84cbb415,transparent 70%),var(--card);box-shadow:0 4px 13px #2442750f}.atlas-status div:first-child{display:grid;gap:2px}.atlas-status div:first-child span{font-size:10px;letter-spacing:.08em;font-weight:800;color:var(--muted)}.atlas-status strong{font-family:Montserrat,BVP,sans-serif;font-size:24px;line-height:1;color:var(--pri);font-weight:800}.atlas-status>span{font-size:12px;font-weight:700;color:var(--muted)}.atlas-progress{height:7px;border-radius:99px;background:var(--soft);overflow:hidden}.atlas-progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--atlas-ratio,.01));background:linear-gradient(90deg,#3f83dc,#69cdb0);border-radius:99px;animation:atlasFill .75s var(--m4-spring)}
+@keyframes atlasFill{from{transform:scaleX(0)}to{transform:scaleX(var(--atlas-ratio,.01))}}.app .book .ready-word{color:var(--mint);font-weight:800}.app .book[data-id="CK001"]{border-color:#3ca186}.app .book[data-id="CK001"] .id:after{content:" · MẪU";font-size:9px;color:#16735c}.app .grid{touch-action:pan-y}.grid[data-dir="forward"] .book{animation-name:atlasForward}.grid[data-dir="back"] .book{animation-name:atlasBack}@keyframes atlasForward{from{opacity:.78;transform:translateX(12px) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}@keyframes atlasBack{from{opacity:.78;transform:translateX(-12px) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+.pagination{position:relative;border:1px solid var(--m4-bd);border-radius:20px;padding:16px;margin-top:18px;background:linear-gradient(140deg,#8cb9f018,transparent),var(--card);box-shadow:0 8px 20px #25457416;overflow:hidden}.pagination:after{content:"";position:absolute;right:0;top:0;width:90px;height:10px;background:linear-gradient(90deg,#5a8ee9,#97d1c3,#efc878);border-radius:0 0 0 12px;pointer-events:none}.pager-head{display:flex;justify-content:space-between;align-items:start;gap:6px;margin-bottom:13px}.pager-head strong{font-family:Montserrat,BVP,sans-serif;font-weight:800;font-size:21px;color:var(--pri)}.pager-head p{color:var(--muted);font-size:13px;margin-top:2px}.page-pill{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 9px;color:var(--muted);font-size:12px;font-weight:700}.pager-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}.pageNumbers{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.pagination button{min-height:43px;min-width:43px;border-radius:12px;font-family:Montserrat,BVP,sans-serif;box-shadow:0 2px 7px #25457409}.pagination .pg-active{background:linear-gradient(120deg,#204eac,#3977dc);color:white;border-color:transparent;box-shadow:0 6px 13px #204eac35;animation:badgePop .35s var(--m4-spring)}.swipe-hint{display:block;text-align:center;margin-top:12px;font-size:12px}
+.atlas-panel,.app .paper{--folio:#4473c2;--folio-soft:#e6effe;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(148deg,var(--folio-soft) 0%,var(--card) 45%,var(--card) 100%)!important;border:1px solid var(--m4-bd)!important;border-left:5px solid var(--folio)!important;border-radius:24px 24px 24px 12px!important;box-shadow:0 16px 35px #1b418c15,inset 0 0 0 4px #ffffff38!important}
+.atlas-panel:before,.app .paper:before{content:"";position:absolute;z-index:-1;inset:0 0 auto auto;width:225px;height:145px;background:radial-gradient(ellipse at right top,#72a5f233,transparent 70%),repeating-linear-gradient(90deg,transparent 0 16px,#5e8bc417 16px 17px),repeating-linear-gradient(0deg,transparent 0 16px,#5e8bc417 16px 17px);mask-image:linear-gradient(135deg,transparent 15%,#000 75%);pointer-events:none}
+.atlas-panel:after,.app .paper:after{content:"";position:absolute;top:0;right:0;width:100px;height:8px;background:linear-gradient(90deg,var(--folio),#86c8be,#efc878);border-radius:0 0 0 15px;pointer-events:none}
+.atlas-panel[data-section="1"]{--folio:#2b9b86;--folio-soft:#e4f7f0}.atlas-panel[data-section="2"]{--folio:#b68a36;--folio-soft:#fcf1db}.atlas-panel[data-section="3"]{--folio:#7163ba;--folio-soft:#eeebfb}.atlas-panel[data-section="4"]{--folio:#316fc0;--folio-soft:#e5efff}.atlas-panel[data-section="5"]{--folio:#387ea1;--folio-soft:#e5f1f9}.atlas-panel[data-section="6"]{--folio:#2c9679;--folio-soft:#e4f5ee}.atlas-panel[data-section="7"]{--folio:#bc6871;--folio-soft:#faecec}.atlas-panel[data-section="8"]{--folio:#b28a45;--folio-soft:#fbf1dc}
+.page.dark .atlas-panel,.app.dark .paper{--folio-soft:#223551;background:linear-gradient(148deg,#293e5e 0%,var(--card) 48%)!important;box-shadow:0 13px 31px #0003,inset 0 0 0 4px #9eb9e50b!important}
+.page.dark .atlas-panel[data-section="1"],.page.dark .atlas-panel[data-section="6"]{--folio:#71ceb4}.page.dark .atlas-panel[data-section="2"],.page.dark .atlas-panel[data-section="8"]{--folio:#eac878}.page.dark .atlas-panel[data-section="3"]{--folio:#b2a5ec}.page.dark .atlas-panel[data-section="7"]{--folio:#f0a6ac}
+.atlas-panel .sectionhead{padding:6px 0 14px;border-bottom:1px dashed var(--m4-bd);margin-bottom:15px}.atlas-panel .eyebrow,.app .paper>.eyebrow{color:var(--folio);font-weight:850;letter-spacing:.1em}.atlas-panel .req,.atlas-panel .soft,.atlas-panel .strategy article,.atlas-panel .examples article,.atlas-panel .m4-practice{background:linear-gradient(135deg,#ffffff23,transparent),var(--soft);border:1px solid var(--m4-bd);border-radius:17px;position:relative;box-shadow:inset 0 0 0 2px #ffffff34}
+.atlas-panel .req{border-left:4px solid var(--folio)}.atlas-panel .strategy article b{background:var(--folio);box-shadow:0 5px 13px #204eac20}.atlas-panel .practice-head{border-bottom:1px dashed var(--m4-bd);padding-bottom:10px}.app .detail-cover{border:1px solid var(--m4-bd);height:185px;border-radius:20px 20px 12px 12px}
+.app .paper>h3{font-family:Baloo2,BVP,sans-serif;background:linear-gradient(90deg,var(--soft),transparent);border-left:3px solid var(--folio);padding:7px 9px;border-radius:5px 12px 12px 5px}
+.page .atlas-panel .scene{border:2px solid #96b9d5;box-shadow:0 12px 22px #22467e22,inset 0 0 0 1px #fff9}.page .atlas-panel .codepanel{border:1px solid var(--m4-bd);box-shadow:0 8px 17px #193c7b17}
+@media(max-width:600px){.atlas-status{gap:6px 8px;grid-template-columns:1fr auto;padding:10px}.atlas-status .atlas-progress{grid-row:2;grid-column:1/-1}.atlas-status>span{grid-column:2;grid-row:1}.atlas-status strong{font-size:20px}.atlas-status div:first-child span{font-size:9px}.pagination{padding:12px}.pager-controls{grid-template-columns:1fr 1fr;gap:8px}.pageNumbers{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pagination button{min-width:0;min-height:42px;padding:8px 6px;font-size:13px}.pager-head strong{font-size:18px}.page-pill{font-size:11px}.swipe-hint{font-size:11px}.atlas-panel,.app .paper{border-left-width:4px!important;border-radius:19px 19px 19px 10px!important}.atlas-panel .sectionhead{padding-bottom:11px}.atlas-panel:before,.app .paper:before{width:125px;height:105px}.atlas-panel:after,.app .paper:after{width:62px;height:6px}.app .detail-cover{height:135px}}
+.app .grid .book{animation-fill-mode:backwards}
+.page.dark .atlas-panel[data-section="0"],.page.dark .atlas-panel[data-section="4"],.page.dark .atlas-panel[data-section="5"]{--folio:#9bc2ff}
+@media(max-width:540px){.app .filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.app .filter button{width:100%;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.app .book,.page button:not(.m4-top),.app button:not(.m4-top),.lab button:not(.m4-top),.page .colorcard,.page .strategy article,.page .soft,.page .stats>div,.page .variables div,.lab .num,.app .paper{transform:none!important}.app .book::after{display:none}}
+.app.reduce .book,.page.reduce button:not(.m4-top),.app.reduce button:not(.m4-top),.lab.reduce button:not(.m4-top),.page.reduce .colorcard,.page.reduce .strategy article,.page.reduce .soft,.page.reduce .stats>div,.page.reduce .variables div,.lab.reduce .num,.app.reduce .paper{transform:none!important}.app.reduce .book::after{display:none}
+
+/* v0.16 compact Atlas navigator: native momentum snap, no 50-button wrapping */
+.pagination .pager-controls{grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;max-width:760px;margin:0 auto}
+.pagination .pageNumbers{position:relative;grid-column:auto;grid-row:auto;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:4px 0;min-width:0}
+.pageNumbers::-webkit-scrollbar{display:none}
+.pagination .pageNumbers button{flex:0 0 46px;min-width:46px;min-height:44px;scroll-snap-align:center;font-size:14px;padding:2px}
+.pagination .pager-arrow{width:46px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:50%}
+.pager-arrow svg,.pager-jumpbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pager-jumpbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+#pagerPosition{position:relative;display:block;width:min(290px,48%);height:8px;border-radius:99px;background:var(--line);overflow:hidden}#pagerPosition i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#5a8ee9,#76c7b4,#efc878);border-radius:99px;transform-origin:left;transform:scaleX(var(--page-ratio,.1));transition:transform .35s var(--m4-spring)}.app.reduce #pagerPosition i{transition:none}@media(prefers-reduced-motion:reduce){#pagerPosition i{transition:none}}
+.pagination #pageJump{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;min-height:40px;font-size:13px}
+.jump-panel{margin-top:10px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:15px;animation:jump-reveal .25s var(--m4-spring)}
+.jump-panel[hidden]{display:none}
+.jump-panel label{font-weight:700;color:var(--muted)}
+.jump-panel b{color:var(--pri)}
+.jump-panel input[type=range]{display:block;width:100%;accent-color:var(--pri);margin:12px 0}
+.jump-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jump-row input{min-width:70px;max-width:100px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 16px Montserrat,BVP,sans-serif}
+.jump-row button{padding:8px 18px}
+#jumpHint{font-size:12px;margin-top:6px;color:var(--muted)}
+@keyframes jump-reveal{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.jump-panel{animation:none}.pageNumbers{scroll-behavior:auto}}
+.app.reduce .jump-panel{animation:none}
+
+/* Keep the card highlight inside its own face and only for a real desktop hover. */
+.app .book::after{background:linear-gradient(110deg,transparent 38%,#ffffff24 50%,transparent 62%)}
+@media(hover:none),(pointer:coarse){.app .book::after{display:none!important}.app .book:hover{--lift:0px}.app .book:hover .cover svg{transform:none}}
+
+/* Tablet/desktop: fill every row; 10 cards become 4 + 4 + 2 wide cards. */
+@media(min-width:760px){
+ .app #grid{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
+ .app #grid>.book{flex:1 0 calc(25% - 9px);min-width:0;max-width:none}
+ .app #grid>p{flex:1 1 100%}
+ .app #grid[data-count="10"]>.book:nth-last-child(-n+2){flex-direction:row;align-items:stretch}
+ .app #grid[data-count="10"]>.book:nth-last-child(-n+2) .cover{flex:0 0 44%;width:44%;height:auto;min-height:148px}
+ .app #grid[data-count="10"]>.book:nth-last-child(-n+2) .cover svg{width:100%;height:calc(100% - 29px)}
+ .app #grid[data-count="10"]>.book:nth-last-child(-n+2) .info{min-width:0;flex:1;align-self:stretch}
+}
+
+/* Difficulty lanes — three independently themed glass surfaces.
+   The source difficulty (never card order or page number) controls the skin,
+   so filtering/searching/paging and pending lessons retain the same identity. */
+.app :is(.book[data-level="easy"], .filter button[data-filter="easy"]){
+ --tier-surface:#e2f6ef;--tier-base:#f5fcf9;--tier-cover:#bfe7d9;--tier-border:#74b8a4;--tier-accent:#187858;--tier-badge:#c5ecdc;--tier-ink:#124f40;--tier-shadow:#206f5725;--tier-active:#146b54;
+}
+.app :is(.book[data-level="medium"], .filter button[data-filter="medium"]){
+ --tier-surface:#ffedcf;--tier-base:#fffbef;--tier-cover:#f9dba7;--tier-border:#d5a45d;--tier-accent:#a45b14;--tier-badge:#fce2b4;--tier-ink:#75410e;--tier-shadow:#a9662425;--tier-active:#96500f;
+}
+.app :is(.book[data-level="hard"], .filter button[data-filter="hard"]){
+ --tier-surface:#eee3fb;--tier-base:#faf6ff;--tier-cover:#dbc6f4;--tier-border:#b99ae0;--tier-accent:#7747b1;--tier-badge:#e4d0f6;--tier-ink:#59408a;--tier-shadow:#7844b52a;--tier-active:#7042a7;
+}
+.app.dark :is(.book[data-level="easy"], .filter button[data-filter="easy"]){
+ --tier-surface:#173b36;--tier-base:#182c32;--tier-cover:#224940;--tier-border:#437f6d;--tier-accent:#87d8ba;--tier-badge:#28574a;--tier-ink:#b4f0d8;--tier-shadow:#0005;--tier-active:#247758;
+}
+.app.dark :is(.book[data-level="medium"], .filter button[data-filter="medium"]){
+ --tier-surface:#42301f;--tier-base:#302a2b;--tier-cover:#503d28;--tier-border:#a57b48;--tier-accent:#f4ca86;--tier-badge:#624823;--tier-ink:#ffe3b1;--tier-shadow:#0005;--tier-active:#8e5015;
+}
+.app.dark :is(.book[data-level="hard"], .filter button[data-filter="hard"]){
+ --tier-surface:#36274e;--tier-base:#25243d;--tier-cover:#493562;--tier-border:#8b70b7;--tier-accent:#cbb4ff;--tier-badge:#50396e;--tier-ink:#e8d9ff;--tier-shadow:#0005;--tier-active:#7046ac;
+}
+.app #grid>.book[data-level]{
+ background:linear-gradient(145deg,var(--tier-surface),var(--tier-base) 85%);
+ border-color:var(--tier-border);box-shadow:0 6px 16px var(--tier-shadow);
+}
+.app #grid>.book[data-level] .cover{background:linear-gradient(155deg,var(--tier-cover),var(--tier-surface));border-bottom:1px solid var(--tier-border)}
+.app #grid>.book[data-level] .id{background:var(--tier-badge);color:var(--tier-ink);box-shadow:none}
+.app #grid>.book[data-level] .info{border-top:0;color:var(--ink)}
+.app #grid>.book[data-level] .level{background:var(--tier-badge);color:var(--tier-ink);border:1px solid var(--tier-border)}
+.app #grid>.book[data-level] .info>small{color:var(--tier-ink)}
+.app #grid>.book[data-level] .ready-word{color:var(--tier-ink)}
+.app #grid>.book[data-level]:hover{border-color:var(--tier-accent);box-shadow:0 12px 26px var(--tier-shadow)}
+.app #grid>.book[data-level]:focus-visible{outline:3px solid var(--tier-accent);outline-offset:2px}
+.app .filter button:is([data-filter="easy"],[data-filter="medium"],[data-filter="hard"]){background:var(--tier-base);color:var(--tier-ink);border-color:var(--tier-border)}
+.app .filter button:is([data-filter="easy"],[data-filter="medium"],[data-filter="hard"]).active{background:var(--tier-active);color:white;border-color:var(--tier-border)}
+@media(min-width:760px){
+ .app #grid[data-count="10"]>.book[data-level]:nth-last-child(-n+2) .cover{border-bottom:0;border-right:1px solid var(--tier-border)}
+}
+/* Full ten-card pages: all three rows share the same intrinsic track height.
+   Last two cards span two columns; the cover keeps its aspect ratio. */
+@media(min-width:760px){
+ .app #grid[data-count="10"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+ .app #grid[data-count="10"]>.book:nth-last-child(-n+2){grid-column:span 2}
+ .app #grid[data-count="10"]>.book:nth-last-child(-n+2) .cover{min-height:0}
+}
+
+/* Boss covers have their own wide composition — no letterbox art or empty side panel. */
+.app #grid .book .wide-art{display:none}
+@media(min-width:760px){
+ .app #grid[data-count="10"]>.book[data-level="hard"]:nth-last-child(-n+2){flex-direction:column}
+ .app #grid[data-count="10"]>.book[data-level="hard"]:nth-last-child(-n+2) .cover{width:100%;flex:0 0 166px;height:166px;min-height:166px;border-right:0;border-bottom:1px solid var(--tier-border);background:linear-gradient(125deg,var(--tier-cover),var(--tier-surface))}
+ .app #grid[data-count="10"]>.book[data-level="hard"]:nth-last-child(-n+2) .cover svg:not(.wide-art){display:none}
+ .app #grid[data-count="10"]>.book[data-level="hard"]:nth-last-child(-n+2) .cover .wide-art{display:block;position:absolute;inset:0;width:100%;height:100%}
+ .app #grid[data-count="10"]>.book[data-level="hard"]:nth-last-child(-n+2) .info{width:100%;flex:1;min-width:0}
+}
+
+.app #grid .book .wide-art{color:var(--tier-ink)}
