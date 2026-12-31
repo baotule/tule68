@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  const LS_LANG = 'tht-d1-lang';
+  const LS_LANG = window.THTPreview?.key('tht-d1-lang')||'tht-d1-lang';
 
   const DICT = {
     vi: {

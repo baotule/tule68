@@ -9,16 +9,17 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Lê Bảo Tú">
   <link rel="icon" href="assets/logo-truong.png">
+  <script src="../motion-ui3/preview-access.js?v=review-20261231"></script>
   <script>
     (function () {
       var pref = 'auto';
-      try { pref = localStorage.getItem('tht-d1-theme') || 'auto'; } catch (e) {}
+      try { pref = localStorage.getItem(window.THTPreview?.key('tht-d1-theme')||'tht-d1-theme') || 'auto'; } catch (e) {}
       if (pref !== 'light' && pref !== 'dark') pref = 'auto';
       var isDark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme-pref', pref);
       var g = 'auto', gd = 'on', sw = 'on';
-      try { g = localStorage.getItem('d1.glass') || 'auto'; gd = localStorage.getItem('d1.guide') || 'on'; sw = localStorage.getItem('d1.sweep') || 'on'; } catch (e) {}
+      try { g = localStorage.getItem(window.THTPreview?.key('d1.glass')||'d1.glass') || 'auto'; gd = localStorage.getItem(window.THTPreview?.key('d1.guide')||'d1.guide') || 'on'; sw = localStorage.getItem(window.THTPreview?.key('d1.sweep')||'d1.sweep') || 'on'; } catch (e) {}
       var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
       document.documentElement.setAttribute('data-glass', g === 'auto' ? (weak ? 'light' : 'full') : g);
       document.documentElement.setAttribute('data-guide', gd);
@@ -644,21 +645,21 @@
   <script src="js/vendor/html2canvas.min.js"></script>
   <script src="js/qr_data.js"></script>
   <script src="js/pin.js"></script>
-  <script src="js/i18n.js?v=d1-glass1"></script>
+  <script src="js/i18n.js?v=review-20261231"></script>
   <script src="js/zip.js"></script>
   <script src="data/scratch-assets.js"></script>
   <script src="data/bank.js"></script>
   <script src="js/scratch-gen.js"></script>
   <script src="js/illust-gen.js"></script>
-  <script src="js/history.js?v=d1-flow"></script>
+  <script src="js/history.js?v=review-20261231"></script>
   <script src="js/export.js?v=d1-pdf-safe-pagination"></script>
   <script src="data/bank-120.js?v=d1-dot3-lo3"></script>
   <script src="js/exam-120.js?v=d1-heading"></script>
   <script src="js/exam-120-paper.js?v=d1-heading-bold"></script>
   <script src="js/exam-120-bank.js?v=d1-flow"></script>
   <script src="js/exam-120-pack.js?v=d1-student-word-compat"></script>
-  <script src="js/app.js?v=d1-heading"></script>
+  <script src="js/app.js?v=review-20261231"></script>
   <script src="js/scratch-workshop.js?v=1" defer></script>
-  <script src="glass.js?v=d1-glass1"></script>
+  <script src="glass.js?v=review-20261231"></script>
 </body>
 </html>

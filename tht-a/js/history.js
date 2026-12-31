@@ -31,7 +31,7 @@ function editHistory(db,key,change){
 }
 function openExamHistory(){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open('THT_A1_EXAM_HISTORY_DB',1);
+  const req=indexedDB.open(globalThis.THTPreview?.key('THT_A1_EXAM_HISTORY_DB')||'THT_A1_EXAM_HISTORY_DB',1);
   req.onupgradeneeded=()=>{for(const name of historyStores)req.result.createObjectStore(name,{keyPath:'key'})};
   req.onerror=()=>reject(req.error);
   req.onsuccess=()=>resolve(req.result);

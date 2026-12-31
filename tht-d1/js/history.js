@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  const LS_KEY = 'tht-d1-history-v1';
+  const LS_KEY = (window.THTPreview?.key('tht-d1-history-v1') || 'tht-d1-history-v1');
   const T = function (key) { return global.D1I18n ? global.D1I18n.t.apply(null, arguments) : key; };
 
   function loadAll() {

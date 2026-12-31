@@ -1,8 +1,8 @@
 /* D1 Glass Liquid — cài đặt kính, nhớ lựa chọn từng máy. Gỡ tệp này là về gốc. */
 (function () {
   var H = document.documentElement;
-  function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function get(k, d) { try { return localStorage.getItem(window.THTPreview?.key(k)||k) || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(window.THTPreview?.key(k)||k, v); } catch (e) {} }
   var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
              (navigator.deviceMemory && navigator.deviceMemory <= 4);
   var glass = get('d1.glass', 'auto'), guide = get('d1.guide', 'on'),

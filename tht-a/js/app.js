@@ -26,10 +26,10 @@
   const examProblem = id => (!external(state.currentExam)&&state.currentExam?.items.find(it => it.problem.id === id)?.problem) || state.bankMap[id];
 
   const appearance = global.THTAppearance;
-  const LS_USED = 'tht-a1-used-ids';
-  const LS_HIST = 'tht-a1-history';
-  const LS_SETTINGS = 'tht-a1-settings';
-  const LS_CUSTOM_BANK = 'tht-a1-custom-bank';
+  const LS_USED = (window.THTPreview?.key('tht-a1-used-ids') || 'tht-a1-used-ids');
+  const LS_HIST = (window.THTPreview?.key('tht-a1-history') || 'tht-a1-history');
+  const LS_SETTINGS = (window.THTPreview?.key('tht-a1-settings') || 'tht-a1-settings');
+  const LS_CUSTOM_BANK = (window.THTPreview?.key('tht-a1-custom-bank') || 'tht-a1-custom-bank');
 
   const SS_PIN_UNLOCKED = 'tht-a1-pin-unlocked';
   const SS_PIN_FAILS = 'tht-a1-pin-fails';
@@ -1154,7 +1154,7 @@
 
   function setPinUnlocked(flag) {
     pinMemUnlocked = !!flag;
-    try { sessionStorage.removeItem(SS_PIN_UNLOCKED); } catch (_) {}
+    if(!global.THTPreview?.guest)try { sessionStorage.removeItem(SS_PIN_UNLOCKED); } catch (_) {}
     updateLockUI();
   }
 
@@ -1201,7 +1201,9 @@
 
   function updateLockUI() {
     const btn = document.getElementById('btnLockPin');
-    if (btn) label(btn,t(isPinUnlocked()?'Khóa lại':'Mở khóa'));
+    if (btn) label(btn,global.THTPreview?.guest
+      ? (isPinUnlocked()?t('Về màn chào'):(locale().startsWith('en')?'Open preview':'Mở bản xem thử'))
+      : t(isPinUnlocked()?'Khóa lại':'Mở khóa'));
     if(!isPinUnlocked())sync.stop();
   }
 
@@ -1265,6 +1267,7 @@
   }
 
   function requirePinThen(onSuccess) {
+    if(global.THTPreview?.guest){setPinUnlocked(true);if(typeof onSuccess==='function')onSuccess();return;}
     if (isPinUnlocked()) {
       if (typeof onSuccess === 'function') onSuccess();
       return;
@@ -1544,7 +1547,7 @@
         if(!isPinUnlocked()){requirePinThen(()=>enterApp());return}
         setPinUnlocked(false);
         returnToWelcome();
-        toast('Đã khóa lại khu vực soạn đề.');
+        if(!global.THTPreview?.guest)toast('Đã khóa lại khu vực soạn đề.');
       });
     }
     // Safari/Chrome có thể khôi phục trang từ bộ nhớ đệm (Quay lại/Tiến tới): coi như tải lại, khóa và hỏi PIN lại.
