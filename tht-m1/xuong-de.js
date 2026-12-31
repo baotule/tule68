@@ -4,7 +4,7 @@
  const h=document.documentElement, get=id=>document.getElementById(id);
  const nav=document.querySelector('.nav-tabs'), look=get('r-settings'), ruler=get('rv'), a=get('one'), b=get('three');
  if(!nav||!look||!ruler||!a||!b) return;
- const key='m1.workspace.appearance.v1', known=['lite','balanced','full'];
+ const key=window.THTPreview?.key('m1.workspace.appearance.v1')||'m1.workspace.appearance.v1', known=['lite','balanced','full'];
  let profile='balanced', override=false;
  try { const p=JSON.parse(localStorage.getItem(key)||'{}'); if(known.includes(p.profile)) profile=p.profile; override=p.override===true; } catch {}
  const vi={

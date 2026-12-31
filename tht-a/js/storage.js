@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  const DB_NAME = 'THT_A1_BANK_DB';
+  const DB_NAME = (window.THTPreview?.key('THT_A1_BANK_DB') || 'THT_A1_BANK_DB');
   const DB_VER = 1;
   const STORE = 'kv';
   const KEY_CUSTOM = 'custom_bank_v1';

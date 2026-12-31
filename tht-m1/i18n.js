@@ -396,7 +396,7 @@ const quotes = [["Không thầy đố mày làm nên.", "Tục ngữ"],
   ["Đi một ngày đàng, học một sàng khôn.", "Tục ngữ"],
   ["Muốn biết phải hỏi, muốn giỏi phải học.", "Tục ngữ"],
   ["Học thầy không tày học bạn.", "Tục ngữ"]];
-function pref(k,v){try{if(v===undefined)return localStorage.getItem('m1.'+k);localStorage.setItem('m1.'+k,v)}catch{}}
+function pref(k,v){try{const name=window.THTPreview?.key('m1.'+k)||'m1.'+k;if(v===undefined)return localStorage.getItem(name);localStorage.setItem(name,v)}catch{}}
 let language = pref('language') === 'en' ? 'en' : 'vi';
 function t(key, ...args) {
   const text = language === 'en' && Object.prototype.hasOwnProperty.call(translations, key) ? translations[key] : key;

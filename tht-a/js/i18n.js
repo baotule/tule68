@@ -345,7 +345,7 @@ In / Lưu PDF|Print / Save PDF
 Xóa bài và kết quả|Clear submissions and results
 Cấp trường|School level`;
  const dictionary=new Map(entries.split('\n').map(line=>line.split('|')));
- const key='tht-a1-language', textNodes=new WeakMap(), attributes=new WeakMap();
+ const key=window.THTPreview?.key('tht-a1-language')||'tht-a1-language', textNodes=new WeakMap(), attributes=new WeakMap();
  let en=false;
  try{en=localStorage.getItem(key)==='en'}catch{}
  const lookup=s=>dictionary.get(s)||s;

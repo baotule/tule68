@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  if (new URLSearchParams(location.search).get('giao-dien') !== 'python') return;
- const root=document.documentElement, asset=document.currentScript.src, prefKey='tht-a-bench-appearance:v1';
+ const root=document.documentElement, asset=document.currentScript.src, prefKey=window.THTPreview?.key('tht-a-bench-appearance:v1')||'tht-a-bench-appearance:v1';
  const modeNames={lite:['Nhẹ','Lightweight'],balanced:['Cân bằng','Balanced'],full:['Đầy đủ','Full']};
  const words=(vi,en)=>root.lang==='en'?en:vi;
  let mode='balanced', fast=false, selected=null;

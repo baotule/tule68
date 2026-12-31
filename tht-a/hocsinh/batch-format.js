@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const MAX=270000, kind='tht-a-bai-lam', key='tht-a:v1:issued-rooms';
+const MAX=270000, kind='tht-a-bai-lam', key=(root.THTPreview?.key('tht-a:v1:issued-rooms')||'tht-a:v1:issued-rooms');
 const bounded=(x,n)=>typeof x==='string'&&x.length<=n;
 function parse(text){
   if(new TextEncoder().encode(text).length>MAX)throw Error('Bài làm vượt 270 KB.');

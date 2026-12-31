@@ -1,6 +1,10 @@
 /* Cấu hình Drive riêng cho Bảng A. Không đọc hay ghi cài đặt M1. */
 (function (global) {
  'use strict';
+ if(global.THTPreview?.guest){
+  global.THTSyncUI={init(){},configured:()=>false,run:async()=>false,stop(){},paint(){}};
+  return;
+ }
  const $=id=>document.getElementById(id), value=id=>$(id).value.trim();
  const {t,label,locale}=global.THTI18n;
  const prefs={syncUrl:'tht-a1-sync-url',syncKey:'tht-a1-sync-key',syncTime:'tht-a1-sync-time',syncCollapsed:'tht-a1-sync-collapsed'};

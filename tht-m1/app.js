@@ -97,10 +97,13 @@ function countdown(){
  if(n){$('notice').textContent=t('Tạm khóa. Thử lại sau {0} giây.',n);setTimeout(countdown,1000)}
  else $('notice').textContent='';
 }
-countdown();
+if(!window.THTPreview?.guest)countdown();
 $('pin').oninput=()=>{$('pin').value=val('pin').replace(/\D/g,'').slice(0,8)};
-let pendingPin=null, pinBusy=false, unitPermit=false;
+let pendingPin=null, pinBusy=false, unitPermit=false, previewUnlocked=false;
+const workspaceUnlocked=()=>window.THTPreview?.guest?previewUnlocked:isPinUnlocked();
+function setWorkspaceUnlocked(value){if(window.THTPreview?.guest)previewUnlocked=!!value;else setPinUnlocked(value);}
 function openM1Pin(request){
+ if(window.THTPreview?.guest){if(pinBusy)return;pinBusy=true;completeEntry(request).finally(()=>{pinBusy=false});return;}
  if($('pinDialog').open||pinBusy)return;
  pendingPin=request;
  $('pinSub').textContent=t(request.kind==='unit'
@@ -129,22 +132,25 @@ $('access').onsubmit=async e=>{
  }
  setPinFails(0);setPinLockUntil(0);
  pendingPin=null;$('pinDialog').close();
+ await completeEntry(request);
+};
+async function completeEntry(request){
  if(request.kind==='unit'){
-  if(!isPinUnlocked()||$('app').hidden||$('compose').hidden)return;
+  if(!workspaceUnlocked()||$('app').hidden||$('compose').hidden)return;
   unitPermit=true;
   $('unitInput').value=draftUnit;$('unitNotice').textContent='';
   $('unitDialog').showModal();$('unitInput').focus();
   return;
  }
- setPinUnlocked(true);
+ setWorkspaceUnlocked(true);
  await start();applyGo(request.go);
-};
+}
 function finishM1Unit(value){
- if(!unitPermit||!$('unitDialog').open||!isPinUnlocked()||$('app').hidden||$('compose').hidden)return;
+ if(!unitPermit||!$('unitDialog').open||!workspaceUnlocked()||$('app').hidden||$('compose').hidden)return;
  unitPermit=false;draftUnit=value;showDraftUnit();$('unitDialog').close();$('changeUnit').focus();
 }
 $('changeUnit').onclick=()=>{
- if(isPinUnlocked()&&!$('app').hidden&&!$('compose').hidden)openM1Pin({kind:'unit'});
+ if(workspaceUnlocked()&&!$('app').hidden&&!$('compose').hidden)openM1Pin({kind:'unit'});
 };
 $('unitForm').onsubmit=e=>{
  e.preventDefault();
@@ -156,9 +162,11 @@ $('unitCancel').onclick=()=>$('unitDialog').close();
 $('unitHide').onclick=()=>finishM1Unit('');
 $('unitReset').onclick=()=>finishM1Unit(M1_DEFAULT_UNIT);
 $('unitDialog').addEventListener('close',()=>{unitPermit=false;$('unitInput').value='';$('unitNotice').textContent=''});
+if(window.THTPreview?.guest)labelButton($('lock'),t('Về màn chào M1'));
 $('lock').onclick=async()=>{
  const shackle=$('lock').querySelector('path');
- setPinUnlocked(false);
+ if(window.THTPreview?.guest){$('welcome').hidden=false;$('app').hidden=true;showQuote();scrollTo(0,0);return;}
+ setWorkspaceUnlocked(false);
  $('app').inert=true;
  if(!reduced.matches&&shackle.animate){
   await shackle.animate({transform:['translateY(-4px)','translateY(0)']},250).finished.catch(()=>{});
@@ -167,7 +175,7 @@ $('lock').onclick=async()=>{
 };
 // Màn chào: các nút mở hộp PIN; sau khi mở khóa mới vào app (và chạy thao tác của nút soạn nhanh).
 function applyGo(g){
- if(!g||!isPinUnlocked())return;
+ if(!g||!workspaceUnlocked())return;
  if(g.go==='bank'){tab(3);return}
  if(g.go==='compose'&&exam){tab(pref('lastExamScreen')==='2'?2:1);return}
  if(g.go==='quick'){
@@ -185,7 +193,7 @@ $('goHome').onclick=()=>{
 };
 for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{
  const go={go:b.dataset.go,level:b.dataset.level};
- if(workspaceStarted&&isPinUnlocked()){
+ if(workspaceStarted&&workspaceUnlocked()){
   $('welcome').hidden=true;$('app').hidden=false;
   if(go.go!=='compose')applyGo(go);
   scrollTo(0,0);document.querySelector('nav button.on')?.focus({preventScroll:true});
@@ -199,7 +207,7 @@ $('pinDialog').addEventListener('close',()=>{
 });
 function openStore(){
  return new Promise((ok,no)=>{
-  const req=indexedDB.open('tht-m1',2);
+  const req=indexedDB.open(window.THTPreview?.key('tht-m1')||'tht-m1',2);
   req.onupgradeneeded=()=>{
    const schema=req.result;
    if(!schema.objectStoreNames.contains('kho'))schema.createObjectStore('kho');
@@ -267,7 +275,7 @@ async function save(next){
  bank=next;refresh();list();return true;
 }
 async function start(){
- if(!isPinUnlocked())return;
+ if(!workspaceUnlocked())return;
  try{await openStore();bank=(await loadM1LocalBank())||bank}
  catch{alert(t('Máy không cho phép dùng IndexedDB. Có thể soạn đề từ kho gốc nhưng không lưu được chỉnh sửa.'))}
  try{historyMap=JSON.parse(pref('uses')||'{}')||{}}catch{historyMap={}}
@@ -367,7 +375,7 @@ async function unusedExamCode(year,start){
 }
 const nextSuggested=()=>Math.max(1,Math.floor(Number(pref('code'))||1));
 async function createExam(quick){
- if(creatingMode||!isPinUnlocked())return;
+ if(creatingMode||!workspaceUnlocked())return;
  creatingMode=quick?'quick':'manual';
  $('create').disabled=$('quickCreate').disabled=true;creationLabels();
  const unitAtCreation=draftUnit, draftCode=val('code'),year=val('year'),time=val('minutes');
@@ -378,7 +386,7 @@ async function createExam(quick){
   if(!year||!time||!$('minutes').checkValidity()||!quick&&!draftCode)throw examFailure('Kiểm tra mã đề, năm học và thời gian.');
   const code=quick?await unusedExamCode(year,start):draftCode,key=examKey(year,code);
   const saved=quick?null:await findExistingExam(key);
-  if(!isPinUnlocked()||$('app').hidden||$('compose').hidden||(!quick&&JSON.stringify(key)!==JSON.stringify(examKey(val('year'),val('code')))))return;
+  if(!workspaceUnlocked()||$('app').hidden||$('compose').hidden||(!quick&&JSON.stringify(key)!==JSON.stringify(examKey(val('year'),val('code')))))return;
   if(saved){duplicateExam(key);return}
   if(quick){
    if(![config.partI,config.partII].every(n=>Number.isInteger(n)&&n>=0)||!(config.partI+config.partII))throw examFailure('Chọn số câu nguyên không âm và ít nhất một câu.');

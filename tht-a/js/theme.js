@@ -1,7 +1,7 @@
 /* Cùng lựa chọn giao diện cho trang soạn đề và Phòng làm bài Bảng A. */
 (function(root){
   'use strict';
-  const key='tht-a1-theme', legacyKey='tht-a-student:theme';
+  const key=root.THTPreview?.key('tht-a1-theme')||'tht-a1-theme', legacyKey=root.THTPreview?.key('tht-a-student:theme')||'tht-a-student:theme';
   const modes=Object.freeze(['auto','light','dark']);
   const names=Object.freeze(['Tự động','Sáng','Tối']);
   const glyph=value=>['auto','light','dark'].includes(value)?value:'auto';
@@ -25,7 +25,7 @@
     if(typeof media?.addEventListener==='function')media.addEventListener('change',onSystem);
     else media?.addListener?.(onSystem);
   }
-  const paperKey='tht-a-paper-v1';
+  const paperKey=root.THTPreview?.key('tht-a-paper-v1')||'tht-a-paper-v1';
   const papers=[['circuit','Bảng mạch','Circuit'],['notebook','Vở ô li','Notebook'],['blueprint','Bản thiết kế','Blueprint'],['pixels','Điểm ảnh','Pixels']];
   const paper=id=>papers.some(p=>p[0]===id)?id:'circuit';
   function paintPaper(id){document.documentElement.dataset.paper=paper(id);}

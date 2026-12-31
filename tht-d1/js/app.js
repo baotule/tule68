@@ -4,7 +4,7 @@
 (function (global) {
   'use strict';
 
-  const LS_THEME = 'tht-d1-theme';
+  const LS_THEME = global.THTPreview?.key('tht-d1-theme')||'tht-d1-theme';
   const $ = function (id) { return document.getElementById(id); };
   const T = function (key) { return global.D1I18n ? global.D1I18n.t.apply(null, arguments) : key; };
   const isEn = function () { return !!(global.D1I18n && global.D1I18n.getLang() === 'en'); };
@@ -164,8 +164,9 @@
   }
 
   /* ===== PIN & BẢO VỆ TOÀN BỘ LỐI VÀO ===== */
+  let previewUnlocked=false;
   function isUnlocked() {
-    return !!(global.D1Pin && global.D1Pin.isUnlocked());
+    return global.THTPreview?.guest ? previewUnlocked : !!(global.D1Pin && global.D1Pin.isUnlocked());
   }
 
   function shakeLockButtons() {
@@ -180,7 +181,9 @@
 
   function updateLockUI() {
     const unlocked = isUnlocked();
-    const tip = global.D1I18n ? global.D1I18n.t(unlocked ? 'lockUnlocked' : 'lockLocked') : '';
+    const tip = global.THTPreview?.guest
+      ? (unlocked ? uiText('Về màn hình chào','Back to welcome') : uiText('Mở bản xem thử','Open preview'))
+      : (global.D1I18n ? global.D1I18n.t(unlocked ? 'lockUnlocked' : 'lockLocked') : '');
     document.querySelectorAll('.btn-lock').forEach(function (btn) {
       btn.classList.toggle('unlocked', unlocked);
       btn.setAttribute('title', tip);
@@ -189,6 +192,7 @@
   }
 
   function requirePin(onSuccess, freshUnitPin) {
+    if(global.THTPreview?.guest){previewUnlocked=true;onSuccess();return;}
     if (isUnlocked() && !freshUnitPin) {
       onSuccess();
       return;
@@ -882,7 +886,7 @@
       btn.addEventListener('click', function () {
         shakeLockButtons();
         if (isUnlocked()) {
-          global.D1Pin.setUnlocked(false);
+          if(global.THTPreview?.guest)previewUnlocked=false;else global.D1Pin.setUnlocked(false);
           updateLockUI();
           showWelcome();
           try {
@@ -890,11 +894,11 @@
               window.history.replaceState(null, '', '#welcome');
             }
           } catch (_) {}
-          showToast(T('toastLocked'));
+          if(!global.THTPreview?.guest)showToast(T('toastLocked'));
         } else {
           requirePin(function () {
             updateLockUI();
-            showToast(T('toastUnlocked'));
+            if(!global.THTPreview?.guest)showToast(T('toastUnlocked'));
           });
         }
       });
