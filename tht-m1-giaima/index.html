@@ -1044,6 +1044,85 @@ html.reduce-motion .filter-toggle.just-picked,html.reduce-motion .filter-toggle 
 @keyframes docLineDraw{from{stroke-dashoffset:7;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
 .doc-animating .doc-ring{stroke-dasharray:27;animation:docRingDraw .65s ease .34s backwards}
 @keyframes docRingDraw{from{stroke-dashoffset:27;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+
+/* ===== Vá lề PC 01/01/2027: dấu chồng không xén ngọn · số không mất góc · tiêu đề không tràn =====
+   Đo font nhúng thật: Montserrat dấu chồng Ề cao 0,932em, hộp nội dung font 1,219em;
+   Baloo 2 hộp nội dung 1,602em, dấu chồng tới 0,915em, chấm dưới -0,179em.
+   line-height cũ 1,07–1,15 đẩy ngọn dấu ra ngoài hộp dòng; chữ gradient
+   background-clip:text chỉ sơn trong hộp phần tử nên ngọn dấu bị cắt.
+   Vá: line-height tiêu đề/số lớn 1,24–1,32 + đệm sơn an toàn quanh chữ gradient
+   (padding bù bằng margin âm, bố cục không xê dịch). */
+/* chốt chống tràn ngang toàn trang; overflow clip không tạo hộp cuộn nên thanh trên vẫn dính */
+html,body{overflow-x:clip}
+
+/* tiêu đề màn chào GIẢI MÃ / ĐỀ THI: hộp dòng đủ chứa dấu chồng, đệm sơn quanh từng từ */
+.welcome h1.title-giaima{line-height:1.24;max-width:100%;margin:12px auto 4px;padding-block:.05em}
+.title-giaima .t-line{max-width:100%}
+.title-giaima .w-word{padding:.11em .055em;margin:-.11em -.055em}
+
+/* tên trường gradient hai dòng: đệm sơn trên/dưới cho dấu chồng và chấm dưới của Ệ, Ỳ */
+.school{line-height:1.24}
+.school strong,.welcome-school strong{line-height:1.3;padding:.13em .06em;margin:-.13em -.06em}
+.welcome-school .school-lines{line-height:1.26}
+.welcome-school small{line-height:1.3;padding-block:.08em;margin-block:-.08em}
+
+/* mọi tiêu đề hiển thị Montserrat/Baloo: line-height đủ dấu, tự xuống dòng, không tràn mép */
+.welcome h1,.hero h1{line-height:1.26;max-width:min(820px,100%);overflow-wrap:break-word;text-wrap:balance}
+.hero h1{max-width:min(760px,100%)}
+.cabinet-head h2{line-height:1.28;overflow-wrap:break-word;text-wrap:balance}
+.case-card h3{line-height:1.32;overflow-wrap:break-word}
+.stage h2,.card>h2{line-height:1.3;overflow-wrap:break-word}
+.idea h3,.info-panel h3,.filter-head h3,.method-note h3,.challenge h3,.predict h3,.next-case h3{line-height:1.35}
+.welcome .sub,.hero p{overflow-wrap:break-word}
+
+/* lộ trình: hàng tiêu đề không cho nút ⓘ rớt dòng thay tiêu đề nữa —
+   trước đây flex-wrap giữ tiêu đề nguyên bề rộng tối đa rồi tràn mép phải ở khổ PC */
+.cabinet-head{min-width:0}
+.cabinet-title-wrap{flex:1 1 auto;min-width:0}
+.title-row{flex-wrap:nowrap;min-width:0}
+.title-row h2{flex:1 1 auto;min-width:0}
+.solved-meter{flex:0 1 auto;min-width:min(210px,100%)}
+.solved-meter b{line-height:1.28}
+
+/* card phân trang: "Trang x/N" hộp dòng rộng, dãy số đệm đủ cho nút nổi và viền focus */
+.pager-title{line-height:1.32;padding-block:.05em}
+.pager-range{line-height:1.45}
+.pager-strip{padding:10px 4px 12px}
+.pager-num{line-height:1.2}
+.pager-jump-label{line-height:1.3;padding-block:.06em}
+
+/* sa bàn: bỏ overflow hidden xén chữ quanh lề, đệm ngang an toàn,
+   nhãn nút và nhãn số tự xuống dòng trong khung thay vì chạm mép */
+.board{overflow:visible;padding:22px 18px 14px}
+.controls{max-width:100%}
+.stepper-wrap{min-width:0}
+.stepper-wrap small{max-width:118px;text-align:center;line-height:1.32;overflow-wrap:break-word}
+.stat{min-width:min(132px,100%)}
+.stat small{line-height:1.4;padding-inline:.12em;overflow-wrap:break-word}
+.stat .num{line-height:1.24}
+.board-note{line-height:1.5;padding-inline:6px}
+/* cửa sổ cuộn số: cao 1,24em chứa trọn thân số, bề rộng từng chữ số 0,74em
+   (số 0 Montserrat rộng 0,652em, cửa sổ cũ 0,62em xén mất hai góc) — JS makeRollN khớp hai hằng số này */
+.roll{height:1.24em}
+.roll .col span{height:1.24em;line-height:1.24em}
+.wstat b{line-height:1.24}
+
+/* số/công thức lớn trong ý tưởng, lời giải, bảng biến */
+.idea .formula{line-height:1.32;padding:.08em 12px}
+.step-card .calc{line-height:1.34}
+.var-row .v{line-height:1.28}
+.chip{line-height:1.28;padding-block:8px}
+.conclusion .big{line-height:1.36}
+table.seq th,table.seq td{line-height:1.4}
+table.seq.many th,table.seq.many td{padding-inline:2px}
+
+.info-step b{line-height:1.38}
+.info-step span{line-height:1.5}
+.filter-summary{line-height:1.38}
+
+/* pill nhãn hội thi: khổ rất hẹp thì xuống dòng trong pill, không bị thẻ chào xén */
+.welcome-pill{max-width:100%}
+@media(max-width:430px){.welcome-pill{white-space:normal;text-align:center;line-height:1.35}}
 </style>
 </head>
 <body>
@@ -4669,8 +4748,8 @@ function makeRollN(el,digits){
     var str=String(v);
     for(var i=0;i<digits;i++){
       var power=Math.pow(10,digits-1-i),digit=Math.floor(v/power)%10;
-      cols[i].style.transform="translateY(-"+(digit*1.12)+"em)";
-      el.children[i].style.width=(i<digits-str.length)?"0":"0.62em";
+      cols[i].style.transform="translateY(-"+(digit*1.24)+"em)";
+      el.children[i].style.width=(i<digits-str.length)?"0":"0.74em";
       el.children[i].style.transition="width .45s ease";
     }
   };
