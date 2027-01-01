@@ -1124,7 +1124,7 @@ table.seq.many th,table.seq.many td{padding-inline:2px}
 .welcome-pill{max-width:100%}
 @media(max-width:430px){.welcome-pill{white-space:normal;text-align:center;line-height:1.35}}
 </style>
-<meta name="gmdt-m1-release" content="1.0-review.1"><style>
+<meta name="gmdt-m1-release" content="1.0-review.2"><style>
 /* Motion UI 10 — Cobalt & Champagne. Tokens for interface; mathematical red/green/blue remain semantic. */
 :root{--spring:cubic-bezier(.18,.85,.25,1);--spring-soft:cubic-bezier(.2,.75,.22,1);--paper:#eaf1ff;--paper2:#f4e9d6;--ink:#162844;--muted:#455b75;--card:rgba(251,253,255,.91);--card2:#e4ebf9;--line:#b9c9e2;--grid:#12387b0c;--coral:#2458b5;--coral-deep:#173b80;--yellow:#b48645;--yellow-soft:#f6e8ce;--mustard-deep:#795222;--blue:#2458b5;--green:#08765c;--lamp:#bccff9;--thumb-bg:linear-gradient(115deg,#214b9a,#376dc9);--thumb-ink:#fff;--shadow:0 16px 40px #192f661b;--shadow-sm:0 5px 16px #16346e14;--hero-sheet:#18315e;--hero-gleam:#305899;--level-easy:#e0f4ed;--level-easy-line:#7cbda9;--level-mid:#fff0d9;--level-mid-line:#d3ac68;--level-hard:#ece5fa;--level-hard-line:#a695ce;--top-h:76px}
 html[data-mode=dark]{--paper:#111e35;--paper2:#28273e;--ink:#f1f5ff;--muted:#c3d1ed;--card:#172841;--card2:#203450;--line:#49617e;--grid:#c5d9fa0b;--coral:#96bbff;--coral-deep:#b8ceff;--yellow:#edca91;--yellow-soft:#3f362d;--mustard-deep:#f1d3a2;--blue:#a2c6ff;--green:#9ae2c7;--lamp:#21375b;--thumb-bg:linear-gradient(115deg,#365c9a,#507abc);--thumb-ink:#fff;--hero-sheet:#161f39;--hero-gleam:#38528b;--level-easy:#163b3d;--level-easy-line:#499c90;--level-mid:#3e3226;--level-mid-line:#a67a43;--level-hard:#302b4a;--level-hard-line:#9679bd;--shadow:0 16px 40px #030a1b45;--shadow-sm:0 5px 16px #02081830}
@@ -1348,6 +1348,24 @@ html[data-palette] #modeBtn[data-state]{background:var(--card);color:var(--coral
 html[data-palette] #modeBtn[data-state=light]{background:var(--yellow-soft);color:var(--mustard-deep)}
 html[data-palette] #modeBtn[data-state=dark]{background:var(--card2);color:var(--coral-deep)}
 
+/* Motion UI 10.1: stable segmented slider and directional lesson reveal. */
+#levelQuick{position:relative;isolation:isolate;--level-index:0}
+#levelQuick .level-indicator{position:absolute;z-index:-1;pointer-events:none;inset:7px auto 7px 7px;width:calc((100% - 32px)/4);border-radius:12px;background:linear-gradient(120deg,var(--action1),var(--action2));transform:translateX(calc(var(--level-index)*(100% + 6px)));transition:transform .38s cubic-bezier(.22,.85,.25,1)}
+#levelQuick button{position:relative;background:transparent!important;transition:transform .2s var(--spring),color .18s}
+#levelQuick button[aria-pressed=true],#levelQuick button[aria-pressed=true] b{color:#fff!important}
+#levelQuick button:focus-visible{outline:2px solid var(--coral);outline-offset:-3px}
+#levelQuick button:active{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){#levelQuick button:not([aria-pressed=true]):hover{transform:translateY(-2px);color:var(--ink)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) #caseGrid.level-shift .case-card{animation:m1LevelEnter .48s cubic-bezier(.18,.82,.25,1) both;animation-delay:calc(var(--level-stagger,0)*28ms)}
+ html:not(.reduce-motion) #caseGrid.level-shift .lane-label{animation:m1LevelLabel .32s ease-out both}
+ @keyframes m1LevelEnter{from{opacity:.44;transform:translateX(var(--level-direction,16px)) translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+ @keyframes m1LevelLabel{from{opacity:.55;transform:translateX(var(--level-direction,16px))}to{opacity:1;transform:none}}
+}
+html.reduce-motion #levelQuick .level-indicator{transition:none!important}
+@media(prefers-reduced-motion:reduce){#levelQuick .level-indicator{transition:none!important}}
+/* Completed badge must not stretch between inherited top AND bottom. */
+.case-card .case-stamp{bottom:auto;max-width:calc(100% - 16px);padding:4px 8px;line-height:1.15;background:var(--card)}
 </style></head>
 <body>
 <header class="topbar">
@@ -5092,10 +5110,7 @@ function renderFilters(){
   }).join("");
   $$("[data-filter]").forEach(function(b){
     b.addEventListener("click",function(){
-      activeLevel=b.getAttribute("data-filter");
-      $$("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
-      pageGen++;if(pageTimer){clearTimeout(pageTimer);pageTimer=null;}
-      currentPage=1;renderCabinet(1);
+      chooseLevel(b.getAttribute("data-filter"));
     });
   });
 }
@@ -5184,14 +5199,30 @@ function setFilterPanel(open){
     panel.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
   },90);
 }
-function renderQuickLevels(){var el=$("#levelQuick"); if(!el)return; var levels=[["all","Tất cả"],["Dễ","Dễ"],["Trung bình","Trung bình"],["Nâng cao","Nâng cao"]];el.innerHTML=levels.map(function(a){return '<button type="button" data-level-quick="'+a[0]+'" aria-pressed="'+(activeLevel===a[0])+'">'+a[1]+'<b>'+(categoryCount("level",a[0]))+'</b></button>';}).join("");$$("[data-level-quick]",el).forEach(function(b){b.onclick=function(){activeLevel=b.getAttribute("data-level-quick");currentPage=1;renderFilters();renderCabinet(1);};});}
+var levelOrder=["all","Dễ","Trung bình","Nâng cao"],levelShift=0;
+function chooseLevel(next){
+  if(next===activeLevel)return;
+  var previous=levelOrder.indexOf(activeLevel);
+  levelShift=levelOrder.indexOf(next)>=previous?1:-1;
+  activeLevel=next;pageGen++;if(pageTimer){clearTimeout(pageTimer);pageTimer=null;}
+  currentPage=1;$$("[data-filter]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.filter===activeLevel));});renderCabinet(levelShift);
+}
+function renderQuickLevels(){
+  var el=$("#levelQuick");if(!el)return;
+  if(!el.querySelector("[data-level-quick]")){
+    el.innerHTML='<span class="level-indicator" aria-hidden="true"></span>'+levelOrder.map(function(a){return '<button type="button" data-level-quick="'+a+'">'+(a==="all"?"Tất cả":a)+'<b></b></button>';}).join("");
+    $$("[data-level-quick]",el).forEach(function(b){b.onclick=function(){chooseLevel(b.dataset.levelQuick);};});
+  }
+  el.style.setProperty("--level-index",Math.max(0,levelOrder.indexOf(activeLevel)));
+  $$("[data-level-quick]",el).forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.levelQuick===activeLevel));b.querySelector("b").textContent=categoryCount("level",b.dataset.levelQuick);});
+}
 function renderCabinet(dir){
   var list=filteredCases(),pages=pageCount();
   if(currentPage>pages)currentPage=pages;
   if(currentPage<1)currentPage=1;
   var start=(currentPage-1)*PAGE_SIZE,pageItems=list.slice(start,start+PAGE_SIZE);
   var grid=$("#caseGrid");
-  grid.classList.remove("slide-r","slide-l","m1-return");
+  grid.classList.remove("slide-r","slide-l","m1-return","level-shift");
   if(dir&&!reduced()){
     void grid.offsetWidth;
     grid.classList.add(dir>0?"slide-r":"slide-l");
@@ -5206,7 +5237,12 @@ function renderCabinet(dir){
     });
   }
   $$(".level-lane",grid).forEach(function(lane){var cards=$$(".case-card",lane);cards.forEach(function(card,i){var count=cards.length;var rem=count%4,desk=(rem&&i>=count-rem)?12/rem:3;var r3=count%3,tablet=(r3&&i>=count-r3)?6/r3:2;card.style.setProperty("--span",desk);card.style.setProperty("--span-tablet",tablet);card.style.setProperty("--span-phone",count%2&&i===count-1?2:1);});});
-  renderQuickLevels();
+  if(levelShift&&!reduced()){
+    grid.style.setProperty("--level-direction",levelShift>0?"20px":"-20px");
+    $$(".case-card",grid).forEach(function(card,i){card.style.animationDelay="";card.style.setProperty("--level-stagger",i);});
+    grid.classList.add("level-shift");
+  }
+  levelShift=0;renderQuickLevels();
   $$("[data-case]",grid).forEach(function(card){
     card.addEventListener("click",function(){openCase(card.getAttribute("data-case"),card);});
   });
