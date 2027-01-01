@@ -81,8 +81,8 @@
   <path d="M3 6h133v70H3Z" fill="#082c38" opacity=".35"/>
   <rect width="133" height="70" rx="9" fill="url(#card)" stroke="#b5e4d7"/>
   <path d="M10 10h113v50H10Z" fill="none" stroke="#b5e4d7" stroke-opacity=".6" stroke-dasharray="3 4"/>
-  <text x="16" y="26" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="2" font-size="9" fill="#e8faf1">ATLAS</text>
-  <text x="16" y="49" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff5d6">A / 500</text>
+  <text x="16" y="26" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="2" font-size="9" fill="#e8faf1">GIẢI MÃ</text>
+  <text x="16" y="49" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#fff5d6">BẢNG A</text>
  </g>
  <g fill="none" stroke="#8bd4c5" stroke-width="1.6" opacity=".65"><path d="M106 103V64h92"/><circle cx="106" cy="103" r="3" fill="#a8ead9"/><path d="M540 98h36v30"/><circle cx="576" cy="128" r="3"/></g>
  <g fill="#c4e5d8" font-family="system-ui,sans-serif" font-size="9" opacity=".75"><text x="105" y="56" letter-spacing="2">TƯ DUY</text><text x="557" y="87" letter-spacing="1">A-01</text></g>
