@@ -35,7 +35,7 @@
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
   --topbar-h: 80px;
   --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.90);
+
   --hnh1: #1d4aa8;
   --hnh2: #16244a;
   --body-bg: radial-gradient(1100px 500px at 6% -6%, rgba(47, 106, 217, 0.10), transparent 60%),
@@ -86,7 +86,7 @@ html[data-theme="dark"] {
   --sh2: 0 4px 14px rgba(0, 0, 0, 0.26), 0 14px 32px rgba(0, 0, 0, 0.36);
   --sh3: 0 18px 46px rgba(0, 0, 0, 0.48);
   --surface: #1b2742;
-  --surface-glass: rgba(15, 23, 41, 0.90);
+
   --hnh1: #bdd4ff;
   --hnh2: #eab950;
   --body-bg: radial-gradient(1100px 500px at 6% -6%, rgba(60, 108, 210, 0.18), transparent 60%),

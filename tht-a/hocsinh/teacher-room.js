@@ -114,3 +114,24 @@ $('roomProject').onclick=()=>{
 };
 projector.addEventListener('close',()=>{if(document.fullscreenElement===projector)document.exitFullscreen().catch(()=>{});});
 })();
+
+(function(){
+ const $=id=>document.getElementById(id);
+ const mode=['Sáng / Tối',()=>THTAppearance.paint(document.documentElement.dataset.theme==='dark'?'light':'dark')];
+ const zoom=id=>['Phóng chữ',()=>$(id).classList.toggle('zoom4')];
+ Motion4.wheel($('roomTools'),[zoom('projectCode'),mode,['Hiện lại QR',()=>{$('projectQr').scrollIntoView({block:'center'})}]]);
+ const output=document.createElement('p');output.setAttribute('role','status');$('teachTools').after(output);
+ Motion4.wheel($('teachTools'),[zoom('answerKeyContainer'),['Mã mẫu',()=>$('answerKeyContainer').classList.toggle('noCode4')],
+  ['Chạy ví dụ',async()=>{
+    const p=window.THTApp?.state.currentExam?.items[0]?.problem;
+    if(!p?.examples?.length||!p.solution){output.textContent='Hãy mở đề có ví dụ và lời giải.';return}
+    const worker=window.THTBatchRunner();
+    try{
+     output.textContent='Đang chạy ví dụ của bài 1…';
+     const r=await worker.run(p.solution,p.examples[0].input+'\n',1500);
+     output.textContent='Bài 1 · Ví dụ 1 · '+(r.stdout||r.error||r.status);
+    }catch{output.textContent='Không chạy được ví dụ.'}finally{worker.close()}
+  }],mode]);
+ const tabs=[...document.querySelectorAll('[data-tab]')];let last=0;
+ tabs.forEach((b,i)=>b.addEventListener('click',()=>{Motion4.slide($('pane-'+b.dataset.tab),Math.sign(i-last));last=i}));
+})();

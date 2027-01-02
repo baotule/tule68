@@ -435,6 +435,7 @@
         ms: r.ms,
         error: r.error || r.stderr || ''
       });
+      opts.onTestDone?.(results.map(r=>r.verdict==='AC'),tests.length);
     }
 
     const s1Tests = results.filter(function (x) { return x.subtest === 1; });

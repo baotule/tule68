@@ -17,10 +17,12 @@ window.THT_ROOM_RUNNER_SRC = '(' + (function(){
     busy=true;
     try {
       const results=[];
+      send({type:'tht-room-read',id});
       for(const e of trial==null?examples:[{input:trial}]){
         const r=await G.runOne(code,trial===''?'':e.input+'\n',1000), actual=G.normalizeOutput(r.stdout);
         results.push({verdict:trial!=null?r.status:r.status==='OK'?(actual===G.normalizeOutput(e.output)?'AC':'WA'):r.status,
           actual:actual.slice(0,3500),error:String(r.error||r.stderr||'').slice(0,2300)});
+        send({type:'tht-room-progress',id,passes:results.map(x=>['OK','AC'].includes(x.verdict)),total:trial==null?examples.length:1});
       }
       send({type:'tht-room-result',id,results});
     }catch{send({type:'tht-room-result',id});}
