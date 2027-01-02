@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><meta name="application-version" content="Motion UI 4.0-preview">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Soạn Đề Tin Học Trẻ Bảng A – Trường Tiểu học Huỳnh Ngọc Huệ</title>
@@ -11,7 +11,7 @@
   <script src="js/theme.js?v=review-20261231"></script>
   <link rel="stylesheet" href="css/theme.css?v=dot-3">
   <link rel="stylesheet" href="css/app.css?v=dot-3">
-</head>
+<script src="js/motion4.js"></script><link rel="stylesheet" href="css/motion4.css"></head>
 <body class="a-grid">
 
   <!-- ===== MÀN CHÀO ===== -->
@@ -640,7 +640,7 @@
             </button>
           </div>
         </div>
-        <div id="answerKeyContainer"></div>
+        <div id="teachTools"></div><div id="answerKeyContainer"></div>
       </section>
 
       <!-- TAB 4: CHẤM BÀI -->
@@ -648,7 +648,7 @@
         <section class="card batch-grader" id="batchGrader" aria-labelledby="batchTitle">
           <h2 class="card-title" id="batchTitle">Chấm bài Phòng làm bài</h2>
           <p class="sub-note">Phòng dùng mã được nhận tự động. Với đề riêng, mở đề và nạp thêm tệp phòng. Điểm lưu trên máy này, hãy sao lưu sau mỗi đợt.</p>
-          <button class="btn" id="zipCommon">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="commonProgress"></span><div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
+          <button class="btn" id="zipCommon">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="commonProgress"></span><div id="gradePath"></div><div id="classPath"></div><div id="classChart" class="chart4"></div><div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
           <input class="a-file-input" id="batchFiles" type="file" multiple accept=".json,application/json" aria-label="Chọn bài làm và đề học sinh"></div>
           <div class="toolbar-group">
             <button type="button" class="btn" id="batchHistory">Chọn đề trong Lịch sử</button>
@@ -975,7 +975,7 @@
   </dialog>
   <dialog id="roomProjector" class="product-dialog projector-dialog" aria-labelledby="projectTitle">
     <header class="dialog-head"><h2 id="projectTitle">Vào Phòng làm bài Bảng A</h2><form method="dialog"><button class="btn round" aria-label="Đóng màn chiếu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></header>
-    <div class="projector-content"><p>Gõ địa chỉ ngắn rồi nhập mã phòng</p><p id="projectShort"></p><strong id="projectCode"></strong><svg id="projectQr" role="img" aria-label="Mã QR vào phòng"></svg></div>
+    <div id="roomTools"></div><div class="projector-content"><p>Gõ địa chỉ ngắn rồi nhập mã phòng</p><p id="projectShort"></p><strong id="projectCode"></strong><svg id="projectQr" role="img" aria-label="Mã QR vào phòng"></svg></div>
   </dialog>
   <script src="js/app.js?v=review-20261231"></script>
   <script src="hocsinh/room.js"></script>

@@ -16,6 +16,8 @@ window.THT_OFFLINE_FILES=[
   "js/exam.js",
   "js/grader.js",
   "js/code-edit.js",
+  "js/motion4.js",
+  "css/motion4.css",
   "js/theme.js",
   "css/theme.css",
   "pyodide/pyodide-offline.js",

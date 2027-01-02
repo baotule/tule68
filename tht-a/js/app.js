@@ -198,7 +198,7 @@
 
   function switchTheme(pref, persist = true) {
     const root = document.documentElement;
-    const canMove = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const canMove = !document.documentElement.hasAttribute('data-still') && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (themeSwap) {
       themeSwap.transition.skipTransition();
       themeSwap = null;
@@ -786,6 +786,7 @@
         onlyExamples: onlyExamples,
         points: pts,
         timeLimitMs: Number(state.settings.timeLimitMs) || 1500,
+        onTestDone: (passes,total)=>Motion4.progress(resBox,passes.length,total,passes),
         onProgress: function (cur, tot) {
           const el = document.getElementById('gradeProgress');
           if (el) el.textContent = t('Đang chấm {0}/{1} test...',cur,tot);
@@ -806,7 +807,7 @@
         } else if (r.verdict === 'WA') {
           const expShort = r.expected.length > 90 ? r.expected.slice(0, 90) + '...' : r.expected;
           const gotShort = r.actual.length > 90 ? r.actual.slice(0, 90) + '...' : (r.actual || '(rỗng)');
-          detail = '<div class="run-compare"><div><strong>Kết quả mong đợi</strong><pre>' + U.esc(expShort) + '</pre></div><div><strong>Kết quả của em</strong><pre>' + U.esc(gotShort) + '</pre></div></div>';
+          detail = '<p>'+U.esc(window.explainOutput(r.label,r.actual,r.expected,r.input))+'</p><div class="run-compare"><div><strong>Kết quả mong đợi</strong><pre>' + U.esc(expShort) + '</pre></div><div><strong>Kết quả của em</strong><pre>' + U.esc(gotShort) + '</pre></div></div>';
         } else {
           detail = (r.verdict==='RE'&&global.THTPythonInk ? '<p class="run-hint">'+ U.esc(global.THTPythonInk.hint(r.error,code))+'</p>' : '') +
             '<code class="run-hint">' + U.esc(String(r.error||'').slice(-450)) + '</code>';

@@ -56,7 +56,9 @@ async function run(){
  const u='http://127.0.0.1:'+server.address().port+base;
  try {
   for(const width of [390,768,1280])for(const theme of ['light','dark']){
-   const tag=width+'-'+theme,ctx=await browser.newContext({viewport:{width,height:width===390?844:900},hasTouch:width<=768,isMobile:width<=768,colorScheme:theme,reducedMotion:'reduce'});
+   const tag=width+'-'+theme;
+   if(process.env.TEST_CASE&&process.env.TEST_CASE!==tag)continue;
+   const ctx=await browser.newContext({viewport:{width,height:width===390?844:900},hasTouch:width<=768,isMobile:width<=768,colorScheme:theme,reducedMotion:'reduce'});
    await ctx.route('https://**/*',r=>r.abort());
    const p=await ctx.newPage(),s=await ctx.newPage(),errors=[];
    for(const page of [p,s])page.on('pageerror',e=>errors.push(e.message));
@@ -84,7 +86,7 @@ async function run(){
      await capture(s,'hs-lam-'+paper+'-'+theme);
     }
     await s.locator('#submit').click();await safeWidth(s);
-    await s.locator('#confirmSubmit button[value=submit]').click();await s.locator('#finished').waitFor();
+    await s.getByText('Xác nhận từng bước').click();await s.getByText('Chốt bài ngay').click();await s.locator('#finished').waitFor();
     await s.locator('#doneBack').click();await s.locator('#lobby').waitFor();await s.evaluate(()=>scrollTo(0,0));
    }
    if(testout)await capture(s,'hs-header-'+tag);
@@ -99,7 +101,7 @@ async function run(){
     await p.locator('[data-tab=view]').click();await p.locator('#makeStudentRoom').click();
     await p.locator('#roomMakeLink').click();await p.locator('#roomResult').waitFor();await safeWidth(p);
     await p.locator('#roomProject').click();await p.locator('#roomProjector').waitFor();await safeWidth(p);
-    await p.locator('#roomProjector button').click();
+    await p.locator('#roomProjector form button').click();
     if(await p.locator('#studentRoomDialog').isVisible())await p.locator('#studentRoomDialog form button').click();
     await p.locator('[data-tab=grade]').click();
     await p.locator('#studentCode').fill(sampleCode);assert.equal(await p.locator('#teacherInk').textContent(),sampleCode);

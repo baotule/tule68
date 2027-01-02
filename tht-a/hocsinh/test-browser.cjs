@@ -10,6 +10,10 @@ const BASE='/tule68/tht-a';
 const cssMime={'.jpeg':'image/jpeg','.svg':'image/svg+xml','.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.ttf':'font/ttf'};
 const server=http.createServer((req,res)=>{
  try{const url=new URL(req.url,'http://localhost'),name=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
+ if(name==='/tule68/motion-ui3/preview-access.js'){
+  res.setHeader('Content-Type','application/javascript');
+  return res.end(fs.readFileSync(path.join(app,'../motion-ui3/preview-access.js')));
+ }
  const packed=name.startsWith('/packed/');
  const folder=packed?path.resolve(dir):app;
  if(!packed&&!name.startsWith(BASE+'/'))return res.writeHead(404).end();
@@ -36,6 +40,7 @@ async function run(){
  try{
   const teacher=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
   await teacher.goto(new URL('../',web).href);
+  assert(await teacher.evaluate(()=>window.THTPreview?.guest));
   const popup=teacher.waitForEvent('popup');
   await teacher.locator('#welcomeScreen a[href="hocsinh/index.html"]').click();
   const welcome=await popup;
@@ -47,7 +52,7 @@ async function run(){
   for(const [i,mode] of ['auto','light','dark','auto'].entries()){
     assert.equal(await cycle.getAttribute('data-mode'),mode);
     const box=await cycle.evaluate((b,mode)=>{const a=b.getBoundingClientRect(),c=b.querySelector('[data-glyph="'+mode+'"]').getBoundingClientRect();return [a.width,a.height,Math.abs(a.x+a.width/2-c.x-c.width/2),Math.abs(a.y+a.height/2-c.y-c.height/2)];},mode);
-    assert.deepEqual(box,[40,40,0,0]);
+    assert.deepEqual(box,[46,46,0,0]);
     if(i<3){await cycle.click();await welcome.locator('[data-mode-choice='+['light','dark','auto'][i]+']').click();}
   }
   assert.equal(await cycle.getAttribute('data-mode'),'auto');
@@ -125,7 +130,7 @@ async function run(){
   await p.reload();await p.locator('#workspace').waitFor();
   assert.match(await p.locator('#code').inputValue(),/a \+ b/);
   assert.deepEqual(outgoing,[]);
-  await p.locator('#submit').click();await p.locator('#confirmSubmit button[value=submit]').click();
+  await p.locator('#submit').click();await p.getByText('Xác nhận từng bước').click();await p.getByText('Chốt bài ngay').click();
   let pending=p.waitForEvent('download');await p.locator('#exportFinal').click();
   let saved=JSON.parse(fs.readFileSync(await (await pending).path(),'utf8'));
   assert.equal(saved.answers[1].code,'print(3)');assert.equal(saved.candidate,'A07');

@@ -47,7 +47,7 @@
     function render(){
       const en=document.documentElement.lang==='en';
       panel.setAttribute('aria-label',en?'Appearance settings':'Cài đặt giao diện');
-      panel.replaceChildren();
+      panel.replaceChildren();root.Motion4?.options(panel);
       for(const [label,items,type,current] of [
         [en?'Background':'Chủ đề nền',papers,'paper',document.documentElement.dataset.paper],
         [en?'Color mode':'Chế độ',modes.map((m,i)=>[m,names[i],['Auto','Light','Dark'][i]]),'mode',document.documentElement.dataset.themePref]

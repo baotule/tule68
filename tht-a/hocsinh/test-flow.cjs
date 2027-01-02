@@ -37,7 +37,7 @@ const base='http://127.0.0.1:8145/tht-a/';
   await s.fill('#code','print(42)');await s.click('#customMode');await s.click('#run');
   await s.waitForFunction(()=>document.querySelector('#cases').textContent.includes('42'),null,{timeout:45000});
   await s.click('#examplesMode');await s.click('#run');await s.waitForSelector('#cases details');
-  await s.click('#submit');await s.click('#confirmSubmit [value=submit]');
+  await s.click('#submit');await s.getByText('Xác nhận từng bước').click();await s.getByText('Chốt bài ngay').click();
   const [d]=await Promise.all([s.waitForEvent('download'),s.click('#exportFinal')]);
   const g=await open(base);await g.click('[data-tab=grade]');
   await g.setInputFiles('#batchFiles',{name:'mau.json',mimeType:'application/json',buffer:require('fs').readFileSync(await d.path())});

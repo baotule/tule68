@@ -103,9 +103,22 @@ function cells(row,format=false){
 function render(){
   $('ledger').disabled=working;
   out.replaceChildren();const has=rows.length>0;
+  if(!working){
+    $('gradePath').replaceChildren();$('classPath').replaceChildren();
+    const complete=rows.filter(r=>r.report&&!r.error);
+    if(complete.length)Motion4.progress($('classPath'),complete.length,rows.length,complete.map(r=>r.report.every(x=>x.results.length&&x.results.every(v=>v.verdict==='AC'))));
+  }else $('classChart').replaceChildren();
   $('batchRun').disabled=!has||working;$('batchStop').disabled=!working;
   $('batchClear').disabled=!has||working;files.disabled=working;
   $('batchCsv').disabled=working||!has;$('batchPrint').disabled=$('batchCsv').disabled;
+  if(!working){
+    const groups=Map.groupBy?Map.groupBy(rows,r=>r.roomId):rows.reduce((m,r)=>m.set(r.roomId,[...(m.get(r.roomId)||[]),r]),new Map());
+    const box=$('classChart');box.replaceChildren();
+    if(!groups.size)Motion4.chart(box,[]);
+    for(const [id,data] of groups){
+      const section=node(box,'section');node(section,'b',id);Motion4.chart(node(section,'div'),data);
+    }
+  }
   if(!has)return;
   const t=node(out,'table');t.className='data-table';const head=node(node(t,'thead'),'tr');
   for(const c of columns()){const th=node(head,'th',c);th.scope='col';}
@@ -169,6 +182,7 @@ $('batchRun').onclick=async()=>{
     $('roundName').value='Chấm lại · '+new Date().toLocaleString('vi-VN');
   }
   rows=rows.map(({report,max,error,...submission})=>({...submission,error:'Chưa chấm'}));
+  $('classPath').replaceChildren();Motion4.progress($('gradePath'),0,1,[],'load');
   working=true;save();render();say('Đang nạp Python và đối chiếu mã phòng…');
   try{
     const known=F.savedRooms(),cache=new Map();
@@ -200,12 +214,16 @@ $('batchRun').onclick=async()=>{
           if(!working||state.currentExam!==exam)break;
           if(!problem.tests?.length)throw Error('Bài '+(i+1)+' không có bộ test chấm cuối.');
           const result=await window.THTGrader.gradeProblem(problem,a.code,{points,timeLimitMs:Number(state.settings.timeLimitMs)||1500,run:worker.run,
-            onProgress:(c,t)=>say('Đang chấm '+(ix+1)+'/'+rows.length+' · '+row.candidate+' · Bài '+(i+1)+' · Test '+c+'/'+t)});
+            onTestDone:(passes,total)=>Motion4.progress($('gradePath'),passes.length,total,passes),
+            onProgress:(c,t)=>{
+             if(c===1)Motion4.progress($('gradePath'),0,t,[],'read');
+             say('Đang chấm '+(ix+1)+'/'+rows.length+' · '+row.candidate+' · Bài '+(i+1)+' · Test '+c+'/'+t);}});
           if(!result.total)throw Error('Không nạp được bộ test bài '+(i+1)+'.');
           report.push({score:result.score,results:result.results.map(({label,subtest,verdict,error,actual,expected})=>({label,subtest,verdict,error:verdict==='WA'?window.explainOutput(label,actual,expected):error}))});
         }
         if(working&&state.currentExam===exam&&report.length===answers.length){row.report=report;row.error='';done++;}
       }catch(e){if(working)row.error=e.message;}
+      Motion4.progress($('classPath'),ix+1,rows.length,rows.slice(0,ix+1).map(r=>!!r.report));
       save();render();
     }
     if(working)say(state.currentExam!==exam?'Đã dừng vì đề đang mở thay đổi.':'Đã chấm '+done+'/'+rows.length+' bài làm. Kiểm tra cột Ghi chú nếu có bài chưa chấm.');

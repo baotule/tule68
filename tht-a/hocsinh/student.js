@@ -10,7 +10,10 @@
   const resumeKey='tht-a-student:resume:v1';
   const err=m=>{$('message').textContent=m||'';};
   const dt=n=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(n)+' (giờ Việt Nam)';
+  let lastView=0;
   function setView(id){
+    const next=['lobby','gate','workspace','finished'].indexOf(id);
+    if(next!==lastView)Motion4.slide($(id),Math.sign(next-lastView));lastView=next;
     for(const view of ['lobby','gate','workspace','finished'])$(view).hidden=id!==view;
     const entry=id==='lobby'||id==='gate';
     $('entryStage').hidden=!entry;
@@ -84,11 +87,11 @@
     room.tasks.forEach((task,i)=>{
       const b=append($('tasks'),'button','Bài '+(i+1)+(attempt.drafts[i]?.trim()?' · Đã viết':''));
       b.type='button';b.setAttribute('aria-current',String(i===active));b.title=task.title;
-      b.onclick=()=>{tick();if(attempt.closed||i===active)return;syncDraft();if(busy)$('halt').click();active=i;renderTask();};
+      b.onclick=()=>{tick();if(attempt.closed||i===active)return;syncDraft();if(busy)$('halt').click();Motion4.slide(document.querySelector('.work-grid'),Math.sign(i-active));active=i;renderTask();};
     });
     append(body,'h2',p.title);
     if(typeof p.largeLimit==='boolean')append(body,'strong',p.largeLimit?'Đội tuyển nâng cao':'Tiểu học');
-    $('trial').value=trials.get(active)||'';$('outcome').textContent='';$('halt').hidden=true;append(body,'p',p.story);card(body,'Yêu cầu',p.requirement);card(body,'Dữ liệu vào',p.inputDesc);
+    $('path4').replaceChildren();$('trial').value=trials.get(active)||'';$('outcome').textContent='';$('halt').hidden=true;append(body,'p',p.story);card(body,'Yêu cầu',p.requirement);card(body,'Dữ liệu vào',p.inputDesc);
     card(body,'Kết quả',p.outputDesc);card(body,'Ràng buộc',p.constraints);
     p.examples.forEach((e,i)=>{
       const d=append(body,'details');d.open=i===0;append(d,'summary','Ví dụ '+(i+1));
@@ -153,6 +156,11 @@
   window.addEventListener('message',ev=>{
     if(!engine||ev.source!==engine.frame.contentWindow||ev.origin!=='null')return;
     const {type,id,results}=ev.data||{};
+    if(id===engine.id&&busy&&type==='tht-room-read')Motion4.progress($('path4'),0,1,[],'read');
+    if(id===engine.id&&busy&&type==='tht-room-progress'){
+      const {passes,total}=ev.data;
+      if(Array.isArray(passes)&&Number.isInteger(total)&&total>=1&&total<=5)Motion4.progress($('path4'),passes.length,total,passes);
+    }
     if(type==='tht-room-status'){if(busy&&!attempt?.closed)$('result').textContent='Đang nạp Python lần đầu…';return;}
     if(type!=='tht-room-result'||id!==engine.id)return;
     clearTimeout(engine.timer);const yes=engine.resolve,no=engine.reject;engine.reject=null;
@@ -166,10 +174,32 @@
   const trials=new Map();
   let custom=false;
   function pane(key){
+    const names=['read','write','result'],old=names.indexOf($('workspace').dataset.pane);
     $('workspace').dataset.pane=key;
-    for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-selected',String(b.dataset.view===key));
+    if(old!==names.indexOf(key)&&innerWidth<900)Motion4.slide(document.querySelector('.work-grid'),Math.sign(names.indexOf(key)-old));
+    for(const b of document.querySelectorAll('[data-view]')){
+      b.setAttribute('aria-selected',String(b.dataset.view===key));b.tabIndex=b.dataset.view===key?0:-1;
+    }
   }
-  for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>pane(b.dataset.view);
+  const viewTabs=[...document.querySelectorAll('[data-view]')];
+  const narrow=matchMedia('(max-width:899px)');
+  function tabRoles(){
+    for(const [i,selector] of ['.question','.editor','.result-section'].entries()){
+      const tab=viewTabs[i],panel=document.querySelector(selector);
+      panel.id='panel-'+tab.dataset.view;tab.id='tab-'+tab.dataset.view;tab.setAttribute('aria-controls',panel.id);
+      if(narrow.matches){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);}
+      else{panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');}
+    }
+  }
+  tabRoles();narrow.addEventListener('change',tabRoles);
+  viewTabs.forEach((b,i)=>{
+    b.onclick=()=>pane(b.dataset.view);
+    b.onkeydown=e=>{
+      const dest={Home:0,End:2,ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3}[e.key];
+      if(dest===undefined)return;
+      e.preventDefault();viewTabs[dest].click();viewTabs[dest].focus();
+    };
+  });
   function testMode(value){
     custom=value;$('customBox').hidden=!value;
     $('examplesMode').setAttribute('aria-pressed',String(!value));
@@ -182,7 +212,7 @@
   $('trial').oninput=()=>trials.set(active,$('trial').value);
   $('copyExample').onclick=()=>{$('trial').value=room.tasks[active].examples[0]?.input||'';$('trial').oninput();};
   $('clearTrial').onclick=()=>{$('trial').value='';$('trial').oninput();};
-  $('halt').onclick=()=>{stopEngine();$('result').textContent='Đã dừng chạy.';$('halt').hidden=true;testMode(custom);};
+  $('halt').onclick=()=>{stopEngine();$('path4').replaceChildren();$('result').textContent='Đã dừng chạy.';$('halt').hidden=true;testMode(custom);};
   $('showTitle').onclick=()=>{$('fullTitle').textContent=room.title;$('titleDialog').showModal();};
   $('quickToggle').onclick=()=>{$('quick').hidden=!$('quick').hidden;};
   for(const b of document.querySelectorAll('[data-put]'))b.onclick=()=>{
@@ -199,7 +229,7 @@
     syncDraft();err('');busy=true;$('run').disabled=true;$('cases').replaceChildren();$('result').textContent='Đang chạy ví dụ…';
     const ticket=runId+1;
     try{
-      pane('result');$('halt').hidden=false;$('outcome').textContent='';
+      pane('result');Motion4.progress($('path4'),0,1,[],'load');$('halt').hidden=false;$('outcome').textContent='';
       const solo=custom;
       const results=await runPython(code,p.examples,solo?$('trial').value:null);
       tick();if(room!==current||attempt.closed||selected!==active)return;
@@ -232,13 +262,14 @@
           const trace=append(c,'details');append(trace,'summary','Chi tiết lỗi');append(trace,'pre',String(x.error).slice(0,2300),'run-hint');
         }
       });
-    }catch(e){if(ticket===runId&&room===current&&!attempt.closed)$('result').textContent=e.message;}
+    }catch(e){if(ticket===runId&&room===current&&!attempt.closed){$('path4').replaceChildren();$('result').textContent=e.message;}}
     finally{if(ticket===runId&&room===current){busy=false;$('halt').hidden=true;testMode(custom);}}
   };
   function finish(reason){
     if(!attempt.closed){if(reason!=='expired')syncDraft();attempt.closed=Date.now();attempt.reason=reason;persist();}
     stopTimer();stopEngine();if($('confirmSubmit').open)$('confirmSubmit').close();
     $('finishHeading').textContent=attempt.reason==='expired'?'Đã hết giờ làm bài':'Đã chốt bài';
+    $('receipt').textContent=[person?.name,person?.className,'Đề '+room.code,attempt.drafts.filter(x=>x?.trim()).length+'/'+room.tasks.length+' bài đã viết',dt(attempt.closed)].filter(Boolean).join(' · ');
     setView('finished');$('exportFinal').focus();
   }
   async function studentIdentity(name,className,code=''){
@@ -319,6 +350,7 @@
     const f=$('file').files[0];$('file').value='';if(!f)return;
     try{if(f.size>R.MAX)throw Error('Tệp đề vượt 100 KB.');load(R.parse(await f.text()),true);}catch(e){err(e.message);}
   };
+  Motion4.hold($('confirmSubmit'));
   $('submit').onclick=()=>{tick();if(!attempt.closed){syncDraft();const missing=room.tasks.filter((_,i)=>!attempt.drafts[i]?.trim()).length;$('submitMissing').textContent=missing?'Em còn '+missing+' bài chưa viết mã.':'Em đã viết mã cho tất cả các bài.';$('confirmSubmit').showModal();}};
   $('confirmSubmit').addEventListener('close',()=>{if($('confirmSubmit').returnValue==='submit'&&attempt&&!attempt.closed)finish('submitted');});
   $('code').addEventListener('input',()=>{tick();if(!attempt.closed){syncDraft();updateLines();}});
@@ -400,7 +432,7 @@
   let schoolTimer=null, quotePaused=false, quoteHover=false;
   function syncSchoolCycle(){
     clearTimeout(schoolTimer);schoolTimer=null;
-    const reduced=motion.matches;
+    const reduced=motion.matches||document.documentElement.hasAttribute('data-still');
     const control=$('pauseSchoolSaying');
     control.hidden=reduced;
     control.dataset.paused=String(quotePaused);
@@ -417,6 +449,7 @@
   $('pauseSchoolSaying').onclick=()=>{quotePaused=!quotePaused;syncSchoolCycle();};
   document.addEventListener('visibilitychange',syncSchoolCycle);
   motion.addEventListener?.('change',syncSchoolCycle);
+  new MutationObserver(syncSchoolCycle).observe(document.documentElement,{attributes:true,attributeFilter:['data-still']});
   renderSchoolSaying();syncSchoolCycle();
   const demoCode=['def so_sanh(a, b):','    if a == b:','        print("Hai số bằng nhau")','    else:','        print(max(a, b))','','so_sanh(7, 7)'].join('\n');
   let shown=demoCode.length, stay=0;
@@ -428,7 +461,7 @@
   project(shown);
   motion.addEventListener?.('change',()=>{shown=demoCode.length;stay=0;project(shown);});
   setInterval(()=>{
-    if(motion.matches||document.hidden||$('entryStage').hidden)return;
+    if(motion.matches||document.documentElement.hasAttribute('data-still')||document.hidden||$('entryStage').hidden)return;
     if(shown===demoCode.length){if(++stay<76)return;shown=0;stay=0;}
     else shown=Math.min(demoCode.length,shown+2);
     project(shown);
