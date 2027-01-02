@@ -17,7 +17,7 @@
       if(!str(p?.title,160).trim()||!str(p.story).trim())throw Error('Bài '+(i+1)+' thiếu tên hoặc nội dung.');
       const example=Array.isArray(p.examples)?p.examples:[], points=Number(p.points);
       const name=str(p.filename,100).replace(/\.\*$/,'').replace(/\.py$/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,70);
-      return {title:str(p.title,160),story:str(p.story),requirement:str(p.requirement,4500),inputDesc:str(p.inputDesc,3000),outputDesc:str(p.outputDesc,3000),
+      return {...(typeof p.largeLimit==="boolean"?{largeLimit:p.largeLimit}:{}),title:str(p.title,160),story:str(p.story),requirement:str(p.requirement,4500),inputDesc:str(p.inputDesc,3000),outputDesc:str(p.outputDesc,3000),
         constraints:str(p.constraints,3000),filename:(name||('bai'+(i+1)))+'.py',points:Number.isFinite(points)&&points>=0?points:0,
         examples:example.slice(0,5).map(e=>({input:str(e?.input,2400),output:str(e?.output,2400),explanation:str(e?.explanation,2400)}))};
     });
@@ -32,7 +32,7 @@
     // Allowlist at serialization; never spread exam, item or problem.
     return normalize({format:FORMAT,version:1,id:options.id,title:exam.title||'Đề luyện Tin học trẻ Bảng A',code:exam.code,
       mode:options.mode,minutes:options.minutes,starts:options.starts,notes:exam.generalRequirements,
-      tasks:exam.items.map(({problem:p,points})=>({title:p.title,story:p.story,requirement:p.requirement,inputDesc:p.inputDesc,outputDesc:p.outputDesc,
+      tasks:exam.items.map(({problem:p,points})=>({largeLimit:p.largeLimit,title:p.title,story:p.story,requirement:p.requirement,inputDesc:p.inputDesc,outputDesc:p.outputDesc,
         constraints:p.constraints,filename:p.filename,examples:p.examples,points}))});
   }
   function encode(room){return btoa(Array.from(bytes(JSON.stringify(room)),c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}

@@ -278,6 +278,14 @@
     return a;
   }
 
+  function groupMatches(p,id){
+    const group=document.getElementById(id).value;
+    return group==='all'||Boolean(p.largeLimit)===(group==='advanced');
+  }
+  function groupLabel(p){
+    if(typeof p.largeLimit!=='boolean')return '';
+    return '<small><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM6 10v7q6 5 12 0v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> '+(p.largeLimit?'Đội tuyển nâng cao':'Tiểu học')+'</small> ';
+  }
   function pickOneProblem(opts) {
     const excludeIds = opts.excludeIds || new Set();
     const excludeCats = opts.excludeCats || new Set();
@@ -286,10 +294,10 @@
 
     function filterPool(requireUnused, requireDiff, requireUniqueCat, requireCat) {
       return state.bank.filter(function (p) {
-        if (excludeIds.has(p.id)) return false;
+        if (!groupMatches(p,'composeGroup') || excludeIds.has(p.id)) return false;
         if (requireUnused && state.usedIds.has(p.id)) return false;
         if (requireDiff && wantDiff && p.difficulty !== wantDiff) return false;
-        if (requireCat && allowedCats && !allowedCats.has(p.category)) return false;
+        if (allowedCats && !allowedCats.has(p.category)) return false;
         if (requireUniqueCat && excludeCats.has(p.category)) return false;
         return true;
       });
@@ -380,7 +388,9 @@
         else { duplicateKey=existing.key; $('aDuplicate').hidden=false; }
         return;
       }
-      const items = THTExam.choose(state.bank,cfg,M.levels,year,code);
+      const pool=state.bank.filter(p=>groupMatches(p,'composeGroup')&&(!cfg.cats.length||cfg.cats.includes(p.category)));
+      if(pool.length<cfg.count){toast('Chỉ còn '+pool.length+' bài. Thầy hãy đổi nhóm hoặc chủ đề.');return;}
+      const items = THTExam.choose(pool,cfg,M.levels,year,code);
       const lv=M.levels[cfg.level]||M.levels.phuong;
       if(!items.length){toast('Không tìm thấy bài phù hợp trong ngân hàng.');return}
       await global.THT_ENSURE_PROBLEMS_DETAIL(items.map(it=>it.problem));
@@ -519,7 +529,7 @@
       const dm = Object.hasOwn(M.diff,p.difficulty) ? M.diff[p.difficulty] : M.diff.easy;
       html += '<article class="prob-card">' +
         '<div class="prob-card-top">' +
-        '<div><div class="prob-card-title">' + U.esc(t('Bài {0}.',idx+1)) + ' ' + U.esc(p.title.toUpperCase()) + ' <span class="prob-fname">' + U.esc(p.filename) + '</span></div></div>' +
+        '<div><div class="prob-card-title">' + groupLabel(p) + U.esc(t('Bài {0}.',idx+1)) + ' ' + U.esc(p.title.toUpperCase()) + ' <span class="prob-fname">' + U.esc(p.filename) + '</span></div></div>' +
         '<div class="toolbar-group">' +
         '<span class="tag tag-out">' + U.esc(t('{0} điểm',U.formatPoints(it.points))) + '</span>' +
         '<button class="btn btn-sm" data-swap-idx="' + idx + '">' + ICONS.refresh + ' Đổi bài</button>' +
@@ -822,6 +832,7 @@
     const f = state.bankFilter;
     const q = f.q.trim().toLowerCase();
     return state.bank.filter(function (p) {
+      if (!groupMatches(p,'bankGroup')) return false;
       if (f.diff !== 'all' && p.difficulty !== f.diff) return false;
       if (f.cat !== 'all' && p.category !== f.cat) return false;
       if (f.out !== 'all' && p.outputType !== f.out) return false;
@@ -856,7 +867,7 @@
           const isUsed = state.usedIds.has(p.id);
           return '<article class="prob-card">' +
             '<div class="prob-card-top">' +
-            '<div><div class="prob-card-title">' + U.esc(p.title) + '</div><span class="prob-fname">' + U.esc(p.id) + ' · ' + U.esc(p.filename) + '</span></div>' +
+            '<div><div class="prob-card-title">' + groupLabel(p) + U.esc(p.title) + '</div><span class="prob-fname">' + U.esc(p.id) + ' · ' + U.esc(p.filename) + '</span></div>' +
             '<span class="tag ' + (isUsed ? 'tag-med' : 'tag-easy') + '">' + (isUsed ? 'Đã ra' : 'Chưa ra') + '</span>' +
             '</div>' +
             '<div class="prob-meta">' +
@@ -1674,7 +1685,7 @@
     }
 
     // Bank filters + JSON import/export
-    ['bankSearch', 'bankDiffFilter', 'bankCatFilter', 'bankOutFilter', 'bankExtraFilter'].forEach(function (id) {
+    ['bankGroup','bankSearch', 'bankDiffFilter', 'bankCatFilter', 'bankOutFilter', 'bankExtraFilter'].forEach(function (id) {
       const el = document.getElementById(id);
       if (!el) return;
       const evName = id === 'bankSearch' ? 'input' : 'change';

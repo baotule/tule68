@@ -27,7 +27,7 @@ function encode(exam,minutes,mode){
  return numberToCode(nums.reduce((n,v,i)=>n*dims[i]+v,0));
 }
 function decode(raw){
- const s=normalize(raw);
+ const s=normalize(raw);if(s.length!==8)return decode2(s);
  if(s.length!==8||Array.from(s).some(c=>!ABC.includes(c))||ABC[checksum(s.slice(0,7))]!==s[7])throw bad();
  let n=[...s.slice(0,7)].reduce((r,c)=>r*BASE+ABC.indexOf(c),0);
  const id='MA-'+s;
@@ -38,6 +38,45 @@ function decode(raw){
  return {id,display:format(s),year:(2024+y)+'-'+(2025+y),code:String(num).padStart(3,'0'),minutes:minutes+1,mode:['practice','exam'][mode],cfg:{diff:diffs[diff],level:levels[level],count:count+1,cats:categorySets[category].slice()}};
 }
 function matches(given,expected){return given.code===expected.code&&JSON.stringify(given.tasks)===JSON.stringify(expected.tasks)&&JSON.stringify(given.notes)===JSON.stringify(expected.notes);}
-const api={encode,decode,normalize,matches,sample:numberToCode(sampleNumber),categories:categorySets};
+const letters='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-';
+function wrap(n){
+ let s='';
+ while(n){s=ABC[Number(n%31n)]+s;n/=31n;}
+ s=s.padStart(10,'2');
+ return (s+ABC[checksum(s)]).match(/.{1,4}/g).join('-');
+}
+function encode2(exam,minutes,mode,starts=null){
+ const sample=exam.source==='sample',level=sample?3:levels.indexOf(exam.config?.level);
+ if(level<0||!/^[-_A-Za-z0-9]{1,24}$/.test(exam.code)||!['practice','exam'].includes(mode))throw bad();
+ let n=2n;
+ function put(x,bits){
+  if(!Number.isInteger(x)||x<0||x>=2**bits)throw bad();
+  n=(n<<BigInt(bits))+BigInt(x);
+ }
+ if(/^\d{3}$/.test(exam.code))put(+exam.code,10);
+ else{
+  for(const c of exam.code)put(letters.indexOf(c),6);
+  put(999+exam.code.length,10);
+ }
+ if(starts!==null)put(starts/60000,27);
+ put(+(starts!==null),1);put(+(mode==='exam'),1);put(minutes-1,8);put(level,2);
+ const ids=sample?[]:exam.items.map(it=>root.THT_ROOM_IDS.indexOf(it.problem.id));
+ for(const i of ids)put(i,11);
+ put(ids.length,3);
+ const code=wrap(n);decode2(normalize(code));return code;
+}
+function decode2(s){
+ if(s.length<11||s.length>61||[...s].some(c=>!ABC.includes(c))||ABC[checksum(s.slice(0,-1))]!==s.at(-1))throw bad();
+ let n=[...s.slice(0,-1)].reduce((x,c)=>31n*x+BigInt(ABC.indexOf(c)),0n);
+ const display=wrap(n);if(normalize(display)!==s)throw bad();
+ function take(bits){const x=BigInt(bits),v=Number(n% (1n<<x));n>>=x;return v;}
+ const count=take(3),ids=Array.from({length:count},()=>root.THT_ROOM_IDS[take(11)]).reverse();
+ const level=take(2),sample=level===3,minutes=1+take(8),mode=take(1)?'exam':'practice',starts=take(1)?take(27)*60000:null;
+ const key=take(10),code=key<1000?String(key).padStart(3,'0'):Array.from({length:key-999},()=>letters[take(6)]).reverse().join('');
+ if(n!==2n||minutes>240||(starts!==null&&mode==='practice')||ids.includes(undefined)||new Set(ids).size!==count||
+   (sample?count!==0||code!=='0312':count<1||count>6))throw bad();
+ return {version:2,id:'MA-'+s,display,sample,ids,code,minutes,mode,starts,level:levels[level]};
+}
+const api={encode2,encode,decode,normalize,matches,sample:numberToCode(sampleNumber),categories:categorySets};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.THTShortRoom=api;
 })(globalThis);

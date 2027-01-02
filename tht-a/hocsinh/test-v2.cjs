@@ -1,0 +1,30 @@
+'use strict';
+const a=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const root={};root.window=root;vm.createContext(root);
+for(const f of ['room-ids','room-index','manifest'])vm.runInContext(fs.readFileSync(__dirname+'/'+f+'.js','utf8'),root);
+for(const f of fs.readdirSync(__dirname+'/../data/meta').sort().filter(f=>/^meta_\d+.js$/.test(f)))vm.runInContext(fs.readFileSync(__dirname+'/../data/meta/'+f,'utf8'),root);
+const bank=root.THT_BANK_META_BATCHES.flat();
+a.deepEqual(bank.map(p=>[p.id,p.batch,p.category,p.difficulty].join()),root.THT_ROOM_INDEX.map(x=>x.join()));
+a.deepEqual(bank.map(p=>p.id),root.THT_ROOM_IDS);
+a.equal(bank.filter(p=>p.largeLimit).length,506);a.equal(bank.length,2000);
+global.THT_ROOM_IDS=root.THT_ROOM_IDS;
+const C=require('./short-room.js');
+a.equal(C.decode('22U2-YY9N').code,'001');a.equal(C.decode('Y6CH-95KU').code,'0312');
+for(const count of [1,2,3,4,5,6])for(const starts of [null,29999000*60000])for(const code of ['001','A-b','X'.repeat(24)]){
+ const items=bank.slice(-count).reverse().map(problem=>({problem}));
+ const key=C.encode2({config:{level:'tinh'},items,code},240,'exam',starts);
+ const r=C.decode(key.toLowerCase().replaceAll('-',' '));
+ a.equal(r.starts,starts);a.equal(r.minutes,240);a.equal(r.code,code);a.ok(r.id.length<=64);
+ a.deepEqual(r.ids,[...items].map(i=>i.problem.id));
+ a.throws(()=>C.decode(key.slice(0,-1)));
+ a.throws(()=>C.decode(key.slice(0,-1)+(key.endsWith('A')?'B':'A')));
+ if(code==='001')console.log(count,!!starts,C.normalize(key).length);
+}
+a.throws(()=>C.encode2({config:{level:'tinh'},code:'001',items:[{problem:bank[0]},{problem:bank[0]}]},1,'exam'));
+a.ok(C.decode(C.encode2({source:'sample',code:'0312'},23,'exam')).sample);
+const path=require('path'),cp=require('child_process'),os=require('os');
+const zip=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'bang-a-')),'hs.zip');
+cp.execFileSync('python',['pack.py',zip],{cwd:__dirname});
+const names=cp.execFileSync('python',['-c','import zipfile,sys;print("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))',zip],{encoding:'utf8'});
+a.deepEqual(names.trim().split('\n'),[...root.THT_OFFLINE_FILES,'BAT-DAU.txt']);
+a.doesNotMatch(names,/data\/|batch-ui|teacher-room/);

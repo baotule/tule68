@@ -1,24 +1,16 @@
-/* Uses temporary fake credentials and synthetic submissions, never school records. */
+/* Máy chủ cục bộ 8145. Chỉ dùng chế độ xem thử với bài giả. */
 'use strict';
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
-const {createHash,randomInt}=require('node:crypto');
-const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const folder=fs.mkdtempSync(path.join(os.tmpdir(),'tht-a-batch-'));
-const app=path.join(folder,'tht-a');fs.cpSync(path.dirname(__dirname),app,{recursive:true});
-const pin=String(randomInt(10000000,100000000));
-const hash=createHash('sha256').update('tule68-tht-a1:'+pin).digest('hex');
-const src=path.join(app,'js/app.js');
-fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a-f0-9]+/,'$1'+hash));
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined});
  try{
   const p=await b.newPage({viewport:{width:1280,height:900},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[], requests=[];p.on('pageerror',e=>errors.push(e.message));
   await p.route('https://**/*',r=>{requests.push(r.request().url());return r.abort();});
-  await p.goto(pathToFileURL(path.join(app,'index.html')).href);
-  await p.locator('#btnStartApp').click();await p.locator('#pinInput').fill(pin);await p.locator('#btnPinUnlock').click();
+  await p.goto('http://127.0.0.1:8145/tht-a/');
+  assert(await p.evaluate(()=>window.THTPreview?.guest));await p.click('#btnStartApp');
   await p.waitForFunction(()=>!!window.THTApp.state.currentExam);
   await p.locator('[data-tab=history]').click();await p.locator('[data-open-sample]').click();
   await p.waitForFunction(()=>THTApp.state.currentExam?.source==='sample');
@@ -32,7 +24,7 @@ fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a
   const item=(name,d)=>({name:name+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(d))});
   await p.locator('[data-tab=grade]').click();
   await p.locator('#batchFiles').setInputFiles([item('de',room),item('bai',attempt),item('khong-khop',{...attempt,candidate:'A08',examCode:'OTHER'})]);
-  await p.waitForFunction(()=>/không trùng đề/.test(document.querySelector('#batchStatus').textContent));
+  await p.waitForFunction(()=>document.querySelectorAll('#batchTable tbody tr').length===2);
   await p.locator('#batchRun').click();
   await p.waitForFunction(()=>/Đã chấm|Không chấm được/.test(document.querySelector('#batchStatus').textContent),null,{timeout:120000});
   assert.match(await p.locator('#batchStatus').innerText(),/Đã chấm 1\/2/,await p.locator('#batchTable').innerText());
@@ -46,10 +38,10 @@ fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a
   if(process.env.TEST_OUTPUT)await p.screenshot({path:path.join(process.env.TEST_OUTPUT,'batch-1280.png')});
   await p.locator('#batchClear').click();assert.equal(await p.locator('#batchTable tbody tr').count(),0);
   const s=await b.newPage({hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
-  s.on('pageerror',e=>errors.push(e.message));await s.goto(pathToFileURL(path.join(app,'hocsinh/index.html')).href);
+  s.on('pageerror',e=>errors.push(e.message));await s.goto('http://127.0.0.1:8145/tht-a/hocsinh/');
   await s.locator('#studentLang').click();await s.getByRole('button',{name:'Open sample'}).waitFor();
   await s.locator('#studentLang').click();await s.locator('#demo').click();await s.locator('#gateName').fill('Hà An');await s.locator('#gateClass').fill('5B');await s.locator('#candidate').fill('T01');await s.locator('#start').click();
-  const ed=s.locator('#code');await ed.fill('if a:  # comment');await ed.press('End');await ed.press('Enter');
+  await s.click('[data-view=write]');const ed=s.locator('#code');await ed.fill('if a:  # comment');await ed.press('End');await ed.press('Enter');
   assert.equal(await ed.inputValue(),'if a:  # comment\n    ');
   await ed.press('Control+z');assert.equal(await ed.inputValue(),'if a:  # comment');
   await ed.fill('    print(a)');await ed.press('End');
@@ -63,5 +55,5 @@ fs.writeFileSync(src,fs.readFileSync(src,'utf8').replace(/(const PIN_HASH = ')[a
   await s.locator('#submit').click();assert.match(await s.locator('#submitMissing').innerText(),/chưa viết mã/);
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
   console.log('PASS: isolated real Python scores correct/wrong/blank; mismatched exam; CSV BOM; Enter, beforeinput, undo, touch keys, caret, bilingual lobby and blank count.');
- }finally{await b.close();fs.rmSync(folder,{recursive:true,force:true});}
+ }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
