@@ -1,47 +1,30 @@
 (function(){
 'use strict';
 const doc=document,html=doc.documentElement,$=id=>doc.getElementById(id);
-const palettes=[
- ['original','Giao diện gốc','f2f5fb ffffff 16244a 5a6989 1d4aa8','0f1729 17223a e8eef9 93a2c2 6ea0f5'],
- ['dawn','Bình minh','fff8ee fffdf8 3b281c 6e5344 a3410e','231911 35261e fff3df e3c3a8 ffb075'],
- ['bamboo','Rừng tre','f1f6e8 fcfdf5 1e3324 465e49 2d652d','101f16 1e3324 efffea b9d5b4 9ae08b'],
- ['sea','Biển xanh','ecf7f8 f8fefe 123442 3f5f6a 096775','09232d 123442 e4fbff acd4dc 74deed'],
- ['grid','Giấy kẻ ô học trò','fbf8ee fffef8 263657 4d5872 31528a','171f33 263657 fffef8 c4d3ec 99c9ff'],
- ['chalk','Bảng đen phấn trắng','f3f5ef ffffff 1f332d 465b53 254f43','102923 193d33 f3fff4 c0dbce 97eac8'],
- ['stars','Ngân hà dịu mắt','f3f2fb fdfcff 2c2b50 555475 4d458f','191833 2c2b50 f5f3ff d1cfee c2baff']
-];
 const paletteKey='tht-a:palette-v1',reduceKey='tht-a:reduce-v1';
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+function clearLegacyPalette(){
+ try{localStorage.removeItem(paletteKey);}catch{}
+ try{const k=window.THTPreview?.key(paletteKey);if(k&&k!==paletteKey)localStorage.removeItem(k);}catch{}
+}
 function load(){
- html.dataset.palette=palettes.find(p=>p[0]===read(paletteKey))?.[0]||'original';
+ clearLegacyPalette();
  html.toggleAttribute('data-still',read(reduceKey)==='1');
 }
 load();
-addEventListener('storage',e=>{if(!e.key||[paletteKey,reduceKey].includes(e.key))load()});
+addEventListener('storage',e=>{if(!e.key||[paletteKey,window.THTPreview?.key(paletteKey),reduceKey].includes(e.key))load()});
+addEventListener('pageshow',clearLegacyPalette);
 const reduced=()=>html.hasAttribute('data-still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(parent,tag,label,cls){
  const n=doc.createElement(tag);if(label!=null)n.textContent=label;
  if(cls)n.className=cls;if(tag==='button')n.type='button';parent.append(n);return n;
 }
 function options(panel){
- const box=el(panel,'section',null,'paletteOptions');
- el(box,'b','Chủ đề màu');
- const row=el(box,'div',null,'swatches');
- for(const [id,name,light,dark] of palettes){
-  const btn=el(row,'button',null,'sample4');
-  const colors=(html.dataset.theme==='dark'?dark:light).split(' ');
-  const sw=el(btn,'i');sw.style.cssText='background-color:#'+colors[0]+';border-color:#'+colors[4]+';color:#'+colors[1];
-  el(btn,'span',id==='original'?'Về giao diện gốc':name);
-  btn.setAttribute('aria-pressed',String(html.dataset.palette===id));
-  btn.onclick=()=>{
-   save(paletteKey,id);html.dataset.palette=id;
-   for(const b of row.children)b.setAttribute('aria-pressed',String(b===btn));
-   if(!reduced())sw.animate([{transform:({dawn:'translateY(8px)',sea:'translateX(-8px)',grid:'rotateY(80deg)',chalk:'scaleX(.1)',stars:'scale(.25)',bamboo:'rotate(-40deg)'})[id]||'scale(.9)',opacity:.4},{transform:'none',opacity:1}],350);
-  };
- }
+ const box=el(panel,'section',null,'motionOptions');
  const label=el(box,'label'),input=el(label,'input');input.type='checkbox';input.checked=html.hasAttribute('data-still');
- input.onchange=()=>{html.toggleAttribute('data-still',input.checked);save(reduceKey,input.checked?'1':'0')};label.append(' Giảm chuyển động');
+ input.onchange=()=>{html.toggleAttribute('data-still',input.checked);save(reduceKey,input.checked?'1':'0')};
+ label.append(html.lang==='en'?' Reduce motion':' Giảm chuyển động');
 }
 function move(n,frames,ms=320){
  if(!n||reduced()||doc.hidden)return;
@@ -169,5 +152,5 @@ function wheel(host,items){
   else if(/^[1-5]$/.test(e.key))buttons[+e.key-1]?.click();
  };
 }
-window.Motion4={palettes,options,slide,progress,chart,hold,wheel};
+window.Motion4={options,slide,progress,chart,hold,wheel};
 })();
