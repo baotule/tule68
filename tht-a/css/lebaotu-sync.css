@@ -77,3 +77,6 @@ html[data-tht-student][data-theme=dark]:root:not([data-paper]) body.a-grid .site
 /* Hộp thoại nổi trên nội dung: không dùng làm mờ nền, nên nền hộp thoại phải đặc để chữ phía sau không lộ qua. */
 dialog,.modal,.product-dialog,.a-appearance{background:linear-gradient(150deg,#f7fbff,#e8f1fc)!important;color:var(--g-ink)}
 html[data-theme=dark] dialog,html[data-theme=dark] .modal,html[data-theme=dark] .product-dialog,html[data-theme=dark] .a-appearance{background:linear-gradient(150deg,#14264a,#0e1c38)!important}
+/* Khung lớn chứa nút (ví dụ Chấm bài Phòng làm bài) không được co lại khi bấm nút bên trong, nếu không nút trượt khỏi con trỏ và cú bấm bị mất. */
+:is(.card,.panel,.tile,.prob-card,.hist-item,.history-item)[data-m3-pressed="true"]:has(:is(button,a,summary,input,select,textarea,label):active){scale:none!important;translate:none!important}
+:is(.card,.panel,.tile,.prob-card,.hist-item,.history-item):active:has(:is(button,a,summary,input,select,textarea,label):active){transform:none!important;scale:none!important;translate:none!important}
