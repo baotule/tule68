@@ -63,3 +63,15 @@ Dùng sự kiện ủy quyền cho phần tử tạo sau. Vào 320 ms, ra 190 ms
 Tạo kỳ thi trong Phát đề cho học sinh. Chọn Vào thi, nhập giờ Việt Nam, tên và các khối/lớp. Phòng quyết định đề và giờ, bộ lọc lớp chỉ áp dụng khi tổng hợp. Chấm và duyệt trên máy giáo viên. Tên kỳ thi, lớp tham gia lưu cục bộ, chưa kèm theo bản sao lưu sổ điểm. Mỗi lần đổi quy tắc phải tổng hợp và duyệt lại. Cùng điểm cùng giải, thứ tự 1, 1, 3 khi hai em đứng đầu bằng điểm.
 
 QR dùng BA1, mã kiểm tra toàn bài, số phần, tổng phần, dữ liệu gzip dạng Base64 và mã kiểm tra phần. Một phần tối đa 2.025 byte nén. Quá 16 phần dùng JSON. Mã kiểm tra phát hiện lỗi truyền, không xác thực danh tính. Chỉ giáo viên xem QR vì dữ liệu chứa tên và bài làm. Không có BarcodeDetector thì nạp tệp JSON. Dùng lại qrcode-generator của Kazuhiko Arase, MIT, kèm giấy phép trong ZIP.
+### Vòng kiểm tra bổ sung ở 360 × 740
+Chromium, hồ sơ trống, test-access.cjs đọc màu chữ và nền đặc từ getComputedStyle, gồm bảng gốc và sáu chủ đề, Sáng và Tối. Chỉ tính khi truy được nền đặc, không suy ra màu từ gradient hay ảnh.
+
+| Màn | Số phép đo | Tương phản thấp nhất |
+|---|---:|---:|
+| Sảnh giáo viên | 42 | 6,22 |
+| Soạn đề | 98 | 6,22 |
+| Sảnh học sinh | 70 | 6,04 |
+| Viết mã | 112 | 5,13 |
+| Kết quả | 98 | 5,50 |
+
+Nâng vùng chạm thanh trên từ 36 lên 46 px. Các nút, liên kết, trường văn bản, select và summary hiển thị được đo ở năm màn đều ít nhất 46 × 46. Chưa tính file input ẩn, checkbox, radio hoặc mọi hộp thoại. Kiểm phím mũi tên đổi tab, Escape rồi Tab rời trình soạn, giảm chuyển động hệ thống, công tắc và giữ phím chốt. Chạy Python, thấy kết quả ở tốc độ CPU giả lập 4× chậm hơn. Không suy ra tốc độ khung hình hay kết quả trên máy thật.

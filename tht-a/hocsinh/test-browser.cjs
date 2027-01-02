@@ -10,9 +10,11 @@ const BASE='/tule68/tht-a';
 const cssMime={'.jpeg':'image/jpeg','.svg':'image/svg+xml','.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.ttf':'font/ttf'};
 const server=http.createServer((req,res)=>{
  try{const url=new URL(req.url,'http://localhost'),name=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
- if(!name.startsWith(BASE+'/'))return res.writeHead(404).end();
- const p=path.resolve(app,'.'+decodeURIComponent(name.slice(BASE.length)));
- if(!p.startsWith(app+path.sep))return res.writeHead(404).end();
+ const packed=name.startsWith('/packed/');
+ const folder=packed?path.resolve(dir):app;
+ if(!packed&&!name.startsWith(BASE+'/'))return res.writeHead(404).end();
+ const p=path.resolve(folder,'.'+decodeURIComponent(name.slice(packed?7:BASE.length)));
+ if(!p.startsWith(folder+path.sep))return res.writeHead(404).end();
  const b=fs.readFileSync(p);res.setHeader('Content-Type',cssMime[path.extname(p)]||'application/octet-stream');res.end(b);
  }catch{res.writeHead(404).end();}
 });
@@ -22,6 +24,7 @@ async function start(p){
  await p.locator('#gateName').fill('Nguyễn An');await p.locator('#gateClass').fill('5A');await p.locator('#candidate').fill('A07');await p.locator('#start').click();await p.locator('#workspace').waitFor();
 }
 async function expectRun(p,code,needle){
+ if(await p.locator('[data-view=write]').isVisible())await p.click('[data-view=write]');
  await p.locator('#code').fill(code);await p.locator('#run').click();
  await p.waitForFunction(needle=>[...document.querySelectorAll('#cases summary')].some(s=>s.textContent.includes(needle)),needle,{timeout:50000});
 }
@@ -75,13 +78,32 @@ async function run(){
   if(env)await welcome.screenshot({path:path.join(env,'chao-online-1280.png'),fullPage:true});
   await welcome.close();await teacher.close();
   console.log('PASS · Từ Bảng A mở tab học sinh cùng đường dẫn; logo HNH và hoạt cảnh tải trên web');
-  const p=await browser.newPage({viewport:{width:1280,height:870},acceptDownloads:true});
+  let p=await browser.newPage({viewport:{width:1280,height:870},acceptDownloads:true});
   const errors=[],outgoing=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('https://**/*',r=>{outgoing.push(r.request().url());return r.abort();});
-  await p.goto(file);await p.locator('#demo').click();await start(p);
+  let location=file;
+  try{await p.goto(file)}
+  catch(e){
+   if(!e.message.includes('ERR_BLOCKED_BY_ADMINISTRATOR'))throw e;
+   console.warn('SKIP file:// · ERR_BLOCKED_BY_ADMINISTRATOR. Tiếp tục kiểm tra qua HTTP cục bộ.');
+   location=new URL('/packed/hocsinh/',web).href;await p.close();p=await browser.newPage({viewport:{width:1280,height:870}});p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>{outgoing.push(r.request().url());return r.abort()});await p.goto(location);
+  }
+  await p.locator('#demo').click();await start(p);
   await expectRun(p,'a, b = map(int, input().split())\nprint(a + b)','Đúng');
   assert.match(await p.locator('#result').innerText(),/2\/2/);
+  await p.context().setOffline(true);
+  await p.click('#customMode');
+  await p.fill('#trial','3\n5');
+  await p.fill('#code','print(int(input()) + int(input()))');
+  await p.click('#run');await p.waitForFunction(()=>document.querySelector('#cases pre')?.textContent==='8');
+  await p.click('#clearTrial');await p.fill('#code','print(77)');await p.click('#run');
+  await p.waitForFunction(()=>document.querySelector('#cases pre')?.textContent==='77');
+  await p.fill('#code','while True: pass');await p.click('#run');await p.click('#halt');
+  assert.match(await p.textContent('#result'),/Đã dừng/);
+  await p.waitForTimeout(1200);assert.equal(await p.textContent('#cases'),'');
+  await p.context().setOffline(false);await p.click('#examplesMode');
+  console.log('PASS · Python đã nạp, ngắt mạng, nhiều dòng, đầu vào rỗng và dừng');
   await expectRun(p,'def tong(a, b):\n    if b < 0:  # Số âm\n        return a - abs(b)\n    return a + b\na, b = map(int, input().split())\nprint(tong(a, b))','Đúng');
   assert.equal(await p.locator('#codeInk .py-keyword').first().textContent(),'def');
   assert.equal(await p.locator('#codeInk .py-comment').first().textContent(),'# Số âm');
@@ -103,11 +125,11 @@ async function run(){
   await p.reload();await p.locator('#workspace').waitFor();
   assert.match(await p.locator('#code').inputValue(),/a \+ b/);
   assert.deepEqual(outgoing,[]);
-  await p.locator('#submit').click();await p.locator('#confirmSubmit button[value=submit]').click();
+  await p.locator('#submit').click();await p.getByText('Xác nhận từng bước').click();await p.getByText('Chốt bài ngay').click();
   let pending=p.waitForEvent('download');await p.locator('#exportFinal').click();
   let saved=JSON.parse(fs.readFileSync(await (await pending).path(),'utf8'));
   assert.equal(saved.answers[1].code,'print(3)');assert.equal(saved.candidate,'A07');
-  console.log('PASS · ZIP giải nén: Python đúng/sai/TLE, chạy lại, không ra mạng, nháp qua tải lại, chốt và tải bài nhiều câu');
+  console.log(location===file?'file://':'HTTP','PASS · Python đúng/sai/TLE, chạy lại, không ra mạng, nháp qua tải lại, chốt và tải bài nhiều câu');
   assert.deepEqual(errors,[]);await p.close();
 
   const o=await browser.newPage({viewport:{width:390,height:860},colorScheme:'dark'});
@@ -132,7 +154,7 @@ async function run(){
 
   const off=await browser.newPage();
   await off.clock.install({time:new Date(2026,11,17,8,0,0)});
-  await off.goto(file);await off.locator('#join').click();await off.locator('#file').setInputFiles({name:'de.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(draft('offline-timer')))});
+  await off.goto(location);await off.locator('#join').click();await off.locator('#file').setInputFiles({name:'de.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(draft('offline-timer')))});
   await off.locator('#candidate').fill('A07');await off.locator('#verifyRoom').fill('BAD');await off.locator('#start').click();
   assert.match(await off.locator('#message').innerText(),/chưa khớp/);await off.locator('#verifyRoom').fill('001');
   await start(off);await off.locator('#code').fill('print(42)');
@@ -142,7 +164,7 @@ async function run(){
   await off.clock.fastForward(31e3);await off.locator('#finished').waitFor();
   assert.match(await off.locator('#finishHeading').innerText(),/hết giờ/);
   await off.reload();await off.locator('#finished').waitFor();await off.close();
-  console.log('PASS · Đồng hồ offline không đặt lại sau tải trang; hết giờ khóa bài nhưng còn tải được');
+  console.log(location===file?'file://':'HTTP','PASS · Đồng hồ không đặt lại sau tải trang; hết giờ khóa bài nhưng còn tải được');
 
   const timed=await browser.newPage();
   const begins=Date.UTC(2026,11,17,1,0,0);
