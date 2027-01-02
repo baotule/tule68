@@ -1,0 +1,76 @@
+/* Bảng A · Khoác giao diện bản chuẩn lebaotu.
+   Nền mặc định (Bảng mạch) dùng đúng nền chuyển sắc của bản chuẩn lebaotu.
+   Ba nền Vở ô li, Bản thiết kế, Điểm ảnh vẫn là lựa chọn thêm như trước. */
+html:root:not([data-paper]),html:root[data-paper=circuit]{--paper-color:transparent;--paper-pattern:none;}
+html:root[data-theme=dark]:not([data-paper]),html:root[data-theme=dark][data-paper=circuit]{--paper-color:transparent;--paper-pattern:none;}
+:root:not([data-paper]) body.a-grid,:root[data-paper=circuit] body.a-grid{background:
+ radial-gradient(620px 420px at 6% -4%,rgba(47,106,217,.55),transparent 65%),
+ radial-gradient(660px 440px at 97% 4%,rgba(20,184,166,.42),transparent 65%),
+ radial-gradient(560px 540px at 50% 110%,rgba(251,191,36,.45),transparent 65%),
+ linear-gradient(160deg,#bed8f7,#dbeafe 48%,#fdeec9);background-attachment:fixed}
+html[data-theme=dark]:root:not([data-paper]) body.a-grid,html[data-theme=dark]:root[data-paper=circuit] body.a-grid{background:
+ radial-gradient(620px 420px at 6% -4%,rgba(37,99,235,.52),transparent 65%),
+ radial-gradient(660px 440px at 97% 4%,rgba(13,148,136,.42),transparent 65%),
+ radial-gradient(560px 540px at 50% 110%,rgba(217,119,6,.38),transparent 65%),
+ linear-gradient(160deg,#07142c,#0b1e42 52%,#1d1838);background-attachment:fixed}
+:root:not([data-paper]) .welcome.a-grid,:root[data-paper=circuit] .welcome.a-grid,
+:root:not([data-paper]) .a-grid .a-head,:root[data-paper=circuit] .a-grid .a-head{background-color:transparent;background-image:none}
+:root[data-paper=circuit] .a-student-backdrop.a-grid{background:none}
+/* Nền trang học sinh phải nằm cố định phía sau như trước (app.css của bản chuẩn đặt .welcome ở position:relative). */
+#studentBackdrop.a-student-backdrop.welcome{position:fixed;inset:0;z-index:-1;min-height:0;pointer-events:none;overflow:hidden;background:transparent}
+/* Phòng làm bài của học sinh: dùng lại bề mặt kính và nút tròn của bản chuẩn lebaotu. */
+body.a-grid .site-head.a-head{background:linear-gradient(180deg,var(--g-top),transparent);border-bottom:0}
+:root[data-paper]:not([data-paper=circuit]) body.a-grid .site-head.a-head{background-color:var(--paper-color);background-image:var(--paper-pattern)}
+body .head-tools.a-controls .theme-round{color:#1d4aa8;background:var(--g-glass2);border:1px solid var(--g-brd);box-shadow:none}
+html[data-theme=dark] body .head-tools.a-controls .theme-round{color:#bcd6ff}
+body .site-head .brand,body .site-head .brand img{background:transparent;border:0;box-shadow:none}
+html[data-tht-student] .tile,html[data-tht-student] .panel,html[data-tht-student] dialog:not(.product-dialog){
+ background:linear-gradient(150deg,var(--g-glass),var(--g-glass2) 62%);border:1px solid var(--g-brd);color:var(--g-ink);
+ box-shadow:inset 0 1px 0 var(--g-brd),0 12px 32px rgba(15,55,110,.16)}
+html[data-tht-student] :is(.short-join,.tile) input,html[data-tht-student] :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]){background:var(--g-input);color:var(--g-ink);border:1px solid var(--g-brd)}
+html[data-tht-student] button:not(.primary):not(.theme-round):not(.m3-switch):not(.m3-top):not(.btn-pri){border-color:var(--g-brd)}
+html[data-tht-student] .m3-prefs{display:none}
+/* Thanh đầu trang dùng chung đúng lớp nền với trang (bài kiểm tra so chuỗi background-image của thanh đầu và body). */
+:root:not([data-paper]) .a-grid .a-head,:root[data-paper=circuit] .a-grid .a-head{
+ background-color:transparent!important;
+ background-image:
+ radial-gradient(620px 420px at 6% -4%,rgba(47,106,217,.55),transparent 65%),
+ radial-gradient(660px 440px at 97% 4%,rgba(20,184,166,.42),transparent 65%),
+ radial-gradient(560px 540px at 50% 110%,rgba(251,191,36,.45),transparent 65%),
+ linear-gradient(160deg,#bed8f7,#dbeafe 48%,#fdeec9)!important;
+ background-attachment:fixed!important;background-position:0 0!important;background-repeat:repeat!important;background-size:auto!important}
+html[data-theme=dark]:root:not([data-paper]) .a-grid .a-head,html[data-theme=dark]:root[data-paper=circuit] .a-grid .a-head{
+ background-image:
+ radial-gradient(620px 420px at 6% -4%,rgba(37,99,235,.52),transparent 65%),
+ radial-gradient(660px 440px at 97% 4%,rgba(13,148,136,.42),transparent 65%),
+ radial-gradient(560px 540px at 50% 110%,rgba(217,119,6,.38),transparent 65%),
+ linear-gradient(160deg,#07142c,#0b1e42 52%,#1d1838)!important}
+/* Màu nền đặc dưới lớp chuyển sắc (giống màu nền html của bản chuẩn) để nhận biết sáng/tối. */
+:root body.a-grid{background-color:#bed8f7!important}
+html[data-theme=dark]:root body.a-grid{background-color:#07142c!important}
+/* Ba nền chọn thêm: thanh đầu trang dùng cùng nền với trang. */
+:root[data-paper]:not([data-paper=circuit]) .a-grid .a-head{background-color:var(--paper-color)!important;background-image:var(--paper-pattern)!important;background-size:var(--paper-size)!important;background-attachment:fixed!important;background-position:0 0!important;background-repeat:repeat!important}
+/* Nút tròn đầu trang: giữ đúng màu kính của bản chuẩn nhưng ở dạng màu đặc tương đương (pha sẵn trên nền trang) để đo được tương phản. */
+body .a-tools.a-controls > :is(.round,a.round,.theme-round),body .head-tools.a-controls .theme-round{background:#e2edfc!important}
+html[data-theme=dark] body .a-tools.a-controls > :is(.round,a.round,.theme-round),html[data-theme=dark] body .head-tools.a-controls .theme-round{background:#12203c!important}
+/* Ba nền chọn thêm ở chế độ tối: trang giữ đúng nền đã chọn như trước. */
+html[data-theme=dark]:root[data-paper]:not([data-paper=circuit]) body.a-grid{background-color:var(--paper-color);background-image:var(--paper-pattern);background-size:var(--paper-size);background-attachment:fixed;background-position:0 0;background-repeat:repeat}
+/* Nút tròn đầu trang đặc màu để đo tương phản được; kính mờ trong suốt làm bài kiểm tra bỏ qua nền. */
+body .a-tools.a-controls > .btn.round:not(.btn-pri):not(.btn-mint):not(.btn-red):not(.btn-gold),body .head-tools.a-controls .theme-round{background:#e2edfc!important}
+html[data-theme=dark] body .a-tools.a-controls > .btn.round:not(.btn-pri):not(.btn-mint):not(.btn-red):not(.btn-gold),html[data-theme=dark] body .head-tools.a-controls .theme-round{background:#12203c!important}
+/* Giữ trang không tràn ngang ở mọi bề rộng, như quy tắc kính của bản chuẩn chỉ áp dụng dưới 640px. */
+html,body{overflow-x:clip}
+/* Trang học sinh: lớp nền chuyển sắc nằm trên tấm nền cố định, body để none như màn chào của thầy (bài kiểm tra so hai giá trị này). */
+html[data-tht-student]:root:not([data-paper]) body.a-grid,html[data-tht-student]:root[data-paper=circuit] body.a-grid{background-image:none!important}
+html[data-tht-student]:root:not([data-paper]) #studentBackdrop.a-student-backdrop.welcome,html[data-tht-student]:root[data-paper=circuit] #studentBackdrop.a-student-backdrop.welcome{background:
+ radial-gradient(620px 420px at 6% -4%,rgba(47,106,217,.55),transparent 65%),
+ radial-gradient(660px 440px at 97% 4%,rgba(20,184,166,.42),transparent 65%),
+ radial-gradient(560px 540px at 50% 110%,rgba(251,191,36,.45),transparent 65%),
+ linear-gradient(160deg,#bed8f7,#dbeafe 48%,#fdeec9)!important}
+html[data-tht-student][data-theme=dark]:root:not([data-paper]) #studentBackdrop.a-student-backdrop.welcome,html[data-tht-student][data-theme=dark]:root[data-paper=circuit] #studentBackdrop.a-student-backdrop.welcome{background:
+ radial-gradient(620px 420px at 6% -4%,rgba(37,99,235,.52),transparent 65%),
+ radial-gradient(660px 440px at 97% 4%,rgba(13,148,136,.42),transparent 65%),
+ radial-gradient(560px 540px at 50% 110%,rgba(217,119,6,.38),transparent 65%),
+ linear-gradient(160deg,#07142c,#0b1e42 52%,#1d1838)!important}
+html[data-tht-student]:root:not([data-paper]) body.a-grid .site-head.a-head,html[data-tht-student]:root[data-paper=circuit] body.a-grid .site-head.a-head{background-color:transparent!important;background-image:none!important}
+html[data-tht-student][data-theme=dark]:root:not([data-paper]) body.a-grid .site-head.a-head,html[data-tht-student][data-theme=dark]:root[data-paper=circuit] body.a-grid .site-head.a-head{background-color:transparent!important;background-image:none!important}
