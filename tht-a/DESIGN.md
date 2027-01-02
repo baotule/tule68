@@ -61,3 +61,9 @@ Giao diện E kết hợp hai trục đã được duyệt từ bản mẫu:
 - Không `backdrop-filter`, không `transition: all`, chỉ animate `transform` và `opacity`.
 - Vùng chạm tối thiểu `46×46px`, tương phản đạt chuẩn WCAG AA ở cả Sáng và Tối, vòng focus bàn phím `3px`, không emoji, không từ ngữ bị cấm.
 - Giữ nguyên ngân hàng bài, mã phòng v1/v2, chấm hàng loạt, lịch sử điểm, hội thi, QR nhiều mảnh + đọc QR ảnh, nhân vật gốc, câu tôn sư trọng đạo và dòng ghi công tác giả.
+
+## Thanh chức năng ổn định trên điện thoại — 02/01/2027
+
+- Trên màn hình đến 980px, thanh chức năng giáo viên luôn hiển thị ngay dưới đầu trang. Vị trí bám theo chiều cao thực của đầu trang; thanh có sẵn trong HTML và giữ nguyên chiều cao.
+- Các nút chủ đề được tái sử dụng khi đổi lựa chọn, giữ nguyên hiệu ứng quạt thẻ của Motion UI 5. Nhãn thẻ xuống dòng đầy đủ, không dùng dấu ba chấm; tất cả tên thẻ chức năng viết theo kiểu câu.
+- Phần cuối trang dành thêm khoảng trống cho thanh địa chỉ Safari và vùng an toàn phía dưới. Khi đóng bảng chủ đề, tiêu điểm trở về nút mở bảng mà không cuộn trang.

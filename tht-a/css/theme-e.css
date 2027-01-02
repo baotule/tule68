@@ -497,7 +497,7 @@ h1, h2, h3, .w-title, .card-title, .lead-h, .intro h1, .question h2, .dialog-hea
 }
 .app-shell > .nav-wrap .tab-btn span:not(.cnt) {
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
 }
 .app-shell > .nav-wrap .tab-btn .cnt {
   margin-left: auto;
@@ -967,4 +967,97 @@ html body .m5-wheel-wrap,
 html body .m5-wheel {
  min-width: 0;
  max-width: 100%;
+}
+
+/* Thanh chức năng giáo viên ổn định; nội dung hiển thị đầy đủ trên điện thoại. */
+@media screen {
+ html:not([data-tht-student]) body {
+   overflow-x: clip;
+ }
+ html body #appShell > .topbar {
+   position: -webkit-sticky;
+   position: sticky;
+   top: 0;
+ }
+ html body #appShell > .nav-wrap {
+   display: flex;
+   visibility: visible;
+   opacity: 1;
+   transform: none;
+   animation: none;
+   transition: none;
+   box-sizing: border-box;
+   flex: none;
+ }
+ html body #appShell > .nav-wrap .tab-btn,
+ html body #appShell > .nav-wrap .tab-btn span {
+   text-transform: none;
+   font-variant: normal;
+ }
+ html body #appShell > .nav-wrap .tab-btn span:not(.cnt) {
+   overflow: visible;
+   text-overflow: clip;
+   white-space: normal;
+   overflow-wrap: anywhere;
+ }
+ html body #cfgCatPills {
+   max-height: none;
+   overflow: visible;
+   padding: 6px 4px 10px;
+ }
+ html body :is(.cat-pill,.chip,.level-opt,.seg-row button,.view-tabs button,.m5-wheel-item,.tag,.bank-combo-button),
+ html body :is(.cat-pill,.chip,.level-opt,.seg-row button,.view-tabs button,.m5-wheel-item,.tag,.bank-combo-button) :is(span,strong),
+ html body :is(.topbar-title strong,.topbar-title span,#roomTitle) {
+   box-sizing: border-box;
+   white-space: normal;
+   overflow-wrap: anywhere;
+   text-overflow: clip;
+   -webkit-line-clamp: unset;
+   line-clamp: unset;
+ }
+ html body :is(.topbar-title strong,.topbar-title span,.bank-combo-button,#roomTitle) {
+   overflow: visible;
+ }
+ html body #cfgCatPills .cat-pill {
+   max-width: 100%;
+   min-width: 46px;
+   height: auto;
+   line-height: 1.35;
+ }
+ html body :is(.level-opt,.tab-btn,.btn) {
+   transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+ }
+ @media (max-width: 980px) {
+   html body #appShell > .nav-wrap {
+     position: -webkit-sticky;
+     position: sticky;
+     top: var(--teacher-header-h, var(--topbar-h, 76px));
+     z-index: 35;
+     min-height: 67px;
+     background: var(--bg);
+   }
+   html body #appShell > .nav-wrap .nav-tabs {
+     min-height: 56px;
+     overflow-y: hidden;
+     padding: 4px 3px;
+   }
+   html:not([data-tht-student]) {
+     scroll-padding-top: calc(var(--teacher-header-h, 64px) + var(--teacher-nav-h, 72px) + 12px);
+     scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+   }
+   html body #appShell > .main-wrap {
+     padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+   }
+   html body {
+     padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+   }
+ }
+ @media (min-width: 981px) {
+   html body #appShell > .nav-wrap {
+     top: var(--teacher-header-h, var(--topbar-h, 76px));
+   }
+   html body #appShell > .main-wrap {
+     padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+   }
+ }
 }

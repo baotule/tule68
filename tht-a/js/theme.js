@@ -42,7 +42,7 @@
     button.setAttribute('aria-controls',panel.id);
     button.setAttribute('aria-expanded','false');
     const close=(focus=false)=>{
-      panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus();
+      panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus({preventScroll:true});
     };
     function render(){
       const lang=currentLang(), en=lang==='en';
@@ -88,13 +88,36 @@
       render();panel.hidden=false;button.setAttribute('aria-expanded','true');
       if(e.detail===0){
         const first=panel.querySelector('[data-lang][aria-pressed="true"]')||panel.querySelector('button');
-        first?.focus();
+        first?.focus({preventScroll:true});
       }
     });
     document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))close();});
     document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){e.preventDefault();close(true);}});
     window.addEventListener('storage',e=>{if(e.key===langKey&&!panel.hidden)render();});
   }
+  // Thanh chức năng bám ngay dưới đầu trang, kể cả khi đầu trang xuống dòng.
+  function trackTeacherHeader(){
+    const app=document.getElementById('appShell');
+    const header=app&&app.querySelector(':scope > .topbar');
+    const nav=app&&app.querySelector(':scope > .nav-wrap');
+    if(!header||!nav)return;
+    let last='';
+    const measure=()=>{
+      const h=header.getBoundingClientRect().height,nh=nav.getBoundingClientRect().height;
+      if(!h||!nh)return;
+      const key=h+':'+nh;
+      if(key===last)return;
+      last=key;
+      document.documentElement.style.setProperty('--teacher-header-h',h+'px');
+      document.documentElement.style.setProperty('--teacher-nav-h',nh+'px');
+    };
+    measure();
+    if(root.ResizeObserver){const ro=new root.ResizeObserver(measure);ro.observe(header);ro.observe(nav);}
+    root.addEventListener('resize',measure,{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trackTeacherHeader,{once:true});
+  else trackTeacherHeader();
+
   const scrollLine=()=>document.querySelectorAll('.a-head').forEach(el=>el.toggleAttribute('data-scrolled',window.scrollY>2));
   window.addEventListener('scroll',scrollLine,{passive:true});
   window.addEventListener('pageshow',scrollLine);

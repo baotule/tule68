@@ -496,7 +496,22 @@
         const on = state.cfg.cats.indexOf(c.id) !== -1;
         html += '<button type="button" class="cat-pill' + (on ? ' on' : '') + '" data-cat-pick="' + c.id + '">' + U.esc(c.name) + '</button>';
       });
-      catWrap.innerHTML = html;
+      // Giữ nguyên nút chủ đề để bảo toàn tiêu điểm, vị trí cuộn và chuyển động.
+      const existing = Array.from(catWrap.children);
+      const choices = [{id:'ALL',name:'Trộn tất cả',on:allOn}].concat(M.categories.map(function(c){
+        return {id:c.id,name:c.name,on:state.cfg.cats.indexOf(c.id)!==-1};
+      }));
+      const same = existing.length === choices.length && existing.every(function(b,i){
+        return b.getAttribute('data-cat-pick') === String(choices[i].id) && b._sourceName === choices[i].name;
+      });
+      if(same){
+        existing.forEach(function(b,i){
+          if(b.classList.contains('on') !== choices[i].on)b.classList.toggle('on',choices[i].on);
+        });
+      }else{
+        catWrap.innerHTML = html;
+        Array.from(catWrap.children).forEach(function(b,i){b._sourceName=choices[i].name;});
+      }
     }
   }
 
@@ -1310,7 +1325,10 @@
     if (tabId === 'grade') {
       updateEditorGutter();
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.scrollY > 0) {
+      const still = document.documentElement.hasAttribute('data-still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    }
   }
 
   function enterApp(opts) {
