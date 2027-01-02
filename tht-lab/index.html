@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="vi" data-theme="petrol" data-mode="light" data-reduce="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Xưởng Gỡ Lỗi — Phòng thí nghiệm gỡ lỗi Scratch và Python tiểu học hoạt động ngoại tuyến">
+  <meta name="color-scheme" content="light dark">
+  <title>Xưởng Gỡ Lỗi · Phòng Thí Nghiệm Tin Học Tiểu Học</title>
+  <link rel="stylesheet" href="style.css?v=signal-1000">
+</head>
+<body>
+  <!-- Kho biểu tượng SVG đồng bộ viewBox 24x24, nét 1.9, bo đầu/góc -->
+  <svg aria-hidden="true" class="symbol-bank">
+    <defs>
+      <symbol id="i-theme" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5h-.5a2 2 0 0 1 0-4h5a3 3 0 0 0 3-3c0-3.3-4-6-9-6Z"/>
+        <circle cx="7.5" cy="11" r="0.8"/>
+        <circle cx="9.5" cy="7.5" r="0.8"/>
+        <circle cx="14.5" cy="6.8" r="0.8"/>
+      </symbol>
+      <symbol id="i-mode" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8 19 12 7.5 19.2Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14M18.5 5.5 8 12l10.5 6.5Z"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5.5 5.5 16 12 5.5 18.5Z"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 9.5a8 8 0 1 1 1.3 8.2M4.5 4.5v5h5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-3-3Z"/></symbol>
+      <symbol id="i-scope" viewBox="0 0 24 24"><path d="M3 12h4l2.8-6.5L14 18.5 17 12h4"/></symbol>
+      <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6H9l1.5 2h3L15 6h3.5A1.5 1.5 0 0 1 20 7.5v3A1.5 1.5 0 0 1 18.5 12H15l-1.5 2h-3L9 12H5.5A1.5 1.5 0 0 1 4 10.5Z"/><path d="M4 15.5A1.5 1.5 0 0 1 5.5 14H9l1.5 2h3L15 14h3.5a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5Z"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.3 2.1h4.4c.1-.8.6-1.6 1.3-2.1A6 6 0 0 0 12 3Z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.5L5.2 17.2A2 2 0 0 0 7 20h10a2 2 0 0 0 1.8-2.8L14 8.5V3M7.5 14.5h9"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 20v-1.8a7.5 7.5 0 0 1 15 0V20"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2"/><path d="M8.5 7.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2.5M3.5 12.5h17"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="17" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+  <!-- Thanh trên tràn ngang chuẩn nhận diện HNH -->
+  <header class="top">
+    <button id="home" class="school" type="button" aria-label="Về màn chào Xưởng Gỡ Lỗi">
+      <img src="logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
+      <span>
+        <small>TRƯỜNG TIỂU HỌC</small>
+        <strong>HUỲNH NGỌC HUỆ</strong>
+      </span>
+    </button>
+
+    <div class="top-controls">
+      <button id="palette" class="round" type="button" aria-label="Chọn chủ đề màu và chuyển động" aria-expanded="false" aria-controls="settings" title="Chủ đề màu và chuyển động">
+        <svg aria-hidden="true"><use href="#i-theme"/></svg>
+      </button>
+      <button id="mode" class="round" type="button" aria-label="Giao diện tự động" title="Chế độ Tự động / Sáng / Tối">
+        <svg aria-hidden="true"><use href="#i-mode"/></svg>
+      </button>
+    </div>
+
+    <div id="settings" class="settings" role="dialog" aria-label="Tùy chỉnh chủ đề xưởng" hidden>
+      <h2>Chủ đề xưởng</h2>
+      <div class="theme-list">
+        <button type="button" data-theme-choice="petrol" aria-pressed="true">
+          <span class="swatch swatch-petrol" aria-hidden="true"></span>
+          <span><b>Lam điện · Hổ phách</b><small>Điện lam, ánh hổ phách</small></span>
+        </button>
+        <button type="button" data-theme-choice="fern" aria-pressed="false">
+          <span class="swatch swatch-fern" aria-hidden="true"></span>
+          <span><b>Ngọc bảo · Chanh non</b><small>Ngọc lục, ánh chanh non</small></span>
+        </button>
+        <button type="button" data-theme-choice="copper" aria-pressed="false">
+          <span class="swatch swatch-copper" aria-hidden="true"></span>
+          <span><b>Mận khói · San hô</b><small>Mận sâu, ánh san hô</small></span>
+        </button>
+      </div>
+      <div class="settings-sep"></div>
+      <button id="reduce" class="reduce-toggle" type="button" aria-pressed="false">
+        <span>Giảm chuyển động</span>
+        <b id="reduceState">Tắt</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- MÀN 1: MÀN CHÀO -->
+    <section id="welcome" class="welcome">
+      <div class="hero-copy">
+        <div class="kicker">
+          <svg aria-hidden="true"><use href="#i-scope"/></svg>
+          <span>PHÒNG THÍ NGHIỆM TIN HỌC TIỂU HỌC</span>
+        </div>
+
+        <div class="hero-title-card">
+          <span class="hero-edition">KỸ SƯ NHÍ · KHỐI 3–5</span>
+          <h1>XƯỞNG<br><span>GỠ LỖI</span></h1>
+          <div class="title-track" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        </div>
+
+        <p class="tagline">Lỗi không phải thất bại.<br>Mỗi dòng sai là một manh mối.</p>
+        <p class="intro">Em đóng vai kỹ sư thử nghiệm: dự đoán kết quả, tự tìm dòng lệnh hoặc khối nghi sai, trực tiếp sửa, chạy từng bước trên sa bàn và kiểm chứng bằng dữ liệu thật.</p>
+
+        <div class="hero-cta-wrap">
+          <button id="enter" class="primary hero-primary" type="button">
+            <svg aria-hidden="true"><use href="#i-wrench"/></svg>
+            <span>Vào xưởng thử nghiệm</span>
+          </button>
+        </div>
+
+        <div class="welcome-doors">
+          <button type="button" data-start="Scratch" class="welcome-door scratch-door">
+            <span class="door-mark"><svg aria-hidden="true"><use href="#i-blocks"/></svg></span>
+            <span>
+              <small>LẮP GHÉP KHỐI</small>
+              <b>Kho Scratch</b>
+              <span class="door-count" data-lcount="Scratch"></span>
+            </span>
+            <svg class="door-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+
+          <button type="button" data-start="Python" class="welcome-door python-door">
+            <span class="door-mark"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+            <span>
+              <small>SỬA LỆNH NHIỀU DÒNG</small>
+              <b>Kho Python</b>
+              <span class="door-count" data-lcount="Python"></span>
+            </span>
+            <svg class="door-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-machine" aria-hidden="true">
+        <div class="lab-label">
+          <span class="signal-dot"></span>
+          <span>BÀN ĐO TÍN HIỆU</span>
+          <span class="lab-tag">PHÒNG 01</span>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 560 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="h-case" x2="0.6" y2="1">
+              <stop stop-color="#28535e"/>
+              <stop offset="1" stop-color="#112a33"/>
+            </linearGradient>
+            <pattern id="h-mesh" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M22 0H0V22" fill="none" stroke="#78bcb9" opacity=".16"/>
+            </pattern>
+            <radialGradient id="h-glow">
+              <stop stop-color="#60f0d6" stop-opacity=".46"/>
+              <stop offset="1" stop-color="#16353e" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="10" y="12" width="540" height="422" rx="24" fill="url(#h-mesh)"/>
+          <ellipse cx="285" cy="236" rx="210" ry="160" fill="url(#h-glow)"/>
+
+          <!-- Đường mạch tín hiệu -->
+          <path d="M62 74H192V120M482 74H365V120M62 362H144V306M490 362H420V306" stroke="#457880" stroke-width="2.2" fill="none"/>
+          <g class="route-flash">
+            <path d="M62 74H192V120M482 74H365V120M62 362H144V306M490 362H420V306" stroke="#85f5dc" stroke-width="3.6" stroke-dasharray="14 88" fill="none"/>
+          </g>
+
+          <g class="probe-node">
+            <rect x="34" y="42" width="126" height="62" rx="13" fill="#234852" stroke="#7db0b0"/>
+            <text x="48" y="64" fill="#c1e6df" font-size="11" font-weight="800">DỮ LIỆU VÀO</text>
+            <text x="48" y="89" fill="#fadca0" font-size="20" font-weight="800">a = 3, b = 5</text>
+          </g>
+
+          <g class="probe-node delay">
+            <rect x="404" y="42" width="122" height="62" rx="13" fill="#234852" stroke="#7db0b0"/>
+            <text x="418" y="64" fill="#c1e6df" font-size="11" font-weight="800">MONG ĐỢI</text>
+            <text x="418" y="89" fill="#8df3d8" font-size="22" font-weight="800">8</text>
+          </g>
+
+          <!-- Khung máy soi code trung tâm -->
+          <g transform="translate(124 120)">
+            <path d="M20 0H282l22 22v166l-22 24H20L0 188V22Z" fill="url(#h-case)" stroke="#8bcbc6" stroke-width="2"/>
+            <rect x="20" y="22" width="264" height="166" rx="16" fill="#0d212a" stroke="#427078"/>
+            <rect x="36" y="42" width="232" height="28" rx="6" fill="#203b47"/>
+            <text x="48" y="61" fill="#f7da9b" font-family="ui-monospace,monospace" font-size="14">a, b = 3, 5</text>
+            <rect class="error-line" x="36" y="80" width="232" height="35" rx="7" fill="#c47136" opacity=".88"/>
+            <text x="48" y="103" fill="#fff" font-family="ui-monospace,monospace" font-size="16" font-weight="700">tong = a * b</text>
+            <text x="48" y="146" fill="#baf8e1" font-family="ui-monospace,monospace" font-size="15">print(tong)</text>
+            <circle cx="12" cy="10" r="3" fill="#b2e5dc"/>
+            <circle cx="292" cy="10" r="3" fill="#b2e5dc"/>
+            <circle cx="12" cy="202" r="3" fill="#b2e5dc"/>
+            <circle cx="292" cy="202" r="3" fill="#b2e5dc"/>
+          </g>
+
+          <!-- Kính lúp soi lỗi -->
+          <g class="probe" transform="translate(376 168)">
+            <circle cx="52" cy="52" r="43" fill="#c8eee5" fill-opacity=".14" stroke="#b9ece0" stroke-width="6"/>
+            <circle cx="52" cy="52" r="31" fill="none" stroke="#7beace" stroke-dasharray="6 8" stroke-width="2"/>
+            <path d="m84 84 44 44" stroke="#b9eee0" stroke-width="13" stroke-linecap="round"/>
+            <path d="m84 84 44 44" stroke="#2d888f" stroke-width="7" stroke-linecap="round"/>
+          </g>
+
+          <g>
+            <rect x="34" y="334" width="150" height="66" rx="13" fill="#3a2a21" stroke="#dfa66b"/>
+            <text x="50" y="357" fill="#ffe0aa" font-size="11" font-weight="800">CHƯƠNG TRÌNH RA</text>
+            <text x="50" y="384" fill="#ffcf9e" font-size="22" font-weight="800">15 ≠ 8</text>
+          </g>
+
+          <g>
+            <rect x="384" y="334" width="142" height="66" rx="13" fill="#184d46" stroke="#7cc9ab"/>
+            <text x="400" y="357" fill="#baf4df" font-size="11" font-weight="800">ĐÃ SỬA ĐÚNG</text>
+            <text x="400" y="384" fill="#bef9dd" font-size="21" font-weight="800">* → + ✓</text>
+          </g>
+        </svg>
+
+        <div class="lab-bottom">
+          <span>Dự đoán · Dò lỗi · Sửa · Kiểm chứng</span>
+          <svg aria-hidden="true"><use href="#i-scope"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN 2: KHO BÀI -->
+    <section id="catalogView" class="catalog-view" hidden>
+      <div class="catalog-heading">
+        <div class="catalog-title">
+          <div class="kicker">
+            <svg aria-hidden="true"><use href="#i-flask"/></svg>
+            <span>HỒ SƠ THỬ NGHIỆM · KỸ SƯ NHÍ</span>
+          </div>
+          <h1>Khám phá manh mối.</h1>
+          <p>Chọn một hồ sơ, dự đoán lỗi, sửa lệnh rồi chạy kiểm chứng đủ bộ thử.</p>
+        </div>
+
+        <div class="progress-chip" aria-live="polite">
+          <span>ĐÃ KIỂM CHỨNG</span>
+          <b id="doneCount">0/0</b>
+          <div class="progress"><i id="doneBar"></i></div>
+        </div>
+      </div>
+
+      <div class="selector-panel">
+        <div class="language-rail" id="kindFilter" role="group" aria-label="Chọn kho bài">
+          <span id="languageIndicator" class="language-indicator" aria-hidden="true"></span>
+          <button type="button" data-kind="all" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#i-scope"/></svg>
+            <span>Tất cả<b id="count-all"></b></span>
+          </button>
+          <button type="button" data-kind="Scratch" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-blocks"/></svg>
+            <span>Scratch<b id="count-Scratch"></b></span>
+          </button>
+          <button type="button" data-kind="Python" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-code"/></svg>
+            <span>Python<b id="count-Python"></b></span>
+          </button>
+        </div>
+        <div id="mixInfo" class="mix-info"></div>
+      </div>
+
+      <div id="caseGrid" class="case-grid"></div>
+
+      <nav class="pager" aria-label="Chọn trang hồ sơ">
+        <button id="pagePrevious" type="button" aria-label="Trang trước" title="Trang trước">
+          <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </button>
+        <div class="pager-meta">
+          <b id="pageInfo"></b>
+          <span id="pageRange"></span>
+        </div>
+        <div id="pageNumbers" class="page-numbers"></div>
+        <button id="pageFollowing" type="button" aria-label="Trang tiếp" title="Trang tiếp">
+          <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- MÀN 3: PHÒNG GỠ LỖI -->
+    <section id="lab" class="lab-view" hidden>
+      <div class="bench-head">
+        <button id="backCatalog" class="back-catalog" type="button">
+          <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          <span>Về kho bài</span>
+        </button>
+        <span id="benchName" class="bench-crumb"></span>
+        <button id="nextCase" class="ghost bench-next" type="button">
+          <span>Bài tiếp</span>
+          <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+
+      <div class="bench standalone">
+        <!-- Thẻ nhiệm vụ + Hạt trạng thái biến hình -->
+        <div class="mission">
+          <div class="mission-main">
+            <div class="mission-tags">
+              <span id="caseId" class="case-id"></span>
+              <span id="caseKindTag" class="kind-pill"></span>
+              <span id="level" class="level"></span>
+              <span id="multiBugTag" class="multi-bug-pill" hidden>2 lỗi cần sửa</span>
+              <span id="savedBadge" class="saved-pill" hidden></span>
+            </div>
+            <h2 id="caseTitle"></h2>
+            <p id="caseDesc"></p>
+            <div class="goal">
+              <b>Mục tiêu</b>
+              <span id="goal"></span>
+            </div>
+            <!-- 4 chặng quy trình gỡ lỗi -->
+            <ol class="lab-steps" id="labSteps" aria-label="Quy trình gỡ lỗi">
+              <li data-step="predict"><span>1</span> Dự đoán</li>
+              <li data-step="locate"><span>2</span> Chọn chỗ sai</li>
+              <li data-step="edit"><span>3</span> Sửa &amp; chạy</li>
+              <li data-step="verify"><span>4</span> Kiểm chứng</li>
+            </ol>
+          </div>
+
+          <div id="status" class="status" data-state="ready" aria-live="polite">
+            <div class="orb">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <g id="orbDots"></g>
+                <path class="orb-check" d="M24 53 43 71 77 31"/>
+                <path class="orb-error" d="M50 22v34M50 72v5"/>
+                <path class="orb-partial" d="M24 52a26 26 0 1 1 52 0"/>
+              </svg>
+            </div>
+            <b id="statusText">Sẵn sàng</b>
+            <span id="statusSub">Mời em quan sát</span>
+          </div>
+        </div>
+
+        <!-- Bảng tiến trình đa lỗi (chỉ hiện ở các bài Boss 2 lỗi) -->
+        <section id="multiBugPanel" class="panel multi-bug-panel" aria-live="polite" hidden>
+          <div class="multi-bug-head">
+            <div class="multi-bug-title">
+              <svg aria-hidden="true"><use href="#i-target"/></svg>
+              <h3>Theo dõi 2 lỗi độc lập</h3>
+            </div>
+            <span id="multiBugBadge" class="badge">0/2 lỗi đã sửa</span>
+          </div>
+          <div class="bug-progress-track" aria-hidden="true"><i id="multiBugBar"></i></div>
+          <div id="multiBugList" class="multi-bug-list"></div>
+        </section>
+
+        <!-- Bước 1: Dự đoán trước khi chạy -->
+        <section id="predictPanel" class="panel predict-panel">
+          <div class="panel-head">
+            <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg> Bước 1 · Dự đoán trước khi sửa</h3>
+            <button id="togglePredict" class="mini-btn" type="button" aria-expanded="true">Thu gọn</button>
+          </div>
+          <div id="predictBody" class="predict-body">
+            <p id="predictQuestion" class="predict-q"></p>
+            <div id="predictChoices" class="predict-choices"></div>
+            <p id="predictFeedback" class="predict-feedback" aria-live="polite" hidden></p>
+            <details id="bossPredictGuide" class="predict-guide" hidden>
+              <summary>Dự đoán có gợi ý (sau khi tự thử)</summary>
+              <p id="bossGuideContext" class="micro"></p>
+              <p id="bossGuideQuestion" class="predict-q"></p>
+              <div id="bossGuideChoices" class="predict-choices"></div>
+              <p id="bossGuideFeedback" class="predict-feedback" aria-live="polite" hidden></p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Bàn thí nghiệm 2 cột: Mã lệnh & Sa bàn -->
+        <div class="dual">
+          <section class="panel editor-panel">
+            <div class="panel-head">
+              <h3>01 · Dò lỗi &amp; Sửa chương trình</h3>
+              <span id="langTag" class="badge"></span>
+            </div>
+            <p class="micro" id="editorNote"></p>
+
+            <!-- Thông báo chọn dòng/khối nghi sai -->
+            <div id="suspectBanner" class="suspect-banner" aria-live="polite">
+              <svg aria-hidden="true"><use href="#i-target"/></svg>
+              <span id="suspectText">Bấm vào dòng hoặc khối em nghi đang gây lỗi để đánh dấu.</span>
+            </div>
+
+            <!-- KHU PYTHON: Dòng theo vết + Trình soạn thảo nhiều dòng -->
+            <div id="pythonWorkspace" hidden>
+              <div id="codeTrace" class="code" role="list" aria-label="Các dòng lệnh Python theo vết"></div>
+
+              <div class="py-editor-box">
+                <div class="py-editor-head">
+                  <label for="pyTextarea">Trình sửa lệnh Python nhiều dòng</label>
+                  <span class="py-limit-note">Chỉ dùng input(), int(), split(), print(), if/for/while · Tab chuyển điều khiển</span>
+                </div>
+                <div class="py-toolbar" role="group" aria-label="Hỗ trợ thụt lề Python">
+                  <button id="indentBtn" class="mini-btn" type="button" title="Thụt vào 4 dấu cách (Ctrl+])">Thụt vào (+4)</button>
+                  <button id="outdentBtn" class="mini-btn" type="button" title="Lùi lề 4 dấu cách (Ctrl+[)">Lùi lề (−4)</button>
+                  <span id="pyDirtyHint" class="py-dirty-hint" aria-live="polite" hidden>Mã vừa sửa — bấm Nạp mã hoặc Kiểm thử</span>
+                </div>
+                <textarea id="pyTextarea" class="py-textarea" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Nhập hoặc sửa mã Python (nhấn Tab hoặc Shift+Tab để chuyển sang nút khác)"></textarea>
+                <div id="pyError" class="code-error" role="alert" hidden></div>
+                <div class="editor-actions">
+                  <button id="applyPy" class="primary small-primary" type="button">
+                    <svg aria-hidden="true"><use href="#i-play"/></svg>
+                    <span>Nạp mã &amp; Chạy lại</span>
+                  </button>
+                  <button id="resetPy" class="ghost-inline" type="button">
+                    <svg aria-hidden="true"><use href="#i-reset"/></svg>
+                    <span>Mã gốc</span>
+                  </button>
+                </div>
+                <details id="pyGuidedBox" class="guided-box">
+                  <summary id="pyGuidedSummary">Trợ giúp sửa nhanh (thử các phương án mẫu)</summary>
+                  <div id="pyGuidedOptions" class="options"></div>
+                </details>
+              </div>
+            </div>
+
+            <!-- KHU SCRATCH: Chồng khối tương tác + Khay linh kiện kéo-thả / chạm / bàn phím -->
+            <div id="scratchWorkspace" hidden>
+              <div id="scratchStack" class="scratch-stack" role="list" aria-label="Chồng khối Scratch đang chạy"></div>
+
+              <div id="scratchMoveBar" class="scratch-move-bar" role="group" aria-label="Đổi thứ tự khối đang chọn">
+                <span class="move-label">Thứ tự khối chọn:</span>
+                <button id="moveBlockUp" class="mini-btn" type="button" disabled title="Đưa khối đang chọn lên một vị trí">Đưa lên ↑</button>
+                <button id="moveBlockDown" class="mini-btn" type="button" disabled title="Đưa khối đang chọn xuống một vị trí">Đưa xuống ↓</button>
+              </div>
+
+              <div class="scratch-palette-box">
+                <div class="palette-head">
+                  <h4>Khay khối linh kiện</h4>
+                  <button id="resetScratch" class="ghost-inline" type="button">
+                    <svg aria-hidden="true"><use href="#i-reset"/></svg>
+                    <span>Khối gốc</span>
+                  </button>
+                </div>
+                <p class="micro" id="scratchHelp">Trước tiên hãy chọn một khối cụ thể ở chồng khối trên rồi bấm linh kiện bên dưới, hoặc kéo thả linh kiện trực tiếp vào khối muốn thay.</p>
+                <div id="scratchNotice" class="scratch-notice" role="status" aria-live="polite" hidden></div>
+                <div id="scratchPalette" class="scratch-palette" role="group" aria-label="Khay khối Scratch thay thế"></div>
+              </div>
+            </div>
+
+            <!-- Gợi ý 3 tầng -->
+            <div class="hint-area">
+              <button id="hintBtn" class="ghost" type="button">
+                <svg aria-hidden="true"><use href="#i-bulb"/></svg>
+                <span id="hintBtnLabel">Mở gợi ý (Tầng 1/3)</span>
+              </button>
+              <div id="hintList" class="hint-list" aria-live="polite" hidden></div>
+            </div>
+          </section>
+
+          <section class="panel scope-panel">
+            <div class="panel-head">
+              <h3>02 · Sa bàn hoạt động</h3>
+              <span id="stepMeter" class="badge">0/0 bước</span>
+            </div>
+            <div id="viz" class="viz" aria-label="Hình minh họa trạng thái chương trình"></div>
+            <div id="variables" class="variables" aria-label="Giá trị các biến hiện tại"></div>
+            <p id="traceNote" class="trace-note" aria-live="polite"></p>
+
+            <div class="transport" role="group" aria-label="Điều khiển chạy từng bước">
+              <button id="reset" type="button" title="Về bước đầu">
+                <svg aria-hidden="true"><use href="#i-reset"/></svg>
+                <span>Đầu</span>
+              </button>
+              <button id="prev" type="button" title="Lùi một bước">
+                <svg aria-hidden="true"><use href="#i-back"/></svg>
+                <span>Lùi</span>
+              </button>
+              <button id="play" class="primary" type="button">
+                <svg aria-hidden="true"><use href="#i-play"/></svg>
+                <span>Chạy</span>
+              </button>
+              <button id="next" type="button" title="Tiến một bước">
+                <svg aria-hidden="true"><use href="#i-next"/></svg>
+                <span>Tiếp</span>
+              </button>
+            </div>
+
+            <div class="timeline-controls">
+              <label class="speed">
+                <span>Tốc độ</span>
+                <select id="speed" aria-label="Tốc độ chạy mô phỏng">
+                  <option value="950">0,6×</option>
+                  <option value="580" selected>1×</option>
+                  <option value="280">2×</option>
+                </select>
+              </label>
+              <input id="scrub" type="range" aria-label="Kéo vị trí dòng thời gian" min="0" max="0" value="0">
+            </div>
+          </section>
+        </div>
+
+        <!-- Bàn kiểm chứng: 4 ca gốc + Phản ví dụ + Tự nhập dữ liệu + Nêu lý do -->
+        <section class="panel testing-panel">
+          <div class="panel-head">
+            <h3>03 · Bàn kiểm chứng &amp; Thử dữ liệu</h3>
+            <span class="badge" id="testCountBadge">4 ca kiểm gốc</span>
+          </div>
+
+          <div class="test-grid" id="testGrid"></div>
+
+          <div class="verify-bar">
+            <button id="verify" class="primary verify" type="button">
+              <svg aria-hidden="true"><use href="#i-check"/></svg>
+              <span>Kiểm thử tất cả</span>
+            </button>
+            <div id="verdict" class="verdict" aria-live="polite"></div>
+          </div>
+
+          <!-- Phản ví dụ khi còn ca sai -->
+          <div id="counterexampleBox" class="counterexample" hidden>
+            <div class="ce-head">
+              <svg aria-hidden="true"><use href="#i-alert"/></svg>
+              <b>Phản ví dụ làm lộ lỗi</b>
+            </div>
+            <p id="counterexampleText"></p>
+            <button id="openCounterexample" class="ghost-inline" type="button">Mở phản ví dụ trên sa bàn</button>
+          </div>
+
+          <!-- Thử dữ liệu tự nhập trong miền hợp lệ -->
+          <div class="custom-test-box">
+            <div class="custom-head">
+              <b>Thử dữ liệu tự nhập</b>
+              <span id="customHint" class="micro-inline"></span>
+            </div>
+            <div class="custom-row">
+              <label class="sr-only" for="customInput" id="customLabel">Dữ liệu tự nhập</label>
+              <input id="customInput" type="text" autocomplete="off" placeholder="Nhập giá trị...">
+              <button id="runCustomBtn" class="ghost-inline" type="button">Chạy thử dữ liệu này</button>
+            </div>
+            <div id="customFeedback" class="custom-feedback" aria-live="polite" hidden></div>
+          </div>
+
+          <!-- Nêu lý do sửa & Giải thích chuẩn (mở sau khi đạt 4/4 ca thật) -->
+          <div id="reasonBox" class="reason-box" hidden>
+            <h4>Em hãy chọn lý do vì sao chương trình trước đó bị sai:</h4>
+            <div id="reasonChoices" class="reason-choices"></div>
+            <p id="reasonFeedback" class="reason-feedback" aria-live="polite" hidden></p>
+            <label class="reason-note-label" for="studentNote">Ghi chú ngắn của em (tùy chọn):</label>
+            <input id="studentNote" type="text" maxlength="160" placeholder="Ví dụ: Em đổi dấu > thành >= để không sót mốc biên...">
+            <details id="explain" open>
+              <summary>Giải thích cách sửa chuẩn</summary>
+              <p id="explainText"></p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <button id="toTop" class="to-top round" type="button" aria-label="Về đầu trang" title="Về đầu trang" hidden>
+    <svg aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-arrow-right"/></svg>
+  </button>
+
+  <footer>
+    <div class="author">
+      <p><svg aria-hidden="true"><use href="#i-person"/></svg> <span>Tác giả: <b>Lê Bảo Tú</b></span></p>
+      <p><svg aria-hidden="true"><use href="#i-bag"/></svg> <span>Chức vụ: <b>Giáo viên Tin học</b></span></p>
+    </div>
+    <p class="legal">Phòng thí nghiệm chạy mô hình mô phỏng khối Scratch và tập con Python tiểu học có giới hạn (không phải trình chạy đầy đủ). Hoạt động hoàn toàn ngoại tuyến.</p>
+  </footer>
+
+  <script src="core/python-vm.js"></script>
+  <script src="core/scratch-vm.js"></script>
+  <script src="data/cases.js"></script>
+  <script src="data/cases-scratch-extra.js"></script>
+  <script src="data/cases-python-extra.js"></script>
+  <script src="data/prediction-cache.js"></script>
+  <script src="data/cases-stage3.js"></script>
+  <script src="data/cases-stage4.js"></script>
+  <script src="data/cases-stage5.js"></script>
+  <script src="data/cases-stage6.js"></script>
+  <script src="data/cases-stage7.js"></script>
+  <script src="data/cases-stage8.js"></script>
+  <script src="data/cases-stage9.js"></script>
+  <script src="data/cases-stage10.js"></script>
+  <script src="data/cases-stage11.js"></script>
+  <script src="core/verifier.js"></script>
+  <script src="ui/covers.js"></script>
+  <script src="ui/covers-extra.js"></script>
+  <script src="ui/stage3-visuals.js"></script>
+  <script src="ui/visualizers.js"></script>
+  <script src="ui/app.js"></script>
+</body>
+</html>
