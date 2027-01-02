@@ -30,8 +30,62 @@ function node(parent,tag,text){
  const n=parent.ownerDocument.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n;
 }
 function events(){return JSON.parse(localStorage.getItem(key)||'[]')}
+const format='tht-a-hoi-thi';
+const className=/^[345](?:\/?[0-9A-Za-z]{1,8})?$/;
+function checkedEvents(input){
+ if(!Array.isArray(input))throw Error('Danh sách kỳ thi không hợp lệ.');
+ const seen=new Set();
+ return input.map(e=>{
+  if(typeof e?.id!=='string'||!e.id.startsWith('MA-')||e.id.length>64||seen.has(e.id)||
+     typeof e.name!=='string'||!e.name.trim()||e.name.length>90||
+     !Array.isArray(e.classes)||!e.classes.length||e.classes.some(c=>typeof c!=='string'||!className.test(c)))throw Error('Tên, mã phòng hoặc lớp không hợp lệ.');
+  const recipe=root.THTShortRoom.decode(e.id.slice(3));
+  if(recipe.version!==2||recipe.mode!=='exam'||recipe.starts==null||recipe.starts!==e.starts||
+     recipe.id!==e.id||recipe.code!==e.code)throw Error('Mã đề hoặc giờ mở không khớp mã phòng.');
+  seen.add(e.id);
+  return {id:e.id,name:e.name,classes:e.classes.slice(),starts:e.starts,code:e.code};
+ });
+}
+function restoreMetadata(data,existing){
+ if(data?.format!==format||data.version!==1)throw Error('Cần tệp kỳ thi Bảng A phiên bản 1.');
+ const all=checkedEvents(existing),known=new Map(all.map(e=>[e.id,e]));
+ const added=[];
+ for(const item of checkedEvents(data.events)){
+  const old=known.get(item.id);
+  if(!old)added.push(item);
+  else if(old.name!==item.name||String(old.classes)!==String(item.classes))throw Error('Trùng mã phòng nhưng khác tên hoặc lớp. Sổ hiện tại được giữ nguyên.');
+ }
+ return [...added,...all];
+}
+function metadataControls(){
+ const status=$('metadataStatus');
+ $('exportEvents').onclick=()=>{
+  try{
+   const data={format,version:1,events:checkedEvents(events())};
+   THTUtils.downloadBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'hoi-thi-v1.json');
+   status.textContent='Đã xuất '+data.events.length+' kỳ thi. Hãy sao lưu riêng sổ điểm.';
+  }catch{status.textContent='Không đọc được danh sách kỳ thi. Dữ liệu chưa thay đổi.'}
+ };
+ $('importEvents').onchange=async ev=>{
+  try{
+   const file=ev.target.files[0];if(!file)return;
+   if(file.size>8*1024*1024)throw Error('Tệp quá lớn.');
+   const incoming=JSON.parse(await file.text()),current=events();
+   const next=restoreMetadata(incoming,current);
+   const added=next.length-current.length;
+   if(added){
+    localStorage.setItem(key,JSON.stringify(next));
+    invalidate();list();
+   }
+   status.textContent='Đã thêm '+added+' kỳ thi. Các phòng trùng khớp được giữ nguyên.';
+  }catch(e){
+   status.textContent=e.name==='QuotaExceededError'?'Bộ nhớ đầy. Chưa thay đổi kỳ thi.':
+    e instanceof SyntaxError?'Tệp JSON không hợp lệ.':e.message;
+  }finally{ev.target.value=''}
+ };
+}
 function list(){
- try{$('events').replaceChildren(...events().map(r=>new Option(r.name+' · '+r.code,r.id)))}
+ try{$('events').replaceChildren(...events().map(r=>new Option([r.name,r.code,r.classes.join(', '),new Date(r.starts).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})].join(' · '),r.id)))}
  catch{$('contestStatus').textContent='Không đọc được kỳ thi trên máy.'}
 }
 let selected=[],room=null;
@@ -89,6 +143,7 @@ async function printSheet(row,award=false){
  await img.decode().catch(()=>{});frame.contentWindow.onafterprint=()=>frame.remove();frame.contentWindow.print();
 }
 function setup(history,add){
+ metadataControls();
  list();invalidate();
  for(const id of ['events','classFilter','duplicates','policy','tiers'])$(id).oninput=invalidate;
  $('rank').onclick=()=>{
@@ -113,7 +168,15 @@ function setup(history,add){
  $('rankCsv').onclick=()=>THTUtils.downloadBlob(new Blob([THTBatchFormat.csv(fields,selected.map(cells))],{type:'text/csv;charset=utf-8'}),'ket-qua-hoi-thi.csv');
  $('rankPrint').onclick=()=>printSheet();
  const collect=THTTransfer.collector(),status=$('scanStatus');
- if(!root.BarcodeDetector)status.textContent='Máy chưa hỗ trợ đọc QR. Hãy dùng Chọn tệp JSON.';
+ async function capability(){
+  let available=false;
+  try{available=!!root.BarcodeDetector&&(await root.BarcodeDetector.getSupportedFormats()).includes('qr_code');}catch{}
+  for(const id of ['scanFiles','scanCamera']){
+   $(id).disabled=!available;$(id).parentElement.hidden=!available;
+  }
+  status.textContent=available?'Chụp hoặc chọn ảnh từng phần QR.':'Máy chưa hỗ trợ đọc QR. Hãy dùng Chọn tệp JSON.';
+ }
+ capability();
  for(const id of ['scanFiles','scanCamera']){
   $(id).disabled=!root.BarcodeDetector;
   $(id).onchange=async e=>{
@@ -137,5 +200,5 @@ function setup(history,add){
   };
  }
 }
-root.THTContest={rank,setup,register,invalidate};
+root.THTContest={restoreMetadata,rank,setup,register,invalidate};
 })(globalThis);

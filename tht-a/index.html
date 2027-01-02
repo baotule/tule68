@@ -652,6 +652,9 @@
  <summary>Hội thi cấp trường</summary>
  <p>Đặt tên và lớp khi phát phòng có giờ mở chung. Chấm các bài trước khi xếp giải.</p>
  <div class="toolbar-group">
+ <button class="btn" id="exportEvents">Sao lưu kỳ thi</button>
+ <label class="btn">Nhập kỳ thi<input type="file" class="a-file-input" id="importEvents" accept=".json,application/json"></label>
+ <p id="metadataStatus" role="status">Khi chuyển máy, mang cả tệp kỳ thi và tệp sổ điểm.</p>
  <label>Kỳ thi <select class="select" id="events"></select></label>
  <label>Khối hoặc lớp <input class="input" id="classFilter" placeholder="5 hoặc 5/1"></label>
  <label>Bài trùng <select class="select" id="duplicates"><option value="last">Mới nhất</option><option value="best">Cao điểm nhất</option></select></label>
