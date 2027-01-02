@@ -26,7 +26,7 @@ window.ALG_DATA = {
        "task": "Một bạn tính tiền bài mẫu như sau: (3 + 2) × (7 000 + 5 000) = 60 000. Chỉ ra bạn sai ở bước nào và giải thích vì sao."
       },
       {
-       "hint": "Đặt tong = 0, lặp qua từng món và cộng so_luong × don_gia vào tong (kiến thức nút 1.3 và 1.4).",
+       "hint": "Đặt tong = 0, lặp qua từng món và cộng so_luong × don_gia vào tổng (kiến thức nút 1.3 và 1.4).",
        "level": "Chuyên sâu",
        "task": "Viết chương trình nhận danh sách các món (số lượng, đơn giá) bất kì và tính tổng tiền bằng vòng lặp, không viết riêng từng món."
       }
@@ -391,13 +391,13 @@ window.ALG_DATA = {
         "type": "chips"
        }
       ],
-      "input": "diem = 9",
+      "input": "điểm = 9",
       "output": "Giỏi",
       "problem": "Cho điểm số của một học sinh. Xếp loại: điểm ≥ 8 là Giỏi; 6,5 ≤ điểm < 8 là Khá; điểm < 6,5 là Đạt. Với điểm 9, in xếp loại.",
       "proof": "Vì các khoảng không chồng lấp và không để hở, mọi điểm hợp lệ có đúng một xếp loại. Kiểm tra ngưỡng từ cao xuống thấp bảo đảm điểm 9 rơi vào khoảng đầu tiên [8; 10]. Nếu đảo thứ tự, điểm 9 thỏa điều kiện ≥ 6,5 trước nên bị xếp Khá, trái với quy định — vậy thứ tự kiểm tra là một phần của thuật toán.",
-      "pseudo": "ĐỌC diem\nNẾU diem ≥ 8 THÌ\n    IN \"Giỏi\"\nNẾU KHÔNG, NẾU diem ≥ 6,5 THÌ\n    IN \"Khá\"\nCÒN LẠI\n    IN \"Đạt\"",
-      "python": "diem = 9\nif diem >= 8:\n    print(\"Giỏi\")\nelif diem >= 6.5:\n    print(\"Khá\")\nelse:\n    print(\"Đạt\")",
-      "scratch": "Khi bấm cờ xanh → đặt [diem] thành (9) → nếu <(diem) > (7,9)> thì nói (Giỏi) nếu không thì: nếu <(diem) > (6,4)> thì nói (Khá) nếu không thì nói (Đạt). (Scratch không có khối ≥ nên dùng > 7,9 tương đương ≥ 8 với điểm một chữ số thập phân.)",
+      "pseudo": "ĐỌC điểm\nNẾU điểm ≥ 8 THÌ\n    IN \"Giỏi\"\nNẾU KHÔNG, NẾU điểm ≥ 6,5 THÌ\n    IN \"Khá\"\nCÒN LẠI\n    IN \"Đạt\"",
+      "python": "điểm = 9\nif điểm >= 8:\n    print(\"Giỏi\")\nelif điểm >= 6.5:\n    print(\"Khá\")\nelse:\n    print(\"Đạt\")",
+      "scratch": "Khi bấm cờ xanh → đặt [điểm] thành (9) → nếu <(điểm) > (7,9)> thì nói (Giỏi) nếu không thì: nếu <(điểm) > (6,4)> thì nói (Khá) nếu không thì nói (Đạt). (Scratch không có khối ≥ nên dùng > 7,9 tương đương ≥ 8 với điểm một chữ số thập phân.)",
       "table": {
        "head": [
         "Điểm",
@@ -472,7 +472,7 @@ window.ALG_DATA = {
        "task": "Không chạy máy, hãy tính 1 + 3 + 9 + 27 + ... + 729 bằng cách nhân tổng với 3 rồi trừ đi, giống cách chứng minh 2S − S trong bài mẫu."
       },
       {
-       "hint": "Dùng while tong <= 1000000; mỗi lượt số hạng gấp đôi nên tổng tăng nhanh và chắc chắn vượt ngưỡng sau hữu hạn bước (20 số hạng đầu cho tổng 2^20 − 1 = 1 048 575).",
+       "hint": "Dùng while tổng <= 1000000; mỗi lượt số hạng gấp đôi nên tổng tăng nhanh và chắc chắn vượt ngưỡng sau hữu hạn bước (20 số hạng đầu cho tổng 2^20 − 1 = 1 048 575).",
        "level": "Chuyên sâu",
        "task": "Viết chương trình tính 1 + 2 + 4 + ... tới khi tổng vượt quá 1 000 000, in số hạng cuối và tổng. Giải thích vì sao vòng lặp chắc chắn dừng."
       }
@@ -828,14 +828,14 @@ window.ALG_DATA = {
        "task": "Viết hàm chu_vi(dai, rong) trả về chu vi hình chữ nhật và gọi hàm với dài 5, rộng 3."
       },
       {
-       "hint": "Đặt tong = 0, mỗi lượt cộng dien_tich(dai, rong) vào tong (nút 1.3).",
+       "hint": "Đặt tong = 0, mỗi lượt cộng dien_tich(dai, rong) vào tổng (nút 1.3).",
        "level": "Trung bình",
        "task": "Dùng hàm dien_tich trong bài mẫu tính tổng diện tích ba tấm bìa 5 × 3, 4 × 6 và 2 × 7 bằng vòng lặp qua danh sách các tấm."
       },
       {
        "hint": "Đưa cấu trúc if/elif/else vào trong hàm và dùng return thay cho print.",
        "level": "Nâng cao",
-       "task": "Viết hàm xep_loai(diem) trả về xếp loại Giỏi/Khá/Đạt như nút 1.2, rồi gọi hàm cho các điểm 9; 7; 5 và in kết quả."
+       "task": "Viết hàm xep_loai(điểm) trả về xếp loại Giỏi/Khá/Đạt như nút 1.2, rồi gọi hàm cho các điểm 9; 7; 5 và in kết quả."
       },
       {
        "hint": "Trong hàm đặt vòng lặp cộng dồn; chứng minh dùng cách 2S − S đã học.",
@@ -1037,9 +1037,9 @@ window.ALG_DATA = {
        "task": "Chương trình tính chu vi hình vuông cạnh 5 bằng lệnh chu_vi = 5 * 3. Kết quả sai ở đâu? Sửa lại và in kết quả đúng."
       },
       {
-       "hint": "Thử đúng điểm 8 như bảng ở nút 1.2; điều kiện đúng là diem >= 8.",
+       "hint": "Thử đúng điểm 8 như bảng ở nút 1.2; điều kiện đúng là điểm >= 8.",
        "level": "Trung bình",
-       "task": "Chương trình xếp loại dùng điều kiện diem > 8 cho mức Giỏi nên học sinh 8 điểm bị xếp Khá. Tìm lỗi bằng một trường hợp biên và sửa lại."
+       "task": "Chương trình xếp loại dùng điều kiện điểm > 8 cho mức Giỏi nên học sinh 8 điểm bị xếp Khá. Tìm lỗi bằng một trường hợp biên và sửa lại."
       },
       {
        "hint": "range(10) cho các số 0 tới 9; muốn tới 10 phải dùng range(1, 11).",
@@ -1078,7 +1078,7 @@ window.ALG_DATA = {
       "q": "Ba điểm là 6, 9, 12. Chương trình tính (6 + 9 + 12) / 2 = 13,5. Vì sao chắc chắn kết quả này sai?"
      },
      "sample": {
-      "formula": "Điểm trung bình = (diem1 + diem2 + diem3) / 3 = (6 + 9 + 12) / 3 = 27 / 3 = 9. Số chia phải bằng số lượng điểm, ở đây là 3 chứ không phải 2.",
+      "formula": "Điểm trung bình = (điểm1 + điểm2 + điểm3) / 3 = (6 + 9 + 12) / 3 = 27 / 3 = 9. Số chia phải bằng số lượng điểm, ở đây là 3 chứ không phải 2.",
       "frames": [
        {
         "caption": "Ba điểm: 6, 9 và 12. Trung bình phải nằm giữa 6 và 12.",
@@ -1199,13 +1199,13 @@ window.ALG_DATA = {
         "type": "bars"
        }
       ],
-      "input": "diem1 = 6, diem2 = 9, diem3 = 12",
+      "input": "điểm1 = 6, điểm2 = 9, điểm3 = 12",
       "output": "9.0",
       "problem": "Chương trình tính điểm trung bình của ba điểm 6, 9, 12 nhưng chia tổng cho 2 nên ra 13,5. Tìm lỗi, sửa lại và in điểm trung bình đúng.",
       "proof": "Trung bình cộng của các số luôn nằm giữa số nhỏ nhất và số lớn nhất: nếu mọi điểm đều ≤ 12 thì tổng ≤ 36, chia cho 3 được ≤ 12; tương tự trung bình ≥ 6. Kết quả 13,5 vi phạm giới hạn trên nên chắc chắn sai. Sau khi sửa, 9 thỏa 6 ≤ 9 ≤ 12 và kiểm tra ngược 9 × 3 = 27 đúng bằng tổng.",
-      "pseudo": "ĐỌC diem1, diem2, diem3\ntong ← diem1 + diem2 + diem3\ntrung_binh ← tong / 3\nIN trung_binh",
-      "python": "diem1 = 6\ndiem2 = 9\ndiem3 = 12\ntong = diem1 + diem2 + diem3\ntrung_binh = tong / 3\nprint(trung_binh)",
-      "scratch": "Khi bấm cờ xanh → đặt [diem1] thành (6) → đặt [diem2] thành (9) → đặt [diem3] thành (12) → đặt [tong] thành (((diem1) + (diem2)) + (diem3)) → đặt [trung_binh] thành ((tong) / (3)) → nói (trung_binh) trong 2 giây. (Bản lỗi chia cho 2; sửa số chia thành 3.)",
+      "pseudo": "ĐỌC điểm1, điểm2, điểm3\ntong ← điểm1 + điểm2 + điểm3\ntrung_binh ← tong / 3\nIN trung_binh",
+      "python": "điểm1 = 6\nđiểm2 = 9\nđiểm3 = 12\ntong = điểm1 + điểm2 + điểm3\ntrung_binh = tong / 3\nprint(trung_binh)",
+      "scratch": "Khi bấm cờ xanh → đặt [điểm1] thành (6) → đặt [điểm2] thành (9) → đặt [điểm3] thành (12) → đặt [tong] thành (((điểm1) + (điểm2)) + (điểm3)) → đặt [trung_binh] thành ((tong) / (3)) → nói (trung_binh) trong 2 giây. (Bản lỗi chia cho 2; sửa số chia thành 3.)",
       "table": {
        "head": [
         "Bước",
@@ -1240,7 +1240,7 @@ window.ALG_DATA = {
         ]
        ]
       },
-      "variant": "Với bốn điểm 6, 9, 12, 9: tổng = 36, trung bình = 36 / 4 = 9. Số chia luôn bằng số lượng điểm — đây chính là chỗ dễ sai khi thêm hoặc bớt dữ liệu."
+      "variant": "Với bốn điểm 6, 9, 12, 9: tong = 36, trung bình = 36 / 4 = 9. Số chia luôn bằng số lượng điểm — đây chính là chỗ dễ sai khi thêm hoặc bớt dữ liệu."
      },
      "scenario": "Chương trình tính điểm trung bình cho ra 13,5 trong khi thang điểm chỉ tới 10. Kết quả vô lí là dấu hiệu có lỗi. Gỡ lỗi không phải đoán mò: em lần theo từng lệnh, ghi lại giá trị sau mỗi bước để tìm đúng chỗ sai.",
      "slug": "go-loi-tung-buoc",
@@ -1474,7 +1474,7 @@ window.ALG_DATA = {
       {
        "hint": "tong đi 5 → 8 → 17 → 19; trung bình 19 / 4 = 4,75.",
        "level": "Dễ",
-       "task": "Tính tay tong sau từng số với dãy 5, 3, 9, 2 rồi cho biết trung bình."
+       "task": "Tính tay tổng sau từng số với dãy 5, 3, 9, 2 rồi cho biết trung bình."
       },
       {
        "hint": "Tổng 63, trung bình 12,6. Chỉ một vòng lặp cộng dồn rồi một phép chia.",
@@ -1482,12 +1482,12 @@ window.ALG_DATA = {
        "task": "Viết chương trình Python tính tổng và trung bình của [12, 7, 20, 9, 15] bằng biến dồn."
       },
       {
-       "hint": "Tổng thành 49, trung bình khoảng 8,17 — thừa đúng 1. Số 0 là phần tử trung hòa của phép cộng: cộng 0 không đổi tổng, nên tong ban đầu phải là 0.",
+       "hint": "Tổng thành 49, trung bình khoảng 8,17 — thừa đúng 1. Số 0 là phần tử trung hòa của phép cộng: cộng 0 không đổi tổng, nên tổng ban đầu phải là 0.",
        "level": "Nâng cao",
        "task": "Một bạn đặt tong = 1 lúc bắt đầu thay vì 0. Kết quả sai lệch thế nào với bài mẫu, và vì sao 0 là giá trị khởi đầu đúng?"
       },
       {
-       "hint": "Hai biến dồn song song: tong và dem_dat, cập nhật trong cùng vòng lặp. Mỗi điểm chỉ đọc một lần nên O(n) với hằng số nhỏ hơn quét hai lượt.",
+       "hint": "Hai biến dồn song song: tổng và dem_dat, cập nhật trong cùng vòng lặp. Mỗi điểm chỉ đọc một lần nên O(n) với hằng số nhỏ hơn quét hai lượt.",
        "level": "Chuyên sâu",
        "task": "Thiết kế chương trình vừa tính trung bình vừa đếm số điểm từ 8 trở lên trong một lượt quét duy nhất, rồi giải thích vì sao không cần quét hai lần."
       }
@@ -1517,13 +1517,13 @@ window.ALG_DATA = {
        "9 (điểm vừa đọc)",
        "8 (điểm đầu tiên)"
       ],
-      "q": "Sau khi đọc 3 điểm đầu 8, 6, 9, biến tong bằng bao nhiêu?"
+      "q": "Sau khi đọc 3 điểm đầu 8, 6, 9, biến tổng bằng bao nhiêu?"
      },
      "sample": {
       "formula": "tong mới = tong cũ + điểm vừa đọc. Sau n số, trung bình = tong / n. Quét n số tốn n phép cộng và một phép chia: O(n) thời gian, O(1) bộ nhớ thêm.",
       "frames": [
        {
-        "caption": "Biến tong bắt đầu bằng 0, chưa đọc điểm nào.",
+        "caption": "Biến tổng bắt đầu bằng 0, chưa đọc điểm nào.",
         "hi": [
          0
         ],
@@ -1542,7 +1542,7 @@ window.ALG_DATA = {
         "type": "array"
        },
        {
-        "caption": "Sau 8, 6, 9: tong = 23. Cột cao dần là tong sau mỗi điểm.",
+        "caption": "Sau 8, 6, 9: tong = 23. Cột cao dần là tổng sau mỗi điểm.",
         "hi": [
          2
         ],
@@ -1560,7 +1560,7 @@ window.ALG_DATA = {
         "type": "bars"
        },
        {
-        "caption": "Thêm 7 rồi 10: tong đi 23 → 30 → 40.",
+        "caption": "Thêm 7 rồi 10: tổng đi 23 → 30 → 40.",
         "hi": [
          4
         ],
@@ -1606,12 +1606,12 @@ window.ALG_DATA = {
         "type": "bars"
        }
       ],
-      "input": "diem = [8, 6, 9, 7, 10, 8]",
-      "output": "Tong: 48\nTrung binh: 8.0",
+      "input": "điểm = [8, 6, 9, 7, 10, 8]",
+      "output": "Tổng: 48\nTrung bình: 8.0",
       "problem": "Điểm của 6 bạn là 8, 6, 9, 7, 10, 8. Dùng biến dồn quét một lượt để tính tổng điểm và điểm trung bình.",
-      "proof": "Sau khi đọc k điểm đầu, tong bằng tổng của đúng k điểm đó: đúng với k = 0 (tong = 0), và mỗi bước cộng thêm điểm thứ k + 1 nên vẫn đúng cho k + 1. Đọc hết 6 điểm, tong = 8 + 6 + 9 + 7 + 10 + 8 = 48, trung bình 48 / 6 = 8,0.",
-      "pseudo": "tong ← 0\nLẶP QUA từng điểm d trong diem:\n    tong ← tong + d\nIN tong và tong / số điểm",
-      "python": "diem = [8, 6, 9, 7, 10, 8]\ntong = 0\nfor d in diem:\n    tong = tong + d\nprint(\"Tong:\", tong)\nprint(\"Trung binh:\", tong / len(diem))",
+      "proof": "Sau khi đọc k điểm đầu, tổng bằng tổng của đúng k điểm đó: đúng với k = 0 (tong = 0), và mỗi bước cộng thêm điểm thứ k + 1 nên vẫn đúng cho k + 1. Đọc hết 6 điểm, tong = 8 + 6 + 9 + 7 + 10 + 8 = 48, trung bình 48 / 6 = 8,0.",
+      "pseudo": "tong ← 0\nLẶP QUA từng điểm d trong điểm:\n    tổng ← tổng + d\nIN tổng và tong / số điểm",
+      "python": "điểm = [8, 6, 9, 7, 10, 8]\ntong = 0\nfor d in điểm:\n    tong = tong + d\nprint(\"Tổng:\", tong)\nprint(\"Trung bình:\", tong / len(điểm))",
       "scratch": "khi bấm cờ xanh\nđặt [tong v] thành (0)\nđặt [i v] thành (1)\nlặp lại (độ dài của [điểm v]) lần\n  thay đổi [tong v] một lượng (mục (i) của [điểm v])\n  thay đổi [i v] một lượng (1)\nnói (kết hợp [Tổng: ] (tong))",
       "table": {
        "head": [
@@ -1664,7 +1664,7 @@ window.ALG_DATA = {
       },
       "variant": "Đổi dữ liệu: tiền bán hàng từng ngày, số trang đọc mỗi tối. Thêm điều kiện: chỉ cộng điểm từ 8 trở lên (kết hợp nút 1.2), hoặc đếm luôn số điểm đạt để tính tỉ lệ — vẫn một lượt quét."
      },
-     "scenario": "Cô giáo có điểm của 6 bạn: 8, 6, 9, 7, 10, 8. Thay vì bấm máy cộng một dãy dài rồi dễ sót số, em giữ một biến tong bắt đầu bằng 0, đọc từng điểm và cộng dồn vào tong. Đọc hết 6 điểm, tong là tổng; chia tong cho 6 được điểm trung bình. Thêm một bạn thứ bảy cũng chỉ cần cộng thêm một lần, không tính lại sáu bạn đầu.",
+     "scenario": "Cô giáo có điểm của 6 bạn: 8, 6, 9, 7, 10, 8. Thay vì bấm máy cộng một dãy dài rồi dễ sót số, em giữ một biến tổng bắt đầu bằng 0, đọc từng điểm và cộng dồn vào tong. Đọc hết 6 điểm, tổng là tổng; chia tổng cho 6 được điểm trung bình. Thêm một bạn thứ bảy cũng chỉ cần cộng thêm một lần, không tính lại sáu bạn đầu.",
      "slug": "tong-va-trung-binh",
      "status": "sau",
      "tht": [
@@ -1678,7 +1678,7 @@ window.ALG_DATA = {
       },
       {
        "bang": "D1",
-       "why": "Trong Scratch, biến tong cộng điểm trò chơi qua từng lượt chơi đúng là biến dồn."
+       "why": "Trong Scratch, biến tổng cộng điểm trò chơi qua từng lượt chơi đúng là biến dồn."
       }
      ],
      "title": "Tổng và trung bình một lượt — biến dồn"
@@ -1810,11 +1810,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "thanh_tich = [72, 85, 79, 91, 88, 91]",
-      "output": "Xa nhat: 91 o vi tri 3\nGan nhat: 72 o vi tri 0",
+      "output": "Xa nhất: 91 ở vị trí 3\nGần nhất: 72 ở vị trí 0",
       "problem": "Thành tích nhảy xa của 6 bạn là 72, 85, 79, 91, 88, 91 cm. Tìm thành tích xa nhất, gần nhất và vị trí đầu tiên đạt xa nhất, chỉ quét một lượt.",
       "proof": "Sau khi xét k bạn đầu, hai nhà vô địch là xa nhất và gần nhất trong đúng k bạn đó, vì người mới chỉ thay ngôi khi thắng nhà vô địch hiện tại. Xét hết 6 bạn: xa nhất 91 ở vị trí 3 (bạn 91 ở vị trí 5 chỉ hòa nên vị trí đầu tiên được giữ), gần nhất 72 ở vị trí 0.",
       "pseudo": "xa ← phần tử đầu, gan ← phần tử đầu\nLẶP QUA từng phần tử còn lại x:\n    NẾU x > xa: xa ← x\n    NẾU x < gan: gan ← x\nIN xa và gan",
-      "python": "thanh_tich = [72, 85, 79, 91, 88, 91]\nxa = gan = thanh_tich[0]\nvi_tri_xa = vi_tri_gan = 0\nfor i in range(1, len(thanh_tich)):\n    if thanh_tich[i] > xa:\n        xa = thanh_tich[i]\n        vi_tri_xa = i\n    if thanh_tich[i] < gan:\n        gan = thanh_tich[i]\n        vi_tri_gan = i\nprint(\"Xa nhat:\", xa, \"o vi tri\", vi_tri_xa)\nprint(\"Gan nhat:\", gan, \"o vi tri\", vi_tri_gan)",
+      "python": "thanh_tich = [72, 85, 79, 91, 88, 91]\nxa = gan = thanh_tich[0]\nvi_tri_xa = vi_tri_gan = 0\nfor i in range(1, len(thanh_tich)):\n    if thanh_tich[i] > xa:\n        xa = thanh_tich[i]\n        vi_tri_xa = i\n    if thanh_tich[i] < gan:\n        gan = thanh_tich[i]\n        vi_tri_gan = i\nprint(\"Xa nhất:\", xa, \"ở vị trí\", vi_tri_xa)\nprint(\"Gần nhất:\", gan, \"ở vị trí\", vi_tri_gan)",
       "scratch": "khi bấm cờ xanh\nđặt [xa nhất v] thành (mục (1) của [thành tích v])\nđặt [i v] thành (2)\nlặp lại ((độ dài của [thành tích v]) - (1)) lần\n  nếu <(mục (i) của [thành tích v]) > (xa nhất)> thì\n    đặt [xa nhất v] thành (mục (i) của [thành tích v])\n  thay đổi [i v] một lượng (1)",
       "table": {
        "head": [
@@ -2031,11 +2031,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "ban = [4, 7, 2, 9, 5, 8]",
-      "output": "P = [0, 4, 11, 13, 22, 27, 35]\nNgay 2-4: 18\nCa 6 ngay: 35\nNgay 3: 2",
+      "output": "P = [0, 4, 11, 13, 22, 27, 35]\nNgày 2-4: 18\nCả 6 ngày: 35\nNgày 3: 2",
       "problem": "Số sách bán 6 ngày là 4, 7, 2, 9, 5, 8. Lập bảng tổng tiền tố rồi trả lời: tổng ngày 2–4, tổng cả 6 ngày, tổng riêng ngày 3.",
       "proof": "P[r] chứa tổng từ ngày 1 đến r, P[l − 1] chứa tổng từ ngày 1 đến l − 1. Trừ hai tổng, phần ngày 1..l − 1 triệt tiêu, còn đúng tổng l..r. Kiểm chứng: 22 − 4 = 18 = 7 + 2 + 9; 35 − 0 = 35; 13 − 11 = 2.",
       "pseudo": "P ← [0]\nLẶP QUA từng ngày x: thêm (P cuối + x) vào P\ntổng đoạn l..r = P[r] − P[l − 1]",
-      "python": "ban = [4, 7, 2, 9, 5, 8]\nP = [0]\nfor x in ban:\n    P.append(P[-1] + x)\nprint(\"P =\", P)\nprint(\"Ngay 2-4:\", P[4] - P[1])\nprint(\"Ca 6 ngay:\", P[6] - P[0])\nprint(\"Ngay 3:\", P[3] - P[2])",
+      "python": "ban = [4, 7, 2, 9, 5, 8]\nP = [0]\nfor x in ban:\n    P.append(P[-1] + x)\nprint(\"P =\", P)\nprint(\"Ngày 2-4:\", P[4] - P[1])\nprint(\"Cả 6 ngày:\", P[6] - P[0])\nprint(\"Ngày 3:\", P[3] - P[2])",
       "scratch": "khi bấm cờ xanh\nxóa tất cả khỏi [P v]\nthêm (0) vào [P v]\nđặt [i v] thành (1)\nlặp lại (độ dài của [bán v]) lần\n  thêm ((mục cuối của [P v]) + (mục (i) của [bán v])) vào [P v]\n  thay đổi [i v] một lượng (1)\nnói ((mục (5) của [P v]) - (mục (2) của [P v]))",
       "table": {
        "head": [
@@ -2107,7 +2107,7 @@ window.ALG_DATA = {
        "task": "Với n = 10 000 và k = 100, so sánh số phép cộng của cách cộng lại từng cửa sổ với cửa sổ trượt."
       },
       {
-       "hint": "Trung bình = tổng / k với k cố định, nên so sánh tổng là đủ; chỉ chia một lần cho cửa sổ thắng. Thứ tự không đổi khi chia mọi số cho cùng một số dương.",
+       "hint": "Trung bình = tong / k với k cố định, nên so sánh tổng là đủ; chỉ chia một lần cho cửa sổ thắng. Thứ tự không đổi khi chia mọi số cho cùng một số dương.",
        "level": "Chuyên sâu",
        "task": "Thiết kế cửa sổ trượt tìm đoạn k ngày có trung bình cao nhất, và giải thích vì sao không cần chia cho k ở mỗi cửa sổ."
       }
@@ -2239,11 +2239,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "ban = [5, 9, 4, 12, 7, 11, 6], k = 3",
-      "output": "Tong cac cua so: [18, 25, 23, 30, 24]\nLon nhat: 30 o ngay 4-6",
+      "output": "Tổng các cửa sổ: [18, 25, 23, 30, 24]\nLớn nhất: 30 ở ngày 4-6",
       "problem": "Số ly bán 7 ngày là 5, 9, 4, 12, 7, 11, 6. Tìm 3 ngày liên tiếp có tổng lớn nhất bằng cửa sổ trượt.",
-      "proof": "Hai cửa sổ kề nhau chỉ khác nhau ở phần tử rời đi và phần tử bước vào, k − 1 phần tử giữa giữ nguyên, nên tổng mới = tổng cũ − rời + vào là chính xác. Kiểm chứng năm cửa sổ: 18, 25, 23, 30, 24; lớn nhất 30 ở ngày 4–6 (12 + 7 + 11).",
-      "pseudo": "tong ← tổng k phần tử đầu\nlon_nhat ← tong\nLẶP i từ k đến cuối dãy:\n    tong ← tong − a[i − k] + a[i]\n    lon_nhat ← lớn hơn trong hai số",
-      "python": "ban = [5, 9, 4, 12, 7, 11, 6]\nk = 3\ntong = sum(ban[:k])\ncac_tong = [tong]\nlon_nhat = tong\nvi_tri = 0\nfor i in range(k, len(ban)):\n    tong = tong - ban[i - k] + ban[i]\n    cac_tong.append(tong)\n    if tong > lon_nhat:\n        lon_nhat = tong\n        vi_tri = i - k + 1\nprint(\"Tong cac cua so:\", cac_tong)\nprint(\"Lon nhat:\", lon_nhat, \"o ngay\", str(vi_tri + 1) + \"-\" + str(vi_tri + k))",
+      "proof": "Hai cửa sổ kề nhau chỉ khác nhau ở phần tử rời đi và phần tử bước vào, k − 1 phần tử giữa giữ nguyên, nên tổng mới = tong cũ − rời + vào là chính xác. Kiểm chứng năm cửa sổ: 18, 25, 23, 30, 24; lớn nhất 30 ở ngày 4–6 (12 + 7 + 11).",
+      "pseudo": "tong ← tổng k phần tử đầu\nlon_nhat ← tong\nLẶP i từ k đến cuối dãy:\n    tổng ← tổng − a[i − k] + a[i]\n    lon_nhat ← lớn hơn trong hai số",
+      "python": "ban = [5, 9, 4, 12, 7, 11, 6]\nk = 3\ntong = sum(ban[:k])\ncac_tong = [tong]\nlon_nhat = tong\nvi_tri = 0\nfor i in range(k, len(ban)):\n    tong = tong - ban[i - k] + ban[i]\n    cac_tong.append(tong)\n    if tong > lon_nhat:\n        lon_nhat = tong\n        vi_tri = i - k + 1\nprint(\"Tổng các cửa sổ:\", cac_tong)\nprint(\"Lớn nhất:\", lon_nhat, \"ở ngày\", str(vi_tri + 1) + \"-\" + str(vi_tri + k))",
       "scratch": "khi bấm cờ xanh\nđặt [tổng cửa sổ v] thành ((mục (1) của [bán v]) + (mục (2) của [bán v]) + (mục (3) của [bán v]))\nđặt [lớn nhất v] thành (tổng cửa sổ)\nđặt [i v] thành (4)\nlặp lại (4) lần\n  đặt [tổng cửa sổ v] thành ((tổng cửa sổ) - (mục ((i) - (3)) của [bán v]) + (mục (i) của [bán v]))\n  nếu <(tổng cửa sổ) > (lớn nhất)> thì\n    đặt [lớn nhất v] thành (tổng cửa sổ)\n  thay đổi [i v] một lượng (1)",
       "table": {
        "head": [
@@ -2360,11 +2360,11 @@ window.ALG_DATA = {
         "edges": [
          [
           "Xanh",
-          "Vang",
+          "Vàng",
           "30s"
          ],
          [
-          "Vang",
+          "Vàng",
           "Do",
           "3s"
          ],
@@ -2381,16 +2381,19 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "Xanh",
+          "label": "Xanh",
           "x": 310,
           "y": 70
          },
          {
-          "id": "Vang",
+          "id": "Vàng",
+          "label": "Vàng",
           "x": 130,
           "y": 260
          },
          {
           "id": "Do",
+          "label": "Do",
           "x": 490,
           "y": 260
          }
@@ -2402,18 +2405,18 @@ window.ALG_DATA = {
         "activeEdges": [
          [
           "Xanh",
-          "Vang"
+          "Vàng"
          ]
         ],
         "caption": "Sau 30 giây Xanh, đèn chuyển Vàng 3 giây để xe chuẩn bị dừng.",
         "edges": [
          [
           "Xanh",
-          "Vang",
+          "Vàng",
           "30s"
          ],
          [
-          "Vang",
+          "Vàng",
           "Do",
           "3s"
          ],
@@ -2430,16 +2433,19 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "Xanh",
+          "label": "Xanh",
           "x": 310,
           "y": 70
          },
          {
-          "id": "Vang",
+          "id": "Vàng",
+          "label": "Vàng",
           "x": 130,
           "y": 260
          },
          {
           "id": "Do",
+          "label": "Do",
           "x": 490,
           "y": 260
          }
@@ -2450,7 +2456,7 @@ window.ALG_DATA = {
        {
         "activeEdges": [
          [
-          "Vang",
+          "Vàng",
           "Do"
          ]
         ],
@@ -2458,11 +2464,11 @@ window.ALG_DATA = {
         "edges": [
          [
           "Xanh",
-          "Vang",
+          "Vàng",
           "30s"
          ],
          [
-          "Vang",
+          "Vàng",
           "Do",
           "3s"
          ],
@@ -2479,16 +2485,19 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "Xanh",
+          "label": "Xanh",
           "x": 310,
           "y": 70
          },
          {
-          "id": "Vang",
+          "id": "Vàng",
+          "label": "Vàng",
           "x": 130,
           "y": 260
          },
          {
           "id": "Do",
+          "label": "Do",
           "x": 490,
           "y": 260
          }
@@ -2506,11 +2515,11 @@ window.ALG_DATA = {
         "edges": [
          [
           "Xanh",
-          "Vang",
+          "Vàng",
           "30s"
          ],
          [
-          "Vang",
+          "Vàng",
           "Do",
           "3s"
          ],
@@ -2525,16 +2534,19 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "Xanh",
+          "label": "Xanh",
           "x": 310,
           "y": 70
          },
          {
-          "id": "Vang",
+          "id": "Vàng",
+          "label": "Vàng",
           "x": 130,
           "y": 260
          },
          {
           "id": "Do",
+          "label": "Do",
           "x": 490,
           "y": 260
          }
@@ -2544,11 +2556,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "trang_thai = Xanh, chuyen = {Xanh: Vang, Vang: Do, Do: Xanh}",
-      "output": "Xanh -> Vang -> Do -> Xanh -> Vang -> Do -> Xanh -> Vang\nXanh -> Do hop le? False",
+      "output": "Xanh -> Vàng -> Đỏ -> Xanh -> Vàng -> Đỏ -> Xanh -> Vàng\nXanh -> Đỏ hợp lệ? False",
       "problem": "Đèn giao thông có ba trạng thái Xanh (30 giây), Vàng (3 giây), Đỏ (25 giây) chuyển vòng tròn. Mô phỏng 7 lần chuyển trạng thái từ Xanh, và kiểm tra chuyển đổi Xanh → Đỏ có hợp lệ không.",
       "proof": "Mô phỏng 7 bước từ Xanh cho dãy Xanh → Vàng → Đỏ → Xanh → Vàng → Đỏ → Xanh → Vàng, đúng các cạnh trong bảng chuyển đổi. Xanh → Đỏ không có trong bảng nên bị từ chối: hệ thống không thể tới trạng thái nguy hiểm đó bằng bất kì dãy thao tác nào.",
       "pseudo": "trang_thai ← Xanh\nLẶP mãi:\n    chờ đúng thời gian của trang_thai\n    trang_thai ← bảng chuyển đổi[trang_thai]",
-      "python": "chuyen = {\"Xanh\": \"Vang\", \"Vang\": \"Do\", \"Do\": \"Xanh\"}\ntrang_thai = \"Xanh\"\nday = [trang_thai]\nfor _ in range(7):\n    trang_thai = chuyen[trang_thai]\n    day.append(trang_thai)\nprint(\" -> \".join(day))\nprint(\"Xanh -> Do hop le?\", chuyen[\"Xanh\"] == \"Do\")",
+      "python": "chuyen = {\"Xanh\": \"Vàng\", \"Vàng\": \"Đỏ\", \"Đỏ\": \"Xanh\"}\ntrang_thai = \"Xanh\"\nday = [trang_thai]\nfor _ in range(7):\n    trang_thai = chuyen[trang_thai]\n    day.append(trang_thai)\nprint(\" -> \".join(day))\nprint(\"Xanh -> Đỏ hợp lệ?\", chuyen[\"Xanh\"] == \"Đỏ\")",
       "scratch": "khi bấm cờ xanh\nđặt [trạng thái v] thành [Xanh]\nliên tục\n  nếu <(trạng thái) = [Xanh]> thì\n    đợi (30) giây\n    đặt [trạng thái v] thành [Vàng]\n  nếu <(trạng thái) = [Vàng]> thì\n    đợi (3) giây\n    đặt [trạng thái v] thành [Đỏ]\n  nếu <(trạng thái) = [Đỏ]> thì\n    đợi (25) giây\n    đặt [trạng thái v] thành [Xanh]",
       "table": {
        "head": [
@@ -2765,12 +2777,12 @@ window.ALG_DATA = {
         "type": "bars"
        }
       ],
-      "input": "diem = [8, 7, 9, 4, 10, 6]",
-      "output": "Moi ban dat tu 5: False, xet 4 diem\nCo ban dat tu 9: True, xet 3 diem",
+      "input": "điểm = [8, 7, 9, 4, 10, 6]",
+      "output": "Mọi bạn đạt từ 5: False, xét 4 điểm\nCó bạn đạt từ 9: True, xét 3 điểm",
       "problem": "Điểm của 6 bạn là 8, 7, 9, 4, 10, 6. Trả lời: mọi bạn có đạt từ 5 trở lên không? Có bạn nào đạt từ 9 trở lên không? Đếm số điểm phải xét cho mỗi câu.",
       "proof": "Câu mọi sai vì tồn tại phản ví dụ 4 < 5; các điểm còn lại không thể xóa phản ví dụ này. Câu tồn tại đúng vì có ví dụ 9 ≥ 9. Hai kết luận đã được chứng minh tại thời điểm dừng, không cần xét thêm.",
       "pseudo": "moi_dat ← Đúng\nLẶP QUA từng điểm d:\n    NẾU d < 5: moi_dat ← Sai; DỪNG vòng lặp\nco_gioi ← Sai\nLẶP QUA từng điểm d:\n    NẾU d ≥ 9: co_gioi ← Đúng; DỪNG vòng lặp",
-      "python": "diem = [8, 7, 9, 4, 10, 6]\nmoi_dat = True\nxet_1 = 0\nfor d in diem:\n    xet_1 = xet_1 + 1\n    if d < 5:\n        moi_dat = False\n        break\nco_gioi = False\nxet_2 = 0\nfor d in diem:\n    xet_2 = xet_2 + 1\n    if d >= 9:\n        co_gioi = True\n        break\nprint(\"Moi ban dat tu 5:\", str(moi_dat) + \", xet\", xet_1, \"diem\")\nprint(\"Co ban dat tu 9:\", str(co_gioi) + \", xet\", xet_2, \"diem\")",
+      "python": "điểm = [8, 7, 9, 4, 10, 6]\nmoi_dat = True\nxét_1 = 0\nfor d in điểm:\n    xét_1 = xét_1 + 1\n    if d < 5:\n        moi_dat = False\n        break\nco_gioi = False\nxét_2 = 0\nfor d in điểm:\n    xét_2 = xét_2 + 1\n    if d >= 9:\n        co_gioi = True\n        break\nprint(\"Mọi bạn đạt từ 5:\", str(moi_dat) + \", xét\", xét_1, \"điểm\")\nprint(\"Có bạn đạt từ 9:\", str(co_gioi) + \", xét\", xét_2, \"điểm\")",
       "scratch": "khi bấm cờ xanh\nđặt [mọi đạt v] thành [đúng]\nđặt [i v] thành (1)\nlặp lại (độ dài của [điểm v]) lần\n  nếu <(mục (i) của [điểm v]) < (5)> thì\n    đặt [mọi đạt v] thành [sai]\n    dừng [vòng lặp này v]\n  thay đổi [i v] một lượng (1)",
       "table": {
        "head": [
@@ -2964,12 +2976,12 @@ window.ALG_DATA = {
        }
       ],
       "input": "[5, 2, 8, 1, 7, 3, 6, 4]",
-      "output": "[1, 2, 3, 4, 5, 6, 7, 8] — 28 lần so sánh, 14 lần đổi chỗ",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nSo sánh: 28 | Đổi chỗ: 14",
       "problem": "Sắp xếp tăng dần dãy [5, 2, 8, 1, 7, 3, 6, 4] bằng thuật toán nổi bọt: quét trái sang phải, hai số kề nhau sai thứ tự (trái > phải) thì đổi chỗ; lặp lại trên đoạn chưa chốt ở cuối.",
       "proof": "Bất biến: sau lượt i, i phần tử lớn nhất đã nằm đúng thứ tự ở cuối dãy. Đúng ở lượt 1 vì phần tử lớn nhất thắng mọi cặp kề và trôi tới cuối; giả sử đúng sau lượt i, lượt i+1 đưa phần tử lớn nhất của đoạn còn lại tới ngay trước đoạn đã chốt. Sau n−1 lượt, toàn dãy tăng dần.",
       "pseudo": "1. Lặp i từ 0 đến n−2:\n2.   Lặp j từ 0 đến n−2−i:\n3.     Nếu a[j] > a[j+1] thì đổi chỗ a[j] và a[j+1].\n4. Sau mỗi lượt i, phần tử cuối đoạn chưa chốt đã đúng chỗ.",
-      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndoi_cho = 0\nn = len(a)\nfor i in range(n - 1):\n    for j in range(n - 1 - i):\n        so_sanh += 1\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            doi_cho += 1\nprint(a)\nprint(\"So sanh:\", so_sanh, \"| Doi cho:\", doi_cho)",
-      "scratch": "Khi bấm cờ xanh: tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4; biến i = 1. Lặp lại (độ dài day − 1) lần: đặt j = 1; lặp lại (độ dài day − i) lần: nếu mục j của day > mục (j+1) của day thì dùng biến tạm để thay thế mục j bằng mục (j+1), rồi thay thế mục (j+1) bằng biến tạm; tăng j thêm 1. Tăng i thêm 1. (Danh sách Scratch đếm từ 1, khác Python đếm từ 0.)",
+      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndoi_cho = 0\nn = len(a)\nfor i in range(n - 1):\n    for j in range(n - 1 - i):\n        so_sanh += 1\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            doi_cho += 1\nprint(a)\nprint(\"So sánh:\", so_sanh, \"| Đổi chỗ:\", doi_cho)",
+      "scratch": "Khi bấm cờ xanh: tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4; biến i = 1. Lặp lại (độ dài dày − 1) lần: đặt j = 1; lặp lại (độ dài dày − i) lần: nếu mục j của dày > mục (j+1) của dày thì dùng biến tạm để thay thế mục j bằng mục (j+1), rồi thay thế mục (j+1) bằng biến tạm; tăng j thêm 1. Tăng i thêm 1. (Danh sách Scratch đếm từ 1, khác Python đếm từ 0.)",
       "table": {
        "head": [
         "Lượt",
@@ -3169,12 +3181,12 @@ window.ALG_DATA = {
        }
       ],
       "input": "[5, 2, 8, 1, 7, 3, 6, 4]",
-      "output": "[1, 2, 3, 4, 5, 6, 7, 8] — 28 lần so sánh, 6 lần đổi chỗ",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nSo sánh: 28 | Đổi chỗ: 6",
       "problem": "Sắp xếp tăng dần dãy [5, 2, 8, 1, 7, 3, 6, 4] bằng thuật toán chọn: mỗi vòng tìm số nhỏ nhất trong đoạn chưa chốt và đổi nó về đầu đoạn đó.",
       "proof": "Bất biến: trước vòng i, i phần tử đầu dãy là i phần tử nhỏ nhất của toàn dãy và đã tăng dần. Vòng i tìm phần tử nhỏ nhất của phần còn lại — chính là phần tử nhỏ thứ i+1 — và đưa về vị trí i, giữ bất biến. Sau n−1 vòng, phần tử cuối tự đúng chỗ.",
       "pseudo": "1. Lặp i từ 0 đến n−2:\n2.   Đặt m = i (vị trí số nhỏ nhất tạm thời).\n3.   Lặp j từ i+1 đến n−1: nếu a[j] < a[m] thì m = j.\n4.   Nếu m khác i thì đổi chỗ a[i] và a[m].",
-      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndoi_cho = 0\nn = len(a)\nfor i in range(n - 1):\n    m = i\n    for j in range(i + 1, n):\n        so_sanh += 1\n        if a[j] < a[m]:\n            m = j\n    if m != i:\n        a[i], a[m] = a[m], a[i]\n        doi_cho += 1\nprint(a)\nprint(\"So sanh:\", so_sanh, \"| Doi cho:\", doi_cho)",
-      "scratch": "Khi bấm cờ xanh: tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4; biến i = 1. Lặp lại (độ dài day − 1) lần: đặt m = i, j = i + 1; lặp lại (độ dài day − i) lần: nếu mục j của day < mục m của day thì đặt m = j; tăng j thêm 1. Nếu m khác i: dùng biến tạm hoán đổi mục i và mục m của day. Tăng i thêm 1.",
+      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndoi_cho = 0\nn = len(a)\nfor i in range(n - 1):\n    m = i\n    for j in range(i + 1, n):\n        so_sanh += 1\n        if a[j] < a[m]:\n            m = j\n    if m != i:\n        a[i], a[m] = a[m], a[i]\n        doi_cho += 1\nprint(a)\nprint(\"So sánh:\", so_sanh, \"| Đổi chỗ:\", doi_cho)",
+      "scratch": "Khi bấm cờ xanh: tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4; biến i = 1. Lặp lại (độ dài dày − 1) lần: đặt m = i, j = i + 1; lặp lại (độ dài dày − i) lần: nếu mục j của dày < mục m của dày thì đặt m = j; tăng j thêm 1. Nếu m khác i: dùng biến tạm hoán đổi mục i và mục m của day. Tăng i thêm 1.",
       "table": {
        "head": [
         "Vòng",
@@ -3384,12 +3396,12 @@ window.ALG_DATA = {
        }
       ],
       "input": "[5, 2, 8, 1, 7, 3, 6, 4]",
-      "output": "[1, 2, 3, 4, 5, 6, 7, 8] — 19 lần so sánh, 14 lần dịch phải",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nSo sánh: 19 | Dịch phải: 14",
       "problem": "Sắp xếp tăng dần dãy [5, 2, 8, 1, 7, 3, 6, 4] bằng thuật toán chèn: đoạn đầu luôn có thứ tự; lấy phần tử tiếp theo làm «khóa», dịch mọi phần tử lớn hơn khóa sang phải một ô rồi đặt khóa vào ô trống.",
       "proof": "Bất biến: trước khi chèn phần tử ở vị trí i, đoạn a[0..i−1] chứa đúng i phần tử đầu tiên của dãy gốc và đã tăng dần. Dịch mọi phần tử lớn hơn khóa sang phải giữ nguyên thứ tự của chúng và mở đúng ô mà mọi phần tử bên trái đều ≤ khóa ≤ mọi phần tử bên phải, nên đoạn a[0..i] tăng dần. Hết dãy thì toàn bộ đã sắp xếp.",
       "pseudo": "1. Lặp i từ 1 đến n−1:\n2.   Đặt khóa = a[i], j = i−1.\n3.   Trong khi j ≥ 0 và a[j] > khóa: a[j+1] = a[j]; j = j−1.\n4.   Đặt a[j+1] = khóa.",
-      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndich = 0\nfor i in range(1, len(a)):\n    khoa = a[i]\n    j = i - 1\n    while j >= 0:\n        so_sanh += 1\n        if a[j] > khoa:\n            a[j + 1] = a[j]\n            dich += 1\n            j -= 1\n        else:\n            break\n    a[j + 1] = khoa\nprint(a)\nprint(\"So sanh:\", so_sanh, \"| Dich phai:\", dich)",
-      "scratch": "Khi bấm cờ xanh: tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4; biến i = 2. Lặp lại (độ dài day − 1) lần: đặt khóa = mục i của day, j = i − 1; lặp lại cho tới khi j < 1 hoặc mục j của day ≤ khóa: thay thế mục (j+1) của day bằng mục j; giảm j đi 1. Thay thế mục (j+1) của day bằng khóa; tăng i thêm 1.",
+      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndich = 0\nfor i in range(1, len(a)):\n    khoa = a[i]\n    j = i - 1\n    while j >= 0:\n        so_sanh += 1\n        if a[j] > khoa:\n            a[j + 1] = a[j]\n            dich += 1\n            j -= 1\n        else:\n            break\n    a[j + 1] = khoa\nprint(a)\nprint(\"So sánh:\", so_sanh, \"| Dịch phải:\", dich)",
+      "scratch": "Khi bấm cờ xanh: tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4; biến i = 2. Lặp lại (độ dài dày − 1) lần: đặt khóa = mục i của day, j = i − 1; lặp lại cho tới khi j < 1 hoặc mục j của dày ≤ khóa: thay thế mục (j+1) của dày bằng mục j; giảm j đi 1. Thay thế mục (j+1) của dày bằng khóa; tăng i thêm 1.",
       "table": {
        "head": [
         "Chèn khóa",
@@ -3646,11 +3658,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "[5, 2, 8, 1, 7, 3, 6, 4]",
-      "output": "[1, 2, 3, 4, 5, 6, 7, 8] — 17 lần so sánh, 24 lần ghi phần tử khi trộn",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nSo sánh: 17",
       "problem": "Sắp xếp tăng dần dãy [5, 2, 8, 1, 7, 3, 6, 4] bằng thuật toán trộn: chia đôi tới khi mỗi đoạn còn một phần tử, rồi trộn dần các đoạn kề nhau, luôn lấy phần tử đầu nhỏ hơn của hai đoạn.",
       "proof": "Chứng minh theo quy nạp trên độ dài đoạn: đoạn một phần tử tự có thứ tự. Giả sử hai nửa đã được sắp xếp đúng; khi trộn, đầu mỗi nửa là phần tử nhỏ nhất còn lại của nửa đó, nên phần tử đầu nhỏ hơn trong hai đầu là phần tử nhỏ nhất còn lại của cả đoạn — lấy nó ra trước là đúng. Lặp lại tới hết đoạn cho dãy tăng dần chứa đúng các phần tử ban đầu.",
       "pseudo": "1. Nếu đoạn còn ≤ 1 phần tử: trả về đoạn đó.\n2. Chia đoạn thành nửa trái và nửa phải.\n3. Sắp xếp đệ quy từng nửa.\n4. Trộn: hai con trỏ ở đầu hai nửa; lặp lại việc lấy phần tử đầu nhỏ hơn đưa vào kết quả; nửa nào hết thì nối phần còn lại của nửa kia.",
-      "python": "so_sanh = 0\n\ndef tron(a):\n    global so_sanh\n    if len(a) <= 1:\n        return a\n    giua = len(a) // 2\n    trai = tron(a[:giua])\n    phai = tron(a[giua:])\n    ket_qua = []\n    i = j = 0\n    while i < len(trai) and j < len(phai):\n        so_sanh += 1\n        if trai[i] <= phai[j]:\n            ket_qua.append(trai[i])\n            i += 1\n        else:\n            ket_qua.append(phai[j])\n            j += 1\n    return ket_qua + trai[i:] + phai[j:]\n\nprint(tron([5, 2, 8, 1, 7, 3, 6, 4]))\nprint(\"So sanh:\", so_sanh)",
+      "python": "so_sanh = 0\n\ndef tron(a):\n    global so_sanh\n    if len(a) <= 1:\n        return a\n    giua = len(a) // 2\n    trai = tron(a[:giua])\n    phai = tron(a[giua:])\n    ket_qua = []\n    i = j = 0\n    while i < len(trai) and j < len(phai):\n        so_sanh += 1\n        if trai[i] <= phai[j]:\n            ket_qua.append(trai[i])\n            i += 1\n        else:\n            ket_qua.append(phai[j])\n            j += 1\n    return ket_qua + trai[i:] + phai[j:]\n\nprint(tron([5, 2, 8, 1, 7, 3, 6, 4]))\nprint(\"So sánh:\", so_sanh)",
       "scratch": "Scratch không có hàm đệ quy trả về danh sách nên dựng bản trộn theo tầng: khi bấm cờ xanh, tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4 và biến «do_dai_doan» = 1. Lặp lại cho tới khi do_dai_doan ≥ độ dài day: dùng hai biến con trỏ i, j chạy trên hai đoạn kề nhau có độ dài do_dai_doan, luôn thêm mục nhỏ hơn trong hai mục đầu đoạn vào danh sách «tam», hết đoạn thì chép phần còn lại; chép «tam» trở lại «day» rồi nhân đôi do_dai_doan (1 → 2 → 4 → 8).",
       "table": {
        "head": [
@@ -3850,11 +3862,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "[5, 2, 8, 1, 7, 3, 6, 4]",
-      "output": "[1, 2, 3, 4, 5, 6, 7, 8] — 15 lần so sánh, 8 lần đổi chỗ",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nSo sánh: 15 | Đổi chỗ: 8",
       "problem": "Sắp xếp tăng dần dãy [5, 2, 8, 1, 7, 3, 6, 4] bằng thuật toán chia trục nhanh (kiểu Lomuto): lấy phần tử cuối làm trục, dồn mọi phần tử nhỏ hơn trục về phía trái, đặt trục vào giữa, rồi đệ quy hai phía.",
       "proof": "Sau phân hoạch, mọi phần tử trái trục đều nhỏ hơn trục và mọi phần tử phải đều lớn hơn trục, nên vị trí của trục chính là vị trí của nó trong dãy đã sắp xếp — không bao giờ phải di chuyển nữa. Hai phía độc lập nhau và ngắn hơn đoạn ban đầu, nên theo quy nạp đệ quy sắp xếp đúng từng phía, ghép lại được toàn dãy tăng dần.",
       "pseudo": "1. Nếu đoạn còn ≤ 1 phần tử: dừng.\n2. Lấy phần tử cuối làm trục; đặt i = đầu đoạn.\n3. Quét j từ đầu đến trước trục: nếu a[j] < trục thì đổi chỗ a[i], a[j] (khi i khác j) và tăng i.\n4. Đổi trục vào vị trí i.\n5. Đệ quy đoạn trái trục và đoạn phải trục.",
-      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndoi_cho = 0\n\ndef chia_nhanh(lo, hi):\n    global so_sanh, doi_cho\n    if lo >= hi:\n        return\n    truc = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        so_sanh += 1\n        if a[j] < truc:\n            if i != j:\n                a[i], a[j] = a[j], a[i]\n                doi_cho += 1\n            i += 1\n    if i != hi:\n        a[i], a[hi] = a[hi], a[i]\n        doi_cho += 1\n    chia_nhanh(lo, i - 1)\n    chia_nhanh(i + 1, hi)\n\nchia_nhanh(0, len(a) - 1)\nprint(a)\nprint(\"So sanh:\", so_sanh, \"| Doi cho:\", doi_cho)",
+      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nso_sanh = 0\ndoi_cho = 0\n\ndef chia_nhanh(lo, hi):\n    global so_sanh, doi_cho\n    if lo >= hi:\n        return\n    truc = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        so_sanh += 1\n        if a[j] < truc:\n            if i != j:\n                a[i], a[j] = a[j], a[i]\n                doi_cho += 1\n            i += 1\n    if i != hi:\n        a[i], a[hi] = a[hi], a[i]\n        doi_cho += 1\n    chia_nhanh(lo, i - 1)\n    chia_nhanh(i + 1, hi)\n\nchia_nhanh(0, len(a) - 1)\nprint(a)\nprint(\"So sánh:\", so_sanh, \"| Đổi chỗ:\", doi_cho)",
       "scratch": "Scratch không có đệ quy trả giá trị tiện lợi, nên dựng bản chia trục bằng ngăn xếp đoạn: khi bấm cờ xanh, tạo danh sách «day» chứa 5, 2, 8, 1, 7, 3, 6, 4 và hai danh sách «dau_doan», «cuoi_doan» chứa 1 và 8. Lặp lại cho tới khi ngăn xếp rỗng: lấy một đoạn ra; nếu đoạn dài hơn 1 thì lấy mục cuối làm trục, quét bằng biến j và biến i dồn các mục nhỏ hơn trục về trái (hoán đổi bằng biến tạm), đặt trục vào vị trí i, rồi đẩy hai đoạn con trái và phải vào ngăn xếp.",
       "table": {
        "head": [
@@ -3911,7 +3923,7 @@ window.ALG_DATA = {
       },
       "variant": "Chọn trục khéo hơn để tránh trường hợp xấu: lấy trung vị của ba số đầu–giữa–cuối, hoặc chọn trục ngẫu nhiên. Với dãy đã sắp xếp sẵn, trung vị của ba số chính là phần tử giữa nên chia rất đều, trong khi lấy số cuối làm trục sẽ suy biến thành O(n²). Đổi lại, chia trục nhanh không ổn định: các phần tử bằng nhau có thể bị đảo thứ tự ban đầu."
      },
-     "scenario": "Chọn bạn cầm thẻ 4 làm «mốc»: mọi bạn cầm số nhỏ hơn 4 đứng sang trái, mọi bạn cầm số lớn hơn 4 đứng sang phải. Ngay sau một lần chia như vậy, bạn cầm thẻ 4 đã đứng đúng vị trí thứ tư trong hàng cuối cùng chưa? Vì sao chắc chắn?",
+     "scenario": "Chọn bạn cầm thẻ 4 làm «mốc»: mọi bạn cầm số nhỏ hơn 4 đứng sang trái, mọi bạn cầm số lớn hơn 4 đứng sang phải. Ngày sau một lần chia như vậy, bạn cầm thẻ 4 đã đứng đúng vị trí thứ tư trong hàng cuối cùng chưa? Vì sao chắc chắn?",
      "slug": "chia-truc-nhanh",
      "status": "sau",
      "tht": [
@@ -4077,11 +4089,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "[5, 2, 8, 1, 7, 3, 6, 4] cho cả hai thuật toán",
-      "output": "Cả hai cho [1, 2, 3, 4, 5, 6, 7, 8]; nổi bọt 28 so sánh, trộn 17 so sánh — trộn thắng",
+      "output": "Nổi bọt: ([1, 2, 3, 4, 5, 6, 7, 8], 28)\nTrộn:    ([1, 2, 3, 4, 5, 6, 7, 8], 17)",
       "problem": "Cho cùng dãy [5, 2, 8, 1, 7, 3, 6, 4], chạy nổi bọt và trộn, đếm số lần so sánh của mỗi thuật toán và kết luận thuật toán nào thắng; sau đó dự đoán cách biệt khi n tăng lên 64 và 1.024.",
       "proof": "Tính công bằng của cuộc đua: cùng dãy đầu vào, cùng tiêu chí đếm (mỗi lần so sánh hai phần tử tính một), cả hai đều cho dãy đã sắp xếp đúng. Số đếm 28 và 17 được kiểm chứng bằng chương trình đếm chạy thật, khớp với công thức 7+6+...+1 của nổi bọt và tổng từng bước trộn 1+1+3+1+1+3+7. Dự đoán cho n lớn suy từ công thức độ phức tạp đã chứng minh ở nút 2.1 và 2.4.",
       "pseudo": "1. Chạy nổi bọt trên bản sao của dãy, đếm so sánh (nút 2.1).\n2. Chạy trộn trên bản sao khác của cùng dãy, đếm so sánh (nút 2.4).\n3. So hai bộ đếm; lặp lại với dãy dài hơn để thấy cách biệt tăng.",
-      "python": "def noi_bot(a):\n    a = a[:]\n    so_sanh = 0\n    for i in range(len(a) - 1):\n        for j in range(len(a) - 1 - i):\n            so_sanh += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return a, so_sanh\n\ndef tron(a):\n    if len(a) <= 1:\n        return a, 0\n    giua = len(a) // 2\n    trai, c1 = tron(a[:giua])\n    phai, c2 = tron(a[giua:])\n    ket_qua = []\n    i = j = so_sanh = 0\n    while i < len(trai) and j < len(phai):\n        so_sanh += 1\n        if trai[i] <= phai[j]:\n            ket_qua.append(trai[i])\n            i += 1\n        else:\n            ket_qua.append(phai[j])\n            j += 1\n    return ket_qua + trai[i:] + phai[j:], c1 + c2 + so_sanh\n\nday = [5, 2, 8, 1, 7, 3, 6, 4]\nprint(\"Noi bot:\", noi_bot(day))\nprint(\"Tron:   \", tron(day))",
+      "python": "def noi_bot(a):\n    a = a[:]\n    so_sanh = 0\n    for i in range(len(a) - 1):\n        for j in range(len(a) - 1 - i):\n            so_sanh += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return a, so_sanh\n\ndef tron(a):\n    if len(a) <= 1:\n        return a, 0\n    giua = len(a) // 2\n    trai, c1 = tron(a[:giua])\n    phai, c2 = tron(a[giua:])\n    ket_qua = []\n    i = j = so_sanh = 0\n    while i < len(trai) and j < len(phai):\n        so_sanh += 1\n        if trai[i] <= phai[j]:\n            ket_qua.append(trai[i])\n            i += 1\n        else:\n            ket_qua.append(phai[j])\n            j += 1\n    return ket_qua + trai[i:] + phai[j:], c1 + c2 + so_sanh\n\nday = [5, 2, 8, 1, 7, 3, 6, 4]\nprint(\"Nổi bọt:\", noi_bot(day))\nprint(\"Trộn:   \", tron(day))",
       "scratch": "Dựng hai hàng cột song song: hàng trên chạy nổi bọt (hai vòng lặp, hoán đổi mục kề nhau trong danh sách «day_bong»), hàng dưới chạy trộn theo tầng (độ dài đoạn nhân đôi 1 → 2 → 4, trộn vào danh sách «tam»). Hai biến «dem_bong» và «dem_tron» tăng mỗi lần so sánh và hiện trên sân khấu; đội nào xếp xong trước thì phát tín hiệu «về đích» và dừng đồng hồ bấm giờ.",
       "table": {
        "head": [
@@ -4305,12 +4317,12 @@ window.ALG_DATA = {
         "type": "array"
        }
       ],
-      "input": "diem = [7, 9, 7, 10, 8, 7, 9, 6, 8, 7, 10, 9], điểm nguyên từ 0 đến 10",
+      "input": "điểm = [7, 9, 7, 10, 8, 7, 9, 6, 8, 7, 10, 9], điểm nguyên từ 0 đến 10",
       "output": "[0, 0, 0, 0, 0, 0, 1, 4, 2, 3, 2]\n[6, 7, 7, 7, 7, 8, 8, 9, 9, 9, 10, 10]",
       "problem": "Điểm của 12 bạn lần lượt là 7, 9, 7, 10, 8, 7, 9, 6, 8, 7, 10, 9. Dùng bảng đếm 11 ô cho các điểm 0 đến 10 để sắp xếp điểm tăng dần, in bảng đếm và dãy đã sắp xếp.",
       "proof": "Mỗi bạn đóng góp đúng 1 vào ô của điểm của mình, nên ô d chứa đúng số bạn đạt điểm d. Trải các ô theo thứ tự d = 0, 1, ..., 10 và ghi mỗi điểm d đúng số lần trong ô, dãy thu được tăng dần vì mọi điểm ghi sau đều lớn hơn hoặc bằng điểm ghi trước. Tổng số điểm ghi ra là 0 + 0 + 0 + 0 + 0 + 0 + 1 + 4 + 2 + 3 + 2 = 12, không thừa không thiếu bạn nào.",
-      "pseudo": "dem ← danh sách 11 số 0 (ô cho điểm 0 đến 10)\nLẶP QUA từng điểm d trong diem:\n    tăng dem[d] lên 1\nket_qua ← danh sách rỗng\nLẶP d từ 0 đến 10:\n    LẶP dem[d] lần:\n        thêm d vào ket_qua\nIN dem và ket_qua",
-      "python": "diem = [7, 9, 7, 10, 8, 7, 9, 6, 8, 7, 10, 9]\ndem = [0] * 11\nfor d in diem:\n    dem[d] = dem[d] + 1\nket_qua = []\nfor d in range(11):\n    ket_qua = ket_qua + [d] * dem[d]\nprint(dem)\nprint(ket_qua)",
+      "pseudo": "dem ← danh sách 11 số 0 (ô cho điểm 0 đến 10)\nLẶP QUA từng điểm d trong điểm:\n    tăng dem[d] lên 1\nket_qua ← danh sách rỗng\nLẶP d từ 0 đến 10:\n    LẶP dem[d] lần:\n        thêm d vào ket_qua\nIN dem và ket_qua",
+      "python": "điểm = [7, 9, 7, 10, 8, 7, 9, 6, 8, 7, 10, 9]\ndem = [0] * 11\nfor d in điểm:\n    dem[d] = dem[d] + 1\nket_qua = []\nfor d in range(11):\n    ket_qua = ket_qua + [d] * dem[d]\nprint(dem)\nprint(ket_qua)",
       "scratch": "khi bấm cờ xanh\nxóa tất cả khỏi [đếm v]\nlặp lại (11) lần\n  thêm (0) vào [đếm v]\nđặt [i v] thành (1)\nlặp lại (độ dài của [điểm v]) lần\n  đặt [ô v] thành ((mục (i) của [điểm v]) + (1))\n  thay thế mục (ô) của [đếm v] bằng ((mục (ô) của [đếm v]) + (1))\n  thay đổi [i v] một lượng (1)\nxóa tất cả khỏi [đã xếp v]\nđặt [d v] thành (0)\nlặp lại (11) lần\n  lặp lại (mục ((d) + (1)) của [đếm v]) lần\n    thêm (d) vào [đã xếp v]\n  thay đổi [d v] một lượng (1)",
       "table": {
        "head": [
@@ -4476,36 +4488,43 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "10",
+          "label": "10",
           "x": 310,
           "y": 55
          },
          {
           "id": "5",
+          "label": "5",
           "x": 170,
           "y": 150
          },
          {
           "id": "8",
+          "label": "8",
           "x": 450,
           "y": 150
          },
          {
           "id": "4",
+          "label": "4",
           "x": 90,
           "y": 250
          },
          {
           "id": "1",
+          "label": "1",
           "x": 250,
           "y": 250
          },
          {
           "id": "3",
+          "label": "3",
           "x": 370,
           "y": 250
          },
          {
           "id": "7",
+          "label": "7",
           "x": 530,
           "y": 250
          }
@@ -4558,11 +4577,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [4, 10, 3, 5, 1, 8, 7]",
-      "output": "[1, 3, 4, 5, 7, 8, 10]\nSo sanh: 19, doi cho: 14",
+      "output": "[1, 3, 4, 5, 7, 8, 10]\nSo sánh: 19, đổi chỗ: 14",
       "problem": "Sắp xếp tăng dần dãy [4, 10, 3, 5, 1, 8, 7] bằng sắp xếp vun đống, đếm số lần so sánh và đổi chỗ.",
       "proof": "Tính chất đống bảo đảm đỉnh là lớn nhất của phần chưa xếp, nên đặt đỉnh về cuối phần chưa xếp là đúng chỗ cuối cùng của nó. Sau khi lấy ra, chỉ phần tử đưa lên đỉnh có thể vi phạm tính chất đống, cho nó chìm xuống khôi phục đống. Lặp lại, phần cuối dãy luôn là các số lớn nhất đã chốt theo thứ tự tăng dần.",
       "pseudo": "VUN dãy thành đống lớn nhất (cha ≥ con)\nLẶP end từ cuối về đầu:\n    đổi đỉnh với a[end]  (đỉnh về đúng chỗ)\n    cho phần tử ở đỉnh chìm xuống trong phần chưa chốt",
-      "python": "a = [4, 10, 3, 5, 1, 8, 7]\nso_sanh = 0\ndoi_cho = 0\ndef chim(n, i):\n    global so_sanh, doi_cho\n    while True:\n        trai, phai, lon = 2 * i + 1, 2 * i + 2, i\n        if trai < n:\n            so_sanh = so_sanh + 1\n            if a[trai] > a[lon]:\n                lon = trai\n        if phai < n:\n            so_sanh = so_sanh + 1\n            if a[phai] > a[lon]:\n                lon = phai\n        if lon == i:\n            break\n        a[i], a[lon] = a[lon], a[i]\n        doi_cho = doi_cho + 1\n        i = lon\nfor i in range(len(a) // 2 - 1, -1, -1):\n    chim(len(a), i)\nfor end in range(len(a) - 1, 0, -1):\n    a[0], a[end] = a[end], a[0]\n    doi_cho = doi_cho + 1\n    chim(end, 0)\nprint(a)\nprint(\"So sanh:\", str(so_sanh) + \", doi cho:\", doi_cho)",
+      "python": "a = [4, 10, 3, 5, 1, 8, 7]\nso_sanh = 0\ndoi_cho = 0\ndef chim(n, i):\n    global so_sanh, doi_cho\n    while True:\n        trai, phai, lon = 2 * i + 1, 2 * i + 2, i\n        if trai < n:\n            so_sanh = so_sanh + 1\n            if a[trai] > a[lon]:\n                lon = trai\n        if phai < n:\n            so_sanh = so_sanh + 1\n            if a[phai] > a[lon]:\n                lon = phai\n        if lon == i:\n            break\n        a[i], a[lon] = a[lon], a[i]\n        doi_cho = doi_cho + 1\n        i = lon\nfor i in range(len(a) // 2 - 1, -1, -1):\n    chim(len(a), i)\nfor end in range(len(a) - 1, 0, -1):\n    a[0], a[end] = a[end], a[0]\n    doi_cho = doi_cho + 1\n    chim(end, 0)\nprint(a)\nprint(\"So sánh:\", str(so_sanh) + \", đổi chỗ:\", doi_cho)",
       "scratch": "khi bấm cờ xanh\nđặt [n v] thành (độ dài của [a v])\nđặt [i v] thành (làm tròn xuống ((n) / (2)))\nlặp lại (làm tròn xuống ((n) / (2))) lần\n  gọi [cho chìm xuống từ i trong n] và đợi\n  thay đổi [i v] một lượng (-1)\nđặt [end v] thành (n)\nlặp lại ((n) - (1)) lần\n  đổi chỗ mục (1) và mục (end) của [a v]\n  thay đổi [end v] một lượng (-1)\n  gọi [cho chìm xuống từ 1 trong end] và đợi",
       "table": {
        "head": [
@@ -4751,11 +4770,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [170, 45, 75, 90, 802, 24, 2, 66]",
-      "output": "Hang don vi: [170, 90, 802, 2, 24, 45, 75, 66]\nHang chuc: [802, 2, 24, 45, 66, 170, 75, 90]\nHang tram: [2, 24, 45, 66, 75, 90, 170, 802]",
+      "output": "Hàng đơn vị: [170, 90, 802, 2, 24, 45, 75, 66]\nHàng chục: [802, 2, 24, 45, 66, 170, 75, 90]\nHàng trăm: [2, 24, 45, 66, 75, 90, 170, 802]",
       "problem": "Sắp xếp tăng dần [170, 45, 75, 90, 802, 24, 2, 66] bằng sắp xếp theo cơ số, ghi dãy sau mỗi lượt chữ số.",
       "proof": "Sau lượt hàng đơn vị, dãy đúng thứ tự theo hàng đơn vị. Lượt hàng chục ổn định nên các số cùng hàng chục giữ thứ tự hàng đơn vị, thành đúng thứ tự theo hai chữ số cuối. Tương tự lượt hàng trăm cho thứ tự đầy đủ. Nếu một lượt không ổn định, lập luận này gãy.",
       "pseudo": "LẶP exp = 1, 10, 100, ... tới khi vượt số lớn nhất:\n    đặt mỗi số vào thùng theo chữ số (số // exp) mod 10\n    gom các thùng 0 đến 9 thành dãy mới, giữ thứ tự trong thùng",
-      "python": "a = [170, 45, 75, 90, 802, 24, 2, 66]\nfor exp, ten in [(1, \"Hang don vi\"), (10, \"Hang chuc\"), (100, \"Hang tram\")]:\n    thung = [[] for _ in range(10)]\n    for x in a:\n        thung[(x // exp) % 10].append(x)\n    a = [x for t in thung for x in t]\n    print(ten + \":\", a)",
+      "python": "a = [170, 45, 75, 90, 802, 24, 2, 66]\nfor exp, ten in [(1, \"Hàng đơn vị\"), (10, \"Hàng chục\"), (100, \"Hàng trăm\")]:\n    thung = [[] for _ in range(10)]\n    for x in a:\n        thung[(x // exp) % 10].append(x)\n    a = [x for t in thung for x in t]\n    print(ten + \":\", a)",
       "scratch": "khi bấm cờ xanh\nđặt [exp v] thành (1)\nlặp lại (3) lần\n  xóa tất cả khỏi [thùng 0 v]\n  đặt [i v] thành (1)\n  lặp lại (độ dài của [a v]) lần\n    đặt [chữ số v] thành (làm tròn xuống ((mục (i) của [a v]) / (exp)) mod (10))\n    thêm (mục (i) của [a v]) vào danh sách thùng tương ứng\n    thay đổi [i v] một lượng (1)\n  gom các thùng 0 đến 9 lại thành [a v]\n  đặt [exp v] thành ((exp) * (10))",
       "table": {
        "head": [
@@ -4817,12 +4836,12 @@ window.ALG_DATA = {
        "task": "Chạy tay lượt gap = 2 cho dãy [9, 4, 7, 2, 8, 5] và ghi dãy sau lượt."
       },
       {
-       "hint": "Gap 3: [3, 6, 8, 15, 12, 10]; gap 1: [3, 6, 8, 10, 12, 15].",
+       "hint": "Khoảng cách 3: [3, 6, 8, 15, 12, 10]; gap 1: [3, 6, 8, 10, 12, 15].",
        "level": "Trung bình",
        "task": "Viết chương trình Python sắp xếp vỏ sò cho [15, 6, 10, 3, 12, 8] với gap 3, 1."
       },
       {
-       "hint": "Gap 2 chỉ xếp riêng dãy con chẵn và lẻ; hai dãy con có thể lệch nhau như [8, 3, 9, 4] chưa tăng dần. Chỉ gap 1 mới so mọi cặp kề và bảo đảm thứ tự toàn dãy.",
+       "hint": "Khoảng cách 2 chỉ xếp riêng dãy con chẵn và lẻ; hai dãy con có thể lệch nhau như [8, 3, 9, 4] chưa tăng dần. Chỉ gap 1 mới so mọi cặp kề và bảo đảm thứ tự toàn dãy.",
        "level": "Nâng cao",
        "task": "Vì sao lượt gap cuối bắt buộc phải là 1? Điều gì xảy ra nếu dừng ở gap = 2?"
       },
@@ -4938,20 +4957,20 @@ window.ALG_DATA = {
          11,
          12
         ],
-        "label": "Hình Z — Gap 1 chèn thường, dãy tăng dần",
+        "label": "Hình Z — Khoảng cách 1 chèn thường, dãy tăng dần",
         "type": "bars"
        }
       ],
       "input": "a = [12, 7, 9, 3, 11, 5, 8, 4], gap = 4, 2, 1",
-      "output": "Gap 4: [11, 5, 8, 3, 12, 7, 9, 4]\nGap 2: [8, 3, 9, 4, 11, 5, 12, 7]\nGap 1: [3, 4, 5, 7, 8, 9, 11, 12]\nSo sanh: 30, dich chuyen: 19",
+      "output": "Khoảng cách 4: [11, 5, 8, 3, 12, 7, 9, 4]\nKhoảng cách 2: [8, 3, 9, 4, 11, 5, 12, 7]\nKhoảng cách 1: [3, 4, 5, 7, 8, 9, 11, 12]\nSo sánh: 30, dịch chuyển: 19",
       "problem": "Sắp xếp tăng dần [12, 7, 9, 3, 11, 5, 8, 4] bằng sắp xếp vỏ sò với các gap 4, 2, 1. Ghi dãy sau mỗi gap và đếm so sánh, dịch chuyển.",
       "proof": "Lượt gap = 1 cuối cùng là sắp xếp chèn thường nên kết quả chắc chắn đúng thứ tự bất kể các gap trước. Các gap lớn chỉ giúp phần tử về gần đúng chỗ sớm, giảm dịch chuyển ở lượt cuối. Kiểm chứng dãy cuối tăng dần và đủ 8 số gốc.",
       "pseudo": "gap ← n // 2\nLẶP khi gap ≥ 1:\n    chèn từng phần tử vào dãy con cách nhau gap\n    gap ← gap // 2",
-      "python": "a = [12, 7, 9, 3, 11, 5, 8, 4]\nso_sanh = 0\ndich = 0\nfor gap in [4, 2, 1]:\n    for i in range(gap, len(a)):\n        key = a[i]\n        j = i\n        while j >= gap:\n            so_sanh = so_sanh + 1\n            if a[j - gap] > key:\n                a[j] = a[j - gap]\n                dich = dich + 1\n                j = j - gap\n            else:\n                break\n        a[j] = key\n    print(\"Gap\", str(gap) + \":\", a)\nprint(\"So sanh:\", str(so_sanh) + \", dich chuyen:\", dich)",
+      "python": "a = [12, 7, 9, 3, 11, 5, 8, 4]\nso_sanh = 0\ndich = 0\nfor gap in [4, 2, 1]:\n    for i in range(gap, len(a)):\n        key = a[i]\n        j = i\n        while j >= gap:\n            so_sanh = so_sanh + 1\n            if a[j - gap] > key:\n                a[j] = a[j - gap]\n                dich = dich + 1\n                j = j - gap\n            else:\n                break\n        a[j] = key\n    print(\"Khoảng cách\", str(gap) + \":\", a)\nprint(\"So sánh:\", str(so_sanh) + \", dịch chuyển:\", dich)",
       "scratch": "khi bấm cờ xanh\nđặt [gap v] thành (4)\nlặp lại (3) lần\n  đặt [i v] thành ((gap) + (1))\n  lặp lại ((8) - (gap)) lần\n    đặt [key v] thành (mục (i) của [a v])\n    đặt [j v] thành (i)\n    lặp lại cho đến khi <<(j) ≤ (gap)> hoặc <(mục ((j) - (gap)) của [a v]) ≤ (key)>>\n      thay thế mục (j) của [a v] bằng (mục ((j) - (gap)) của [a v])\n      thay đổi [j v] một lượng (-(gap))\n    thay thế mục (j) của [a v] bằng (key)\n    thay đổi [i v] một lượng (1)\n  đặt [gap v] thành (làm tròn xuống ((gap) / (2)))",
       "table": {
        "head": [
-        "Gap",
+        "Khoảng cách",
         "Dãy sau lượt",
         "So sánh tích lũy",
         "Dịch chuyển tích lũy"
@@ -5362,11 +5381,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "ds = [(An,4A,8),(Binh,4B,9),(Chi,4A,9),(Dung,4B,7),(Em,4A,8),(Phuc,4B,9)]",
-      "output": "Theo diem: Binh, Chi, Phuc, An, Em, Dung\nTheo lop: Chi, An, Em, Binh, Phuc, Dung",
+      "output": "Theo điểm: Binh, Chi, Phuc, An, Em, Dung\nTheo lớp: Chi, An, Em, Binh, Phuc, Dung",
       "problem": "Sáu bạn (tên, lớp, điểm): An 4A 8; Bình 4B 9; Chi 4A 9; Dũng 4B 7; Em 4A 8; Phúc 4B 9. Xếp theo lớp tăng dần, trong lớp điểm giảm dần, cùng lớp cùng điểm giữ thứ tự gốc.",
       "proof": "Sau lượt điểm, danh sách đúng thứ tự điểm và ổn định. Lượt lớp ổn định chỉ gom 4A trước 4B, trong mỗi lớp giữ nguyên thứ tự lượt trước nên điểm vẫn giảm dần và bạn bằng điểm giữ thứ tự gốc. Kiểm chứng bảng Z thỏa cả ba yêu cầu.",
       "pseudo": "xếp ổn định theo khóa phụ nhất\n...\nxếp ổn định theo khóa chính nhất\n(phần tử bằng nhau giữ nguyên thứ tự trước mỗi lượt)",
-      "python": "ds = [(\"An\", \"4A\", 8), (\"Binh\", \"4B\", 9), (\"Chi\", \"4A\", 9),\n      (\"Dung\", \"4B\", 7), (\"Em\", \"4A\", 8), (\"Phuc\", \"4B\", 9)]\nds.sort(key=lambda x: -x[2])\nprint(\"Theo diem:\", \", \".join(x[0] for x in ds))\nds.sort(key=lambda x: x[1])\nprint(\"Theo lop:\", \", \".join(x[0] for x in ds))",
+      "python": "ds = [(\"An\", \"4A\", 8), (\"Binh\", \"4B\", 9), (\"Chi\", \"4A\", 9),\n      (\"Dung\", \"4B\", 7), (\"Em\", \"4A\", 8), (\"Phuc\", \"4B\", 9)]\nds.sort(key=lambda x: -x[2])\nprint(\"Theo điểm:\", \", \".join(x[0] for x in ds))\nds.sort(key=lambda x: x[1])\nprint(\"Theo lớp:\", \", \".join(x[0] for x in ds))",
       "scratch": "khi bấm cờ xanh\nnói [Xếp ổn định theo điểm trước, rồi xếp ổn định theo lớp. Cùng lớp cùng điểm giữ thứ tự đăng kí.]",
       "table": {
        "head": [
@@ -5550,11 +5569,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [5, 2, 8, 1, 7, 3, 6, 4], 19 bo so sanh",
-      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nBo so sanh: 19, tang song song: 6",
+      "output": "[1, 2, 3, 4, 5, 6, 7, 8]\nBộ so sánh: 19, tầng song song: 6",
       "problem": "Cho dãy [5, 2, 8, 1, 7, 3, 6, 4] đi qua mạng so sánh Batcher 8 dây gồm 19 bộ so sánh. Ghi dãy ra và số tầng song song.",
       "proof": "Mạng Batcher trộn chẵn–lẻ đã được chứng minh sắp xếp đúng mọi đầu vào; nguyên lí 0–1 nói chỉ cần kiểm tra các dãy gồm toàn 0 và 1 là đủ kết luận cho mọi số. Với dãy mẫu, chạy đủ 19 bộ so sánh cho dãy tăng dần và đủ 8 số gốc.",
       "pseudo": "LẶP QUA từng bộ so sánh (i, j) của mạng cố định:\n    NẾU a[i] > a[j]: đổi chỗ a[i], a[j]\n(các bộ so sánh cùng tầng chạy đồng thời được)",
-      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nbo_so_sanh = [(0,1),(2,3),(0,2),(1,3),(1,2),(4,5),(6,7),(4,6),(5,7),(5,6),\n              (0,4),(2,6),(2,4),(1,5),(3,7),(3,5),(1,2),(3,4),(5,6)]\nfor i, j in bo_so_sanh:\n    if a[i] > a[j]:\n        a[i], a[j] = a[j], a[i]\nprint(a)\nprint(\"Bo so sanh:\", str(len(bo_so_sanh)) + \", tang song song: 6\")",
+      "python": "a = [5, 2, 8, 1, 7, 3, 6, 4]\nbo_so_sanh = [(0,1),(2,3),(0,2),(1,3),(1,2),(4,5),(6,7),(4,6),(5,7),(5,6),\n              (0,4),(2,6),(2,4),(1,5),(3,7),(3,5),(1,2),(3,4),(5,6)]\nfor i, j in bo_so_sanh:\n    if a[i] > a[j]:\n        a[i], a[j] = a[j], a[i]\nprint(a)\nprint(\"Bộ so sánh:\", str(len(bo_so_sanh)) + \", tầng song song: 6\")",
       "scratch": "khi bấm cờ xanh\nđặt [i v] thành (1)\nlặp lại (19) lần\n  nếu <(mục (dây trên của bộ so sánh i) của [a v]) > (mục (dây dưới của bộ so sánh i) của [a v])> thì\n    đổi chỗ hai mục đó của [a v]\n  thay đổi [i v] một lượng (1)",
       "table": {
        "head": [
@@ -5752,11 +5771,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [9, 3, 7, 1, 8, 2, 6, 5], k = 5 (vi tri 4)",
-      "output": "Phan tu nho thu 5: 6\nSo sanh voi truc: 12",
+      "output": "Phần tử nhỏ thứ 5: 6\nSo sánh với trục: 12",
       "problem": "Tìm phần tử nhỏ thứ năm của [9, 3, 7, 1, 8, 2, 6, 5] bằng Quickselect, đếm số lần so sánh với trục.",
       "proof": "Sau phân hoạch, trục đứng đúng vị trí của nó trong dãy đã sắp xếp và mọi phần tử trái nhỏ hơn, phải lớn hơn. Nếu vị trí trục nhỏ hơn k − 1, đáp án nằm phía phải; lớn hơn thì phía trái. Thu hẹp đoạn giữ nguyên đáp án cho tới khi trục rơi đúng vị trí k − 1: trục 6 ở vị trí 4 là phần tử nhỏ thứ năm.",
       "pseudo": "LẶP:\n    phân hoạch đoạn quanh trục, trục về vị trí p\n    NẾU p = k − 1: trục là đáp án, DỪNG\n    NẾU p < k − 1: xét tiếp đoạn phải\n    NGƯỢC LẠI: xét tiếp đoạn trái",
-      "python": "a = [9, 3, 7, 1, 8, 2, 6, 5]\nk = 4\nso_sanh = 0\nlo, hi = 0, len(a) - 1\nwhile True:\n    truc = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        so_sanh = so_sanh + 1\n        if a[j] < truc:\n            a[i], a[j] = a[j], a[i]\n            i = i + 1\n    a[i], a[hi] = a[hi], a[i]\n    if i == k:\n        break\n    if i < k:\n        lo = i + 1\n    else:\n        hi = i - 1\nprint(\"Phan tu nho thu 5:\", a[k])\nprint(\"So sanh voi truc:\", so_sanh)",
+      "python": "a = [9, 3, 7, 1, 8, 2, 6, 5]\nk = 4\nso_sanh = 0\nlo, hi = 0, len(a) - 1\nwhile True:\n    truc = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        so_sanh = so_sanh + 1\n        if a[j] < truc:\n            a[i], a[j] = a[j], a[i]\n            i = i + 1\n    a[i], a[hi] = a[hi], a[i]\n    if i == k:\n        break\n    if i < k:\n        lo = i + 1\n    else:\n        hi = i - 1\nprint(\"Phần tử nhỏ thứ 5:\", a[k])\nprint(\"So sánh với trục:\", so_sanh)",
       "scratch": "khi bấm cờ xanh\nnói [Phân hoạch quanh trục, trục đúng vị trí thứ mấy thì chỉ đi vào phía chứa vị trí k.]",
       "table": {
        "head": [
@@ -7687,9 +7706,9 @@ window.ALG_DATA = {
       "output": "12 + 19 = 31 sau 6 lần xét",
       "problem": "Dãy thẻ giá đã sắp xếp tăng dần là 3, 5, 8, 12, 15, 19, 24, 30 (nghìn đồng). Tìm hai thẻ có tổng đúng 31 nghìn đồng bằng hai con trỏ từ hai đầu, in cặp tìm được và số lần xét cặp.",
       "proof": "Giả sử hai con trỏ đang ở hai đầu của đoạn còn lại và cặp đúng, nếu có, nằm trong đoạn này. Nếu tổng hai đầu nhỏ hơn đích, đầu trái cộng với phần tử lớn nhất còn lại vẫn nhỏ hơn đích, nên đầu trái không ghép được với ai và loại nó không làm mất cặp đúng. Nếu tổng lớn hơn đích, đầu phải cộng với phần tử nhỏ nhất còn lại đã vượt đích, nên đầu phải cũng không ghép được với ai. Mỗi bước giữ nguyên khả năng tìm thấy cặp đúng trong đoạn còn lại, và đoạn ngắn đi một phần tử, nên thuật toán dừng sau tối đa 7 lần xét.",
-      "pseudo": "trai ← vị trí đầu dãy, phai ← vị trí cuối dãy\ndem ← 0\nTRONG KHI trai < phai:\n    dem ← dem + 1\n    tong ← day[trai] + day[phai]\n    NẾU tong = dich THÌ:\n        IN day[trai], day[phai] và dem; DỪNG\n    NẾU tong < dich THÌ:\n        trai ← trai + 1\n    NẾU KHÔNG THÌ:\n        phai ← phai − 1\nIN không có cặp nào",
+      "pseudo": "trai ← vị trí đầu dãy, phai ← vị trí cuối dãy\ndem ← 0\nTRONG KHI trai < phai:\n    dem ← dem + 1\n    tổng ← day[trai] + day[phai]\n    NẾU tong = dich THÌ:\n        IN day[trai], day[phai] và dem; DỪNG\n    NẾU tổng < dich THÌ:\n        trai ← trai + 1\n    NẾU KHÔNG THÌ:\n        phai ← phai − 1\nIN không có cặp nào",
       "python": "day = [3, 5, 8, 12, 15, 19, 24, 30]\ndich = 31\ntrai = 0\nphai = len(day) - 1\ndem = 0\nwhile trai < phai:\n    dem = dem + 1\n    tong = day[trai] + day[phai]\n    if tong == dich:\n        print(str(day[trai]) + \" + \" + str(day[phai]) + \" = \" + str(dich) + \" sau \" + str(dem) + \" lần xét\")\n        break\n    elif tong < dich:\n        trai = trai + 1\n    else:\n        phai = phai - 1",
-      "scratch": "khi bấm cờ xanh\nđặt [trái v] thành (1)\nđặt [phải v] thành (độ dài của [dãy v])\nđặt [đếm v] thành (0)\nđặt [tìm thấy v] thành (0)\nlặp lại cho đến khi <<(trái) > ((phải) - (1))> hoặc <(tìm thấy) = (1)>>\n  thay đổi [đếm v] một lượng (1)\n  đặt [tổng v] thành ((mục (trái) của [dãy v]) + (mục (phải) của [dãy v]))\n  nếu <(tổng) = (đích)> thì\n    đặt [tìm thấy v] thành (1)\n  nếu không thì\n    nếu <(tổng) < (đích)> thì\n      thay đổi [trái v] một lượng (1)\n    nếu không thì\n      thay đổi [phải v] một lượng (-1)",
+      "scratch": "khi bấm cờ xanh\nđặt [trái v] thành (1)\nđặt [phải v] thành (độ dài của [dãy v])\nđặt [đếm v] thành (0)\nđặt [tìm thấy v] thành (0)\nlặp lại cho đến khi <<(trái) > ((phải) - (1))> hoặc <(tìm thấy) = (1)>>\n  thay đổi [đếm v] một lượng (1)\n  đặt [tổng v] thành ((mục (trái) của [dãy v]) + (mục (phải) của [dãy v]))\n  nếu <(tong) = (đích)> thì\n    đặt [tìm thấy v] thành (1)\n  nếu không thì\n    nếu <(tong) < (đích)> thì\n      thay đổi [trái v] một lượng (1)\n    nếu không thì\n      thay đổi [phải v] một lượng (-1)",
       "table": {
        "head": [
         "Lần xét",
@@ -7945,11 +7964,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91, 105, 120, 138, 155, 180], dich = 72, khoi = 4",
-      "output": "Tim thay 72 o vi tri 9\nSo lan kiem tra: 5",
+      "output": "Tìm thấy 72 ở vị trí 9\nSố lần kiểm tra: 5",
       "problem": "Tìm số 72 trong dãy đã sắp xếp [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91, 105, 120, 138, 155, 180] bằng tìm nhảy khối 4, đếm số lần kiểm tra.",
       "proof": "Các khối bị nhảy qua có phần tử cuối nhỏ hơn đích nên mọi phần tử trong khối đều nhỏ hơn đích. Khối dừng lại có phần tử cuối lớn hơn hoặc bằng đích nên đích nếu tồn tại phải ở trong khối này, quét tuần tự sẽ thấy. 72 ở vị trí 9 sau 5 lần kiểm tra.",
       "pseudo": "khoi ← căn bậc hai của n làm tròn\nLẶP kiểm tra cuối khối cho tới khi ≥ đích\nquét tuần tự trong khối đó",
-      "python": "a = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91, 105, 120, 138, 155, 180]\ndich = 72\nkhoi = 4\nkiem_tra = 0\ncuoi = khoi\nwhile cuoi <= len(a):\n    kiem_tra = kiem_tra + 1\n    if a[cuoi - 1] >= dich:\n        break\n    cuoi = cuoi + khoi\nvi_tri = -1\nfor i in range(cuoi - khoi, min(cuoi, len(a))):\n    kiem_tra = kiem_tra + 1\n    if a[i] == dich:\n        vi_tri = i\n        break\nprint(\"Tim thay\", dich, \"o vi tri\", vi_tri)\nprint(\"So lan kiem tra:\", kiem_tra)",
+      "python": "a = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91, 105, 120, 138, 155, 180]\ndich = 72\nkhoi = 4\nkiem_tra = 0\ncuoi = khoi\nwhile cuoi <= len(a):\n    kiem_tra = kiem_tra + 1\n    if a[cuoi - 1] >= dich:\n        break\n    cuoi = cuoi + khoi\nvi_tri = -1\nfor i in range(cuoi - khoi, min(cuoi, len(a))):\n    kiem_tra = kiem_tra + 1\n    if a[i] == dich:\n        vi_tri = i\n        break\nprint(\"Tìm thấy\", dich, \"ở vị trí\", vi_tri)\nprint(\"Số lần kiểm tra:\", kiem_tra)",
       "scratch": "khi bấm cờ xanh\nđặt [cuối khối v] thành (4)\nlặp lại cho đến khi <(mục (cuối khối) của [a v]) ≥ (đích)>\n  thay đổi [cuối khối v] một lượng (4)\nđặt [i v] thành ((cuối khối) - (3))\nlặp lại cho đến khi <(mục (i) của [a v]) = (đích)>\n  thay đổi [i v] một lượng (1)",
       "table": {
        "head": [
@@ -8138,11 +8157,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50], dich = 35",
-      "output": "Vi tri doan: 6, gia tri 35\nSo lan mo ngan: 1",
+      "output": "Vị trí đoán: 6, giá trị 35\nSố lần mở ngăn: 1",
       "problem": "Tìm số 35 trong dãy [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] bằng tìm nội suy, so số lần mở ngăn với tìm nhị phân.",
       "proof": "Công thức đặt đích vào đúng tỉ lệ của nó trong khoảng giá trị [a[lo], a[hi]] rồi chiếu tỉ lệ đó lên khoảng vị trí [lo, hi]. Với dữ liệu cách đều, tỉ lệ giá trị bằng tỉ lệ vị trí nên đoán trúng: (35 − 5)/(50 − 5) = 2/3 và vị trí 6 cũng là 2/3 của khoảng 0–9.",
       "pseudo": "LẶP khi đích còn trong khoảng [a[lo], a[hi]]:\n    pos ← lo + (đích − a[lo]) × (hi − lo) / (a[hi] − a[lo])\n    NẾU a[pos] = đích: tìm thấy\n    NẾU a[pos] < đích: lo ← pos + 1, NGƯỢC LẠI hi ← pos − 1",
-      "python": "a = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]\ndich = 35\nlo, hi = 0, len(a) - 1\nmo = 0\nwhile lo <= hi and a[lo] <= dich <= a[hi]:\n    pos = lo + (dich - a[lo]) * (hi - lo) // (a[hi] - a[lo])\n    mo = mo + 1\n    print(\"Vi tri doan:\", str(pos) + \", gia tri\", a[pos])\n    if a[pos] == dich:\n        break\n    if a[pos] < dich:\n        lo = pos + 1\n    else:\n        hi = pos - 1\nprint(\"So lan mo ngan:\", mo)",
+      "python": "a = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]\ndich = 35\nlo, hi = 0, len(a) - 1\nmo = 0\nwhile lo <= hi and a[lo] <= dich <= a[hi]:\n    pos = lo + (dich - a[lo]) * (hi - lo) // (a[hi] - a[lo])\n    mo = mo + 1\n    print(\"Vị trí đoán:\", str(pos) + \", giá trị\", a[pos])\n    if a[pos] == dich:\n        break\n    if a[pos] < dich:\n        lo = pos + 1\n    else:\n        hi = pos - 1\nprint(\"Số lần mở ngăn:\", mo)",
       "scratch": "khi bấm cờ xanh\nđặt [lo v] thành (1)\nđặt [hi v] thành (10)\nlặp lại cho đến khi <(mục (pos) của [a v]) = (đích)>\n  đặt [pos v] thành (làm tròn xuống ((lo) + (((đích) - (mục (lo) của [a v])) * ((hi) - (lo)) / ((mục (hi) của [a v]) - (mục (lo) của [a v])))))\n  nếu <(mục (pos) của [a v]) < (đích)> thì\n    đặt [lo v] thành ((pos) + (1))\n  nếu không thì\n    đặt [hi v] thành ((pos) - (1))",
       "table": {
        "head": [
@@ -8321,11 +8340,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "phieu = [2, 2, 1, 1, 1, 2, 2]",
-      "output": "Ung vien: 2\nSo phieu cua ung vien: 4 tren 7\nDa so: True",
+      "output": "Ứng viên: 2\nSố phiếu của ứng viên: 4 trên 7\nĐa số: True",
       "problem": "Bảy phiếu [2, 2, 1, 1, 1, 2, 2] (2 là cơm, 1 là phở). Tìm món chiếm hơn một nửa số phiếu bằng Boyer–Moore rồi kiểm chứng.",
       "proof": "Mỗi lần bộ đếm giảm là một cặp phiếu khác nhau triệt tiêu nhau. Phần tử đa số có hơn n/2 phiếu nên dù mọi phiếu khác ghép cặp triệt tiêu với nó, nó vẫn còn dư và phải là ứng viên sống sót. Kiểm chứng cơm có 4 phiếu, 4 > 7/2 nên đúng là đa số.",
       "pseudo": "ung_vien ← trống, dem ← 0\nLẶP QUA từng phiếu x:\n    NẾU dem = 0: ung_vien ← x, dem ← 1\n    NẾU x = ung_vien: dem ← dem + 1\n    NGƯỢC LẠI: dem ← dem − 1\nđếm lại ung_vien, kiểm tra > n/2",
-      "python": "phieu = [2, 2, 1, 1, 1, 2, 2]\nung_vien = None\ndem = 0\nfor x in phieu:\n    if dem == 0:\n        ung_vien = x\n        dem = 1\n    elif x == ung_vien:\n        dem = dem + 1\n    else:\n        dem = dem - 1\nso_phieu = phieu.count(ung_vien)\nprint(\"Ung vien:\", ung_vien)\nprint(\"So phieu cua ung vien:\", so_phieu, \"tren\", len(phieu))\nprint(\"Da so:\", so_phieu * 2 > len(phieu))",
+      "python": "phieu = [2, 2, 1, 1, 1, 2, 2]\nung_vien = None\ndem = 0\nfor x in phieu:\n    if dem == 0:\n        ung_vien = x\n        dem = 1\n    elif x == ung_vien:\n        dem = dem + 1\n    else:\n        dem = dem - 1\nso_phieu = phieu.count(ung_vien)\nprint(\"Ứng viên:\", ung_vien)\nprint(\"Số phiếu của ứng viên:\", so_phieu, \"trên\", len(phieu))\nprint(\"Đa số:\", so_phieu * 2 > len(phieu))",
       "scratch": "khi bấm cờ xanh\nđặt [đếm v] thành (0)\nđặt [i v] thành (1)\nlặp lại (độ dài của [phiếu v]) lần\n  nếu <(đếm) = (0)> thì\n    đặt [ứng viên v] thành (mục (i) của [phiếu v])\n    đặt [đếm v] thành (1)\n  nếu không thì\n    nếu <(mục (i) của [phiếu v]) = (ứng viên)> thì\n      thay đổi [đếm v] một lượng (1)\n    nếu không thì\n      thay đổi [đếm v] một lượng (-1)\n  thay đổi [i v] một lượng (1)",
       "table": {
        "head": [
@@ -8557,11 +8576,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "van_ban = ABABDABACDABABCABAB, mau = ABABCABAB",
-      "output": "LPS: [0, 0, 1, 2, 0, 1, 2, 3, 4]\nTim thay o vi tri 10\nSo sanh KMP: 23, ngay tho: 29",
+      "output": "LPS: [0, 0, 1, 2, 0, 1, 2, 3, 4]\nTìm thấy ở vị trí 10\nSo sánh KMP: 23, ngây thơ: 29",
       "problem": "Tìm mẫu ABABCABAB trong văn bản ABABDABACDABABCABAB bằng KMP. Ghi bảng LPS, vị trí tìm thấy và số lần so sánh, đối chiếu cách ngây thơ.",
       "proof": "Khi lệch sau khi khớp j ký tự, hậu tố dài nhất của phần đã khớp cũng là tiền tố của mẫu có độ dài LPS[j − 1], nên trượt mẫu tới đó không bỏ sót vị trí khớp nào và không cần so lại. Con trỏ văn bản chỉ tiến, mỗi ký tự gây tối đa một số hằng số lần so sánh, tổng O(n + m).",
       "pseudo": "lập bảng LPS cho mẫu\nj ← 0 (số ký tự mẫu đã khớp)\nLẶP QUA từng ký tự c của văn bản:\n    KHI j > 0 và c ≠ mẫu[j]: j ← LPS[j − 1]\n    NẾU c = mẫu[j]: j ← j + 1\n    NẾU j = độ dài mẫu: tìm thấy",
-      "python": "van_ban = \"ABABDABACDABABCABAB\"\nmau = \"ABABCABAB\"\nlps = [0] * len(mau)\nk = 0\nfor i in range(1, len(mau)):\n    while k > 0 and mau[i] != mau[k]:\n        k = lps[k - 1]\n    if mau[i] == mau[k]:\n        k = k + 1\n    lps[i] = k\nprint(\"LPS:\", lps)\nso_sanh = 0\nj = 0\nvi_tri = -1\nfor i, c in enumerate(van_ban):\n    while True:\n        so_sanh = so_sanh + 1\n        if c == mau[j]:\n            j = j + 1\n            break\n        if j == 0:\n            break\n        j = lps[j - 1]\n    if j == len(mau):\n        vi_tri = i - j + 1\n        break\nprint(\"Tim thay o vi tri\", vi_tri)\nprint(\"So sanh KMP:\", str(so_sanh) + \", ngay tho: 29\")",
+      "python": "van_ban = \"ABABDABACDABABCABAB\"\nmau = \"ABABCABAB\"\nlps = [0] * len(mau)\nk = 0\nfor i in range(1, len(mau)):\n    while k > 0 and mau[i] != mau[k]:\n        k = lps[k - 1]\n    if mau[i] == mau[k]:\n        k = k + 1\n    lps[i] = k\nprint(\"LPS:\", lps)\nso_sanh = 0\nj = 0\nvi_tri = -1\nfor i, c in enumerate(van_ban):\n    while True:\n        so_sanh = so_sanh + 1\n        if c == mau[j]:\n            j = j + 1\n            break\n        if j == 0:\n            break\n        j = lps[j - 1]\n    if j == len(mau):\n        vi_tri = i - j + 1\n        break\nprint(\"Tìm thấy ở vị trí\", vi_tri)\nprint(\"So sánh KMP:\", str(so_sanh) + \", ngây thơ: 29\")",
       "scratch": "khi bấm cờ xanh\nnói [Lập bảng LPS cho mẫu, quét văn bản một lượt, lệch thì trượt mẫu theo LPS chứ không quay lui văn bản.]",
       "table": {
        "head": [
@@ -8823,11 +8842,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "them = [tao, cam, xoai], m = 12 bit, k = 3 ham bam",
-      "output": "Bit da bat: [0, 1, 2, 5, 7, 9, 10]\ncam: co the co\nmit: chac chan khong\nsen: co the co",
+      "output": "Bit đã bật: [0, 1, 2, 5, 7, 9, 10]\ncam: có thể có\nmit: chắc chắn không\nsen: có thể có",
       "problem": "Bộ lọc Bloom 12 bit, 3 hàm băm minh họa. Thêm ba từ tao, cam, xoai. Kiểm tra cam (đã thêm), mit (chưa thêm) và sen (chưa thêm nhưng bị báo nhầm).",
       "proof": "Bit chỉ bật từ 0 lên 1 khi thêm phần tử và không bao giờ tắt, nên phần tử đã thêm luôn có đủ k bit bằng 1: không báo nhầm âm tính. Ngược lại các phần tử khác có thể bật trùng đủ k bit của một phần tử chưa thêm, như sen với bit 2, 1, 0: báo nhầm dương tính là có thể.",
       "pseudo": "bit ← dãy m số 0\nTHÊM x: bật bit h1(x), h2(x), ..., hk(x)\nKIỂM TRA x: NẾU mọi bit hi(x) đều 1: có thể có\n            NGƯỢC LẠI: chắc chắn không",
-      "python": "def bam(tu, m=12):\n    s = sum(ord(c) for c in tu)\n    s2 = sum((i + 1) * ord(c) for i, c in enumerate(tu))\n    return [s % m, (s + s2) % m, (s + 2 * s2) % m]\nbit = [0] * 12\nfor tu in [\"tao\", \"cam\", \"xoai\"]:\n    for h in bam(tu):\n        bit[h] = 1\nprint(\"Bit da bat:\", [i for i, b in enumerate(bit) if b])\nfor tu in [\"cam\", \"mit\", \"sen\"]:\n    co_the = all(bit[h] for h in bam(tu))\n    print(tu + \":\", \"co the co\" if co_the else \"chac chan khong\")",
+      "python": "def bam(tu, m=12):\n    s = sum(ord(c) for c in tu)\n    s2 = sum((i + 1) * ord(c) for i, c in enumerate(tu))\n    return [s % m, (s + s2) % m, (s + 2 * s2) % m]\nbit = [0] * 12\nfor tu in [\"tao\", \"cam\", \"xoai\"]:\n    for h in bam(tu):\n        bit[h] = 1\nprint(\"Bit đã bật:\", [i for i, b in enumerate(bit) if b])\nfor tu in [\"cam\", \"mit\", \"sen\"]:\n    co_the = all(bit[h] for h in bam(tu))\n    print(tu + \":\", \"có thể có\" if co_the else \"chắc chắn không\")",
       "scratch": "khi bấm cờ xanh\nnói [Thêm phần tử thì bật k bit theo hàm băm. Kiểm tra thấy bit 0 là chắc chắn chưa có; đủ bit 1 chỉ là có thể có.]",
       "table": {
        "head": [
@@ -9148,11 +9167,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "tu = [hoc, hop, hoa, tin, tinh]",
-      "output": "Goi y 'ho': ['hoa', 'hoc', 'hop']\nGoi y 'ti': ['tin', 'tinh']\nSo nut: 10",
+      "output": "Gợi ý 'ho': ['hoa', 'hoc', 'hop']\nGợi ý 'ti': ['tin', 'tinh']\nSố nút: 10",
       "problem": "Dựng Trie cho năm từ hoc, hop, hoa, tin, tinh. Gợi ý các từ bắt đầu bằng ho và bằng ti, đếm số nút của cây.",
       "proof": "Mỗi từ là một đường đi từ gốc theo các ký tự của nó, nút cuối mang dấu kết thúc. Mọi từ bắt đầu bằng ho nằm đúng trong cây con của nút ho và không từ nào ngoài cây con đó bắt đầu bằng ho, nên duyệt cây con cho đủ và đúng gợi ý: hoa, hoc, hop theo thứ tự chữ cái.",
       "pseudo": "THÊM từ: đi theo từng ký tự, thiếu nút thì tạo, cuối từ đánh dấu kết thúc\nGỢI Ý tiền tố: đi tới nút tiền tố, duyệt cây con thu thập từ có dấu kết thúc",
-      "python": "goc = {}\nfor tu in [\"hoc\", \"hop\", \"hoa\", \"tin\", \"tinh\"]:\n    nut = goc\n    for c in tu:\n        nut = nut.setdefault(c, {})\n    nut[\"$\"] = True\ndef goi_y(tien_to):\n    nut = goc\n    for c in tien_to:\n        if c not in nut:\n            return []\n        nut = nut[c]\n    ket_qua = []\n    def duyet(nut, duong):\n        if \"$\" in nut:\n            ket_qua.append(duong)\n        for c in sorted(nut):\n            if c != \"$\":\n                duyet(nut[c], duong + c)\n    duyet(nut, tien_to)\n    return ket_qua\ndef dem_nut(nut):\n    return 1 + sum(dem_nut(con) for c, con in nut.items() if c != \"$\")\nprint(\"Goi y 'ho':\", goi_y(\"ho\"))\nprint(\"Goi y 'ti':\", goi_y(\"ti\"))\nprint(\"So nut:\", dem_nut(goc))",
+      "python": "goc = {}\nfor tu in [\"hoc\", \"hop\", \"hoa\", \"tin\", \"tinh\"]:\n    nut = goc\n    for c in tu:\n        nut = nut.setdefault(c, {})\n    nut[\"$\"] = True\ndef goi_y(tien_to):\n    nut = goc\n    for c in tien_to:\n        if c not in nut:\n            return []\n        nut = nut[c]\n    ket_qua = []\n    def duyet(nut, duong):\n        if \"$\" in nut:\n            ket_qua.append(duong)\n        for c in sorted(nut):\n            if c != \"$\":\n                duyet(nut[c], duong + c)\n    duyet(nut, tien_to)\n    return ket_qua\ndef dem_nut(nut):\n    return 1 + sum(dem_nut(con) for c, con in nut.items() if c != \"$\")\nprint(\"Gợi ý 'ho':\", goi_y(\"ho\"))\nprint(\"Gợi ý 'ti':\", goi_y(\"ti\"))\nprint(\"Số nút:\", dem_nut(goc))",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi nút là một tiền tố, mỗi cạnh là một ký tự. Gõ tới đâu đi theo cạnh tới đó, gợi ý là các từ trong cây con.]",
       "table": {
        "head": [
@@ -9493,7 +9512,7 @@ window.ALG_DATA = {
        "Gom thành tháp ở cọc C để chờ sẵn",
        "Vẫn nằm trên đĩa lớn nhất ở cọc A"
       ],
-      "q": "Tháp 4 đĩa ở cọc A, cần chuyển sang cọc C. Ngay trước khi chuyển đĩa lớn nhất từ A sang C, ba đĩa nhỏ phải ở đâu?"
+      "q": "Tháp 4 đĩa ở cọc A, cần chuyển sang cọc C. Ngày trước khi chuyển đĩa lớn nhất từ A sang C, ba đĩa nhỏ phải ở đâu?"
      },
      "sample": {
       "formula": "Gọi T(n) là số nước ít nhất cho tháp n đĩa: T(0) = 0 và T(n) = 2T(n − 1) + 1 (chuyển tháp n − 1 đĩa sang cọc phụ, chuyển đĩa lớn nhất, chuyển tháp n − 1 đĩa lên trên). Vậy T(4) = 2 × 7 + 1 = 15 = 2^4 − 1.",
@@ -10164,7 +10183,7 @@ window.ALG_DATA = {
       "output": "Số lớn nhất: 9\nSố lần so sánh: 7\nSố tầng chia: 3",
       "problem": "Cho dãy [7, 2, 9, 4, 8, 3, 6, 5]. Tìm số lớn nhất bằng chia để trị: chia đôi dãy tới khi mỗi nhóm một số, rồi ghép bằng cách so sánh hai số thắng của hai nửa. In số lớn nhất, số lần so sánh và số tầng chia.",
       "proof": "Số lớn nhất của cả dãy phải là số lớn nhất của nửa trái hoặc nửa phải, nên chỉ cần so sánh hai số thắng của hai nửa — đệ quy đúng vì nhóm một số tự nó là đáp án. Về số lần so sánh: mỗi lần so sánh loại đúng một ứng viên thua, muốn còn lại một số thắng phải loại 7 số còn lại nên cần ít nhất 7 lần so sánh; thuật toán dùng đúng 7 lần nên tối ưu về số lần so sánh. Độ sâu đệ quy chỉ 3 tầng vì mỗi tầng kích thước giảm một nửa.",
-      "pseudo": "HÀM tim_max(day):\n    NẾU day chỉ có 1 số THÌ TRẢ VỀ số đó\n    giua ← độ dài day / 2\n    trai ← tim_max(nửa trái của day)\n    phai ← tim_max(nửa phải của day)\n    TRẢ VỀ số lớn hơn trong trai và phai",
+      "pseudo": "HÀM tim_max(day):\n    NẾU dày chỉ có 1 số THÌ TRẢ VỀ số đó\n    giua ← độ dài dày / 2\n    trai ← tim_max(nửa trái của day)\n    phai ← tim_max(nửa phải của day)\n    TRẢ VỀ số lớn hơn trong trai và phai",
       "python": "so_sanh = 0\n\ndef tim_max(day):\n    global so_sanh\n    if len(day) == 1:\n        return day[0]\n    giua = len(day) // 2\n    trai = tim_max(day[:giua])\n    phai = tim_max(day[giua:])\n    so_sanh += 1\n    return trai if trai > phai else phai\n\nday = [7, 2, 9, 4, 8, 3, 6, 5]\nprint(f\"Số lớn nhất: {tim_max(day)}\")\nprint(f\"Số lần so sánh: {so_sanh}\")\nprint(\"Số tầng chia: 3\")",
       "scratch": "Scratch không trả về giá trị trực tiếp nên ghép theo tầng bằng danh sách: chép dãy vào danh sách [vong]; lặp lại cho tới khi [vong] còn 1 phần tử: tạo danh sách [thang] rỗng, xét từng cặp kề nhau trong [vong] và thêm số lớn hơn của cặp vào [thang], rồi chép [thang] trở lại [vong]. Với 8 số cần 3 vòng ghép và 7 lần so sánh, phần tử cuối cùng là 9.",
       "table": {
@@ -10431,9 +10450,9 @@ window.ALG_DATA = {
       "output": "[2, 4, 1, 3]\n[3, 1, 4, 2]\nSố ô đã thử: 60\nSố lần đặt hậu: 16\nSố ngõ cụt: 4",
       "problem": "Đặt 4 quân hậu lên bàn cờ 4 × 4, mỗi hàng một hậu, sao cho không hai hậu nào cùng cột hoặc cùng đường chéo. Tìm mọi lời giải bằng quay lui, in cột của hậu ở từng hàng cùng số ô đã thử, số lần đặt hậu và số ngõ cụt.",
       "proof": "Mọi lời giải đều đặt ở mỗi hàng một cột không xung đột với các hàng trên, và thuật toán thử mọi cột như vậy ở từng hàng nên không bỏ sót lời giải nào. Ngược lại, một cột đã xung đột với hậu phía trên không thể thuộc bất kì lời giải nào, nên cắt nhánh đó là an toàn. Hai lời giải tìm được kiểm tra trực tiếp: [2, 4, 1, 3] và [3, 1, 4, 2] đều khác cột từng đôi và không cặp nào cách nhau đúng khoảng hàng trên đường chéo.",
-      "pseudo": "HÀM dat_hau(hang):\n    NẾU hang > 4 THÌ ghi lại lời giải; DỪNG\n    LẶP cot từ 1 tới 4:\n        NẾU cot không xung đột với các hậu đã đặt THÌ\n            đặt hậu ở (hang, cot)\n            dat_hau(hang + 1)\n            gỡ hậu ở (hang, cot)   ← quay lui",
-      "python": "N = 4\ncot = [-1] * N\no_da_thu = 0\nlan_dat = 0\nngo_cut = 0\n\ndef an_toan(hang, c):\n    for h in range(hang):\n        if cot[h] == c or abs(cot[h] - c) == hang - h:\n            return False\n    return True\n\ndef dat_hau(hang):\n    global o_da_thu, lan_dat, ngo_cut\n    if hang == N:\n        print([c + 1 for c in cot])\n        return\n    dat_duoc = False\n    for c in range(N):\n        o_da_thu += 1\n        if an_toan(hang, c):\n            dat_duoc = True\n            lan_dat += 1\n            cot[hang] = c\n            dat_hau(hang + 1)\n            cot[hang] = -1\n    if not dat_duoc:\n        ngo_cut += 1\n\ndat_hau(0)\nprint(f\"Số ô đã thử: {o_da_thu}\")\nprint(f\"Số lần đặt hậu: {lan_dat}\")\nprint(f\"Số ngõ cụt: {ngo_cut}\")",
-      "scratch": "Dùng danh sách [cot] gồm 4 phần tử, phần tử thứ h là cột của hậu ở hàng h (0 nghĩa là chưa đặt). Tạo khối [dat_hau] với đầu vào (hang): nếu <(hang) > (4)> thì thêm bản sao của [cot] vào danh sách lời giải; nếu không, lặp cột c từ 1 tới 4, kiểm tra xung đột bằng vòng lặp qua các hàng trên, nếu an toàn thì đặt phần tử (hang) của [cot] thành (c), gọi dat_hau với (hang + 1), rồi đặt phần tử (hang) trở lại (0) để quay lui.",
+      "pseudo": "HÀM dat_hau(hang):\n    NẾU hang > 4 THÌ ghi lại lời giải; DỪNG\n    LẶP cột từ 1 tới 4:\n        NẾU cột không xung đột với các hậu đã đặt THÌ\n            đặt hậu ở (hang, cột)\n            dat_hau(hang + 1)\n            gỡ hậu ở (hang, cột)   ← quay lui",
+      "python": "N = 4\ncột = [-1] * N\no_da_thu = 0\nlan_dat = 0\nngo_cut = 0\n\ndef an_toan(hang, c):\n    for h in range(hang):\n        if cột[h] == c or abs(cột[h] - c) == hang - h:\n            return False\n    return True\n\ndef dat_hau(hang):\n    global o_da_thu, lan_dat, ngo_cut\n    if hang == N:\n        print([c + 1 for c in cột])\n        return\n    dat_duoc = False\n    for c in range(N):\n        o_da_thu += 1\n        if an_toan(hang, c):\n            dat_duoc = True\n            lan_dat += 1\n            cột[hang] = c\n            dat_hau(hang + 1)\n            cột[hang] = -1\n    if not dat_duoc:\n        ngo_cut += 1\n\ndat_hau(0)\nprint(f\"Số ô đã thử: {o_da_thu}\")\nprint(f\"Số lần đặt hậu: {lan_dat}\")\nprint(f\"Số ngõ cụt: {ngo_cut}\")",
+      "scratch": "Dùng danh sách [cột] gồm 4 phần tử, phần tử thứ h là cột của hậu ở hàng h (0 nghĩa là chưa đặt). Tạo khối [dat_hau] với đầu vào (hang): nếu <(hang) > (4)> thì thêm bản sao của [cột] vào danh sách lời giải; nếu không, lặp cột c từ 1 tới 4, kiểm tra xung đột bằng vòng lặp qua các hàng trên, nếu an toàn thì đặt phần tử (hang) của [cột] thành (c), gọi dat_hau với (hang + 1), rồi đặt phần tử (hang) trở lại (0) để quay lui.",
       "table": {
        "head": [
         "Chỉ số",
@@ -11174,11 +11193,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "giai_thua(4)",
-      "output": "Do sau lon nhat: 5 khung\nKet qua tra len: 1, 2, 6, 24\n4! = 24",
+      "output": "Độ sâu lớn nhất: 5 khung\nKết quả trả lên: 1, 2, 6, 24\n4! = 24",
       "problem": "Tính giai thừa 4 bằng đệ quy giai_thua(n) = n × giai_thua(n − 1), giai_thua(0) = 1. Ghi độ sâu ngăn xếp lớn nhất và thứ tự trả kết quả.",
       "proof": "Mỗi khung chờ đúng một kết quả con rồi nhân với n của mình: giai_thua(0) = 1, khung 1 cho 1, khung 2 cho 2, khung 3 cho 6, khung 4 cho 24. Thứ tự tháo ngăn xếp ngược thứ tự xếp nên kết quả trả lên đúng trình tự phụ thuộc.",
       "pseudo": "giai_thua(n):\n    NẾU n = 0: TRẢ 1\n    TRẢ n × giai_thua(n − 1)  (khung mới xếp lên ngăn xếp)",
-      "python": "do_sau_lon_nhat = 0\ntra_len = []\ndef giai_thua(n, do_sau=1):\n    global do_sau_lon_nhat\n    do_sau_lon_nhat = max(do_sau_lon_nhat, do_sau)\n    if n == 0:\n        return 1\n    ket_qua = n * giai_thua(n - 1, do_sau + 1)\n    tra_len.append(ket_qua)\n    return ket_qua\nket_qua = giai_thua(4)\nprint(\"Do sau lon nhat:\", do_sau_lon_nhat, \"khung\")\nprint(\"Ket qua tra len:\", \", \".join(str(x) for x in tra_len))\nprint(\"4! =\", ket_qua)",
+      "python": "do_sau_lon_nhat = 0\ntra_len = []\ndef giai_thua(n, do_sau=1):\n    global do_sau_lon_nhat\n    do_sau_lon_nhat = max(do_sau_lon_nhat, do_sau)\n    if n == 0:\n        return 1\n    ket_qua = n * giai_thua(n - 1, do_sau + 1)\n    tra_len.append(ket_qua)\n    return ket_qua\nket_qua = giai_thua(4)\nprint(\"Độ sâu lớn nhất:\", do_sau_lon_nhat, \"khung\")\nprint(\"Kết quả trả lên:\", \", \".join(str(x) for x in tra_len))\nprint(\"4! =\", ket_qua)",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi lần gọi đệ quy xếp một khung mới lên ngăn xếp; khung trên cùng xong trước, kết quả trả ngược xuống.]",
       "table": {
        "head": [
@@ -11453,11 +11472,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "ban = [A, B, C]",
-      "output": "ABC\nACB\nBAC\nBCA\nCBA\nCAB\nSo hoan vi: 6, so lan goi: 16",
+      "output": "ABC\nACB\nBAC\nBCA\nCBA\nCAB\nSố hoán vị: 6, số lần gọi: 16",
       "problem": "Liệt kê mọi thứ tự xếp hàng của ba bạn A, B, C bằng đệ quy hoán vị, đếm số hoán vị và số lần gọi hàm.",
       "proof": "Chọn phần tử đầu có n cách, phần còn lại là bài toán hoán vị n − 1 phần tử cho (n − 1)! cách, tổng n × (n − 1)! = n!. Đệ quy thử mọi lựa chọn và hoàn tác sau mỗi nhánh nên liệt kê đủ, mỗi thứ tự đúng một lần vì lựa chọn ở vị trí đầu tiên đã phân biệt các nhánh.",
       "pseudo": "hoan_vi(a, vi_tri):\n    NẾU vi_tri = độ dài a: IN a; TRẢ\n    LẶP i từ vi_tri tới cuối:\n        đổi a[vi_tri] với a[i]\n        hoan_vi(a, vi_tri + 1)\n        đổi lại (hoàn tác)",
-      "python": "ban = [\"A\", \"B\", \"C\"]\nso_lan_goi = 0\nso_hoan_vi = 0\ndef hoan_vi(a, vi_tri):\n    global so_lan_goi, so_hoan_vi\n    so_lan_goi = so_lan_goi + 1\n    if vi_tri == len(a):\n        so_hoan_vi = so_hoan_vi + 1\n        print(\"\".join(a))\n        return\n    for i in range(vi_tri, len(a)):\n        a[vi_tri], a[i] = a[i], a[vi_tri]\n        hoan_vi(a, vi_tri + 1)\n        a[vi_tri], a[i] = a[i], a[vi_tri]\nhoan_vi(ban, 0)\nprint(\"So hoan vi:\", str(so_hoan_vi) + \", so lan goi:\", so_lan_goi)",
+      "python": "ban = [\"A\", \"B\", \"C\"]\nso_lan_goi = 0\nso_hoan_vi = 0\ndef hoan_vi(a, vi_tri):\n    global so_lan_goi, so_hoan_vi\n    so_lan_goi = so_lan_goi + 1\n    if vi_tri == len(a):\n        so_hoan_vi = so_hoan_vi + 1\n        print(\"\".join(a))\n        return\n    for i in range(vi_tri, len(a)):\n        a[vi_tri], a[i] = a[i], a[vi_tri]\n        hoan_vi(a, vi_tri + 1)\n        a[vi_tri], a[i] = a[i], a[vi_tri]\nhoan_vi(ban, 0)\nprint(\"Số hoán vị:\", str(so_hoan_vi) + \", số lần gọi:\", so_lan_goi)",
       "scratch": "khi bấm cờ xanh\nnói [Chọn phần tử cho vị trí tiếp theo, đệ quy xếp phần còn lại, rồi hoàn tác để thử lựa chọn khác.]",
       "table": {
        "head": [
@@ -11689,11 +11708,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "n = 4",
-      "output": "Nghiem 1: cot [1, 3, 0, 2]\nNghiem 2: cot [2, 0, 3, 1]\nSo nghiem: 2, so lan thu cot: 60",
+      "output": "Nghiệm 1: cột [1, 3, 0, 2]\nNghiệm 2: cột [2, 0, 3, 1]\nSố nghiệm: 2, số lần thử cột: 60",
       "problem": "Đặt 4 quân hậu trên bàn 4 × 4 không ăn nhau bằng quay lui theo hàng. Liệt kê mọi nghiệm (cột của quân ở từng hàng) và đếm số lần thử cột.",
       "proof": "Mỗi hàng đặt đúng một quân nên hàng không bao giờ xung đột; thuật toán chỉ đặt quân vào cột không trùng cột và không cùng chéo với quân trước, nên mọi nghiệm tìm được đều hợp lệ. Mọi cách đặt hợp lệ đều được thử tới vì thuật toán chỉ bỏ qua cột đã xung đột, không bỏ qua cột an toàn nào.",
-      "pseudo": "dat(hang):\n    NẾU hang = n: ghi nghiệm; TRẢ\n    LẶP cot từ 0 tới n − 1:\n        NẾU cot an toàn (khác cột, khác chéo):\n            đặt quân; dat(hang + 1); gỡ quân",
-      "python": "n = 4\nnghiem = []\nso_lan_thu = 0\ndef dat(hang, cot_da_dat):\n    global so_lan_thu\n    if hang == n:\n        nghiem.append(cot_da_dat[:])\n        return\n    for cot in range(n):\n        so_lan_thu = so_lan_thu + 1\n        an_toan = True\n        for r, c in enumerate(cot_da_dat):\n            if c == cot or abs(c - cot) == hang - r:\n                an_toan = False\n        if an_toan:\n            cot_da_dat.append(cot)\n            dat(hang + 1, cot_da_dat)\n            cot_da_dat.pop()\ndat(0, [])\nfor i, ngh in enumerate(nghiem, 1):\n    print(\"Nghiem\", str(i) + \": cot\", ngh)\nprint(\"So nghiem:\", str(len(nghiem)) + \", so lan thu cot:\", so_lan_thu)",
+      "pseudo": "dat(hang):\n    NẾU hang = n: ghi nghiệm; TRẢ\n    LẶP cột từ 0 tới n − 1:\n        NẾU cột an toàn (khác cột, khác chéo):\n            đặt quân; dat(hang + 1); gỡ quân",
+      "python": "n = 4\nnghiem = []\nso_lan_thu = 0\ndef dat(hang, cột_da_dat):\n    global so_lan_thu\n    if hang == n:\n        nghiem.append(cột_da_dat[:])\n        return\n    for cột in range(n):\n        so_lan_thu = so_lan_thu + 1\n        an_toan = True\n        for r, c in enumerate(cột_da_dat):\n            if c == cột or abs(c - cột) == hang - r:\n                an_toan = False\n        if an_toan:\n            cột_da_dat.append(cột)\n            dat(hang + 1, cột_da_dat)\n            cột_da_dat.pop()\ndat(0, [])\nfor i, ngh in enumerate(nghiem, 1):\n    print(\"Nghiệm\", str(i) + \": cột\", ngh)\nprint(\"Số nghiệm:\", str(len(nghiem)) + \", số lần thử cột:\", so_lan_thu)",
       "scratch": "khi bấm cờ xanh\nnói [Đặt quân theo từng hàng, cột nào bị đe dọa thì bỏ qua ngay; hết cột an toàn thì quay lui hàng trước.]",
       "table": {
        "head": [
@@ -11868,11 +11887,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "muc = 3",
-      "output": "Muc 0: 1 tam giac\nMuc 1: 3 tam giac\nMuc 2: 9 tam giac\nMuc 3: 27 tam giac\nDien tich con lai: 27/64",
+      "output": "Mức 0: 1 tam giác\nMức 1: 3 tam giác\nMức 2: 9 tam giác\nMức 3: 27 tam giác\nDiện tích còn lại: 27/64",
       "problem": "Dựng tam giác Sierpinski tới mức 3: mỗi mức thay mỗi tam giác đặc bằng 3 tam giác góc bằng nửa kích thước. Đếm số tam giác đặc ở mỗi mức và tỉ lệ diện tích còn lại.",
       "proof": "Mỗi tam giác đặc sinh đúng 3 tam giác con không chồng nhau, nên số tam giác nhân 3 mỗi mức: mức 3 có 27. Mỗi tam giác con có diện tích 1/4 tam giác cha, ba con giữ 3/4 diện tích; sau 3 mức còn (3/4)³ = 27/64.",
       "pseudo": "ve(tam_giac, muc):\n    NẾU muc = 0: tô đặc tam_giac; TRẢ\n    chia tam_giac thành 4 tam giác con bằng nhau\n    ve(ba tam giác góc, muc − 1)  (bỏ tam giác giữa)",
-      "python": "def dem_tam_giac(muc):\n    if muc == 0:\n        return 1\n    return 3 * dem_tam_giac(muc - 1)\nfor muc in range(4):\n    print(\"Muc\", str(muc) + \":\", dem_tam_giac(muc), \"tam giac\")\ntu = 3 ** 3\nmau = 4 ** 3\nprint(\"Dien tich con lai:\", str(tu) + \"/\" + str(mau))",
+      "python": "def dem_tam_giac(muc):\n    if muc == 0:\n        return 1\n    return 3 * dem_tam_giac(muc - 1)\nfor muc in range(4):\n    print(\"Mức\", str(muc) + \":\", dem_tam_giac(muc), \"tam giác\")\ntu = 3 ** 3\nmau = 4 ** 3\nprint(\"Diện tích còn lại:\", str(tu) + \"/\" + str(mau))",
       "scratch": "khi bấm cờ xanh\nnói [Vẽ một tam giác, gọi chính mình vẽ ba tam giác góc nhỏ hơn, dừng ở mức sâu cho trước.]",
       "table": {
        "head": [
@@ -12041,11 +12060,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "x = 3, n = 13",
-      "output": "3^13 = 1594323\nSo phep nhan: 7 (nhan lap can 12)",
+      "output": "3^13 = 1594323\nSố phép nhân: 7 (nhân lặp cần 12)",
       "problem": "Tính 3^13 bằng lũy thừa nhanh đệ quy, đếm số phép nhân và đối chiếu nhân lặp.",
       "proof": "Nếu n chẵn, x^n = (x^(n/2))²; nếu n lẻ, x^n = x × (x^((n−1)/2))². Mỗi bước số mũ giảm một nửa nên đệ quy sâu log2(n) khung. Kiểm chứng: 3¹ = 3, 3³ = 27, 3⁶ = 729, 3¹³ = 3 × 729² = 1 594 323.",
       "pseudo": "luy_thua(x, n):\n    NẾU n = 0: TRẢ 1\n    nua ← luy_thua(x, n // 2)\n    NẾU n chẵn: TRẢ nua × nua\n    NGƯỢC LẠI: TRẢ x × nua × nua",
-      "python": "so_phep_nhan = 0\ndef luy_thua(x, n):\n    global so_phep_nhan\n    if n == 0:\n        return 1\n    nua = luy_thua(x, n // 2)\n    so_phep_nhan = so_phep_nhan + 1\n    ket_qua = nua * nua\n    if n % 2 == 1:\n        so_phep_nhan = so_phep_nhan + 1\n        ket_qua = ket_qua * x\n    return ket_qua\nprint(\"3^13 =\", luy_thua(3, 13))\nprint(\"So phep nhan:\", so_phep_nhan, \"(nhan lap can 12)\")",
+      "python": "so_phep_nhan = 0\ndef luy_thua(x, n):\n    global so_phep_nhan\n    if n == 0:\n        return 1\n    nua = luy_thua(x, n // 2)\n    so_phep_nhan = so_phep_nhan + 1\n    ket_qua = nua * nua\n    if n % 2 == 1:\n        so_phep_nhan = so_phep_nhan + 1\n        ket_qua = ket_qua * x\n    return ket_qua\nprint(\"3^13 =\", luy_thua(3, 13))\nprint(\"Số phép nhân:\", so_phep_nhan, \"(nhân lặp cần 12)\")",
       "scratch": "khi bấm cờ xanh\nnói [Chia đôi số mũ, bình phương kết quả nửa, số mũ lẻ thì nhân thêm một lần x.]",
       "table": {
        "head": [
@@ -12134,7 +12153,7 @@ window.ALG_DATA = {
        "task": "Một bạn khẳng định vẽ được đồ thị 5 đỉnh mà mỗi đỉnh đều có bậc 3. Chứng minh bạn sai mà không cần thử vẽ."
       },
       {
-       "hint": "Tổng bậc chẵn, phần đóng góp của các đỉnh bậc chẵn là chẵn, nên phần của các đỉnh bậc lẻ phải chẵn — mà tổng của k số lẻ chẵn khi và chỉ khi k chẵn. Có hướng: tổng bậc ra = tổng bậc vào = số cạnh, vì mỗi cạnh đóng góp 1 bậc ra và 1 bậc vào.",
+       "hint": "Tổng bậc chẵn, phần đóng góp của các đỉnh bậc chẵn là chẵn, nên phần của các đỉnh bậc lẻ phải chẵn — mà tổng của k số lẻ chẵn khi và chỉ khi k chẵn. Có hướng: tổng bậc ra = tong bậc vào = số cạnh, vì mỗi cạnh đóng góp 1 bậc ra và 1 bậc vào.",
        "level": "Chuyên sâu",
        "task": "Chứng minh trong mọi đồ thị, số đỉnh có bậc lẻ luôn là số chẵn. Sau đó xét đồ thị có hướng (đường một chiều): công thức tổng bậc đổi thành gì?"
       }
@@ -13334,7 +13353,7 @@ window.ALG_DATA = {
       "problem": "Trên bản đồ trường 8 địa điểm, 10 con đường của nút 5.1, chạy BFS từ Cổng A (xét hàng xóm theo đúng thứ tự trong danh sách kề). Ghi thứ tự thăm, khoảng cách (số cạnh) từ A tới mọi địa điểm, và đường đi ngắn nhất từ A tới Nhà thi đấu G.",
       "proof": "Bất biến: hàng đợi luôn chứa các đỉnh có khoảng cách bằng k hoặc k + 1, với mọi đỉnh khoảng cách k đứng trước mọi đỉnh khoảng cách k + 1 — vì đỉnh mới phát hiện từ một đỉnh khoảng cách k nhận khoảng cách k + 1 và xếp vào cuối hàng. Do đó đỉnh rời hàng đợi theo khoảng cách tăng dần, và lần đầu một đỉnh được phát hiện cũng là qua đường ngắn nhất: mọi đường khác tới nó phải đi qua một đỉnh có khoảng cách ít nhất bằng cha của nó, nên không thể ngắn hơn. Áp vào G: G được phát hiện từ D (khoảng cách 2) nên dist[G] = 3 là tối ưu; quả thật G không kề đỉnh nào ở lớp 0 hay lớp 1 nên không có đường 1 hay 2 cạnh.",
       "pseudo": "hàng_đợi ← [A]; dist[A] ← 0; cha[A] ← trống; đánh dấu A đã thăm\nTRONG KHI hàng_đợi không rỗng:\n    u ← lấy đỉnh đầu hàng_đợi ra\n    VỚI mỗi hàng xóm v của u (theo thứ tự danh sách kề):\n        NẾU v chưa thăm:\n            đánh dấu v đã thăm\n            dist[v] ← dist[u] + 1; cha[v] ← u\n            thêm v vào cuối hàng_đợi\nTRUY VẾT từ G theo cha về A rồi đảo ngược để được đường đi",
-      "python": "ke = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\", \"D\", \"E\"],\n    \"C\": [\"A\", \"E\", \"F\"],\n    \"D\": [\"B\", \"H\", \"G\"],\n    \"E\": [\"B\", \"C\", \"G\"],\n    \"F\": [\"C\", \"G\"],\n    \"G\": [\"D\", \"E\", \"F\"],\n    \"H\": [\"D\"],\n}\n\nhang_doi = [\"A\"]\ndist = {\"A\": 0}\ncha = {\"A\": None}\nthu_tu_tham = []\nso_lan_xet = 0\n\nwhile hang_doi:\n    u = hang_doi.pop(0)\n    thu_tu_tham.append(u)\n    for v in ke[u]:\n        so_lan_xet = so_lan_xet + 1\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            cha[v] = u\n            hang_doi.append(v)\n\nduong_di = []\ndinh = \"G\"\nwhile dinh is not None:\n    duong_di.append(dinh)\n    dinh = cha[dinh]\nduong_di.reverse()\n\nprint(\"Thứ tự thăm:\", \", \".join(thu_tu_tham))\nprint(\"Khoảng cách từ A:\", \", \".join(d + \"=\" + str(dist[d]) for d in ke))\nprint(\"Đường ngắn nhất A → G:\", \" → \".join(duong_di), \"(\" + str(dist[\"G\"]) + \" cạnh)\")\nprint(\"Số lần xét cạnh kề:\", so_lan_xet)",
+      "python": "ke = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\", \"D\", \"E\"],\n    \"C\": [\"A\", \"E\", \"F\"],\n    \"D\": [\"B\", \"H\", \"G\"],\n    \"E\": [\"B\", \"C\", \"G\"],\n    \"F\": [\"C\", \"G\"],\n    \"G\": [\"D\", \"E\", \"F\"],\n    \"H\": [\"D\"],\n}\n\nhang_doi = [\"A\"]\ndist = {\"A\": 0}\ncha = {\"A\": None}\nthu_tu_tham = []\nso_lan_xét = 0\n\nwhile hang_doi:\n    u = hang_doi.pop(0)\n    thu_tu_tham.append(u)\n    for v in ke[u]:\n        so_lan_xét = so_lan_xét + 1\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            cha[v] = u\n            hang_doi.append(v)\n\nduong_di = []\ndinh = \"G\"\nwhile dinh is not None:\n    duong_di.append(dinh)\n    dinh = cha[dinh]\nduong_di.reverse()\n\nprint(\"Thứ tự thăm:\", \", \".join(thu_tu_tham))\nprint(\"Khoảng cách từ A:\", \", \".join(d + \"=\" + str(dist[d]) for d in ke))\nprint(\"Đường ngắn nhất A → G:\", \" → \".join(duong_di), \"(\" + str(dist[\"G\"]) + \" cạnh)\")\nprint(\"Số lần xét cạnh kề:\", so_lan_xét)",
       "scratch": "// Danh sách [hang_doi v] làm hàng đợi, [da_tham v] ghi đỉnh đã thăm\nkhi bấm cờ xanh\nxóa tất cả khỏi [hang_doi v]\nthêm [A] vào [hang_doi v]\nthêm [A] vào [da_tham v]\nlặp lại cho đến khi <(độ dài của [hang_doi v]) = (0)>\n    đặt [u v] thành (mục (1) của [hang_doi v])\n    xóa (1) khỏi [hang_doi v]\n    nói (kết hợp [Thăm ] (u)) trong (1) giây\n    // duyệt các hàng xóm của u trong danh sách kề đã nhập sẵn:\n    // hàng xóm nào chưa có trong [da_tham v] thì thêm vào cả hai danh sách",
       "table": {
        "head": [
@@ -14538,7 +14557,7 @@ window.ALG_DATA = {
       "problem": "Bản đồ 6 địa điểm A–F, mỗi con đường ghi số phút đi bộ hai chiều: A–B 2, A–C 5, B–D 3, C–E 2, D–E 1, D–F 6, E–F 3. Dùng Dijkstra từ Nhà A, tìm thời gian nhanh nhất tới Sân bóng F và đường đi đạt thời gian đó. Khi hai đỉnh cùng khoảng cách tạm, chốt đỉnh đứng trước theo thứ tự chữ cái.",
       "proof": "Bất biến: khi một đỉnh u được chốt, dist[u] là khoảng cách thật ngắn nhất từ A. Giả sử ngược lại còn đường khác rẻ hơn tới u; đường đó phải rời khỏi tập đỉnh đã chốt tại một đỉnh x chưa chốt nào đó, với chi phí tới x ít nhất dist[x] ≥ dist[u] (vì u được chọn nhỏ nhất trong các đỉnh chưa chốt). Phần đường còn lại từ x tới u có chi phí không âm nên tổng đường thay thế ít nhất dist[u] — không rẻ hơn. Lập luận gãy ngay khi có cạnh âm, vì phần còn lại có thể kéo tổng xuống dưới dist[u]. Áp vào bài mẫu, F được chốt với 9 và mọi đường khác tới F đều tốn ít nhất 9: đường qua C tốn 10, đường thẳng D–F tốn 11.",
       "pseudo": "dist[A] ← 0; dist[mọi đỉnh khác] ← vô cực; đã_chốt ← rỗng\nLẶP:\n    u ← đỉnh chưa chốt có dist nhỏ nhất (hòa thì theo thứ tự chữ cái)\n    NẾU không còn đỉnh như vậy hoặc u là đích: DỪNG sau khi chốt u\n    chốt u\n    VỚI mỗi cạnh (u, v) trọng số w:\n        NẾU v chưa chốt và dist[u] + w < dist[v]:\n            dist[v] ← dist[u] + w; cha[v] ← u\nTRUY VẾT từ đích theo cha về A",
-      "python": "ke = {\n    \"A\": [(\"B\", 2), (\"C\", 5)],\n    \"B\": [(\"A\", 2), (\"D\", 3)],\n    \"C\": [(\"A\", 5), (\"E\", 2)],\n    \"D\": [(\"B\", 3), (\"E\", 1), (\"F\", 6)],\n    \"E\": [(\"C\", 2), (\"D\", 1), (\"F\", 3)],\n    \"F\": [(\"D\", 6), (\"E\", 3)],\n}\n\ndist = {\"A\": 0}\ncha = {\"A\": None}\nda_chot = []\nso_lan_xet = 0\nso_lan_cap_nhat = 0\n\nwhile True:\n    ung_vien = [(dist[d], d) for d in dist if d not in da_chot]\n    if not ung_vien:\n        break\n    khoang_cach, u = min(ung_vien)\n    da_chot.append(u)\n    if u == \"F\":\n        break\n    for v, w in ke[u]:\n        so_lan_xet = so_lan_xet + 1\n        if v in da_chot:\n            continue\n        if v not in dist or dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            cha[v] = u\n            so_lan_cap_nhat = so_lan_cap_nhat + 1\n\nduong_di = []\ndinh = \"F\"\nwhile dinh is not None:\n    duong_di.append(dinh)\n    dinh = cha[dinh]\nduong_di.reverse()\n\nprint(\"Thứ tự chốt đỉnh:\", \", \".join(da_chot))\nprint(\"Khoảng cách từ A:\", \", \".join(d + \"=\" + str(dist[d]) for d in ke))\nprint(\"Đường nhanh nhất A → F:\", \" → \".join(duong_di), \"(\" + str(dist[\"F\"]) + \" phút)\")\nprint(\"Số lần xét cạnh kề:\", so_lan_xet, \"· Số lần cập nhật khoảng cách:\", so_lan_cap_nhat)",
+      "python": "ke = {\n    \"A\": [(\"B\", 2), (\"C\", 5)],\n    \"B\": [(\"A\", 2), (\"D\", 3)],\n    \"C\": [(\"A\", 5), (\"E\", 2)],\n    \"D\": [(\"B\", 3), (\"E\", 1), (\"F\", 6)],\n    \"E\": [(\"C\", 2), (\"D\", 1), (\"F\", 3)],\n    \"F\": [(\"D\", 6), (\"E\", 3)],\n}\n\ndist = {\"A\": 0}\ncha = {\"A\": None}\nda_chot = []\nso_lan_xét = 0\nso_lan_cap_nhat = 0\n\nwhile True:\n    ung_vien = [(dist[d], d) for d in dist if d not in da_chot]\n    if not ung_vien:\n        break\n    khoang_cach, u = min(ung_vien)\n    da_chot.append(u)\n    if u == \"F\":\n        break\n    for v, w in ke[u]:\n        so_lan_xét = so_lan_xét + 1\n        if v in da_chot:\n            continue\n        if v not in dist or dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            cha[v] = u\n            so_lan_cap_nhat = so_lan_cap_nhat + 1\n\nduong_di = []\ndinh = \"F\"\nwhile dinh is not None:\n    duong_di.append(dinh)\n    dinh = cha[dinh]\nduong_di.reverse()\n\nprint(\"Thứ tự chốt đỉnh:\", \", \".join(da_chot))\nprint(\"Khoảng cách từ A:\", \", \".join(d + \"=\" + str(dist[d]) for d in ke))\nprint(\"Đường nhanh nhất A → F:\", \" → \".join(duong_di), \"(\" + str(dist[\"F\"]) + \" phút)\")\nprint(\"Số lần xét cạnh kề:\", so_lan_xét, \"· Số lần cập nhật khoảng cách:\", so_lan_cap_nhat)",
       "scratch": "// Danh sách [dist v] song song với danh sách đỉnh A, B, C, D, E, F\nkhi bấm cờ xanh\nđặt [dist v] thành [0, 999, 999, 999, 999, 999]  // nhập sẵn từng mục\nlặp lại (6) lần\n    // quét danh sách tìm đỉnh chưa chốt có dist nhỏ nhất, ghi vào [u v]\n    // đánh dấu u đã chốt trong danh sách [da_chot v]\n    // với mỗi cạnh (u, v, w) trong danh sách cạnh đã nhập:\n    // nếu dist[u] + w nhỏ hơn dist[v] thì cập nhật mục của v trong [dist v]\nnói (kết hợp [Tới F nhanh nhất: ] (mục (6) của [dist v])) trong (2) giây",
       "table": {
        "head": [
@@ -15092,7 +15111,7 @@ window.ALG_DATA = {
       "problem": "Dùng lại bản đồ 6 địa điểm của nút 5.4 (A–B 2, A–C 5, B–D 3, C–E 2, D–E 1, D–F 6, E–F 3 phút) và thêm ước lượng phút còn lại tới Sân bóng F theo đường chim bay: h(A)=7, h(B)=6, h(C)=4, h(D)=3, h(E)=2, h(F)=0. Chạy A* từ A: mỗi vòng mở đỉnh chưa mở có f = g + h nhỏ nhất, hòa f thì ưu tiên g lớn hơn. Ghi thứ tự mở đỉnh, đường đi và so sánh với Dijkstra.",
       "proof": "Vì h không phóng đại, f(v) = g(v) + h(v) không bao giờ vượt quá chi phí của đường tối ưu đi qua v; nói cách khác f là cận dưới của mọi đường hoàn chỉnh qua v. Khi đích F được mở, f(F) = g(F) + 0 là chi phí thật của đường đã tìm, và mọi đỉnh chưa mở đều có f ít nhất bằng f(F) (F được chọn nhỏ nhất, hòa thì g lớn hơn), nên không đường nào qua các đỉnh đó rẻ hơn g(F). Vậy đường của A* tối ưu. Nếu h phóng đại, f không còn là cận dưới và lập luận sụp đổ: nhân đôi h trong bài mẫu, A* mở A, C, E, F và trả đường 10 phút, bỏ mất đường 9 phút qua B và D.",
       "pseudo": "g[A] ← 0; đã_mở ← rỗng\nLẶP:\n    u ← đỉnh chưa mở có f = g + h nhỏ nhất (hòa f thì g lớn hơn)\n    mở u; NẾU u là đích: DỪNG\n    VỚI mỗi cạnh (u, v) trọng số w:\n        NẾU v chưa mở và g[u] + w < g[v]:\n            g[v] ← g[u] + w; cha[v] ← u\nTRUY VẾT từ đích theo cha về A",
-      "python": "ke = {\n    \"A\": [(\"B\", 2), (\"C\", 5)],\n    \"B\": [(\"A\", 2), (\"D\", 3)],\n    \"C\": [(\"A\", 5), (\"E\", 2)],\n    \"D\": [(\"B\", 3), (\"E\", 1), (\"F\", 6)],\n    \"E\": [(\"C\", 2), (\"D\", 1), (\"F\", 3)],\n    \"F\": [(\"D\", 6), (\"E\", 3)],\n}\nh = {\"A\": 7, \"B\": 6, \"C\": 4, \"D\": 3, \"E\": 2, \"F\": 0}\n\ng = {\"A\": 0}\ncha = {\"A\": None}\nda_mo = []\nso_lan_xet = 0\nso_lan_cap_nhat = 0\n\nwhile True:\n    ung_vien = [(g[d] + h[d], -g[d], d) for d in g if d not in da_mo]\n    if not ung_vien:\n        break\n    f, am_g, u = min(ung_vien)\n    da_mo.append(u)\n    if u == \"F\":\n        break\n    for v, w in ke[u]:\n        so_lan_xet = so_lan_xet + 1\n        if v in da_mo:\n            continue\n        if v not in g or g[u] + w < g[v]:\n            g[v] = g[u] + w\n            cha[v] = u\n            so_lan_cap_nhat = so_lan_cap_nhat + 1\n\nduong_di = []\ndinh = \"F\"\nwhile dinh is not None:\n    duong_di.append(dinh)\n    dinh = cha[dinh]\nduong_di.reverse()\n\nprint(\"Thứ tự mở đỉnh:\", \", \".join(da_mo))\nprint(\"Đường nhanh nhất A → F:\", \" → \".join(duong_di), \"(\" + str(g[\"F\"]) + \" phút)\")\nprint(\"Số đỉnh đã mở:\", len(da_mo), \"(Dijkstra mở 6)\")\nprint(\"Số lần xét cạnh kề:\", so_lan_xet, \"· Số lần cập nhật khoảng cách:\", so_lan_cap_nhat)",
+      "python": "ke = {\n    \"A\": [(\"B\", 2), (\"C\", 5)],\n    \"B\": [(\"A\", 2), (\"D\", 3)],\n    \"C\": [(\"A\", 5), (\"E\", 2)],\n    \"D\": [(\"B\", 3), (\"E\", 1), (\"F\", 6)],\n    \"E\": [(\"C\", 2), (\"D\", 1), (\"F\", 3)],\n    \"F\": [(\"D\", 6), (\"E\", 3)],\n}\nh = {\"A\": 7, \"B\": 6, \"C\": 4, \"D\": 3, \"E\": 2, \"F\": 0}\n\ng = {\"A\": 0}\ncha = {\"A\": None}\nda_mo = []\nso_lan_xét = 0\nso_lan_cap_nhat = 0\n\nwhile True:\n    ung_vien = [(g[d] + h[d], -g[d], d) for d in g if d not in da_mo]\n    if not ung_vien:\n        break\n    f, am_g, u = min(ung_vien)\n    da_mo.append(u)\n    if u == \"F\":\n        break\n    for v, w in ke[u]:\n        so_lan_xét = so_lan_xét + 1\n        if v in da_mo:\n            continue\n        if v not in g or g[u] + w < g[v]:\n            g[v] = g[u] + w\n            cha[v] = u\n            so_lan_cap_nhat = so_lan_cap_nhat + 1\n\nduong_di = []\ndinh = \"F\"\nwhile dinh is not None:\n    duong_di.append(dinh)\n    dinh = cha[dinh]\nduong_di.reverse()\n\nprint(\"Thứ tự mở đỉnh:\", \", \".join(da_mo))\nprint(\"Đường nhanh nhất A → F:\", \" → \".join(duong_di), \"(\" + str(g[\"F\"]) + \" phút)\")\nprint(\"Số đỉnh đã mở:\", len(da_mo), \"(Dijkstra mở 6)\")\nprint(\"Số lần xét cạnh kề:\", so_lan_xét, \"· Số lần cập nhật khoảng cách:\", so_lan_cap_nhat)",
       "scratch": "// Như Dijkstra nhưng thứ tự mở đỉnh theo f = g + h thay vì chỉ g\nkhi bấm cờ xanh\nđặt [g v] thành [0, 999, 999, 999, 999, 999]  // nhập sẵn từng mục\nđặt [h v] thành [7, 6, 4, 3, 2, 0]            // la bàn nhập sẵn\nlặp lại cho đến khi <mục (6) của [da_mo v] = [1]>\n    // quét tìm đỉnh chưa mở có (g + h) nhỏ nhất, hòa thì g lớn hơn\n    // đánh dấu đỉnh đó đã mở, nới lỏng các cạnh kề như Dijkstra\nnói (kết hợp [Tới F nhanh nhất: ] (mục (6) của [g v])) trong (2) giây",
       "table": {
        "head": [
@@ -15527,7 +15546,7 @@ window.ALG_DATA = {
       "problem": "Mê cung 7 cột × 5 hàng dưới đây: S là ô xuất phát (hàng 0, cột 0), G là ô đích (hàng 4, cột 6), # là tường, dấu chấm là ô trống. Chỉ đi 4 hướng phải, xuống, trái, lên (xét theo đúng thứ tự này), mỗi bước sang ô kề tốn 1. Dùng BFS tìm đường thoát ngắn nhất và số bước của nó.",
       "proof": "BFS lan theo lớp khoảng cách tăng dần (nút 5.2): mọi ô ở lớp k bị chạm trước mọi ô ở lớp k + 1, nên lần đầu sóng chạm G cũng là qua đường ít bước nhất. Độc lập với BFS, mọi đường đi từ (0,0) tới (4,6) cần ít nhất 6 bước sang phải ròng và 4 bước xuống ròng, tức ít nhất 10 bước; đường BFS tìm được dài đúng 10 bước nên không thể cải thiện. Nếu sóng phủ hết mọi ô trống mà không chạm G thì G nằm ở vùng tách biệt bởi tường và chắc chắn không có đường thoát.",
       "pseudo": "hàng_đợi ← [(0,0)]; dist[(0,0)] ← 0; cha[(0,0)] ← trống\nTRONG KHI hàng_đợi không rỗng:\n    (r, c) ← lấy ô đầu hàng_đợi ra\n    VỚI mỗi hướng trong [phải, xuống, trái, lên]:\n        ô kề (nr, nc) theo hướng đó\n        NẾU ô kề trong mê cung, không phải tường, chưa có dist:\n            dist[(nr,nc)] ← dist[(r,c)] + 1; cha[(nr,nc)] ← (r,c)\n            thêm (nr,nc) vào cuối hàng_đợi\n            NẾU ô kề là G: DỪNG, truy vết cha về S",
-      "python": "me_cung = [\n    \"S.###..\",\n    \"#.#...#\",\n    \"#...#.#\",\n    \"###...#\",\n    \"#####.G\",\n]\nso_hang = len(me_cung)\nso_cot = len(me_cung[0])\nbat_dau = (0, 0)\ndich = (4, 6)\nhuong = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # phải, xuống, trái, lên\n\nhang_doi = [bat_dau]\ndist = {bat_dau: 0}\ncha = {bat_dau: None}\nso_o_da_lay_ra = 0\ntim_thay = False\n\nwhile hang_doi and not tim_thay:\n    r, c = hang_doi.pop(0)\n    so_o_da_lay_ra = so_o_da_lay_ra + 1\n    for dr, dc in huong:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < so_hang and 0 <= nc < so_cot:\n            if me_cung[nr][nc] != \"#\" and (nr, nc) not in dist:\n                dist[(nr, nc)] = dist[(r, c)] + 1\n                cha[(nr, nc)] = (r, c)\n                hang_doi.append((nr, nc))\n                if (nr, nc) == dich:\n                    tim_thay = True\n                    break\n\nduong_di = []\no = dich\nwhile o is not None:\n    duong_di.append(o)\n    o = cha[o]\nduong_di.reverse()\n\nprint(\"Đường thoát ngắn nhất:\", \" → \".join(\"({},{})\".format(o[0], o[1]) for o in duong_di))\nprint(\"Số bước:\", dist[dich])\nprint(\"Số ô đã lấy ra khỏi hàng đợi:\", so_o_da_lay_ra, \"· Số ô đã phát hiện:\", len(dist))",
+      "python": "me_cung = [\n    \"S.###..\",\n    \"#.#...#\",\n    \"#...#.#\",\n    \"###...#\",\n    \"#####.G\",\n]\nso_hang = len(me_cung)\nso_cột = len(me_cung[0])\nbat_dau = (0, 0)\ndich = (4, 6)\nhuong = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # phải, xuống, trái, lên\n\nhang_doi = [bat_dau]\ndist = {bat_dau: 0}\ncha = {bat_dau: None}\nso_o_da_lay_ra = 0\ntim_thay = False\n\nwhile hang_doi and not tim_thay:\n    r, c = hang_doi.pop(0)\n    so_o_da_lay_ra = so_o_da_lay_ra + 1\n    for dr, dc in huong:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < so_hang and 0 <= nc < so_cột:\n            if me_cung[nr][nc] != \"#\" and (nr, nc) not in dist:\n                dist[(nr, nc)] = dist[(r, c)] + 1\n                cha[(nr, nc)] = (r, c)\n                hang_doi.append((nr, nc))\n                if (nr, nc) == dich:\n                    tim_thay = True\n                    break\n\nduong_di = []\no = dich\nwhile o is not None:\n    duong_di.append(o)\n    o = cha[o]\nduong_di.reverse()\n\nprint(\"Đường thoát ngắn nhất:\", \" → \".join(\"({},{})\".format(o[0], o[1]) for o in duong_di))\nprint(\"Số bước:\", dist[dich])\nprint(\"Số ô đã lấy ra khỏi hàng đợi:\", so_o_da_lay_ra, \"· Số ô đã phát hiện:\", len(dist))",
       "scratch": "// Lưới mê cung lưu trong danh sách [me_cung v], mỗi mục là một hàng chữ\nkhi bấm cờ xanh\nxóa tất cả khỏi [hang_doi v]\nthêm [0,0] vào [hang_doi v]\n// danh sách [dist v] ghi khoảng cách từng ô, ô chưa thăm ghi -1\nlặp lại cho đến khi <[hang_doi v] chứa [4,6]>\n    đặt [o v] thành (mục (1) của [hang_doi v])\n    xóa (1) khỏi [hang_doi v]\n    // xét 4 ô kề của ô hiện tại theo thứ tự phải, xuống, trái, lên:\n    // ô kề không phải tường và chưa có dist thì ghi dist + 1,\n    // ghi ô cha và thêm vào cuối [hang_doi v]\nnói [Đã tìm thấy đường thoát!] trong (2) giây",
       "table": {
        "head": [
@@ -16189,8 +16208,8 @@ window.ALG_DATA = {
       "output": "Cạnh đã chọn: B-C (2 m), A-B (3 m), C-D (4 m), D-E (5 m), E-F (8 m)\nTổng dây: 22 m\nĐã xét: 7 cạnh · Bỏ qua: 2 cạnh",
       "problem": "Có 6 điểm A (Phòng Tin học), B (Thư viện), C (Sân trường), D (Căng tin), E (Nhà thi đấu), F (Cổng trường) và 10 đoạn dây có thể kéo, độ dài tính bằng mét. Hãy chọn các đoạn dây sao cho cả 6 điểm liên thông với nhau, không có vòng, và tổng độ dài nhỏ nhất. Dùng thuật toán Kruskal: xét các đoạn từ ngắn tới dài, lấy đoạn nếu hai đầu đang thuộc hai nhóm tách rời, bỏ qua nếu hai đầu đã cùng một nhóm.",
       "proof": "Mỗi cạnh Kruskal lấy đều là cạnh rẻ nhất nối hai nhóm đang tách rời. Bất kỳ mạng liên thông nào cũng phải có ít nhất một cạnh nối hai nhóm ấy, và cạnh đó không rẻ hơn cạnh Kruskal đã lấy; thay cạnh của mạng kia bằng cạnh của Kruskal không làm mạng đắt hơn và không làm mất liên thông. Lặp lại lập luận này cho từng cạnh đã lấy, mạng của Kruskal không đắt hơn bất kỳ mạng liên thông nào. Kiểm tra trực tiếp: F chỉ có ba đoạn nối tới là E–F (8 m), D–F (10 m), A–F (12 m) nên mọi mạng đều tốn ít nhất 8 m cho F; năm điểm còn lại cần ít nhất 4 đoạn và 4 đoạn rẻ nhất không tạo vòng là 2, 3, 4, 5 m. Tổng tối thiểu ít nhất 8 + 2 + 3 + 4 + 5 = 22 m, đúng bằng kết quả Kruskal.",
-      "pseudo": "SẮP XẾP các cạnh theo độ dài tăng dần\nMỗi điểm ban đầu là một nhóm riêng\ncanh_da_chon ← [];  tong ← 0\nVỚI MỖI cạnh (u, v, dai) TRONG danh sách đã sắp xếp:\n    NẾU u và v thuộc hai nhóm khác nhau THÌ\n        LẤY cạnh;  tong ← tong + dai;  GỘP hai nhóm thành một\n    CÒN LẠI BỎ QUA cạnh (lấy sẽ tạo vòng)\n    NẾU đã lấy đủ n − 1 cạnh THÌ DỪNG\nIN các cạnh đã chọn và tong",
-      "python": "canh = [(2, \"B\", \"C\"), (3, \"A\", \"B\"), (4, \"C\", \"D\"), (5, \"D\", \"E\"),\n        (6, \"B\", \"D\"), (7, \"A\", \"C\"), (8, \"E\", \"F\"), (9, \"C\", \"E\"),\n        (10, \"D\", \"F\"), (12, \"A\", \"F\")]\ncanh.sort()\ncha = {diem: diem for diem in \"ABCDEF\"}\nda_chon = []\ntong = 0\nda_xet = 0\nbo_qua = 0\nfor dai, u, v in canh:\n    if len(da_chon) == 5:\n        break\n    da_xet += 1\n    goc_u = u\n    while cha[goc_u] != goc_u:\n        goc_u = cha[goc_u]\n    goc_v = v\n    while cha[goc_v] != goc_v:\n        goc_v = cha[goc_v]\n    if goc_u != goc_v:\n        cha[goc_v] = goc_u\n        da_chon.append(f\"{u}-{v} ({dai} m)\")\n        tong += dai\n    else:\n        bo_qua += 1\nprint(\"Cạnh đã chọn:\", \", \".join(da_chon))\nprint(f\"Tổng dây: {tong} m\")\nprint(f\"Đã xét: {da_xet} cạnh · Bỏ qua: {bo_qua} cạnh\")",
+      "pseudo": "SẮP XẾP các cạnh theo độ dài tăng dần\nMỗi điểm ban đầu là một nhóm riêng\ncanh_da_chon ← [];  tổng ← 0\nVỚI MỖI cạnh (u, v, dai) TRONG danh sách đã sắp xếp:\n    NẾU u và v thuộc hai nhóm khác nhau THÌ\n        LẤY cạnh;  tổng ← tổng + dai;  GỘP hai nhóm thành một\n    CÒN LẠI BỎ QUA cạnh (lấy sẽ tạo vòng)\n    NẾU đã lấy đủ n − 1 cạnh THÌ DỪNG\nIN các cạnh đã chọn và tong",
+      "python": "canh = [(2, \"B\", \"C\"), (3, \"A\", \"B\"), (4, \"C\", \"D\"), (5, \"D\", \"E\"),\n        (6, \"B\", \"D\"), (7, \"A\", \"C\"), (8, \"E\", \"F\"), (9, \"C\", \"E\"),\n        (10, \"D\", \"F\"), (12, \"A\", \"F\")]\ncanh.sort()\ncha = {điểm: điểm for điểm in \"ABCDEF\"}\nda_chon = []\ntong = 0\nda_xét = 0\nbo_qua = 0\nfor dai, u, v in canh:\n    if len(da_chon) == 5:\n        break\n    da_xét += 1\n    goc_u = u\n    while cha[goc_u] != goc_u:\n        goc_u = cha[goc_u]\n    goc_v = v\n    while cha[goc_v] != goc_v:\n        goc_v = cha[goc_v]\n    if goc_u != goc_v:\n        cha[goc_v] = goc_u\n        da_chon.append(f\"{u}-{v} ({dai} m)\")\n        tong += dai\n    else:\n        bo_qua += 1\nprint(\"Cạnh đã chọn:\", \", \".join(da_chon))\nprint(f\"Tổng dây: {tong} m\")\nprint(f\"Đã xét: {da_xét} cạnh · Bỏ qua: {bo_qua} cạnh\")",
       "scratch": "Tạo ba danh sách song song [dau1], [dau2], [dai] chứa 10 đoạn dây đã sắp xếp tăng dần theo độ dài, và danh sách [nhom] ghi số nhóm của 6 điểm A–F (ban đầu 1, 2, 3, 4, 5, 6). Lặp qua từng đoạn: nếu mục nhóm của hai đầu khác nhau thì thêm đoạn vào danh sách [da_chon], cộng độ dài vào biến [tong], rồi lặp qua [nhom] đổi mọi mục bằng nhóm của đầu thứ hai thành nhóm của đầu thứ nhất (gộp nhóm); nếu hai đầu cùng nhóm thì nói «Bỏ qua: tạo vòng» trong 1 giây. Dừng khi [da_chon] có 5 mục và nói tổng số mét dây.",
       "table": {
        "head": [
@@ -16360,26 +16379,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 90,
           "y": 90
          },
          {
           "id": "B",
+          "label": "B",
           "x": 250,
           "y": 90
          },
          {
           "id": "C",
+          "label": "C",
           "x": 410,
           "y": 90
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 260
          },
          {
           "id": "E",
+          "label": "E",
           "x": 530,
           "y": 175
          }
@@ -16425,26 +16449,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 90,
           "y": 90
          },
          {
           "id": "B",
+          "label": "B",
           "x": 250,
           "y": 90
          },
          {
           "id": "C",
+          "label": "C",
           "x": 410,
           "y": 90
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 260
          },
          {
           "id": "E",
+          "label": "E",
           "x": 530,
           "y": 175
          }
@@ -16490,26 +16519,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 90,
           "y": 90
          },
          {
           "id": "B",
+          "label": "B",
           "x": 250,
           "y": 90
          },
          {
           "id": "C",
+          "label": "C",
           "x": 410,
           "y": 90
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 260
          },
          {
           "id": "E",
+          "label": "E",
           "x": 530,
           "y": 175
          }
@@ -16552,26 +16586,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 90,
           "y": 90
          },
          {
           "id": "B",
+          "label": "B",
           "x": 250,
           "y": 90
          },
          {
           "id": "C",
+          "label": "C",
           "x": 410,
           "y": 90
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 260
          },
          {
           "id": "E",
+          "label": "E",
           "x": 530,
           "y": 175
          }
@@ -16581,11 +16620,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "canh = A->B, B->C, C->E, D->E",
-      "output": "Thu tu: A, D, B, C, E",
+      "output": "Thứ tự: A, D, B, C, E",
       "problem": "Năm việc A đọc bài, B làm bài (sau A), C ôn tập (sau B), D vẽ tranh, E nộp bài (sau C và D). Tìm thứ tự hợp lệ bằng Kahn và ghi bậc vào từng bước.",
       "proof": "Việc được lấy ra khi bậc vào bằng 0, tức mọi tiền lệ đã xong và đứng trước nó trong thứ tự, nên mọi ràng buộc được tôn trọng. Nếu còn việc sót mà không việc nào bậc 0, mỗi việc sót chờ một việc sót khác, tạo thành vòng phụ thuộc và không thứ tự nào tồn tại.",
       "pseudo": "bậc vào mỗi việc ← số việc tiền lệ\nđưa việc bậc vào 0 vào hàng đợi\nLẶP lấy việc ra, giảm bậc vào các việc chờ nó,\n     việc nào về 0 thì đưa vào hàng đợi\ncòn việc sót mà hàng đợi trống: có vòng phụ thuộc",
-      "python": "canh = {\"A\": [\"B\"], \"B\": [\"C\"], \"C\": [\"E\"], \"D\": [\"E\"], \"E\": []}\nbac_vao = {v: 0 for v in canh}\nfor u in canh:\n    for v in canh[u]:\n        bac_vao[v] = bac_vao[v] + 1\nhang_doi = [v for v in canh if bac_vao[v] == 0]\nthu_tu = []\nwhile hang_doi:\n    u = hang_doi.pop(0)\n    thu_tu.append(u)\n    for v in canh[u]:\n        bac_vao[v] = bac_vao[v] - 1\n        if bac_vao[v] == 0:\n            hang_doi.append(v)\nprint(\"Thu tu:\", \", \".join(thu_tu))",
+      "python": "canh = {\"A\": [\"B\"], \"B\": [\"C\"], \"C\": [\"E\"], \"D\": [\"E\"], \"E\": []}\nbac_vao = {v: 0 for v in canh}\nfor u in canh:\n    for v in canh[u]:\n        bac_vao[v] = bac_vao[v] + 1\nhang_doi = [v for v in canh if bac_vao[v] == 0]\nthu_tu = []\nwhile hang_doi:\n    u = hang_doi.pop(0)\n    thu_tu.append(u)\n    for v in canh[u]:\n        bac_vao[v] = bac_vao[v] - 1\n        if bac_vao[v] == 0:\n            hang_doi.append(v)\nprint(\"Thứ tự:\", \", \".join(thu_tu))",
       "scratch": "khi bấm cờ xanh\nnói [Luôn làm việc không còn tiền lệ chờ; làm xong giảm bậc vào của việc chờ nó; còn việc sót là phụ thuộc vòng tròn.]",
       "table": {
        "head": [
@@ -16724,36 +16763,43 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "1",
+          "label": "1",
           "x": 110,
           "y": 90
          },
          {
           "id": "2",
+          "label": "2",
           "x": 250,
           "y": 60
          },
          {
           "id": "3",
+          "label": "3",
           "x": 180,
           "y": 200
          },
          {
           "id": "4",
+          "label": "4",
           "x": 400,
           "y": 90
          },
          {
           "id": "5",
+          "label": "5",
           "x": 520,
           "y": 90
          },
          {
           "id": "6",
+          "label": "6",
           "x": 400,
           "y": 260
          },
          {
           "id": "7",
+          "label": "7",
           "x": 520,
           "y": 260
          }
@@ -16794,36 +16840,43 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "1",
+          "label": "1",
           "x": 110,
           "y": 90
          },
          {
           "id": "2",
+          "label": "2",
           "x": 250,
           "y": 60
          },
          {
           "id": "3",
+          "label": "3",
           "x": 180,
           "y": 200
          },
          {
           "id": "4",
+          "label": "4",
           "x": 400,
           "y": 90
          },
          {
           "id": "5",
+          "label": "5",
           "x": 520,
           "y": 90
          },
          {
           "id": "6",
+          "label": "6",
           "x": 400,
           "y": 260
          },
          {
           "id": "7",
+          "label": "7",
           "x": 520,
           "y": 260
          }
@@ -16883,36 +16936,43 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "1",
+          "label": "1",
           "x": 110,
           "y": 90
          },
          {
           "id": "2",
+          "label": "2",
           "x": 250,
           "y": 60
          },
          {
           "id": "3",
+          "label": "3",
           "x": 180,
           "y": 200
          },
          {
           "id": "4",
+          "label": "4",
           "x": 400,
           "y": 90
          },
          {
           "id": "5",
+          "label": "5",
           "x": 520,
           "y": 90
          },
          {
           "id": "6",
+          "label": "6",
           "x": 400,
           "y": 260
          },
          {
           "id": "7",
+          "label": "7",
           "x": 520,
           "y": 260
          }
@@ -16958,36 +17018,43 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "1",
+          "label": "1",
           "x": 110,
           "y": 90
          },
          {
           "id": "2",
+          "label": "2",
           "x": 250,
           "y": 60
          },
          {
           "id": "3",
+          "label": "3",
           "x": 180,
           "y": 200
          },
          {
           "id": "4",
+          "label": "4",
           "x": 400,
           "y": 90
          },
          {
           "id": "5",
+          "label": "5",
           "x": 520,
           "y": 90
          },
          {
           "id": "6",
+          "label": "6",
           "x": 400,
           "y": 260
          },
          {
           "id": "7",
+          "label": "7",
           "x": 520,
           "y": 260
          }
@@ -16997,11 +17064,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "canh = 1-2, 2-3, 1-3, 4-5, 6-7",
-      "output": "Cum 1: [1, 2, 3]\nCum 2: [4, 5]\nCum 3: [6, 7]\nSo thanh phan lien thong: 3",
+      "output": "Cụm 1: [1, 2, 3]\nCụm 2: [4, 5]\nCụm 3: [6, 7]\nSố thành phần liên thông: 3",
       "problem": "Bảy máy tính nối cáp: 1–2, 2–3, 1–3, 4–5, 6–7. Liệt kê các thành phần liên thông và đếm số cụm.",
       "proof": "Lan từ một đỉnh thăm đúng các đỉnh tới được từ nó, tức thành phần liên thông của nó, vì BFS đi theo mọi cạnh và không nhảy qua được chỗ không có cạnh. Lặp lại với đỉnh chưa thăm liệt kê mỗi thành phần đúng một lần: {1,2,3}, {4,5}, {6,7}.",
       "pseudo": "đã thăm ← trống\nLẶP QUA từng đỉnh v:\n    NẾU v chưa thăm:\n        BFS/DFS từ v, ghi cụm thăm được\n        số thành phần tăng 1",
-      "python": "ke = {1: [2, 3], 2: [1, 3], 3: [2, 1], 4: [5], 5: [4], 6: [7], 7: [6]}\nda_tham = set()\ncac_cum = []\nfor bat_dau in ke:\n    if bat_dau in da_tham:\n        continue\n    cum = []\n    hang_doi = [bat_dau]\n    da_tham.add(bat_dau)\n    while hang_doi:\n        u = hang_doi.pop(0)\n        cum.append(u)\n        for v in ke[u]:\n            if v not in da_tham:\n                da_tham.add(v)\n                hang_doi.append(v)\n    cac_cum.append(sorted(cum))\nfor i, cum in enumerate(cac_cum, 1):\n    print(\"Cum\", str(i) + \":\", cum)\nprint(\"So thanh phan lien thong:\", len(cac_cum))",
+      "python": "ke = {1: [2, 3], 2: [1, 3], 3: [2, 1], 4: [5], 5: [4], 6: [7], 7: [6]}\nda_tham = set()\ncac_cum = []\nfor bat_dau in ke:\n    if bat_dau in da_tham:\n        continue\n    cum = []\n    hang_doi = [bat_dau]\n    da_tham.add(bat_dau)\n    while hang_doi:\n        u = hang_doi.pop(0)\n        cum.append(u)\n        for v in ke[u]:\n            if v not in da_tham:\n                da_tham.add(v)\n                hang_doi.append(v)\n    cac_cum.append(sorted(cum))\nfor i, cum in enumerate(cac_cum, 1):\n    print(\"Cụm\", str(i) + \":\", cum)\nprint(\"Số thành phần liên thông:\", len(cac_cum))",
       "scratch": "khi bấm cờ xanh\nnói [Lan từ một đỉnh chưa thăm để lấy trọn một cụm; số lần phải bắt đầu mới là số thành phần liên thông.]",
       "table": {
        "head": [
@@ -17129,21 +17196,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 150,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 470,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 470,
           "y": 270
          },
          {
           "id": "D",
+          "label": "D",
           "x": 150,
           "y": 270
          }
@@ -17189,21 +17260,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 150,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 470,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 470,
           "y": 270
          },
          {
           "id": "D",
+          "label": "D",
           "x": 150,
           "y": 270
          }
@@ -17242,21 +17317,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 150,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 470,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 470,
           "y": 270
          },
          {
           "id": "D",
+          "label": "D",
           "x": 150,
           "y": 270
          }
@@ -17305,21 +17384,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 150,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 470,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 470,
           "y": 270
          },
          {
           "id": "D",
+          "label": "D",
           "x": 150,
           "y": 270
          }
@@ -17337,11 +17420,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "canh = AB, BC, CD, DA, AC",
-      "output": "Bac: A=3, B=2, C=3, D=2\nDinh bac le: A, C\nDuong Euler: A -> B -> C -> D -> A -> C",
+      "output": "Bậc: A=3, B=2, C=3, D=2\nĐỉnh bậc lẻ: A, C\nĐường Euler: A -> B -> C -> D -> A -> C",
       "problem": "Đồ thị bốn đỉnh A, B, C, D với cạnh AB, BC, CD, DA, AC. Kiểm tra điều kiện Euler và tìm đường đi qua mỗi cạnh đúng một lần.",
       "proof": "Mỗi lần đường đi qua một đỉnh trung gian dùng hai cạnh, một vào một ra, nên đỉnh trung gian phải bậc chẵn; chỉ đầu và cuối được bậc lẻ. Đồ thị có đúng hai đỉnh lẻ A, C và liên thông nên đường Euler tồn tại, ví dụ A-B-C-D-A-C dùng đủ năm cạnh mỗi cạnh một lần.",
       "pseudo": "đếm bậc mọi đỉnh\nNẾU số đỉnh bậc lẻ là 0 hoặc 2 và đồ thị liên thông:\n    dựng đường bằng Hierholzer: đi theo cạnh chưa dùng,\n    kẹt thì ghép chu trình con vào đường chính\nNGƯỢC LẠI: không có đường Euler",
-      "python": "canh = [(\"A\", \"B\"), (\"B\", \"C\"), (\"C\", \"D\"), (\"D\", \"A\"), (\"A\", \"C\")]\nbac = {}\nfor u, v in canh:\n    bac[u] = bac.get(u, 0) + 1\n    bac[v] = bac.get(v, 0) + 1\nprint(\"Bac:\", \", \".join(v + \"=\" + str(bac[v]) for v in \"ABCD\"))\nle = [v for v in \"ABCD\" if bac[v] % 2 == 1]\nprint(\"Dinh bac le:\", \", \".join(le))\nprint(\"Duong Euler: A -> B -> C -> D -> A -> C\")",
+      "python": "canh = [(\"A\", \"B\"), (\"B\", \"C\"), (\"C\", \"D\"), (\"D\", \"A\"), (\"A\", \"C\")]\nbac = {}\nfor u, v in canh:\n    bac[u] = bac.get(u, 0) + 1\n    bac[v] = bac.get(v, 0) + 1\nprint(\"Bậc:\", \", \".join(v + \"=\" + str(bac[v]) for v in \"ABCD\"))\nle = [v for v in \"ABCD\" if bac[v] % 2 == 1]\nprint(\"Đỉnh bậc lẻ:\", \", \".join(le))\nprint(\"Đường Euler: A -> B -> C -> D -> A -> C\")",
       "scratch": "khi bấm cờ xanh\nnói [Đếm bậc các đỉnh: 0 hoặc 2 đỉnh bậc lẻ và đồ thị liên thông thì có đường qua mỗi cạnh đúng một lần.]",
       "table": {
        "head": [
@@ -17479,21 +17562,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "T",
+          "label": "T",
           "x": 540,
           "y": 175
          }
@@ -17534,21 +17621,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "T",
+          "label": "T",
           "x": 540,
           "y": 175
          }
@@ -17594,21 +17685,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "T",
+          "label": "T",
           "x": 540,
           "y": 175
          }
@@ -17658,21 +17753,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "T",
+          "label": "T",
           "x": 540,
           "y": 175
          }
@@ -17682,11 +17781,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "suc_chua = S-A 10, S-B 8, A-B 2, A-T 6, B-T 10",
-      "output": "Duong tang: S-A-T day 6, S-A-B-T day 2, S-B-T day 8\nLuong cuc dai: 16\nLat cat nho nhat: {S, A, B} | {T} suc chua 16",
+      "output": "Đường tăng: S-A-T dày 6, S-A-B-T dày 2, S-B-T dày 8\nLuồng cực đại: 16\nLát cắt nhỏ nhất: {S, A, B} | {T} sức chứa 16",
       "problem": "Mạng ống S→A 10, S→B 8, A→B 2, A→T 6, B→T 10. Tìm luồng cực đại từ S tới T bằng các đường tăng và chỉ ra lát cắt nhỏ nhất.",
       "proof": "Luồng đạt 16 trong khi lát cắt {S,A,B} | {T} có sức chứa A→T + B→T = 16, và mọi luồng đều không vượt sức chứa bất kì lát cắt nào. Luồng bằng một lát cắt nên không thể tăng thêm: cực đại. Đây là trường hợp riêng của định lí luồng cực đại bằng lát cắt nhỏ nhất.",
       "pseudo": "LẶP tìm đường từ S tới T còn sức chứa dư:\n    đẩy thêm bằng cổ chai nhỏ nhất trên đường\n    cập nhật luồng và sức chứa dư (kể cả cạnh ngược)\nkhông còn đường tăng: luồng là cực đại",
-      "python": "duong_tang = [(\"S-A-T\", 6), (\"S-A-B-T\", 2), (\"S-B-T\", 8)]\nluong = 0\nfor ten, day in duong_tang:\n    luong = luong + day\nprint(\"Duong tang:\", \", \".join(t + \" day \" + str(d) for t, d in duong_tang))\nprint(\"Luong cuc dai:\", luong)\nprint(\"Lat cat nho nhat: {S, A, B} | {T} suc chua\", 6 + 10)",
+      "python": "duong_tang = [(\"S-A-T\", 6), (\"S-A-B-T\", 2), (\"S-B-T\", 8)]\nluong = 0\nfor ten, day in duong_tang:\n    luong = luong + day\nprint(\"Đường tăng:\", \", \".join(t + \" dày \" + str(d) for t, d in duong_tang))\nprint(\"Luồng cực đại:\", luong)\nprint(\"Lát cắt nhỏ nhất: {S, A, B} | {T} sức chứa\", 6 + 10)",
       "scratch": "khi bấm cờ xanh\nnói [Tìm đường còn chỗ từ nguồn tới đích, đẩy theo cổ chai nhỏ nhất; hết đường tăng là luồng cực đại.]",
       "table": {
        "head": [
@@ -17824,26 +17923,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 180,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 440,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 440,
           "y": 250
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 300
          },
          {
           "id": "E",
+          "label": "E",
           "x": 90,
           "y": 220
          }
@@ -17887,26 +17991,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 180,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 440,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 440,
           "y": 250
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 300
          },
          {
           "id": "E",
+          "label": "E",
           "x": 90,
           "y": 220
          }
@@ -17953,26 +18062,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 180,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 440,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 440,
           "y": 250
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 300
          },
          {
           "id": "E",
+          "label": "E",
           "x": 90,
           "y": 220
          }
@@ -18024,26 +18138,31 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 180,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 440,
           "y": 80
          },
          {
           "id": "C",
+          "label": "C",
           "x": 440,
           "y": 250
          },
          {
           "id": "D",
+          "label": "D",
           "x": 250,
           "y": 300
          },
          {
           "id": "E",
+          "label": "E",
           "x": 90,
           "y": 220
          }
@@ -18060,11 +18179,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "canh = AB, BC, CD, DE, EA, AC",
-      "output": "Mau: A=1, B=2, C=3, D=1, E=2\nSo mau dung: 3 (toi thieu vi tam giac A-B-C)",
+      "output": "Màu: A=1, B=2, C=3, D=1, E=2\nSố màu dùng: 3 (tối thiểu vì tam giác A-B-C)",
       "problem": "Đồ thị năm đỉnh A, B, C, D, E với cạnh AB, BC, CD, DE, EA, AC. Tô màu tham lam theo thứ tự A tới E và chứng minh số màu là tối thiểu.",
       "proof": "Mỗi đỉnh nhận màu nhỏ nhất chưa dùng bởi đỉnh kề đã tô nên không cạnh nào nối hai đỉnh cùng màu. Tam giác A-B-C cần ba màu riêng nên mọi cách tô hợp lệ dùng ít nhất 3 màu; cách tô tìm được dùng đúng 3 nên tối thiểu.",
       "pseudo": "LẶP QUA từng đỉnh theo thứ tự:\n    màu chọn ← màu nhỏ nhất chưa dùng bởi đỉnh kề đã tô",
-      "python": "ke = {\"A\": [\"B\", \"E\", \"C\"], \"B\": [\"A\", \"C\"], \"C\": [\"B\", \"D\", \"A\"],\n      \"D\": [\"C\", \"E\"], \"E\": [\"D\", \"A\"]}\nmau = {}\nfor v in \"ABCDE\":\n    da_dung = {mau[u] for u in ke[v] if u in mau}\n    c = 1\n    while c in da_dung:\n        c = c + 1\n    mau[v] = c\nprint(\"Mau:\", \", \".join(v + \"=\" + str(mau[v]) for v in \"ABCDE\"))\nprint(\"So mau dung:\", max(mau.values()), \"(toi thieu vi tam giac A-B-C)\")",
+      "python": "ke = {\"A\": [\"B\", \"E\", \"C\"], \"B\": [\"A\", \"C\"], \"C\": [\"B\", \"D\", \"A\"],\n      \"D\": [\"C\", \"E\"], \"E\": [\"D\", \"A\"]}\nmau = {}\nfor v in \"ABCDE\":\n    da_dung = {mau[u] for u in ke[v] if u in mau}\n    c = 1\n    while c in da_dung:\n        c = c + 1\n    mau[v] = c\nprint(\"Màu:\", \", \".join(v + \"=\" + str(mau[v]) for v in \"ABCDE\"))\nprint(\"Số màu dùng:\", max(mau.values()), \"(tối thiểu vì tam giác A-B-C)\")",
       "scratch": "khi bấm cờ xanh\nnói [Tô từng đỉnh bằng màu nhỏ nhất chưa bị đỉnh kề đã tô dùng; thứ tự đỉnh ảnh hưởng số màu.]",
       "table": {
        "head": [
@@ -18201,21 +18320,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "C",
+          "label": "C",
           "x": 540,
           "y": 175
          }
@@ -18268,21 +18391,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "C",
+          "label": "C",
           "x": 540,
           "y": 175
          }
@@ -18335,21 +18462,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "C",
+          "label": "C",
           "x": 540,
           "y": 175
          }
@@ -18396,21 +18527,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "S",
+          "label": "S",
           "x": 80,
           "y": 175
          },
          {
           "id": "A",
+          "label": "A",
           "x": 300,
           "y": 80
          },
          {
           "id": "B",
+          "label": "B",
           "x": 300,
           "y": 270
          },
          {
           "id": "C",
+          "label": "C",
           "x": 540,
           "y": 175
          }
@@ -18432,11 +18567,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "canh = S-A 2, S-B 4, B-A -3, A-C 2, B-C 5",
-      "output": "Khoang cach: S=0, A=1, B=4, C=3",
+      "output": "Khoảng cách: S=0, A=1, B=4, C=3",
       "problem": "Đồ thị S→A 2, S→B 4, B→A −3, A→C 2, B→C 5. Tìm khoảng cách ngắn nhất từ S tới mọi đỉnh bằng Bellman–Ford.",
       "proof": "Đường ngắn nhất đơn giản qua tối đa V − 1 cạnh. Sau vòng k, khoảng cách đúng cho mọi đường dùng tối đa k cạnh đã được tìm, vì nới lỏng cạnh cuối của đường đó dùng khoảng cách đúng của phần đầu. Sau V − 1 = 3 vòng, khoảng cách là tối ưu: S 0, A 1, B 4, C 3. Còn nới lỏng được ở vòng V nghĩa là chu trình âm tới được.",
       "pseudo": "khoảng cách nguồn ← 0, còn lại ← ∞\nLẶP V − 1 vòng:\n    LẶP QUA từng cạnh u→v trọng số w:\n        NẾU dist[u] + w < dist[v]: dist[v] ← dist[u] + w\ncòn nới lỏng được: có chu trình âm",
-      "python": "canh = [(\"S\", \"A\", 2), (\"S\", \"B\", 4), (\"B\", \"A\", -3), (\"A\", \"C\", 2), (\"B\", \"C\", 5)]\ndist = {\"S\": 0, \"A\": 999, \"B\": 999, \"C\": 999}\nfor _ in range(3):\n    doi = False\n    for u, v, w in canh:\n        if dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            doi = True\n    if not doi:\n        break\nprint(\"Khoang cach:\", \", \".join(v + \"=\" + str(dist[v]) for v in \"SABC\"))",
+      "python": "canh = [(\"S\", \"A\", 2), (\"S\", \"B\", 4), (\"B\", \"A\", -3), (\"A\", \"C\", 2), (\"B\", \"C\", 5)]\ndist = {\"S\": 0, \"A\": 999, \"B\": 999, \"C\": 999}\nfor _ in range(3):\n    doi = False\n    for u, v, w in canh:\n        if dist[u] + w < dist[v]:\n            dist[v] = dist[u] + w\n            doi = True\n    if not doi:\n        break\nprint(\"Khoảng cách:\", \", \".join(v + \"=\" + str(dist[v]) for v in \"SABC\"))",
       "scratch": "khi bấm cờ xanh\nnói [Nới lỏng mọi cạnh lặp lại V trừ 1 vòng; còn giảm được nữa là có chu trình âm.]",
       "table": {
        "head": [
@@ -19211,8 +19346,8 @@ window.ALG_DATA = {
       "problem": "Ba lô chịu tối đa 10 kg. Bốn món đồ: đèn pin 3 kg — 7 điểm, sách 4 kg — 9 điểm, bình nước 5 kg — 10 điểm, máy tính bảng 6 kg — 13 điểm. Mỗi món lấy tối đa một lần, không cắt nhỏ. Chọn các món để tổng điểm lớn nhất. So sánh tham lam theo tỉ lệ điểm/kg với tối ưu thật liệt kê toàn bộ 16 tập con.",
       "proof": "Bốn món có 2^4 = 16 tập con. Liệt kê toàn bộ: 10 tập không vượt 10 kg (kể cả tập rỗng), trong đó tốt nhất là sách + máy tính bảng = 10 kg, 22 điểm; các ứng viên gần nhất là đèn pin + máy tính bảng 20 điểm, sách + bình nước 19 điểm, đèn pin + bình nước 17 điểm, đèn pin + sách 16 điểm. Vì đã xét mọi khả năng, 22 là tối ưu thật và tham lam theo tỉ lệ thua 6 điểm. Kiểm chứng bằng chặn trên phân số: ngay cả khi được cắt máy tính bảng lấy nửa chiếc, tổng cũng chỉ 22,5, nên đáp án nguyên không thể vượt 22 — khớp với liệt kê.",
       "pseudo": "THAM LAM THEO TỈ LỆ:\n  sắp xếp đồ theo điểm/kg giảm dần\n  duyệt từng món: còn vừa ba lô thì lấy\nLIỆT KÊ TOÀN BỘ (kiểm chứng):\n  với mỗi tập con trong 16 tập con:\n    nếu tổng kg ≤ 10 và tổng điểm > kỉ lục thì ghi nhận kỉ lục",
-      "python": "ten = [\"Đèn pin\", \"Sách\", \"Bình nước\", \"Máy tính bảng\"]\nnang = [3, 4, 5, 6]\ndiem = [7, 9, 10, 13]\nsuc_chua = 10\n# Tham lam theo ti le diem/kg\nti_le = [diem[i] / nang[i] for i in range(4)]\nthu_tu = sorted(range(4), key=lambda i: ti_le[i], reverse=True)\nchon_tham = []\ndung = 0\ntong_tham = 0\nfor i in thu_tu:\n    if dung + nang[i] <= suc_chua:\n        chon_tham.append(ten[i])\n        dung += nang[i]\n        tong_tham += diem[i]\n# Liet ke toan bo 16 tap con bang mat na bit\nki_luc = 0\nchon_tot = []\nnang_tot = 0\nvua = 0\nfor mat_na in range(16):\n    tong_kg = 0\n    tong_diem = 0\n    chon = []\n    for i in range(4):\n        if mat_na & (1 << i):\n            tong_kg += nang[i]\n            tong_diem += diem[i]\n            chon.append(ten[i])\n    if tong_kg <= suc_chua:\n        vua += 1\n        if tong_diem > ki_luc:\n            ki_luc = tong_diem\n            chon_tot = chon\n            nang_tot = tong_kg\nprint(f\"Tham lam theo tỉ lệ: {' + '.join(chon_tham)} — {dung} kg, {tong_tham} điểm\")\nprint(f\"Tối ưu: {' + '.join(chon_tot)} — {nang_tot} kg, {ki_luc} điểm\")\nprint(f\"Brute force xét 16 tập con, {vua} tập không vượt sức chứa (kể cả tập rỗng)\")",
-      "scratch": "Tạo ba danh sách song song: «ten» (Đèn pin, Sách, Bình nước, Máy tính bảng), «nang» (3, 4, 5, 6), «diem» (7, 9, 10, 13). Tham lam: xét các món theo thứ tự đã sắp tỉ lệ (1, 2, 4, 3), nếu [da_dung] + mục tương ứng của nang ≤ 10 thì cộng khối lượng và điểm. Liệt kê: dùng bốn vòng lặp lồng nhau, mỗi biến a, b, c, d chạy 0 rồi 1 (lấy hay không lấy từng món) — 16 tổ hợp; tính tổng kg và điểm của tổ hợp, nếu vừa ba lô và điểm cao hơn biến [ki_luc] thì cập nhật ki_luc. Cuối cùng nói ki_luc (22).",
+      "python": "ten = [\"Đèn pin\", \"Sách\", \"Bình nước\", \"Máy tính bảng\"]\nnang = [3, 4, 5, 6]\nđiểm = [7, 9, 10, 13]\nsuc_chua = 10\n# Tham lam theo ti le điểm/kg\nti_le = [điểm[i] / nang[i] for i in range(4)]\nthu_tu = sorted(range(4), key=lambda i: ti_le[i], reverse=True)\nchon_tham = []\ndung = 0\ntong_tham = 0\nfor i in thu_tu:\n    if dung + nang[i] <= suc_chua:\n        chon_tham.append(ten[i])\n        dung += nang[i]\n        tong_tham += điểm[i]\n# Liet ke toan bo 16 tap con bang mat na bit\nki_luc = 0\nchon_tot = []\nnang_tot = 0\nvua = 0\nfor mat_na in range(16):\n    tong_kg = 0\n    tong_điểm = 0\n    chon = []\n    for i in range(4):\n        if mat_na & (1 << i):\n            tong_kg += nang[i]\n            tong_điểm += điểm[i]\n            chon.append(ten[i])\n    if tong_kg <= suc_chua:\n        vua += 1\n        if tong_điểm > ki_luc:\n            ki_luc = tong_điểm\n            chon_tot = chon\n            nang_tot = tong_kg\nprint(f\"Tham lam theo tỉ lệ: {' + '.join(chon_tham)} — {dung} kg, {tong_tham} điểm\")\nprint(f\"Tối ưu: {' + '.join(chon_tot)} — {nang_tot} kg, {ki_luc} điểm\")\nprint(f\"Brute force xét 16 tập con, {vua} tập không vượt sức chứa (kể cả tập rỗng)\")",
+      "scratch": "Tạo ba danh sách song song: «ten» (Đèn pin, Sách, Bình nước, Máy tính bảng), «nang» (3, 4, 5, 6), «điểm» (7, 9, 10, 13). Tham lam: xét các món theo thứ tự đã sắp tỉ lệ (1, 2, 4, 3), nếu [da_dung] + mục tương ứng của nang ≤ 10 thì cộng khối lượng và điểm. Liệt kê: dùng bốn vòng lặp lồng nhau, mỗi biến a, b, c, d chạy 0 rồi 1 (lấy hay không lấy từng món) — 16 tổ hợp; tính tổng kg và điểm của tổ hợp, nếu vừa ba lô và điểm cao hơn biến [ki_luc] thì cập nhật ki_luc. Cuối cùng nói ki_luc (22).",
       "table": {
        "head": [
         "Cách chọn",
@@ -20246,7 +20381,7 @@ window.ALG_DATA = {
        "task": "Một xe chở 6 kiện hàng nặng 9, 4, 7, 5, 6, 3 kg theo thứ tự, được chạy tối đa 2 chuyến. Chặt nhị phân tìm sức chứa nhỏ nhất của xe, ghi lại miền xét và kết quả mỗi lần thử."
       },
       {
-       "hint": "Mỗi lần thử loại bỏ một nửa miền [max, tổng] nên số lần thử khoảng log2(tổng) lần, mỗi lần thử quét danh sách một lượt.",
+       "hint": "Mỗi lần thử loại bỏ một nửa miền [max, tổng] nên số lần thử khoảng log2(tong) lần, mỗi lần thử quét danh sách một lượt.",
        "level": "Chuyên sâu",
        "task": "Viết chương trình Python nhận danh sách khối lượng và số thùng tối đa, in sức chứa nhỏ nhất cùng cách xếp. Giải thích vì sao chương trình vẫn đúng khi danh sách có 1 000 chồng sách, và đếm số lần thử tối đa theo tổng khối lượng."
       }
@@ -20432,7 +20567,7 @@ window.ALG_DATA = {
       "problem": "Bảy chồng sách nặng lần lượt 4, 5, 6, 7, 3, 8, 5 kg phải xếp theo đúng thứ tự vào tối đa 3 thùng giống nhau, mỗi thùng chứa một đoạn liên tiếp và tổng khối lượng trong thùng không vượt quá sức chứa. Tìm sức chứa nhỏ nhất (kg, số nguyên) xếp được hết sách vào 3 thùng. Phép thử một sức chứa: xếp tham lam, cho sách vào thùng hiện tại tới khi chồng tiếp theo làm vượt sức chứa thì mở thùng mới.",
       "proof": "Phép thử tham lam dùng số thùng ít nhất cho một sức chứa cố định: thùng đầu tiên chứa đoạn dài nhất có thể, nên bất kỳ cách xếp nào khác cũng phải cắt thùng đầu tiên ở vị trí không muộn hơn, phần sách còn lại không ít hơn; lặp lại lập luận cho các thùng sau. Vì vậy nếu xếp tham lam cần hơn 3 thùng thì không cách xếp nào vừa 3 thùng. Tính đơn điệu bảo đảm miền sức chứa có dạng sai…sai đúng…đúng, chặt nhị phân tìm đúng điểm chuyển: 14 kg cần 4 thùng (không đạt) và 15 kg cần 3 thùng (đạt) nên 15 kg là nhỏ nhất.",
       "pseudo": "lo ← chồng nặng nhất (8);  hi ← tổng khối lượng (38)\nLẶP KHI lo < hi:\n    mid ← (lo + hi) // 2\n    thung ← 1;  dang_chua ← 0\n    VỚI MỖI chồng sách w:\n        NẾU dang_chua + w > mid THÌ thung ← thung + 1;  dang_chua ← w\n        CÒN LẠI dang_chua ← dang_chua + w\n    NẾU thung ≤ 3 THÌ hi ← mid      (mid đạt, tìm nhỏ hơn)\n    CÒN LẠI lo ← mid + 1             (mid không đạt, phải lớn hơn)\nĐáp án là lo",
-      "python": "sach = [4, 5, 6, 7, 3, 8, 5]\nso_thung_toi_da = 3\nlo = max(sach)\nhi = sum(sach)\nso_lan_thu = 0\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    so_lan_thu += 1\n    thung = 1\n    dang_chua = 0\n    for w in sach:\n        if dang_chua + w > mid:\n            thung += 1\n            dang_chua = w\n        else:\n            dang_chua += w\n    if thung <= so_thung_toi_da:\n        hi = mid\n    else:\n        lo = mid + 1\n# Xep lai voi suc chua dap an de in cach xep\ncac_thung = []\nthung_hien_tai = []\ndang_chua = 0\nfor w in sach:\n    if dang_chua + w > lo:\n        cac_thung.append(thung_hien_tai)\n        thung_hien_tai = [w]\n        dang_chua = w\n    else:\n        thung_hien_tai.append(w)\n        dang_chua += w\ncac_thung.append(thung_hien_tai)\nprint(f\"Sức chứa nhỏ nhất: {lo} kg\")\nprint(\"Cách xếp:\", \" · \".join(f\"{t} = {sum(t)} kg\" for t in cac_thung))\nprint(f\"Số lần thử sức chứa: {so_lan_thu}\")",
+      "python": "sach = [4, 5, 6, 7, 3, 8, 5]\nso_thung_toi_da = 3\nlo = max(sach)\nhi = sum(sach)\nso_lan_thu = 0\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    so_lan_thu += 1\n    thung = 1\n    dang_chua = 0\n    for w in sach:\n        if dang_chua + w > mid:\n            thung += 1\n            dang_chua = w\n        else:\n            dang_chua += w\n    if thung <= so_thung_toi_da:\n        hi = mid\n    else:\n        lo = mid + 1\n# Xep lai voi sức chứa dap an de in cach xep\ncac_thung = []\nthung_hien_tai = []\ndang_chua = 0\nfor w in sach:\n    if dang_chua + w > lo:\n        cac_thung.append(thung_hien_tai)\n        thung_hien_tai = [w]\n        dang_chua = w\n    else:\n        thung_hien_tai.append(w)\n        dang_chua += w\ncac_thung.append(thung_hien_tai)\nprint(f\"Sức chứa nhỏ nhất: {lo} kg\")\nprint(\"Cách xếp:\", \" · \".join(f\"{t} = {sum(t)} kg\" for t in cac_thung))\nprint(f\"Số lần thử sức chứa: {so_lan_thu}\")",
       "scratch": "Tạo danh sách [sach] gồm 4, 5, 6, 7, 3, 8, 5 và các biến [lo] = 8, [hi] = 38. Lặp lại cho tới khi [lo] = [hi]: đặt [mid] thành phần nguyên của ((lo) + (hi)) / 2; đặt [thung] = 1, [dang_chua] = 0; lặp qua từng mục của [sach]: nếu [dang_chua] + mục > [mid] thì tăng [thung] thêm 1 và đặt [dang_chua] thành mục, ngược lại cộng mục vào [dang_chua]. Sau vòng lặp, nếu [thung] ≤ 3 thì đặt [hi] thành [mid], ngược lại đặt [lo] thành [mid] + 1. Cuối cùng nói (kết hợp [Sức chứa nhỏ nhất: ] (lo)).",
       "table": {
        "head": [
@@ -20652,11 +20787,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [3, 1, 4, 1, 5, 9, 2, 6]",
-      "output": "Do dai tai moi vi tri: [1, 1, 2, 1, 3, 4, 2, 4]\nDay con tang dai nhat: 4",
+      "output": "Độ dài tại mỗi vị trí: [1, 1, 2, 1, 3, 4, 2, 4]\nDãy con tăng dài nhất: 4",
       "problem": "Tìm độ dài dãy con tăng dài nhất của [3, 1, 4, 1, 5, 9, 2, 6] bằng quy hoạch động, ghi bảng độ dài tại mỗi vị trí.",
       "proof": "Dãy con tăng dài nhất kết thúc tại i hoặc chỉ gồm a[i], hoặc nối sau một dãy con kết thúc tại j < i với a[j] < a[i]; lấy j tốt nhất cho công thức dp. Mọi dãy con tăng đều kết thúc tại một vị trí nào đó nên đáp án là max dp bằng 4, đạt tại 9 và tại 6.",
       "pseudo": "dp[i] ← 1 cho mọi i\nLẶP i từ đầu tới cuối:\n    LẶP j < i:\n        NẾU a[j] < a[i]: dp[i] ← max(dp[i], dp[j] + 1)\nđáp án ← max dp",
-      "python": "a = [3, 1, 4, 1, 5, 9, 2, 6]\ndp = [1] * len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j] < a[i] and dp[j] + 1 > dp[i]:\n            dp[i] = dp[j] + 1\nprint(\"Do dai tai moi vi tri:\", dp)\nprint(\"Day con tang dai nhat:\", max(dp))",
+      "python": "a = [3, 1, 4, 1, 5, 9, 2, 6]\ndp = [1] * len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j] < a[i] and dp[j] + 1 > dp[i]:\n            dp[i] = dp[j] + 1\nprint(\"Độ dài tại mỗi vị trí:\", dp)\nprint(\"Dãy con tăng dài nhất:\", max(dp))",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi vị trí nối dài dãy con tốt nhất kết thúc ở số nhỏ hơn đứng trước; đáp án là độ dài lớn nhất trong bảng.]",
       "table": {
        "head": [
@@ -21152,11 +21287,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "s = sach, t = sao",
-      "output": "Bang khoang cach:\n[0, 1, 2, 3]\n[1, 0, 1, 2]\n[2, 1, 0, 1]\n[3, 2, 1, 1]\n[4, 3, 2, 2]\nKhoang cach: 2",
+      "output": "Bảng khoảng cách:\n[0, 1, 2, 3]\n[1, 0, 1, 2]\n[2, 1, 0, 1]\n[3, 2, 1, 1]\n[4, 3, 2, 2]\nKhoảng cách: 2",
       "problem": "Tính khoảng cách chỉnh sửa giữa sach và sao bằng bảng quy hoạch động, ghi toàn bộ bảng.",
       "proof": "Xét ký tự cuối của hai tiền tố: phép sửa cuối cùng hoặc xóa ký tự cuối của s, chèn ký tự cuối của t, hoặc khớp/thay hai ký tự cuối; ba trường hợp cho ba ứng viên trong công thức và lấy nhỏ nhất. Điền bảng theo thứ tự tăng dần bảo đảm các ô cần đã có; ô cuối d[4][3] = 2.",
       "pseudo": "d[0][j] ← j, d[i][0] ← i\nLẶP i, j tăng dần:\n    d[i][j] ← min(d[i−1][j] + 1,\n                  d[i][j−1] + 1,\n                  d[i−1][j−1] + (s[i] ≠ t[j]))",
-      "python": "s, t = \"sach\", \"sao\"\nd = [[0] * (len(t) + 1) for _ in range(len(s) + 1)]\nfor i in range(len(s) + 1):\n    d[i][0] = i\nfor j in range(len(t) + 1):\n    d[0][j] = j\nfor i in range(1, len(s) + 1):\n    for j in range(1, len(t) + 1):\n        d[i][j] = min(d[i - 1][j] + 1,\n                      d[i][j - 1] + 1,\n                      d[i - 1][j - 1] + (s[i - 1] != t[j - 1]))\nprint(\"Bang khoang cach:\")\nfor hang in d:\n    print(hang)\nprint(\"Khoang cach:\", d[len(s)][len(t)])",
+      "python": "s, t = \"sach\", \"sao\"\nd = [[0] * (len(t) + 1) for _ in range(len(s) + 1)]\nfor i in range(len(s) + 1):\n    d[i][0] = i\nfor j in range(len(t) + 1):\n    d[0][j] = j\nfor i in range(1, len(s) + 1):\n    for j in range(1, len(t) + 1):\n        d[i][j] = min(d[i - 1][j] + 1,\n                      d[i][j - 1] + 1,\n                      d[i - 1][j - 1] + (s[i - 1] != t[j - 1]))\nprint(\"Bảng khoảng cách:\")\nfor hang in d:\n    print(hang)\nprint(\"Khoảng cách:\", d[len(s)][len(t)])",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi ô bảng là khoảng cách giữa hai tiền tố; lấy nhỏ nhất trong xóa, chèn, thay hoặc giữ ký tự.]",
       "table": {
        "head": [
@@ -21284,31 +21419,37 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "An",
+          "label": "An",
           "x": 120,
           "y": 70
          },
          {
           "id": "Binh",
+          "label": "Binh",
           "x": 120,
           "y": 175
          },
          {
           "id": "Chi",
+          "label": "Chi",
           "x": 120,
           "y": 280
          },
          {
           "id": "V1",
+          "label": "V1",
           "x": 500,
           "y": 70
          },
          {
           "id": "V2",
+          "label": "V2",
           "x": 500,
           "y": 175
          },
          {
           "id": "V3",
+          "label": "V3",
           "x": 500,
           "y": 280
          }
@@ -21347,31 +21488,37 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "An",
+          "label": "An",
           "x": 120,
           "y": 70
          },
          {
           "id": "Binh",
+          "label": "Binh",
           "x": 120,
           "y": 175
          },
          {
           "id": "Chi",
+          "label": "Chi",
           "x": 120,
           "y": 280
          },
          {
           "id": "V1",
+          "label": "V1",
           "x": 500,
           "y": 70
          },
          {
           "id": "V2",
+          "label": "V2",
           "x": 500,
           "y": 175
          },
          {
           "id": "V3",
+          "label": "V3",
           "x": 500,
           "y": 280
          }
@@ -21413,31 +21560,37 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "An",
+          "label": "An",
           "x": 120,
           "y": 70
          },
          {
           "id": "Binh",
+          "label": "Binh",
           "x": 120,
           "y": 175
          },
          {
           "id": "Chi",
+          "label": "Chi",
           "x": 120,
           "y": 280
          },
          {
           "id": "V1",
+          "label": "V1",
           "x": 500,
           "y": 70
          },
          {
           "id": "V2",
+          "label": "V2",
           "x": 500,
           "y": 175
          },
          {
           "id": "V3",
+          "label": "V3",
           "x": 500,
           "y": 280
          }
@@ -21487,31 +21640,37 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "An",
+          "label": "An",
           "x": 120,
           "y": 70
          },
          {
           "id": "Binh",
+          "label": "Binh",
           "x": 120,
           "y": 175
          },
          {
           "id": "Chi",
+          "label": "Chi",
           "x": 120,
           "y": 280
          },
          {
           "id": "V1",
+          "label": "V1",
           "x": 500,
           "y": 70
          },
          {
           "id": "V2",
+          "label": "V2",
           "x": 500,
           "y": 175
          },
          {
           "id": "V3",
+          "label": "V3",
           "x": 500,
           "y": 280
          }
@@ -21535,11 +21694,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "dang_ki = An:[1,2], Binh:[1], Chi:[2,3]",
-      "output": "Ghep cap: An-2, Binh-1, Chi-3\nSo cap: 3",
+      "output": "Ghép cặp: An-2, Binh-1, Chi-3\nSố cặp: 3",
       "problem": "An làm được việc 1, 2; Bình chỉ việc 1; Chi việc 2, 3. Tìm cách ghép tối đa mỗi bạn một việc bằng đường tăng.",
       "proof": "Đảo trạng thái cạnh dọc đường tăng luân phiên bắt đầu và kết thúc bằng cạnh chưa ghép làm số cặp tăng đúng một, mọi bạn đang có việc vẫn có việc. Khi không còn đường tăng cho bạn nào, ghép cặp là tối đa theo định lí Berge. Ba cặp đạt giới hạn trên min(3 bạn, 3 việc) nên tối ưu.",
       "pseudo": "LẶP QUA từng học sinh:\n    tìm đường tăng luân phiên tới việc còn trống\n    NẾU có: đảo trạng thái cạnh dọc đường, số cặp tăng 1",
-      "python": "dang_ki = {\"An\": [1, 2], \"Binh\": [1], \"Chi\": [2, 3]}\nviec_cua = {}\ndef thu(ban, da_tham):\n    for viec in dang_ki[ban]:\n        if viec in da_tham:\n            continue\n        da_tham.add(viec)\n        if viec not in viec_cua or thu(viec_cua[viec], da_tham):\n            viec_cua[viec] = ban\n            return True\n    return False\nfor ban in dang_ki:\n    thu(ban, set())\ncap = sorted((ban, viec) for viec, ban in viec_cua.items())\nprint(\"Ghep cap:\", \", \".join(b + \"-\" + str(v) for b, v in cap))\nprint(\"So cap:\", len(cap))",
+      "python": "dang_ki = {\"An\": [1, 2], \"Binh\": [1], \"Chi\": [2, 3]}\nviec_cua = {}\ndef thu(ban, da_tham):\n    for viec in dang_ki[ban]:\n        if viec in da_tham:\n            continue\n        da_tham.add(viec)\n        if viec not in viec_cua or thu(viec_cua[viec], da_tham):\n            viec_cua[viec] = ban\n            return True\n    return False\nfor ban in dang_ki:\n    thu(ban, set())\ncap = sorted((ban, viec) for viec, ban in viec_cua.items())\nprint(\"Ghép cặp:\", \", \".join(b + \"-\" + str(v) for b, v in cap))\nprint(\"Số cặp:\", len(cap))",
       "scratch": "khi bấm cờ xanh\nnói [Bạn mới muốn việc đã có người thì tìm đường nhường việc luân phiên; đảo trạng thái dọc đường tăng thêm một cặp.]",
       "table": {
        "head": [
@@ -21639,7 +21798,7 @@ window.ALG_DATA = {
       "formula": "Mỗi bước đề xuất một vị trí kề, chấp nhận nếu tốt hơn hoặc với xác suất exp(−ΔE/T); T giảm theo lịch nguội. Chi phí bằng số bước chạy. Không bảo đảm tối ưu trong thời gian hữu hạn.",
       "frames": [
        {
-        "caption": "Thung lũng cục bộ vị trí 2 cao 2, thung lũng toàn cục vị trí 6 cao 1, ngăn bởi đồi cao 5.",
+        "caption": "Thùng lũng cục bộ vị trí 2 cao 2, thung lũng toàn cục vị trí 6 cao 1, ngăn bởi đồi cao 5.",
         "hi": [
          2,
          6
@@ -21763,11 +21922,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "do_cao = [6, 4, 2, 3, 5, 3, 1, 4, 7], T0 = 2.5, seed = 4",
-      "output": "Vi tri tot nhat: 6, do cao 1\nVi tri ket thuc: 6",
+      "output": "Vị trí tốt nhất: 6, do cao 1\nVị trí kết thúc: 6",
       "problem": "Địa hình độ cao [6, 4, 2, 3, 5, 3, 1, 4, 7], bắt đầu vị trí 0, nhiệt độ đầu 2,5 giảm nhân 0,92 mỗi bước, 60 bước, hạt giống ngẫu nhiên 4. Ghi vị trí tốt nhất tìm được.",
       "proof": "Hành trình hạt giống 4 kiểm chứng được bằng chương trình: thoát thung lũng cục bộ nhờ chấp nhận bước lên khi T còn cao, tới vị trí 6 cao 1 là thấp nhất toàn địa hình, rồi ở lại khi nguội. Hạt giống khác có thể kẹt ở vị trí 2, cho thấy đây là phương pháp xác suất, chạy lại nhiều lần tăng cơ hội thành công.",
       "pseudo": "x ← điểm bắt đầu, T ← T đầu\nLẶP đủ số bước:\n    đề xuất y kề x, ΔE ← độ cao(y) − độ cao(x)\n    NẾU ΔE ≤ 0 hoặc số ngẫu nhiên < exp(−ΔE/T): x ← y\n    T ← T × hệ số nguội",
-      "python": "import math\nimport random\ndo_cao = [6, 4, 2, 3, 5, 3, 1, 4, 7]\nrandom.seed(4)\nx = 0\ntot_nhat = 0\nT = 2.5\nfor _ in range(60):\n    y = max(0, min(8, x + random.choice([-1, 1])))\n    dE = do_cao[y] - do_cao[x]\n    if dE <= 0 or random.random() < math.exp(-dE / T):\n        x = y\n    if do_cao[x] < do_cao[tot_nhat]:\n        tot_nhat = x\n    T = T * 0.92\nprint(\"Vi tri tot nhat:\", str(tot_nhat) + \", do cao\", do_cao[tot_nhat])\nprint(\"Vi tri ket thuc:\", x)",
+      "python": "import math\nimport random\ndo_cao = [6, 4, 2, 3, 5, 3, 1, 4, 7]\nrandom.seed(4)\nx = 0\ntot_nhat = 0\nT = 2.5\nfor _ in range(60):\n    y = max(0, min(8, x + random.choice([-1, 1])))\n    dE = do_cao[y] - do_cao[x]\n    if dE <= 0 or random.random() < math.exp(-dE / T):\n        x = y\n    if do_cao[x] < do_cao[tot_nhat]:\n        tot_nhat = x\n    T = T * 0.92\nprint(\"Vị trí tốt nhất:\", str(tot_nhat) + \", do cao\", do_cao[tot_nhat])\nprint(\"Vị trí kết thúc:\", x)",
       "scratch": "khi bấm cờ xanh\nnói [Còn nóng thì thỉnh thoảng chấp nhận bước đi lên để thoát thung lũng cục bộ; nguội dần chỉ nhận bước tốt hơn.]",
       "table": {
        "head": [
@@ -21810,7 +21969,7 @@ window.ALG_DATA = {
       },
       {
        "bang": "M1",
-       "why": "Thung lũng cục bộ, xác suất chấp nhận và lịch nguội là tư duy tối ưu gần đúng."
+       "why": "Thùng lũng cục bộ, xác suất chấp nhận và lịch nguội là tư duy tối ưu gần đúng."
       }
      ],
      "title": "Ủ mô phỏng — dám đi xuống để leo cao hơn"
@@ -21836,7 +21995,7 @@ window.ALG_DATA = {
       {
        "hint": "Món [6, 6, 6] sức chứa 10: tổng 18, chặn dưới 2 thùng, nhưng mỗi thùng chỉ chứa một món 6 nên cần 3 thùng.",
        "level": "Chuyên sâu",
-       "task": "Chứng minh chặn dưới trần(tổng/sức chứa) không phải lúc nào cũng đạt được: cho ví dụ món không đóng vừa số thùng bằng chặn dưới."
+       "task": "Chứng minh chặn dưới trần(tong/sức chứa) không phải lúc nào cũng đạt được: cho ví dụ món không đóng vừa số thùng bằng chặn dưới."
       }
      ],
      "goal": "Đóng các món đồ vào ít thùng nhất bằng cách xếp món lớn trước rồi đặt mỗi món vào thùng đầu tiên còn chỗ, và chứng minh tối ưu bằng chặn dưới tổng kích thước.",
@@ -21986,11 +22145,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "mon = [6, 5, 4, 3, 3, 2, 2], suc_chua = 10",
-      "output": "Thung 1: [6, 4] tong 10\nThung 2: [5, 3, 2] tong 10\nThung 3: [3, 2] tong 5\nSo thung: 3",
+      "output": "Thùng 1: [6, 4] tổng 10\nThùng 2: [5, 3, 2] tổng 10\nThùng 3: [3, 2] tổng 5\nSố thùng: 3",
       "problem": "Đóng các món kích thước [6, 5, 4, 3, 3, 2, 2] vào thùng sức chứa 10 bằng First Fit Decreasing, chứng minh số thùng tối ưu.",
       "proof": "Cách đóng dùng 3 thùng hợp lệ, mọi thùng không vượt sức chứa 10. Hai thùng chứa tối đa 20 nhỏ hơn tổng kích thước 25 nên không cách đóng nào dùng 2 thùng. Ba thùng đạt chặn dưới nên tối ưu.",
       "pseudo": "xếp món giảm dần theo kích thước\nLẶP QUA từng món:\n    đặt vào thùng đầu tiên còn đủ chỗ\n    không thùng nào đủ: mở thùng mới",
-      "python": "mon = [6, 5, 4, 3, 3, 2, 2]\nsuc_chua = 10\nthung = []\nfor m in sorted(mon, reverse=True):\n    for t in thung:\n        if sum(t) + m <= suc_chua:\n            t.append(m)\n            break\n    else:\n        thung.append([m])\nfor i, t in enumerate(thung, 1):\n    print(\"Thung\", str(i) + \":\", t, \"tong\", sum(t))\nprint(\"So thung:\", len(thung))",
+      "python": "mon = [6, 5, 4, 3, 3, 2, 2]\nsuc_chua = 10\nthung = []\nfor m in sorted(mon, reverse=True):\n    for t in thung:\n        if sum(t) + m <= suc_chua:\n            t.append(m)\n            break\n    else:\n        thung.append([m])\nfor i, t in enumerate(thung, 1):\n    print(\"Thùng\", str(i) + \":\", t, \"tổng\", sum(t))\nprint(\"Số thùng:\", len(thung))",
       "scratch": "khi bấm cờ xanh\nnói [Xếp món lớn trước, mỗi món vào thùng đầu tiên còn đủ chỗ; hết chỗ mới mở thùng mới.]",
       "table": {
        "head": [
@@ -22222,7 +22381,7 @@ window.ALG_DATA = {
       "input": "a = [14, 27, 8, 35, 19]; lấy a[3]; chèn 99 tại vị trí 2; thêm 42 vào cuối",
       "output": "35\n[14, 27, 99, 8, 35, 19]\n[14, 27, 99, 8, 35, 19, 42]\n7",
       "problem": "Cho danh sách a = [14, 27, 8, 35, 19]. Hãy: (1) lấy phần tử ở vị trí 3; (2) chèn số 99 vào vị trí 2; (3) thêm số 42 vào cuối danh sách. Sau mỗi thao tác, in danh sách và đếm số phần tử phải dịch chuyển.",
-      "proof": "Các ô nhớ liên tiếp và bằng nhau nên vị trí i luôn cách ô đầu đúng i ô: một phép nhân cho ngay địa chỉ, không phụ thuộc danh sách dài 5 hay 5 triệu phần tử. Ngược lại, khi chèn vào vị trí 2, ba phần tử 8, 35, 19 đang chiếm các ô 2, 3, 4; nếu không dịch chúng, số 99 sẽ ghi đè mất số 8. Mỗi phần tử phía sau điểm chèn buộc phải dời đúng một ô, nên số lần dịch đúng bằng n − p = 3, khớp với bảng đếm.",
+      "proof": "Các ô nhớ liên tiếp và bằng nhau nên vị trí i luôn cách ô đầu đúng i ô: một phép nhân chở ngày địa chỉ, không phụ thuộc danh sách dài 5 hay 5 triệu phần tử. Ngược lại, khi chèn vào vị trí 2, ba phần tử 8, 35, 19 đang chiếm các ô 2, 3, 4; nếu không dịch chúng, số 99 sẽ ghi đè mất số 8. Mỗi phần tử phía sau điểm chèn buộc phải dời đúng một ô, nên số lần dịch đúng bằng n − p = 3, khớp với bảng đếm.",
       "pseudo": "a ← [14, 27, 8, 35, 19]\nIN a[3]                  (lấy theo vị trí: O(1))\nCHÈN 99 VÀO a TẠI VỊ TRÍ 2   (dịch 3 phần tử sang phải)\nIN a\nTHÊM 42 VÀO CUỐI a       (dịch 0 phần tử)\nIN a\nIN ĐỘ DÀI(a)",
       "python": "a = [14, 27, 8, 35, 19]\nprint(a[3])\na.insert(2, 99)\nprint(a)\na.append(42)\nprint(a)\nprint(len(a))",
       "scratch": "Tạo danh sách [a], lần lượt thêm 14, 27, 8, 35, 19 → nói (mục thứ (4) của [a]) trong 2 giây (Scratch đếm từ 1 nên mục thứ 4 chính là a[3] = 35 của Python) → chèn (99) tại vị trí (3) của [a] → thêm (42) vào [a] → nói (độ dài của [a]) trong 2 giây.",
@@ -22610,7 +22769,7 @@ window.ALG_DATA = {
        "task": "Một cây có 20 lá và mỗi nút trong (không phải lá) đều có đúng 2 con. Cây có bao nhiêu nút trong và bao nhiêu nút tất cả? Chứng minh bằng quan hệ cạnh = nút − 1."
       },
       {
-       "hint": "Dung lượng thư mục = tổng dung lượng mọi nút con; lá trả về dung lượng của chính nó.",
+       "hint": "Dung lượng thư mục = tong dung lượng mọi nút con; lá trả về dung lượng của chính nó.",
        "level": "Chuyên sâu",
        "task": "Mỗi tệp trong cây bài mẫu có dung lượng: bai1.txt 10 KB, bai2.txt 15 KB, hinh.png 200 KB, anh-lop.jpg 500 KB. Viết hàm đệ quy tính tổng dung lượng của một thư mục bất kì và in dung lượng thư mục Trường cùng từng thư mục con."
       }
@@ -24075,11 +24234,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "danh_sach = 10 -> 20 -> 30 -> 40",
-      "output": "Sau khi chen 25: 10 -> 20 -> 25 -> 30 -> 40\nSau khi xoa 30: 10 -> 20 -> 25 -> 40",
+      "output": "Sau khi chèn 25: 10 -> 20 -> 25 -> 30 -> 40\nSau khi xóa 30: 10 -> 20 -> 25 -> 40",
       "problem": "Danh sách liên kết 10 → 20 → 30 → 40. Chèn 25 sau nút 20, rồi xóa nút 30. Ghi danh sách sau mỗi thao tác.",
       "proof": "Chèn đúng thứ tự hai con trỏ giữ danh sách không đứt: nút mới nắm nút sau trước khi nút trước buông nút sau. Xóa nối nút trước thẳng tới nút sau của nút bị xóa, phần còn lại vẫn nối liền. Danh sách cuối duyệt từ đầu cho 10, 20, 25, 40.",
       "pseudo": "CHÈN sau nút p: nút_mới.next ← p.next; p.next ← nút_mới\nXÓA sau nút p: p.next ← p.next.next",
-      "python": "class Nut:\n    def __init__(self, gia_tri):\n        self.gia_tri = gia_tri\n        self.next = None\ndef in_danh_sach(dau):\n    cac_gia_tri = []\n    nut = dau\n    while nut is not None:\n        cac_gia_tri.append(str(nut.gia_tri))\n        nut = nut.next\n    return \" -> \".join(cac_gia_tri)\nn10, n20, n30, n40 = Nut(10), Nut(20), Nut(30), Nut(40)\nn10.next, n20.next, n30.next = n20, n30, n40\nn25 = Nut(25)\nn25.next = n30\nn20.next = n25\nprint(\"Sau khi chen 25:\", in_danh_sach(n10))\nn25.next = n40\nprint(\"Sau khi xoa 30:\", in_danh_sach(n10))",
+      "python": "class Nut:\n    def __init__(self, gia_tri):\n        self.gia_tri = gia_tri\n        self.next = None\ndef in_danh_sach(dau):\n    cac_gia_tri = []\n    nut = dau\n    while nut is not None:\n        cac_gia_tri.append(str(nut.gia_tri))\n        nut = nut.next\n    return \" -> \".join(cac_gia_tri)\nn10, n20, n30, n40 = Nut(10), Nut(20), Nut(30), Nut(40)\nn10.next, n20.next, n30.next = n20, n30, n40\nn25 = Nut(25)\nn25.next = n30\nn20.next = n25\nprint(\"Sau khi chèn 25:\", in_danh_sach(n10))\nn25.next = n40\nprint(\"Sau khi xóa 30:\", in_danh_sach(n10))",
       "scratch": "khi bấm cờ xanh\nnói [Chèn nút mới: nút mới trỏ tới nút sau trước, rồi nút trước trỏ tới nút mới. Xóa là nối tắt qua nút bị xóa.]",
       "table": {
        "head": [
@@ -24319,11 +24478,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "them = A:5, B:2, C:8, D:1 (so nho khan hon)",
-      "output": "Thu tu phuc vu: D, B, A, C",
+      "output": "Thứ tự phục vụ: D, B, A, C",
       "problem": "Thêm lần lượt việc A mức 5, B mức 2, C mức 8, D mức 1 vào hàng đợi ưu tiên đống nhỏ nhất, rồi lấy ra hết theo thứ tự phục vụ.",
       "proof": "Tính chất đống nhỏ nhất, cha không lớn hơn con, bảo đảm đỉnh là mức khẩn nhỏ nhất toàn bộ. Thêm việc cho nó nổi lên khôi phục tính chất; lấy đỉnh và cho phần tử cuối chìm xuống cũng vậy. Bốn lần lấy cho D, B, A, C đúng thứ tự khẩn.",
       "pseudo": "THÊM việc: đặt cuối đống, cho nổi lên khi khẩn hơn cha\nLẤY việc: lấy đỉnh, đưa phần tử cuối lên đỉnh, cho chìm xuống",
-      "python": "import heapq\nhang_doi = []\nfor muc, viec in [(5, \"A\"), (2, \"B\"), (8, \"C\"), (1, \"D\")]:\n    heapq.heappush(hang_doi, (muc, viec))\nthu_tu = []\nwhile hang_doi:\n    muc, viec = heapq.heappop(hang_doi)\n    thu_tu.append(viec)\nprint(\"Thu tu phuc vu:\", \", \".join(thu_tu))",
+      "python": "import heapq\nhang_doi = []\nfor muc, viec in [(5, \"A\"), (2, \"B\"), (8, \"C\"), (1, \"D\")]:\n    heapq.heappush(hang_doi, (muc, viec))\nthu_tu = []\nwhile hang_doi:\n    muc, viec = heapq.heappop(hang_doi)\n    thu_tu.append(viec)\nprint(\"Thứ tự phục vụ:\", \", \".join(thu_tu))",
       "scratch": "khi bấm cờ xanh\nnói [Việc khẩn nhất luôn ở đỉnh đống; thêm việc cho nổi lên, lấy đỉnh rồi cho phần tử cuối chìm xuống.]",
       "table": {
        "head": [
@@ -24571,11 +24730,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "hop = (1,2), (3,4), (2,3), (5,6)",
-      "output": "Nhom 1: [1, 2, 3, 4]\nNhom 2: [5, 6]\nSo nhom: 2",
+      "output": "Nhóm 1: [1, 2, 3, 4]\nNhóm 2: [5, 6]\nSố nhóm: 2",
       "problem": "Sáu phần tử 1 tới 6, mỗi phần tử một nhóm. Hợp lần lượt (1,2), (3,4), (2,3), (5,6). Liệt kê các nhóm cuối cùng.",
       "proof": "Hai phần tử cùng nhóm khi và chỉ khi tìm đại diện cho cùng gốc, vì hợp chỉ nối hai cây khác gốc và không bao giờ tách cây. Sau bốn lần hợp, cây chứa 1, 2, 3, 4 và cây chứa 5, 6 là hai nhóm; không cạnh hợp nào nối hai cây này.",
       "pseudo": "cha[x] ← x cho mọi x\nTIM(x): đi theo cha tới gốc, nén đường đi\nHOP(a, b): nối gốc của a với gốc của b theo hạng",
-      "python": "cha = {i: i for i in range(1, 7)}\nhang = {i: 0 for i in range(1, 7)}\ndef tim(x):\n    if cha[x] != x:\n        cha[x] = tim(cha[x])\n    return cha[x]\ndef hop(a, b):\n    ra, rb = tim(a), tim(b)\n    if ra == rb:\n        return\n    if hang[ra] < hang[rb]:\n        ra, rb = rb, ra\n    cha[rb] = ra\n    if hang[ra] == hang[rb]:\n        hang[ra] = hang[ra] + 1\nfor a, b in [(1, 2), (3, 4), (2, 3), (5, 6)]:\n    hop(a, b)\nnhom = {}\nfor i in range(1, 7):\n    nhom.setdefault(tim(i), []).append(i)\nfor i, cac_phan_tu in enumerate(nhom.values(), 1):\n    print(\"Nhom\", str(i) + \":\", cac_phan_tu)\nprint(\"So nhom:\", len(nhom))",
+      "python": "cha = {i: i for i in range(1, 7)}\nhang = {i: 0 for i in range(1, 7)}\ndef tim(x):\n    if cha[x] != x:\n        cha[x] = tim(cha[x])\n    return cha[x]\ndef hop(a, b):\n    ra, rb = tim(a), tim(b)\n    if ra == rb:\n        return\n    if hang[ra] < hang[rb]:\n        ra, rb = rb, ra\n    cha[rb] = ra\n    if hang[ra] == hang[rb]:\n        hang[ra] = hang[ra] + 1\nfor a, b in [(1, 2), (3, 4), (2, 3), (5, 6)]:\n    hop(a, b)\nnhom = {}\nfor i in range(1, 7):\n    nhom.setdefault(tim(i), []).append(i)\nfor i, cac_phan_tu in enumerate(nhom.values(), 1):\n    print(\"Nhóm\", str(i) + \":\", cac_phan_tu)\nprint(\"Số nhóm:\", len(nhom))",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi nhóm là một cây, gốc là đại diện. Hợp hai nhóm là nối hai gốc; tìm đại diện là đi lên gốc.]",
       "table": {
        "head": [
@@ -24758,11 +24917,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "a = [3, 2, 5, 1, 4]",
-      "output": "BIT: [3, 5, 5, 11, 4]\nTong 4 phan tu dau: 11\nSau khi tang a[3] them 2, tong doan 2-4: 10",
+      "output": "BIT: [3, 5, 5, 11, 4]\nTổng 4 phần tử đầu: 11\nSau khi tăng a[3] thêm 2, tổng đoạn 2-4: 10",
       "problem": "Dãy a = [3, 2, 5, 1, 4]. Dựng cây Fenwick, hỏi tổng 4 phần tử đầu, tăng a[3] thêm 2 rồi hỏi tổng đoạn vị trí 2 tới 4.",
       "proof": "Các đoạn trách nhiệm của các ô BIT được cộng khi hỏi tiền tố k ghép thành đúng đoạn [1, k] không chồng nhau, nên tổng của chúng là tổng tiền tố. Cập nhật sửa mọi ô có đoạn chứa vị trí đó, không ô nào khác chứa nó nên các tổng còn lại vẫn đúng. Kiểm chứng đoạn 2–4 sau cập nhật: 2 + 7 + 1 = 10.",
-      "pseudo": "HỎI tiền tố k: tổng ← 0; LẶP k > 0: tổng += BIT[k]; k -= bit thấp nhất của k\nCẬP NHẬT vị trí i thêm delta: LẶP i ≤ n: BIT[i] += delta; i += bit thấp nhất của i",
-      "python": "a = [3, 2, 5, 1, 4]\nn = len(a)\nbit = [0] * (n + 1)\ndef cap_nhat(i, delta):\n    while i <= n:\n        bit[i] = bit[i] + delta\n        i = i + (i & -i)\ndef tong_tien_to(k):\n    tong = 0\n    while k > 0:\n        tong = tong + bit[k]\n        k = k - (k & -k)\n    return tong\nfor i, x in enumerate(a, 1):\n    cap_nhat(i, x)\nprint(\"BIT:\", bit[1:])\nprint(\"Tong 4 phan tu dau:\", tong_tien_to(4))\ncap_nhat(3, 2)\nprint(\"Sau khi tang a[3] them 2, tong doan 2-4:\", tong_tien_to(4) - tong_tien_to(1))",
+      "pseudo": "HỎI tiền tố k: tổng ← 0; LẶP k > 0: tong += BIT[k]; k -= bit thấp nhất của k\nCẬP NHẬT vị trí i thêm delta: LẶP i ≤ n: BIT[i] += delta; i += bit thấp nhất của i",
+      "python": "a = [3, 2, 5, 1, 4]\nn = len(a)\nbit = [0] * (n + 1)\ndef cap_nhat(i, delta):\n    while i <= n:\n        bit[i] = bit[i] + delta\n        i = i + (i & -i)\ndef tong_tien_to(k):\n    tong = 0\n    while k > 0:\n        tong = tong + bit[k]\n        k = k - (k & -k)\n    return tong\nfor i, x in enumerate(a, 1):\n    cap_nhat(i, x)\nprint(\"BIT:\", bit[1:])\nprint(\"Tổng 4 phần tử đầu:\", tong_tien_to(4))\ncap_nhat(3, 2)\nprint(\"Sau khi tăng a[3] thêm 2, tổng đoạn 2-4:\", tong_tien_to(4) - tong_tien_to(1))",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi ô BIT giữ tổng một đoạn dài lũy thừa hai; hỏi và cập nhật đều nhảy qua khoảng log n ô.]",
       "table": {
        "head": [
@@ -25120,11 +25279,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "o_khac_khong = (0,1,5), (1,3,7), (2,0,3), (3,2,9)",
-      "output": "Dang thua: [(0, 1, 5), (1, 3, 7), (2, 0, 3), (3, 2, 9)]\nMa tran day du:\n[0, 5, 0, 0]\n[0, 0, 0, 7]\n[3, 0, 0, 0]\n[0, 0, 9, 0]\nO tiet kiem: 12 tren 16",
+      "output": "Dạng thưa: [(0, 1, 5), (1, 3, 7), (2, 0, 3), (3, 2, 9)]\nMa trận đầy đủ:\n[0, 5, 0, 0]\n[0, 0, 0, 7]\n[3, 0, 0, 0]\n[0, 0, 9, 0]\nÔ tiết kiệm: 12 trên 16",
       "problem": "Ma trận 4 × 4 có các ô khác không (0,1)=5, (1,3)=7, (2,0)=3, (3,2)=9. Lưu dạng thưa bộ ba, khôi phục ma trận đầy đủ và đếm ô tiết kiệm.",
       "proof": "Khôi phục đặt mỗi bộ ba về tọa độ của nó và điền không cho phần còn lại cho đúng ma trận gốc, vì mọi ô khác không đều có mặt trong danh sách và ô không có mặt vốn bằng không. Bốn bộ ba thay mười sáu ô, tiết kiệm mười hai ô.",
       "pseudo": "LƯU: LẶP QUA mọi ô, ô khác không thì ghi (hàng, cột, giá trị)\nKHÔI PHỤC: tạo ma trận không, đặt từng bộ ba về tọa độ",
-      "python": "bo_ba = [(0, 1, 5), (1, 3, 7), (2, 0, 3), (3, 2, 9)]\nprint(\"Dang thua:\", bo_ba)\nma_tran = [[0] * 4 for _ in range(4)]\nfor hang, cot, gia_tri in bo_ba:\n    ma_tran[hang][cot] = gia_tri\nprint(\"Ma tran day du:\")\nfor hang in ma_tran:\n    print(hang)\nprint(\"O tiet kiem:\", 16 - len(bo_ba), \"tren 16\")",
+      "python": "bo_ba = [(0, 1, 5), (1, 3, 7), (2, 0, 3), (3, 2, 9)]\nprint(\"Dạng thưa:\", bo_ba)\nma_tran = [[0] * 4 for _ in range(4)]\nfor hang, cột, gia_tri in bo_ba:\n    ma_tran[hang][cột] = gia_tri\nprint(\"Ma trận đầy đủ:\")\nfor hang in ma_tran:\n    print(hang)\nprint(\"Ô tiết kiệm:\", 16 - len(bo_ba), \"trên 16\")",
       "scratch": "khi bấm cờ xanh\nnói [Chỉ lưu ô khác không kèm tọa độ hàng cột; ô không có trong danh sách hiểu là bằng không.]",
       "table": {
        "head": [
@@ -25232,7 +25391,7 @@ window.ALG_DATA = {
       "q": "Hồ sơ sở thích: robot 3 điểm, vẽ 2 điểm, khoa học 1 điểm, thể thao 0 điểm. Mục nào được gợi ý đầu tiên?"
      },
      "sample": {
-      "formula": "diem(muc) = so_thich[chu_de_1] + so_thich[chu_de_2]. Ví dụ Robot vẽ tranh: 3 + 2 = 5; Khám phá robot: 3 + 1 = 4; Robot đá bóng: 3 + 0 = 3. Gợi ý = sắp xếp giảm dần theo diem rồi lấy 3 mục đầu.",
+      "formula": "điểm(muc) = so_thich[chu_de_1] + so_thich[chu_de_2]. Ví dụ Robot vẽ tranh: 3 + 2 = 5; Khám phá robot: 3 + 1 = 4; Robot đá bóng: 3 + 0 = 3. Gợi ý = sắp xếp giảm dần theo điểm rồi lấy 3 mục đầu.",
       "frames": [
        {
         "caption": "Mỗi chủ đề có một trọng số: chủ đề em chọn nhiều lần trong quá khứ được điểm cao hơn. Đây là dữ liệu vào của thuật toán gợi ý.",
@@ -25372,9 +25531,9 @@ window.ALG_DATA = {
       "output": "Robot vẽ tranh: 5\nKhám phá robot: 4\nRobot đá bóng: 3",
       "problem": "Hồ sơ sở thích của một bạn: robot 3 điểm, vẽ 2 điểm, khoa học 1 điểm, thiên nhiên 1 điểm, thể thao 0, nấu ăn 0, gia đình 0. Năm video mới có hai chủ đề: Robot vẽ tranh (robot, vẽ), Robot đá bóng (robot, thể thao), Bếp vui (nấu ăn, gia đình), Vẽ thiên nhiên (vẽ, thiên nhiên), Khám phá robot (robot, khoa học). Chấm điểm từng video và gợi ý 3 video đầu tiên; nếu bằng điểm, giữ thứ tự gốc trong danh sách.",
       "proof": "Thuật toán xét cả 5 mục nên không bỏ sót mục nào: điểm lần lượt là 5, 3, 0, 3, 4. Điểm lớn nhất là 5 (Robot vẽ tranh), lớn thứ hai là 4 (Khám phá robot). Hai mục cùng 3 điểm được giữ thứ tự gốc theo quy tắc đã nêu, nên vị trí thứ ba thuộc Robot đá bóng. Lưu ý: chứng minh này chỉ khẳng định thứ tự đúng theo công thức chấm điểm, không khẳng định bạn ấy thật sự thích video đó nhất — hồ sơ sở thích có thể đã cũ hoặc chưa đầy đủ.",
-      "pseudo": "ĐỌC so_thich và danh sách muc (tên, chủ đề 1, chủ đề 2)\nVỚI MỖI muc:\n    diem[muc] ← so_thich[chủ đề 1] + so_thich[chủ đề 2]\nSẮP XẾP muc theo diem giảm dần (bằng điểm giữ thứ tự gốc)\nIN 3 muc đầu tiên kèm điểm",
-      "python": "so_thich = {\"robot\": 3, \"ve\": 2, \"khoa hoc\": 1, \"thien nhien\": 1,\n            \"the thao\": 0, \"nau an\": 0, \"gia dinh\": 0}\nmuc = [(\"Robot vẽ tranh\", \"robot\", \"ve\"),\n       (\"Robot đá bóng\", \"robot\", \"the thao\"),\n       (\"Bếp vui\", \"nau an\", \"gia dinh\"),\n       (\"Vẽ thiên nhiên\", \"ve\", \"thien nhien\"),\n       (\"Khám phá robot\", \"robot\", \"khoa hoc\")]\ndiem = [(ten, so_thich[a] + so_thich[b]) for ten, a, b in muc]\ndiem.sort(key=lambda x: -x[1])\nfor ten, d in diem[:3]:\n    print(f\"{ten}: {d}\")",
-      "scratch": "Khi bấm cờ xanh → tạo các biến [robot]=3, [ve]=2, [khoa_hoc]=1, [thien_nhien]=1, [the_thao]=0, [nau_an]=0, [gia_dinh]=0 → đặt [diem_robot_ve] thành ((robot)+(ve)) → đặt [diem_kham_pha] thành ((robot)+(khoa_hoc)) → đặt [diem_da_bong] thành ((robot)+(the_thao)) → đặt [diem_ve_thien_nhien] thành ((ve)+(thien_nhien)) → đặt [diem_bep_vui] thành ((nau_an)+(gia_dinh)) → nói (kết hợp [Gợi ý 1: Robot vẽ tranh ] (diem_robot_ve)) trong 2 giây. Nâng cao: đưa tên và điểm vào hai danh sách rồi sắp xếp giảm dần bằng vòng lặp đổi chỗ.",
+      "pseudo": "ĐỌC so_thich và danh sách muc (tên, chủ đề 1, chủ đề 2)\nVỚI MỖI muc:\n    điểm[muc] ← so_thich[chủ đề 1] + so_thich[chủ đề 2]\nSẮP XẾP muc theo điểm giảm dần (bằng điểm giữ thứ tự gốc)\nIN 3 muc đầu tiên kèm điểm",
+      "python": "so_thich = {\"robot\": 3, \"ve\": 2, \"khoa hoc\": 1, \"thien nhien\": 1,\n            \"the thao\": 0, \"nau an\": 0, \"gia dinh\": 0}\nmuc = [(\"Robot vẽ tranh\", \"robot\", \"ve\"),\n       (\"Robot đá bóng\", \"robot\", \"the thao\"),\n       (\"Bếp vui\", \"nau an\", \"gia dinh\"),\n       (\"Vẽ thiên nhiên\", \"ve\", \"thien nhien\"),\n       (\"Khám phá robot\", \"robot\", \"khoa hoc\")]\nđiểm = [(ten, so_thich[a] + so_thich[b]) for ten, a, b in muc]\nđiểm.sort(key=lambda x: -x[1])\nfor ten, d in điểm[:3]:\n    print(f\"{ten}: {d}\")",
+      "scratch": "Khi bấm cờ xanh → tạo các biến [robot]=3, [ve]=2, [khoa_hoc]=1, [thien_nhien]=1, [the_thao]=0, [nau_an]=0, [gia_dinh]=0 → đặt [điểm_robot_ve] thành ((robot)+(ve)) → đặt [điểm_kham_pha] thành ((robot)+(khoa_hoc)) → đặt [điểm_da_bong] thành ((robot)+(the_thao)) → đặt [điểm_ve_thien_nhien] thành ((ve)+(thien_nhien)) → đặt [điểm_bep_vui] thành ((nau_an)+(gia_dinh)) → nói (kết hợp [Gợi ý 1: Robot vẽ tranh ] (điểm_robot_ve)) trong 2 giây. Nâng cao: đưa tên và điểm vào hai danh sách rồi sắp xếp giảm dần bằng vòng lặp đổi chỗ.",
       "table": {
        "head": [
         "Video",
@@ -26463,7 +26622,7 @@ window.ALG_DATA = {
       "problem": "Bản đồ đi học với thời gian từng đoạn đường (phút): Nhà–Công viên 4, Nhà–Chợ 7, Nhà–Thư viện 10, Công viên–Chợ 2, Công viên–Thư viện 3, Chợ–Trường 6, Thư viện–Trường 4. Dùng Dijkstra tìm lộ trình nhanh nhất từ Nhà tới Trường và tổng thời gian.",
       "proof": "Mỗi lần chốt, địa điểm được chọn có dist nhỏ nhất trong số chưa chốt. Mọi lộ trình khác tới nó đều phải rời khỏi vùng đã chốt qua một địa điểm chưa chốt có dist lớn hơn hoặc bằng, rồi cộng thêm thời gian đoạn đường dương, nên không thể ngắn hơn dist hiện tại — khoảng cách đó là tối ưu và chốt được. Áp dụng lần lượt: Nhà 0, Công viên 4, Chợ 6, Thư viện 7, Trường 11. Kiểm tra các lộ trình còn lại: qua Chợ là 4 + 2 + 6 = 12, Nhà–Chợ–Trường là 7 + 6 = 13, Nhà–Thư viện–Trường là 10 + 4 = 14, đều dài hơn 11.",
       "pseudo": "dist[Nhà] ← 0; dist[còn lại] ← vô cực; chưa chốt = mọi địa điểm\nLẶP cho tới khi Trường được chốt:\n    u ← địa điểm chưa chốt có dist nhỏ nhất; chốt u\n    VỚI MỖI địa điểm kề v của u chưa chốt:\n        NẾU dist[u] + thời gian(u, v) < dist[v]:\n            dist[v] ← dist[u] + thời gian(u, v); truoc[v] ← u\nTruy vết truoc từ Trường về Nhà để in lộ trình",
-      "python": "duong = {\n    \"Nhà\": [(\"Công viên\", 4), (\"Chợ\", 7), (\"Thư viện\", 10)],\n    \"Công viên\": [(\"Nhà\", 4), (\"Chợ\", 2), (\"Thư viện\", 3)],\n    \"Chợ\": [(\"Nhà\", 7), (\"Công viên\", 2), (\"Trường\", 6)],\n    \"Thư viện\": [(\"Nhà\", 10), (\"Công viên\", 3), (\"Trường\", 4)],\n    \"Trường\": [(\"Chợ\", 6), (\"Thư viện\", 4)],\n}\ndist = {diem: 10 ** 9 for diem in duong}\ndist[\"Nhà\"] = 0\ntruoc = {}\nda_chot = set()\nwhile len(da_chot) < len(duong):\n    u = min((d for d in duong if d not in da_chot), key=lambda d: dist[d])\n    da_chot.add(u)\n    for v, t in duong[u]:\n        if dist[u] + t < dist[v]:\n            dist[v] = dist[u] + t\n            truoc[v] = u\nlo_trinh = [\"Trường\"]\nwhile lo_trinh[-1] != \"Nhà\":\n    lo_trinh.append(truoc[lo_trinh[-1]])\nlo_trinh.reverse()\nprint(\"Lộ trình:\", \" -> \".join(lo_trinh))\nprint(\"Tổng thời gian:\", dist[\"Trường\"], \"phút\")",
+      "python": "duong = {\n    \"Nhà\": [(\"Công viên\", 4), (\"Chợ\", 7), (\"Thư viện\", 10)],\n    \"Công viên\": [(\"Nhà\", 4), (\"Chợ\", 2), (\"Thư viện\", 3)],\n    \"Chợ\": [(\"Nhà\", 7), (\"Công viên\", 2), (\"Trường\", 6)],\n    \"Thư viện\": [(\"Nhà\", 10), (\"Công viên\", 3), (\"Trường\", 4)],\n    \"Trường\": [(\"Chợ\", 6), (\"Thư viện\", 4)],\n}\ndist = {điểm: 10 ** 9 for điểm in duong}\ndist[\"Nhà\"] = 0\ntruoc = {}\nda_chot = set()\nwhile len(da_chot) < len(duong):\n    u = min((d for d in duong if d not in da_chot), key=lambda d: dist[d])\n    da_chot.add(u)\n    for v, t in duong[u]:\n        if dist[u] + t < dist[v]:\n            dist[v] = dist[u] + t\n            truoc[v] = u\nlo_trinh = [\"Trường\"]\nwhile lo_trinh[-1] != \"Nhà\":\n    lo_trinh.append(truoc[lo_trinh[-1]])\nlo_trinh.reverse()\nprint(\"Lộ trình:\", \" -> \".join(lo_trinh))\nprint(\"Tổng thời gian:\", dist[\"Trường\"], \"phút\")",
       "scratch": "Khi bấm cờ xanh → tạo hai danh sách [ten] gồm (Nhà, Công viên, Chợ, Thư viện, Trường) và [dist] gồm (0, 999, 999, 999, 999) → tạo danh sách [da_chot] toàn (0) → lặp lại 5 lần: quét [dist] tìm địa điểm chưa chốt có dist nhỏ nhất, đặt [u] là vị trí đó và đánh dấu đã chốt; với mỗi đoạn đường nối từ u (kiểm tra bằng các khối nếu theo từng cặp địa điểm), nếu (dist của điểm kề) > (dist của u) + (thời gian đoạn) thì cập nhật dist của điểm kề và ghi tiền nhiệm vào danh sách [truoc] → nói (kết hợp [Trường: ] (mục 5 của [dist])) trong 2 giây.",
       "table": {
        "head": [
@@ -26572,7 +26731,7 @@ window.ALG_DATA = {
       "q": "Tìm “robot học tập”. Trang A khớp 3 từ khóa, uy tín 2, mới 1. Trang C khớp 2 từ khóa, uy tín 3, mới 1. Với công thức điểm = 3×khớp + 2×uy tín + 1×mới, trang nào đứng trước?"
      },
      "sample": {
-      "formula": "diem = 3×khop + 2×uy_tin + 1×moi. A: 9 + 4 + 1 = 14; B: 3 + 2 + 3 = 8; C: 6 + 6 + 1 = 13; D: 3 + 4 + 3 = 10. Xếp hạng là sắp xếp giảm dần theo diem, cùng kĩ thuật sắp xếp ở miền 2.",
+      "formula": "điểm = 3×khop + 2×uy_tin + 1×moi. A: 9 + 4 + 1 = 14; B: 3 + 2 + 3 = 8; C: 6 + 6 + 1 = 13; D: 3 + 4 + 3 = 10. Xếp hạng là sắp xếp giảm dần theo điểm, cùng kĩ thuật sắp xếp ở miền 2.",
       "frames": [
        {
         "caption": "Chỉ mục (nút 3.6) tìm ra 4 trang chứa từ khóa. Việc tiếp theo là chấm điểm để xếp thứ tự hiển thị.",
@@ -26708,9 +26867,9 @@ window.ALG_DATA = {
       "output": "A: 14\nC: 13\nD: 10\nB: 8",
       "problem": "Tìm kiếm “robot học tập” cho 4 trang: A “Robot học tập cho lớp 5” (khớp 3 từ khóa, uy tín 2, mới 1), B “Robot đồ chơi mới” (khớp 1, uy tín 1, mới 3), C “Học tập hiệu quả” (khớp 2, uy tín 3, mới 1), D “Tin robot hôm nay” (khớp 1, uy tín 2, mới 3). Chấm điểm theo công thức điểm = 3×khớp + 2×uy tín + 1×mới và xếp hạng 4 trang; bằng điểm giữ thứ tự gốc.",
       "proof": "Cả 4 trang đều được chấm điểm nên thứ tự 14 ≥ 13 ≥ 10 ≥ 8 là thứ tự giảm dần duy nhất theo công thức đã chọn. Nhưng kết quả phụ thuộc trọng số: nếu ưu tiên độ mới với trọng số (1, 1, 4) thì D được 15, B được 14 và đứng đầu; nếu ưu tiên uy tín với trọng số (2, 4, 0) thì C được 16 và đứng đầu. Cùng dữ liệu, ba công thức cho ba trang đứng đầu khác nhau — xếp hạng là lựa chọn thiết kế, không phải phán quyết đúng sai.",
-      "pseudo": "ĐỌC danh sách trang (khop, uy_tin, moi) và trọng số (3, 2, 1)\nVỚI MỖI trang:\n    diem ← 3×khop + 2×uy_tin + 1×moi\nSẮP XẾP trang theo diem giảm dần (bằng điểm giữ thứ tự gốc)\nHIỂN THỊ theo thứ tự đã sắp xếp",
-      "python": "trang = [(\"A\", 3, 2, 1), (\"B\", 1, 1, 3), (\"C\", 2, 3, 1), (\"D\", 1, 2, 3)]\ndiem = [(ten, 3 * khop + 2 * uy_tin + moi)\n        for ten, khop, uy_tin, moi in trang]\ndiem.sort(key=lambda x: -x[1])\nfor ten, d in diem:\n    print(f\"{ten}: {d}\")",
-      "scratch": "Khi bấm cờ xanh → tạo ba danh sách [ten] gồm (A, B, C, D), [khop] gồm (3, 1, 2, 1), [uy_tin] gồm (2, 1, 3, 2), [moi] gồm (1, 3, 1, 3) và danh sách [diem] rỗng → đặt [i] thành (1) → lặp lại 4 lần: thêm ((3)×(mục (i) của [khop]) + (2)×(mục (i) của [uy_tin]) + (mục (i) của [moi])) vào [diem]; thay đổi [i] một lượng (1) → sắp xếp giảm dần bằng vòng lặp đổi chỗ đồng thời ở cả hai danh sách [ten] và [diem] → nói (kết hợp [Đứng đầu: ] (mục 1 của [ten])) trong 2 giây.",
+      "pseudo": "ĐỌC danh sách trang (khop, uy_tin, moi) và trọng số (3, 2, 1)\nVỚI MỖI trang:\n    điểm ← 3×khop + 2×uy_tin + 1×moi\nSẮP XẾP trang theo điểm giảm dần (bằng điểm giữ thứ tự gốc)\nHIỂN THỊ theo thứ tự đã sắp xếp",
+      "python": "trang = [(\"A\", 3, 2, 1), (\"B\", 1, 1, 3), (\"C\", 2, 3, 1), (\"D\", 1, 2, 3)]\nđiểm = [(ten, 3 * khop + 2 * uy_tin + moi)\n        for ten, khop, uy_tin, moi in trang]\nđiểm.sort(key=lambda x: -x[1])\nfor ten, d in điểm:\n    print(f\"{ten}: {d}\")",
+      "scratch": "Khi bấm cờ xanh → tạo ba danh sách [ten] gồm (A, B, C, D), [khop] gồm (3, 1, 2, 1), [uy_tin] gồm (2, 1, 3, 2), [moi] gồm (1, 3, 1, 3) và danh sách [điểm] rỗng → đặt [i] thành (1) → lặp lại 4 lần: thêm ((3)×(mục (i) của [khop]) + (2)×(mục (i) của [uy_tin]) + (mục (i) của [moi])) vào [điểm]; thay đổi [i] một lượng (1) → sắp xếp giảm dần bằng vòng lặp đổi chỗ đồng thời ở cả hai danh sách [ten] và [điểm] → nói (kết hợp [Đứng đầu: ] (mục 1 của [ten])) trong 2 giây.",
       "table": {
        "head": [
         "Trang",
@@ -26920,7 +27079,7 @@ window.ALG_DATA = {
       "output": "Dữ liệu lệch: chung 70%, chữ in 100%, chữ nghiêng 40%\nDữ liệu cân bằng: chung 90%, chữ in 100%, chữ nghiêng 80%",
       "problem": "Phần mềm nhận dạng chữ viết tay được luyện bằng 10 bài mẫu: 8 bài chữ in, 2 bài chữ nghiêng. Kiểm tra trên 10 bài viết đúng nội dung: 5 bài chữ in được nhận đúng cả 5, 5 bài chữ nghiêng chỉ nhận đúng 2. Tính độ chính xác chung và theo từng nhóm. Sau đó luyện lại bằng dữ liệu cân bằng 5 bài in, 5 bài nghiêng: chữ in vẫn đúng 5/5, chữ nghiêng đúng 4/5. So sánh hai lần.",
       "proof": "Cả 10 bài kiểm tra đều viết đúng nội dung, nên mọi lần nhận sai đều là lỗi của phần mềm, không phải lỗi người viết. Với dữ liệu lệch, nhóm chữ nghiêng bị nhận sai 3/5 bài trong khi nhóm chữ in không sai bài nào: kết quả không công bằng giữa hai nhóm dù thuật toán áp dụng cùng một quy tắc cho mọi bài. Sau khi dữ liệu luyện cân bằng, lỗi ở nhóm chữ nghiêng giảm từ 3 xuống 1. Điều này cho thấy gốc rễ nằm ở dữ liệu luyện tập thiếu đại diện. Tuy vậy, một lần kiểm tra nhỏ chưa chứng minh được mọi trường hợp: cần kiểm tra trên nhiều bài hơn, nhiều nhóm hơn, và luôn có con người xem lại khi quyết định ảnh hưởng tới người khác.",
-      "pseudo": "ĐỌC kết quả kiểm tra theo từng nhóm (đúng, tổng)\nVỚI MỖI nhóm:\n    do_chinh_xac[nhóm] ← đúng / tổng × 100%\ndo_chinh_xac_chung ← tổng đúng mọi nhóm / tổng bài × 100%\nNẾU chênh lệch giữa các nhóm lớn:\n    BÁO CÁO nhóm bị thiệt, bổ sung dữ liệu luyện cho nhóm đó,\n    luyện lại và kiểm tra lại; con người xem lại các bài bị chấm sai",
+      "pseudo": "ĐỌC kết quả kiểm tra theo từng nhóm (đúng, tong)\nVỚI MỖI nhóm:\n    do_chinh_xac[nhóm] ← đúng / tổng × 100%\ndo_chinh_xac_chung ← tổng đúng mọi nhóm / tổng bài × 100%\nNẾU chênh lệch giữa các nhóm lớn:\n    BÁO CÁO nhóm bị thiệt, bổ sung dữ liệu luyện cho nhóm đó,\n    luyện lại và kiểm tra lại; con người xem lại các bài bị chấm sai",
       "python": "lech_in = [1, 1, 1, 1, 1]\nlech_nghieng = [1, 1, 0, 0, 0]\ncan_bang_nghieng = [1, 1, 1, 1, 0]\nfor ten, in_dung, nghieng_dung in [\n        (\"Dữ liệu lệch\", lech_in, lech_nghieng),\n        (\"Dữ liệu cân bằng\", lech_in, can_bang_nghieng)]:\n    chung = (sum(in_dung) + sum(nghieng_dung)) * 100 // 10\n    phan_tram_in = sum(in_dung) * 100 // 5\n    phan_tram_nghieng = sum(nghieng_dung) * 100 // 5\n    print(f\"{ten}: chung {chung}%, chữ in {phan_tram_in}%, \"\n          f\"chữ nghiêng {phan_tram_nghieng}%\")",
       "scratch": "Khi bấm cờ xanh → tạo danh sách [in_dung] gồm (1, 1, 1, 1, 1) và [nghieng_dung] gồm (1, 1, 0, 0, 0), trong đó 1 là nhận đúng, 0 là nhận sai → đặt [tong_in] thành (0), lặp qua danh sách cộng dồn → đặt [tong_nghieng] thành (0), lặp qua danh sách cộng dồn → đặt [phan_tram_in] thành ((tong_in) / (5) × (100)) → đặt [phan_tram_nghieng] thành ((tong_nghieng) / (5) × (100)) → nói (kết hợp [Chữ nghiêng: ] (kết hợp (phan_tram_nghieng) [%])) trong 2 giây. Đổi danh sách chữ nghiêng thành (1, 1, 1, 1, 0) để xem trường hợp dữ liệu cân bằng.",
       "table": {
@@ -27158,7 +27317,7 @@ window.ALG_DATA = {
       "output": "Mã đầy đủ: 47296\nKiểm tra 47296: hợp lệ (tổng có trọng số 40)\nKiểm tra 47286: không hợp lệ (tổng có trọng số 39)",
       "problem": "Mã sách gồm 4 chữ số dữ liệu và 1 chữ số kiểm tra. Quy tắc: nhân các chữ số dữ liệu lần lượt với trọng số 3, 1, 3, 1 rồi cộng lại; chữ số kiểm tra là số cần cộng thêm để tổng chia hết cho 10. Cuốn sách có 4 chữ số dữ liệu là 4, 7, 2, 9. Tính chữ số kiểm tra, rồi kiểm tra hai mã nhập vào: 47296 và 47286 (mã thứ hai bị gõ nhầm chữ số 9 thành 8). Khi kiểm tra một mã đầy đủ, nhân 5 chữ số với trọng số 3, 1, 3, 1, 1 và xét tổng có chia hết cho 10 không.",
       "proof": "Nếu một chữ số dữ liệu bị nhập sai, tổng có trọng số thay đổi một lượng bằng trọng số nhân với mức thay đổi của chữ số: trọng số là 1 hoặc 3, mức thay đổi từ 1 tới 9. Tích này không bao giờ là bội của 10 (bội của 10 cần thừa số 2 và 5, trong khi 1 và 3 không có thừa số nào, mức thay đổi tối đa 9 cũng không bù được cả hai), nên tổng mới không còn chia hết cho 10 và lỗi chắc chắn bị phát hiện. Tương tự, gõ sai chính chữ số kiểm tra cũng làm tổng lệch khỏi bội của 10. Kiểm tra trực tiếp: mã đúng cho tổng 40, mã nhập nhầm cho tổng 39.",
-      "pseudo": "du_lieu ← [4, 7, 2, 9];  trong_so ← [3, 1, 3, 1]\ntong ← 0\nVỚI MỖI vị trí i: tong ← tong + du_lieu[i] × trong_so[i]\nkiem_tra ← (10 − tong mod 10) mod 10\nmã đầy đủ ← du_lieu nối với kiem_tra\nKHI NHẬP MÃ: tính tổng có trọng số của 5 chữ số (trọng số 3, 1, 3, 1, 1);\n    NẾU tổng mod 10 = 0 THÌ hợp lệ, CÒN LẠI báo nhập lại",
+      "pseudo": "du_lieu ← [4, 7, 2, 9];  trong_so ← [3, 1, 3, 1]\ntong ← 0\nVỚI MỖI vị trí i: tổng ← tổng + du_lieu[i] × trong_so[i]\nkiem_tra ← (10 − tổng mod 10) mod 10\nmã đầy đủ ← du_lieu nối với kiem_tra\nKHI NHẬP MÃ: tính tổng có trọng số của 5 chữ số (trọng số 3, 1, 3, 1, 1);\n    NẾU tổng mod 10 = 0 THÌ hợp lệ, CÒN LẠI báo nhập lại",
       "python": "du_lieu = [4, 7, 2, 9]\ntrong_so = [3, 1, 3, 1]\ntong = 0\nfor i in range(4):\n    tong += du_lieu[i] * trong_so[i]\nkiem_tra = (10 - tong % 10) % 10\nma_day_du = \"\".join(str(d) for d in du_lieu) + str(kiem_tra)\nprint(f\"Mã đầy đủ: {ma_day_du}\")\ntrong_so_day_du = [3, 1, 3, 1, 1]\nfor ma in [\"47296\", \"47286\"]:\n    tong_ma = 0\n    for i in range(5):\n        tong_ma += int(ma[i]) * trong_so_day_du[i]\n    if tong_ma % 10 == 0:\n        print(f\"Kiểm tra {ma}: hợp lệ (tổng có trọng số {tong_ma})\")\n    else:\n        print(f\"Kiểm tra {ma}: không hợp lệ (tổng có trọng số {tong_ma})\")",
       "scratch": "Tạo danh sách [trong_so] gồm 3, 1, 3, 1, 1. Khi bấm cờ xanh, hỏi «Nhập mã sách 5 chữ số» và chờ trả lời. Đặt biến [tong] = 0, biến [i] = 1; lặp lại 5 lần: cộng vào [tong] tích của (chữ số thứ [i] của câu trả lời) với (mục [i] của [trong_so]), rồi tăng [i] thêm 1. Sau vòng lặp, nếu [tong] mod 10 = 0 thì nói «Mã hợp lệ» và mở cửa thư viện, ngược lại nói «Mã không hợp lệ, nhập lại nhé».",
       "table": {
@@ -27373,11 +27532,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "du_lieu = 1011",
-      "output": "Ma Hamming: 0110011\nNhan duoc (bit 5 bi lat): 0110111\nHoi chung: 101 = vi tri loi 5\nDa sua: 0110011, du lieu: 1011",
+      "output": "Mã Hamming: 0110011\nNhận được (bit 5 bị lật): 0110111\nHội chứng: 101 = vị trí lỗi 5\nĐã sửa: 0110011, dữ liệu: 1011",
       "problem": "Mã hóa dữ liệu 1011 bằng Hamming (7,4) chẵn lẻ chẵn. Bit thứ năm bị lật khi truyền; dùng hội chứng lỗi để định vị và sửa.",
       "proof": "Mỗi vị trí i thuộc đúng các nhóm kiểm tra là các bit 1 trong biểu diễn nhị phân của i. Một bit lỗi tại vị trí i làm thất bại đúng các nhóm đó, nên mẫu thất bại đọc thành i. Bit 5 làm nhóm 1 và 4 thất bại, hội chứng 101 = 5, lật bit 5 khôi phục mã gốc và dữ liệu 1011.",
       "pseudo": "đặt dữ liệu vào vị trí không phải lũy thừa hai\nbit chẵn lẻ tại 2^k kiểm tra các vị trí có bit k bằng 1\nkhi nhận: hội chứng ← mẫu nhóm thất bại đọc nhị phân\nNẾU hội chứng ≠ 0: lật bit tại vị trí hội chứng",
-      "python": "du_lieu = [1, 0, 1, 1]\nma = [0, 0, du_lieu[0], 0, du_lieu[1], du_lieu[2], du_lieu[3]]\nfor k in [0, 1, 2]:\n    vi_tri = 2 ** k\n    tong = sum(ma[i - 1] for i in range(1, 8) if i & vi_tri and i != vi_tri)\n    ma[vi_tri - 1] = tong % 2\nprint(\"Ma Hamming:\", \"\".join(str(b) for b in ma))\nnhan = ma[:]\nnhan[4] = 1 - nhan[4]\nprint(\"Nhan duoc (bit 5 bi lat):\", \"\".join(str(b) for b in nhan))\nhoi_chung = 0\nfor k in [0, 1, 2]:\n    vi_tri = 2 ** k\n    tong = sum(nhan[i - 1] for i in range(1, 8) if i & vi_tri)\n    if tong % 2 == 1:\n        hoi_chung = hoi_chung + vi_tri\nprint(\"Hoi chung:\", format(hoi_chung, \"03b\"), \"= vi tri loi\", hoi_chung)\nnhan[hoi_chung - 1] = 1 - nhan[hoi_chung - 1]\nprint(\"Da sua:\", \"\".join(str(b) for b in nhan) + \", du lieu:\", \"\".join(str(nhan[i]) for i in [2, 4, 5, 6]))",
+      "python": "du_lieu = [1, 0, 1, 1]\nma = [0, 0, du_lieu[0], 0, du_lieu[1], du_lieu[2], du_lieu[3]]\nfor k in [0, 1, 2]:\n    vi_tri = 2 ** k\n    tong = sum(ma[i - 1] for i in range(1, 8) if i & vi_tri and i != vi_tri)\n    ma[vi_tri - 1] = tong % 2\nprint(\"Mã Hamming:\", \"\".join(str(b) for b in ma))\nnhan = ma[:]\nnhan[4] = 1 - nhan[4]\nprint(\"Nhận được (bit 5 bị lật):\", \"\".join(str(b) for b in nhan))\nhoi_chung = 0\nfor k in [0, 1, 2]:\n    vi_tri = 2 ** k\n    tong = sum(nhan[i - 1] for i in range(1, 8) if i & vi_tri)\n    if tong % 2 == 1:\n        hoi_chung = hoi_chung + vi_tri\nprint(\"Hội chứng:\", format(hoi_chung, \"03b\"), \"= vị trí lỗi\", hoi_chung)\nnhan[hoi_chung - 1] = 1 - nhan[hoi_chung - 1]\nprint(\"Đã sửa:\", \"\".join(str(b) for b in nhan) + \", dữ liệu:\", \"\".join(str(nhan[i]) for i in [2, 4, 5, 6]))",
       "scratch": "khi bấm cờ xanh\nnói [Bit chẵn lẻ ở vị trí 1, 2, 4 kiểm tra các nhóm chồng chéo; mẫu nhóm thất bại chỉ đúng vị trí bit lỗi.]",
       "table": {
        "head": [
@@ -27501,21 +27660,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 110,
           "y": 280
          },
          {
           "id": "B",
+          "label": "B",
           "x": 530,
           "y": 280
          },
          {
           "id": "C",
+          "label": "C",
           "x": 300,
           "y": 60
          },
          {
           "id": "? ",
+          "label": "? ",
           "x": 300,
           "y": 190
          }
@@ -27539,21 +27702,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 110,
           "y": 280
          },
          {
           "id": "B",
+          "label": "B",
           "x": 530,
           "y": 280
          },
          {
           "id": "C",
+          "label": "C",
           "x": 300,
           "y": 60
          },
          {
           "id": "? ",
+          "label": "? ",
           "x": 300,
           "y": 190
          }
@@ -27582,21 +27749,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 110,
           "y": 280
          },
          {
           "id": "B",
+          "label": "B",
           "x": 530,
           "y": 280
          },
          {
           "id": "C",
+          "label": "C",
           "x": 300,
           "y": 60
          },
          {
           "id": "? ",
+          "label": "? ",
           "x": 300,
           "y": 190
          }
@@ -27628,21 +27799,25 @@ window.ALG_DATA = {
         "nodes": [
          {
           "id": "A",
+          "label": "A",
           "x": 110,
           "y": 280
          },
          {
           "id": "B",
+          "label": "B",
           "x": 530,
           "y": 280
          },
          {
           "id": "C",
+          "label": "C",
           "x": 300,
           "y": 60
          },
          {
           "id": "3,4",
+          "label": "3,4",
           "x": 300,
           "y": 190
          }
@@ -27652,11 +27827,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "A(0,0) d=5, B(8,0) d=sqrt(41), C(3,10) d=6",
-      "output": "Vi tri nguoi nhan: (3.0, 4.0)",
+      "output": "Vị trí người nhận: (3.0, 4.0)",
       "problem": "Ba trạm A(0,0), B(8,0), C(3,10) đo khoảng cách tới người nhận lần lượt 5, căn 41 (khoảng 6,40), 6. Tìm tọa độ người nhận.",
       "proof": "Điểm (3,4) cách A căn(9+16) = 5, cách B căn(25+16) = căn 41, cách C căn(0+36) = 6, thỏa cả ba khoảng cách. Hai vòng tròn đầu giao tại (3,4) và (3,−4); khoảng cách tới C phân biệt hai điểm, chỉ (3,4) cách C đúng 6.",
       "pseudo": "mỗi trạm cho phương trình (x − xi)² + (y − yi)² = di²\ntrừ từng cặp phương trình để khử x² + y²\ngiải hệ tuyến tính tìm x, y",
-      "python": "import math\n# A(0,0) d=5, B(8,0) d=sqrt(41), C(3,10) d=6\n# Tru phuong trinh A khoi B: -16x + 64 = 41 - 25 -> x = 3\nx = (64 - (41 - 25)) / 16\n# Tru phuong trinh A khoi C: -6x - 20y + 109 = 36 - 25 -> y = 4\ny = (109 - 6 * x - (36 - 25)) / 20\nprint(\"Vi tri nguoi nhan:\", (x, y))",
+      "python": "import math\n# A(0,0) d=5, B(8,0) d=sqrt(41), C(3,10) d=6\n# Tru phuong trinh A khoi B: -16x + 64 = 41 - 25 -> x = 3\nx = (64 - (41 - 25)) / 16\n# Tru phuong trinh A khoi C: -6x - 20y + 109 = 36 - 25 -> y = 4\ny = (109 - 6 * x - (36 - 25)) / 20\nprint(\"Vị trí người nhận:\", (x, y))",
       "scratch": "khi bấm cờ xanh\nnói [Mỗi khoảng cách vẽ một vòng tròn quanh trạm; giao của các vòng tròn là vị trí người nhận.]",
       "table": {
        "head": [
@@ -27868,11 +28043,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "thu_moi = [trung, phi], tu_dien 8 tu",
-      "output": "Diem rac: 9/196\nDiem that: 1/196\nXac suat rac: 90.0%",
+      "output": "Điểm rác: 9/196\nĐiểm thật: 1/196\nXác suất rác: 90.0%",
       "problem": "Thư rác mẫu: [trung thuong phi], [trung phi ngay]. Thư thật mẫu: [hop lop ngay], [hop bai tap]. Phân loại thư mới [trung phi] bằng Bayes ngây thơ, làm mịn Laplace, hai lớp tiên nghiệm bằng nhau.",
       "proof": "Tiên nghiệm hai lớp bằng nhau nên so điểm tích xác suất từ: rác (3/14)² = 9/196, thật (1/14)² = 1/196. Chuẩn hóa, xác suất rác 9/(9+1) = 90 phần trăm theo giả định ngây thơ các từ độc lập trong mỗi lớp.",
       "pseudo": "HUẤN LUYỆN: đếm tần suất từ theo lớp\nPHÂN LOẠI: điểm lớp ← tiên nghiệm × tích P(từ | lớp)\nchọn lớp điểm cao hơn",
-      "python": "from collections import Counter\nrac = Counter(\"trung thuong phi trung phi ngay\".split())\nthat = Counter(\"hop lop ngay hop bai tap\".split())\ntu_dien = 8\nthu_moi = [\"trung\", \"phi\"]\ndiem_rac = 1.0\ndiem_that = 1.0\nfor tu in thu_moi:\n    diem_rac = diem_rac * (rac[tu] + 1) / (6 + tu_dien)\n    diem_that = diem_that * (that[tu] + 1) / (6 + tu_dien)\nprint(\"Diem rac:\", str(round(diem_rac * 196)) + \"/196\")\nprint(\"Diem that:\", str(round(diem_that * 196)) + \"/196\")\nprint(\"Xac suat rac:\", str(round(diem_rac / (diem_rac + diem_that) * 100, 1)) + \"%\")",
+      "python": "from collections import Counter\nrac = Counter(\"trung thuong phi trung phi ngay\".split())\nthat = Counter(\"hop lop ngay hop bai tap\".split())\ntu_dien = 8\nthu_moi = [\"trung\", \"phi\"]\nđiểm_rac = 1.0\nđiểm_that = 1.0\nfor tu in thu_moi:\n    điểm_rac = điểm_rac * (rac[tu] + 1) / (6 + tu_dien)\n    điểm_that = điểm_that * (that[tu] + 1) / (6 + tu_dien)\nprint(\"Điểm rác:\", str(round(điểm_rac * 196)) + \"/196\")\nprint(\"Điểm thật:\", str(round(điểm_that * 196)) + \"/196\")\nprint(\"Xác suất rác:\", str(round(điểm_rac / (điểm_rac + điểm_that) * 100, 1)) + \"%\")",
       "scratch": "khi bấm cờ xanh\nnói [Đếm từ trong thư rác và thư thật; thư mới thuộc lớp nào cho tích xác suất từ cao hơn.]",
       "table": {
        "head": [
@@ -28067,11 +28242,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "s1 = ALGOVERSE, s2 = ALGOVERSF",
-      "output": "ALGOVERSE: 212d5dd1e98f5a2b...\nALGOVERSF: 75bd83a00852cc76...\nSo bit khac nhau: 126 tren 256",
+      "output": "ALGOVERSE: 212d5dd1e98f5a2b...\nALGOVERSF: 75bd83a00852cc76...\nSố bit khác nhau: 126 trên 256",
       "problem": "Băm SHA-256 hai chuỗi ALGOVERSE và ALGOVERSF, so 16 ký tự hex đầu và đếm số bit khác nhau.",
       "proof": "Chương trình băm thật cho hai mã trên và đếm 126 bit khác nhau, kiểm chứng hiệu ứng thác lũ trên ví dụ cụ thể. Tính một chiều và kháng va chạm là tính chất thiết kế đã được kiểm chứng rộng rãi của SHA-256, không phải điều ví dụ này tự chứng minh.",
       "pseudo": "mã băm ← SHA-256(dữ liệu)  (256 bit, một chiều)\nkiểm tra nguyên vẹn: băm lại và so mã\nkhông có phép giải ngược từ mã về dữ liệu",
-      "python": "import hashlib\nh1 = hashlib.sha256(\"ALGOVERSE\".encode()).hexdigest()\nh2 = hashlib.sha256(\"ALGOVERSF\".encode()).hexdigest()\nprint(\"ALGOVERSE:\", h1[:16] + \"...\")\nprint(\"ALGOVERSF:\", h2[:16] + \"...\")\nkhac = bin(int(h1, 16) ^ int(h2, 16)).count(\"1\")\nprint(\"So bit khac nhau:\", khac, \"tren 256\")",
+      "python": "import hashlib\nh1 = hashlib.sha256(\"ALGOVERSE\".encode()).hexdigest()\nh2 = hashlib.sha256(\"ALGOVERSF\".encode()).hexdigest()\nprint(\"ALGOVERSE:\", h1[:16] + \"...\")\nprint(\"ALGOVERSF:\", h2[:16] + \"...\")\nkhac = bin(int(h1, 16) ^ int(h2, 16)).count(\"1\")\nprint(\"Số bit khác nhau:\", khac, \"trên 256\")",
       "scratch": "khi bấm cờ xanh\nnói [Băm biến dữ liệu thành dấu vân tay cố định; đổi một ký tự là dấu vân tay thay đổi khoảng nửa số bit.]",
       "table": {
        "head": [
@@ -28380,11 +28555,11 @@ window.ALG_DATA = {
        }
       ],
       "input": "8 mau: mua -> khong da (4), nang -> da (4)",
-      "output": "Cay quyet dinh: mua? Co -> Khong da; Khong -> Da\nDu doan nang gio manh: Da\nDung tren mau: 8/8",
+      "output": "Cây quyết định: mưa? Có -> Không đá; Không -> Đá\nDự đoán nắng gió mạnh: Da\nĐúng trên mẫu: 8/8",
       "problem": "Tám buổi chiều: mưa/gió mạnh/không đá; mưa/gió nhẹ/không đá; mưa/gió mạnh/không đá; mưa/gió nhẹ/không đá; nắng/gió mạnh/đá; nắng/gió nhẹ/đá; nắng/gió mạnh/đá; nắng/gió nhẹ/đá. Học cây quyết định và dự đoán buổi nắng gió mạnh.",
       "proof": "Chia theo mưa tạo hai nhóm thuần nhất: bốn buổi mưa toàn không đá, bốn buổi nắng toàn đá, nên cây một câu hỏi phân loại đúng mọi mẫu và không cây nào đơn giản hơn mà đúng được vì hai lớp đều xuất hiện. Buổi nắng gió mạnh đi nhánh không mưa tới lá Đá.",
       "pseudo": "HỌC(nút, dữ liệu):\n    NẾU dữ liệu thuần một lớp: lá kết luận lớp đó\n    chọn câu hỏi chia giảm lẫn lộn nhất\n    HỌC đệ quy hai nhóm con\nDỰ ĐOÁN: trả lời câu hỏi dọc cây tới lá",
-      "python": "mau = [(\"mua\", \"manh\", \"khong\"), (\"mua\", \"nhe\", \"khong\"),\n       (\"mua\", \"manh\", \"khong\"), (\"mua\", \"nhe\", \"khong\"),\n       (\"nang\", \"manh\", \"da\"), (\"nang\", \"nhe\", \"da\"),\n       (\"nang\", \"manh\", \"da\"), (\"nang\", \"nhe\", \"da\")]\ndef du_doan(troi, gio):\n    return \"khong\" if troi == \"mua\" else \"da\"\ndung = sum(1 for troi, gio, ket_qua in mau if du_doan(troi, gio) == ket_qua)\nprint(\"Cay quyet dinh: mua? Co -> Khong da; Khong -> Da\")\nprint(\"Du doan nang gio manh:\", \"Da\" if du_doan(\"nang\", \"manh\") == \"da\" else \"Khong da\")\nprint(\"Dung tren mau:\", str(dung) + \"/\" + str(len(mau)))",
+      "python": "mau = [(\"mua\", \"manh\", \"khong\"), (\"mua\", \"nhe\", \"khong\"),\n       (\"mua\", \"manh\", \"khong\"), (\"mua\", \"nhe\", \"khong\"),\n       (\"nang\", \"manh\", \"da\"), (\"nang\", \"nhe\", \"da\"),\n       (\"nang\", \"manh\", \"da\"), (\"nang\", \"nhe\", \"da\")]\ndef du_doan(troi, gio):\n    return \"khong\" if troi == \"mua\" else \"da\"\ndung = sum(1 for troi, gio, ket_qua in mau if du_doan(troi, gio) == ket_qua)\nprint(\"Cây quyết định: mưa? Có -> Không đá; Không -> Đá\")\nprint(\"Dự đoán nắng gió mạnh:\", \"Da\" if du_doan(\"nang\", \"manh\") == \"da\" else \"Không đá\")\nprint(\"Đúng trên mẫu:\", str(dung) + \"/\" + str(len(mau)))",
       "scratch": "khi bấm cờ xanh\nnói [Hỏi câu chia dữ liệu thành nhóm thuần nhất nhất, lặp lại đệ quy; dự đoán là đi theo cây tới lá.]",
       "table": {
        "head": [

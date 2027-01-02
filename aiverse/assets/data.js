@@ -1158,7 +1158,7 @@ window.AI_DATA = {
       ],
       "q": "Khi huấn luyện, AI làm gì sau mỗi lần đoán sai?"
      },
-     "scenario": "Giống em tập ném bóng vào rổ: ném, xem lệch bao nhiêu, chỉnh tay, ném lại. AI huấn luyện cũng lặp vòng thử — sai — sửa như thế.",
+     "scenario": "Giống em chăm một chậu cây: tưới nước, xem đất khô hay ẩm, chỉnh lượng nước, hôm sau kiểm tra lại. AI huấn luyện cũng lặp vòng thử — sai — sửa như thế.",
      "slug": "huan-luyen-thu-sai-sua",
      "title": "Huấn luyện: thử, sai, sửa"
     },
@@ -2134,7 +2134,7 @@ window.AI_DATA = {
       ],
       "q": "Người lạ trên mạng hỏi tên trường và địa chỉ nhà của em, em nên làm gì?"
      },
-     "scenario": "Trong game, một người lạ khen em chơi giỏi, hỏi em học trường nào, nhà ở đâu và rủ kết bạn riêng. Em trả lời sao?",
+     "scenario": "Trong trò chơi điện tử, một người lạ khen em chơi giỏi, hỏi em học trường nào, nhà ở đâu và rủ kết bạn riêng. Em trả lời sao?",
      "slug": "nguoi-la-tren-mang",
      "title": "Người lạ trên mạng"
     },
@@ -2228,7 +2228,7 @@ window.AI_DATA = {
       ],
       "q": "Cách dùng màn hình lành mạnh nhất là gì?"
      },
-     "scenario": "Chiều thứ bảy, em chơi game liền mấy giờ, mắt mỏi và đầu nặng, bài tập vẫn chưa làm. Một ngày cân bằng nên chia thời gian thế nào?",
+     "scenario": "Chiều thứ bảy, em chơi trò chơi điện tử liền mấy giờ, mắt mỏi và đầu nặng, bài tập vẫn chưa làm. Một ngày cân bằng nên chia thời gian thế nào?",
      "slug": "thoi-gian-man-hinh",
      "title": "Thời gian màn hình"
     },
@@ -2581,7 +2581,7 @@ window.AI_DATA = {
       "options": [
        "Thò tay vào gỡ ngay",
        "Đứng xa, tắt nguồn nếu được hướng dẫn và báo thầy cô",
-       "Đập nhẹ vào robot cho nó chạy tiếp"
+       "Gõ nhẹ lên vỏ robot rồi chờ nó tự chạy tiếp"
       ],
       "q": "Khi robot đang chuyển động mà bị kẹt, em nên làm gì?"
      },
@@ -3386,7 +3386,7 @@ window.AI_DATA = {
    "link": "9.1"
   },
   {
-   "symptom": "Bạn lạ trên mạng xin ảnh và địa chỉ nhà, hứa tặng quà game.",
+   "symptom": "Bạn lạ trên mạng xin ảnh và địa chỉ nhà, hứa tặng quà trong trò chơi điện tử.",
    "causes": [
     "Bạn tốt bụng",
     "Nguy hiểm: không đưa thông tin cá nhân cho người lạ",

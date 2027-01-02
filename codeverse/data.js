@@ -200,11 +200,11 @@ window.CODE_DATA = {
      "scratch": [
       "khi bấm cờ xanh",
       "đặt [tên nhân vật] thành [Mèo]",
-      "đặt [máu] thành [100]",
-      "nói (kết hợp [Máu của ] [tên nhân vật]) trong 2 giây"
+      "đặt [điểm] thành [100]",
+      "nói (kết hợp [Điểm của ] [tên nhân vật]) trong 2 giây"
      ],
-     "python": "nhan_vat = {'ten': 'Mèo', 'mau': 100, 'toc_do': 5}\nprint(nhan_vat['ten'], 'con', nhan_vat['mau'], 'mau')",
-     "pyout": "Mèo con 100 mau",
+     "python": "nhan_vat = {'ten': 'Mèo', 'diem': 100, 'toc_do': 5}\nprint(nhan_vat['ten'], 'có', nhan_vat['diem'], 'điểm')",
+     "pyout": "Mèo có 100 điểm",
      "exercises": {
       "easy": "Liệt kê 3 thông tin quan trọng nhất của một quyển sách.",
       "medium": "Thiết kế thẻ học sinh: giữ trường nào, bỏ trường nào?",
@@ -2784,7 +2784,7 @@ window.CODE_DATA = {
       5
      ],
      "model": "blocks",
-     "goal": "Tạo bản sao (clone) để nhiều vật giống nhau cùng hoạt động: mưa, sao, kẻ địch, đạn.",
+     "goal": "Tạo bản sao (clone) để nhiều vật giống nhau cùng hoạt động: mưa, sao, bong bóng, lá rơi.",
      "situation": "Làm mưa rơi, em tạo 50 nhân vật giọt mưa giống hệt nhau và máy chậm hẳn.",
      "predict": {
       "q": "Cách nào tạo cơn mưa gọn và nhẹ nhất?",
@@ -2826,7 +2826,7 @@ window.CODE_DATA = {
       "easy": "Tạo 10 bản sao ngôi sao.",
       "medium": "Bản sao rơi và tự xóa ở đáy.",
       "hard": "Đếm số bản sao đang sống bằng biến.",
-      "deep": "Thiết kế kẻ địch xuất hiện bằng bản sao có giới hạn số lượng."
+      "deep": "Thiết kế bong bóng xuất hiện bằng bản sao có giới hạn số lượng."
      }
     },
     {
@@ -3767,18 +3767,18 @@ window.CODE_DATA = {
      ],
      "model": "func",
      "goal": "class là khuôn, đối tượng là sản phẩm từ khuôn: mỗi đối tượng giữ dữ liệu riêng và hành vi chung.",
-     "situation": "Trò chơi có 20 kẻ địch, em tạo 20 bộ biến máu, vị trí riêng lẻ và rối tung.",
+     "situation": "Vườn trường có 20 cây con, em tạo 20 bộ biến chiều cao, vị trí riêng lẻ và rối tung.",
      "predict": {
-      "q": "class KeDich giúp quản lí 20 kẻ địch gọn thế nào?",
+      "q": "class CayCon giúp quản lí 20 cây con gọn thế nào?",
       "options": [
-       "class làm kẻ địch tự biến mất",
-       "class gộp 20 kẻ địch thành một con duy nhất",
-       "Mỗi kẻ địch là một đối tượng từ cùng khuôn: dữ liệu riêng, hành vi chung, tạo thêm chỉ một dòng"
+       "class làm cây con tự biến mất",
+       "class gộp 20 cây con thành một cây duy nhất",
+       "Mỗi cây con là một đối tượng từ cùng khuôn: dữ liệu riêng, hành vi chung, tạo thêm chỉ một dòng"
       ],
       "answer": 2,
       "explain": "Khuôn class định nghĩa thuộc tính và hành vi; mỗi đối tượng là một thể hiện độc lập."
      },
-     "observe": "Khuôn kẻ địch đúc ra từng đối tượng với máu và vị trí riêng; gọi hành vi tấn công cho từng con.",
+     "observe": "Khuôn cây con tạo ra từng đối tượng với chiều cao và vị trí riêng; gọi hành vi tưới nước cho từng cây.",
      "explain": "Lập trình hướng đối tượng gom dữ liệu và hành vi vào một gói. __init__ khởi tạo, self là chính đối tượng đó.",
      "misconception": {
       "wrong": "Đối tượng và class là một, gọi tên nào cũng vậy.",
@@ -3795,10 +3795,10 @@ window.CODE_DATA = {
       "khi bấm cờ xanh",
       "tạo bản sao của [chính tôi]",
       "khi tôi bắt đầu là một bản sao",
-      "đặt [máu] thành [100]"
+      "đặt [điểm] thành [100]"
      ],
-     "python": "class KeDich:\n    def __init__(self, ten, mau):\n        self.ten = ten\n        self.mau = mau\n    def gioi_thieu(self):\n        print(self.ten, 'con', self.mau, 'mau')\nke1 = KeDich('Goblin', 50)\nke2 = KeDich('Orc', 80)\nke1.gioi_thieu()\nke2.gioi_thieu()",
-     "pyout": "Goblin con 50 mau\nOrc con 80 mau",
+     "python": "class CayCon:\n    def __init__(self, ten, chieu_cao):\n        self.ten = ten\n        self.chieu_cao = chieu_cao\n    def gioi_thieu(self):\n        print(self.ten, 'cao', self.chieu_cao, 'cm')\ncay1 = CayCon('Cây xoài', 50)\ncay2 = CayCon('Cây phượng', 80)\ncay1.gioi_thieu()\ncay2.gioi_thieu()",
+     "pyout": "Cây xoài cao 50 cm\nCây phượng cao 80 cm",
      "exercises": {
       "easy": "Tạo class Sach với tên và tác giả.",
       "medium": "Thêm phương thức cho class của em.",
