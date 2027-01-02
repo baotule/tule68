@@ -21,7 +21,8 @@ function parse(text){
 function roomMatch(room,exam,Room){
   if(!exam||!room||room.code!==String(exam.code))return false;
   const current=Room.fromExam(exam,{id:room.id,mode:room.mode,minutes:room.minutes,starts:room.starts});
-  return JSON.stringify(current.tasks)===JSON.stringify(room.tasks);
+  const content=tasks=>JSON.stringify(tasks.map(({largeLimit,...task})=>task));
+  return content(current.tasks)===content(room.tasks);
 }
 function answersFor(row,room){
   if(!room||row.roomId!==room.id||row.examCode!==room.code)throw Error('Mã đề hoặc mã phiên không trùng với đề học sinh.');

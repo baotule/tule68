@@ -1848,3 +1848,7 @@ body.a-grid .app,body.a-grid .app-body,body.a-grid .tab-pane{background:transpar
 .code-editor-wrap{height:312px}
 .code-editor-wrap #codeGutter{margin:0}
 .teacher-ink:focus-within{outline:2px solid var(--pri);outline-offset:-2px}
+#roomDisplayCode,#projectCode{overflow-wrap:anywhere;white-space:normal;font-size:clamp(20px,4vw,52px)}
+#ledger{min-width:0;border:1px solid var(--line);border-radius:14px}
+#ledger :is(input,select){max-width:100%}
+#batchDrop:focus-within{outline:3px solid var(--pri)}

@@ -255,3 +255,36 @@ body{padding-bottom:max(32px,env(safe-area-inset-bottom))}
 .case.fail summary{color:var(--result-warn)}
 #insideCredit{padding-bottom:max(22px,env(safe-area-inset-bottom))}
 .short-join input::placeholder,.candidate input::placeholder{color:var(--muted);opacity:1}
+body:has(#workspace:not([hidden])) :is(.site-head,#insideCredit,footer){display:none}
+body:has(#workspace:not([hidden])) #main{margin:auto;padding:0}
+#workspace:not([hidden]){height:100vh;height:var(--viewport,100dvh);display:flex;flex-direction:column;gap:4px;padding:4px 0}
+#workspace button{min-height:46px;min-width:46px;padding:6px 10px}
+#workspace .work-top,#tasks,#workspace .edit-tools,.runBar,.testModes,#quick:not([hidden]){
+ display:flex;align-items:center;flex-wrap:nowrap;overflow:auto;gap:5px;margin:0;flex-shrink:0;white-space:nowrap}
+#workspace .work-top>div:first-of-type{min-width:0;flex:1}
+#workspace #roomTitle{font-size:17px;overflow:hidden;text-overflow:ellipsis}
+#mode,#roomMeta,#views{display:none}
+#workspace .work-grid{flex:1;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+#workspace .panel{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#workspace .question-body{max-height:none;flex:1}
+#workspace .editor{height:auto;flex:1;min-height:0}
+#workspace .result-section{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere}
+#workspace .editor-bar{padding:0 6px;min-height:46px}
+#workspace .panel-top{padding:5px 10px;min-height:28px}
+#quick:not([hidden]){overflow:visible}
+#workspace pre:not(#codeInk):not(#lines){white-space:pre-wrap;overflow-wrap:anywhere}
+#views [aria-selected=true],.testModes [aria-pressed=true]{box-shadow:inset 0 -4px var(--pri)}
+#trial{width:100%;font:inherit}
+#joinCode{min-width:0;max-width:100%;font-size:1rem}
+@media(max-width:899px){
+ #views{display:flex;justify-content:space-between}
+ #workspace .work-top>div:first-of-type,#workspace[data-pane=read] .editor-panel,
+ #workspace:not([data-pane=read]) .question,#workspace:not([data-pane=result]) .result-section,
+ #workspace[data-pane=result] .editor-panel>:not(.result-section){display:none}
+ #workspace .work-grid{grid-template-columns:minmax(0,1fr)}
+ #workspace .actions{flex-wrap:nowrap;gap:4px}
+ #workspace #clock{font-size:.9rem;padding:4px}
+ #workspace .editor-bar{flex-wrap:nowrap}
+ #workspace #saveStatus{font-size:11px}
+}
+@media(max-height:520px){#workspace .panel-top,#workspace .editor-bar,#workspace .edit-tools{display:none}#workspace{gap:0}#workspace .work-top{position:absolute;right:0;top:0;background:var(--surface)}#workspace #tasks{margin-top:48px}}

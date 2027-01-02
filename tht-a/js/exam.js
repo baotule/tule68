@@ -54,7 +54,7 @@
     }
     return chosen;
   }
-  const api = { examKey, config, choose };
+  const api = { examKey, config, choose, computePoints };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.THTExam = api;
 })(globalThis);

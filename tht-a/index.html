@@ -545,7 +545,7 @@
             </div>
 
             <div class="field" style="margin-bottom:14px">
-              <label for="cfgCount">Số bài trong đề</label>
+              <label>Nhóm bài <select class="select" id="composeGroup"><option value="primary">Tiểu học</option><option value="advanced">Đội tuyển nâng cao</option><option value="all">Tất cả</option></select></label><label for="cfgCount">Số bài trong đề</label>
               <select id="cfgCount" class="select">
                 <option value="2">2 bài</option>
                 <option value="3">3 bài</option>
@@ -647,9 +647,9 @@
       <section class="tab-pane" id="pane-grade">
         <section class="card batch-grader" id="batchGrader" aria-labelledby="batchTitle">
           <h2 class="card-title" id="batchTitle">Chấm bài Phòng làm bài</h2>
-          <p class="sub-note">Nạp các bài làm và tệp đề học sinh (.json). Mở đề tương ứng trước khi chấm. Bài và điểm chỉ giữ trong tab này; xuất kết quả trước khi đóng.</p>
-          <div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
-          <input id="batchFiles" type="file" multiple accept=".json,application/json" aria-label="Chọn bài làm và đề học sinh"></div>
+          <p class="sub-note">Phòng dùng mã được nhận tự động. Với đề riêng, mở đề và nạp thêm tệp phòng. Điểm lưu trên máy này, hãy sao lưu sau mỗi đợt.</p>
+          <button class="btn" id="zipCommon">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="commonProgress"></span><div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
+          <input class="a-file-input" id="batchFiles" type="file" multiple accept=".json,application/json" aria-label="Chọn bài làm và đề học sinh"></div>
           <div class="toolbar-group">
             <button type="button" class="btn" id="batchHistory">Chọn đề trong Lịch sử</button>
             <button type="button" class="btn btn-pri" id="batchRun">Chấm bài đã nạp</button>
@@ -658,7 +658,13 @@
             <button type="button" class="btn" id="batchPrint">In / Lưu PDF</button>
             <button type="button" class="btn" id="batchClear">Xóa bài và kết quả</button>
           </div>
-          <p id="batchStatus" class="sub-note" role="status"></p><div class="test-table-wrap" id="batchTable"></div>
+          <fieldset id="ledger"><legend>Sổ điểm trên máy</legend>
+<input id="roundName" aria-label="Tên đợt" placeholder="Tên đợt chấm" maxlength="90">
+<select id="roundList" aria-label="Đợt đã lưu"></select>
+<button class="btn" id="restoreRound">Xem lại</button><button class="btn" id="removeRound">Xóa đợt</button>
+<button class="btn" id="backupRounds">Sao lưu JSON</button><label class="btn">Nhập sổ điểm<input class="a-file-input" type="file" id="importRounds" accept=".json"></label>
+<p id="ledgerWarning" role="alert"></p></fieldset>
+<p id="batchStatus"  class="sub-note" role="status"></p><div class="test-table-wrap" id="batchTable"></div>
           <dialog id="batchDetail" aria-labelledby="batchDetailTitle"><h2 id="batchDetailTitle"></h2><div id="batchDetailBody"></div><form method="dialog"><button class="btn">Đóng</button></form></dialog>
         </section>
         <div class="toolbar">
@@ -736,7 +742,7 @@
 
         <div class="bank-filters">
           <input type="search" id="bankSearch" class="input" placeholder="Tìm theo tên bài, mã bài, nội dung...">
-          <select id="bankDiffFilter" class="select">
+          <label>Nhóm bài <select class="select" id="bankGroup"><option value="primary">Tiểu học</option><option value="advanced">Đội tuyển nâng cao</option><option value="all">Tất cả</option></select></label><select id="bankDiffFilter" class="select">
             <option value="all">Tất cả mức độ</option>
             <option value="easy">Dễ</option>
             <option value="medium">Trung bình</option>
@@ -960,7 +966,7 @@
       <div id="roomTiming" class="room-fields" hidden><label>Số phút<input class="input" type="number" id="roomMinutes" min="1" max="240" value="60"></label><label>Giờ mở đề (chỉ dùng cho tệp JSON)<input class="input" type="datetime-local" id="roomStarts"></label></div>
       <label>Mã phiên của tệp JSON<input class="input" id="roomKey" readonly></label>
     </div>
-    <div class="room-controls"><button type="button" class="btn btn-pri" id="roomMakeLink">Tạo mã phòng</button><button type="button" class="btn" id="roomDownload">Tải tệp đề học sinh</button><button type="button" class="btn" id="roomNewKey">Đổi mã phiên JSON</button></div>
+    <div class="room-controls"><button type="button" class="btn btn-pri" id="roomMakeLink">Tạo mã phòng</button><button type="button" class="btn" id="roomDownload">Tải tệp đề học sinh</button><button type="button" class="btn" id="zipExam">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="zipProgress"></span><button type="button" class="btn" id="roomNewKey">Đổi mã phiên JSON</button></div>
     <div id="roomResult" class="room-result card" hidden>
       <div><small>MÃ PHÒNG</small><strong id="roomDisplayCode"></strong><a id="roomShort"></a><div class="room-controls"><button type="button" class="btn btn-pri" id="roomProject">Chiếu lên màn hình</button><a class="btn" id="roomLink" target="_blank" rel="noopener">Mở phòng</a></div></div>
       <svg id="roomQr" role="img" aria-label="Mã QR vào phòng làm bài"></svg>
@@ -973,11 +979,12 @@
   </dialog>
   <script src="js/app.js?v=review-20261231"></script>
   <script src="hocsinh/room.js"></script>
-  <script src="hocsinh/short-room.js"></script>
+  <script src="hocsinh/room-ids.js"></script><script src="hocsinh/short-room.js"></script>
   <script src="hocsinh/public-room.js"></script>
   <script src="js/vendor/qrcode-generator.js"></script>
   <script src="hocsinh/batch-format.js?v=review-20261231"></script>
   <script src="hocsinh/batch-runner.js"></script>
+  <script src="hocsinh/explain.js"></script><script src="hocsinh/manifest.js"></script>
   <script src="hocsinh/teacher-room.js"></script>
   <script src="hocsinh/batch-ui.js"></script>
   <script src="js/select-bank.js"></script>

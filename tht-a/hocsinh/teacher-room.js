@@ -28,11 +28,44 @@ function qr(svg,text){
  let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(enc.isDark(y,x))path+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
  svg.setAttribute('viewBox','0 0 '+(n+8)+' '+(n+8));p.setAttribute('d',path);p.setAttribute('fill','#16244a');svg.replaceChildren(p);
 }
+async function downloadZip(withExam){
+ const status=$(withExam?'zipProgress':'commonProgress');
+ const buttons=[$('zipCommon'),$('zipExam')];
+ if(buttons.some(b=>b.disabled))return;
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  let room;
+  if(withExam){
+   const {exam,minutes,mode,starts}=get();
+   room=R.fromExam(exam,{minutes,mode,starts,id:$('roomKey').value});
+  }
+  const entries=[];let bytes=0;
+  for(const name of window.THT_OFFLINE_FILES){
+   status.textContent='Đang tải '+(entries.length+1)+'/'+window.THT_OFFLINE_FILES.length+' · '+(bytes/1048576).toFixed(1)+' MB';
+   const res=await fetch(name,{cache:'no-store'});
+   if(!res.ok)throw Error(name);
+   let data=new Uint8Array(await res.arrayBuffer());
+   if(room&&name==='hocsinh/index.html'){
+    const json=JSON.stringify(room).replaceAll('<','\\u003c');
+    data=new TextEncoder().encode(new TextDecoder().decode(data).replace('</head>',()=>'<script>window.THT_PACK_ROOM='+json+';</script></head>'));
+   }
+   bytes+=data.length;entries.push({name,data});
+  }
+  entries.push({name:'BAT-DAU.txt',data:'Giải nén tất cả. Mở hocsinh/index.html bằng Chrome hoặc Edge.'});
+  if(room){entries.push({name:'de.json',data:JSON.stringify(room)});window.THTBatchFormat.register(room);}
+  const blob=window.THTUtils.buildZip(entries);
+  window.THTUtils.downloadBlob(blob,'Phong-lam-bai-Bang-A-Offline.zip');
+  status.textContent='Đã tạo ZIP · '+(blob.size/1048576).toFixed(1)+' MB';
+ }catch(e){status.textContent='Chưa tạo được ZIP. Kiểm tra kết nối và thử lại trên trang trực tuyến. '+e.message;}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+$('zipExam').onclick=()=>downloadZip(true);
+$('zipCommon').onclick=()=>downloadZip(false);
 function get(){
  const exam=window.THTApp?.state?.currentExam;
  if(!exam?.items?.length)throw Error('Thầy hãy mở một đề trước.');
  const mode=field.value,minutes=Number($('roomMinutes').value);
- const starts=mode==='exam'&&$('roomStarts').value?new Date($('roomStarts').value).getTime():null;
+ const starts=mode==='exam'&&$('roomStarts').value?new Date($('roomStarts').value+'+07:00').getTime():null;
  if(starts!==null&&(!Number.isFinite(starts)||starts+minutes*60000<=Date.now()))throw Error('Giờ kết thúc phải còn ở tương lai.');
  return {exam,minutes,mode,starts};
 }
@@ -40,15 +73,20 @@ const externalError='Đề có chỉnh sửa riêng, mã phòng chỉ chứa bà
 $('roomMakeLink').onclick=()=>{
  clear();try{
   const {exam,minutes,mode,starts}=get();
-  if(starts!==null)throw Error('Mã phòng tính giờ từ lúc từng em bấm Bắt đầu. Muốn dùng giờ mở và chốt chung, hãy tải tệp đề học sinh.');
-  const code=C.encode(exam,minutes,mode);
-  if(!code)throw Error(exam.source==='sample'?'Mã cố định của đề mẫu dùng Vào thi, 60 phút. Muốn đổi thời lượng, hãy tải tệp đề.':exam.config?'Mã ngắn dùng mã đề 3 chữ số, năm học 2024–2032 và tối đa hai chủ đề cụ thể (hoặc tất cả). Dùng tệp đề nếu cấu hình nằm ngoài phạm vi.':externalError);
-  const recipe=C.decode(code);
-  // Verify exact task order, text, filenames and points before issuing a reproducible code.
-  const original=recipe.sample?window.THTExternal.sample(window.THT_SAMPLE_0312):null;
-  const expected=window.THTPublicRoom.fromRecipe(recipe,window.THT_GET_DEFAULT_BANK(),window.THT_META.levels,original||exam);
-  const actual=R.fromExam(exam,{...recipe,starts:null});
-  if(!C.matches(actual,expected))throw Error(externalError);
+  if(exam.source!=='sample'&&!exam.config)throw Error(externalError);
+  const original=window.THTExternal.sample(window.THT_SAMPLE_0312);
+  const bank=window.THT_GET_DEFAULT_BANK();
+  let code,actual;
+  for(const v of [1,2]){
+   if(v===1&&starts!==null)continue;
+   const candidate=v===1?C.encode(exam,minutes,mode):C.encode2(exam,minutes,mode,starts);
+   if(!candidate)continue;
+   const recipe=C.decode(candidate);
+   const expected=window.THTPublicRoom.fromRecipe(recipe,bank,window.THT_META.levels,original);
+   actual=R.fromExam(exam,{...recipe,starts});
+   if(C.matches(actual,expected)){code=candidate;break;}
+  }
+  if(!code)throw Error(externalError);
   const short=new URL('hs/',location.href);const direct=new URL(short.href);direct.hash='ma='+code;
   published={room:actual,code,short,direct};window.THTBatchFormat?.register(actual);
   $('roomDisplayCode').textContent=code;
