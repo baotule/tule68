@@ -13,7 +13,10 @@
     try{return normalize(root.localStorage.getItem(key)??root.localStorage.getItem(legacyKey)??fallback);}
     catch{return fallback;}
   }
-  function save(value){try{root.localStorage.setItem(key,normalize(value));}catch{/* Theme still works for this page. */}}
+  // Hai trang có không gian lưu trữ khác nhau trong chế độ xem thử.
+  // Chỉ gửi lựa chọn giao diện, không đọc kho dữ liệu của trang kia.
+  const channel=typeof root.BroadcastChannel==='function'?new root.BroadcastChannel('tht-a:appearance'):null;
+  function save(value){channel?.postMessage({mode:normalize(value)});try{root.localStorage.setItem(key,normalize(value));}catch{/* Theme still works for this page. */}}
   function paint(value){
     value=normalize(value);
     document.documentElement.dataset.theme=resolve(value);
@@ -21,6 +24,7 @@
     return value;
   }
   function watch(onPreference,onSystem){
+    channel?.addEventListener('message',e=>{if(modes.includes(e.data?.mode))onPreference(e.data.mode)});
     root.addEventListener('storage',e=>{if(e.key===key||e.key===null)onPreference(normalize(e.newValue));});
     if(typeof media?.addEventListener==='function')media.addEventListener('change',onSystem);
     else media?.addListener?.(onSystem);
@@ -57,7 +61,7 @@
           item.append(en?eng:vi);
           item.onclick=()=>{
             if(type==='paper'){
-              paintPaper(id);try{localStorage.setItem(paperKey,id);}catch{}
+              paintPaper(id);channel?.postMessage({paper:id});try{localStorage.setItem(paperKey,id);}catch{}
               row.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===item)));
             }else{changeMode(id);close(true);}
           };
@@ -73,6 +77,7 @@
     document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))close();});
     document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){e.preventDefault();close(true);}});
     document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target)&&e.target!==button)close();});
+    channel?.addEventListener('message',e=>{if(papers.some(p=>p[0]===e.data?.paper))paintPaper(e.data.paper)});
     window.addEventListener('storage',e=>{if(e.key===paperKey||e.key===null){paintPaper(e.newValue);if(!panel.hidden)close();}});
     window.addEventListener('resize',()=>{if(!panel.hidden)close();});
     window.addEventListener('pageshow',()=>paintPaper(loadPaper()));

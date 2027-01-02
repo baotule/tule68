@@ -299,7 +299,7 @@
   shortForm.hidden=fromFile;
   $('joinCode').addEventListener('input',()=>{
     $('shortJoinError').textContent='';
-    if(compact.normalize($('joinCode').value).length===8)try{compact.decode($('joinCode').value);}catch(e){$('shortJoinError').textContent=e.message;}
+    if(compact.normalize($('joinCode').value).length>=8)try{compact.decode($('joinCode').value);}catch(e){$('shortJoinError').textContent=e.message;}
   });
   shortForm.onsubmit=async e=>{
     e.preventDefault();$('shortJoinError').textContent='';

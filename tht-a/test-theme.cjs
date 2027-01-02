@@ -7,7 +7,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 
-const url = dir => pathToFileURL(path.join(path.resolve(dir), 'index.html')).href;
+const url = dir => dir===__dirname?"http://127.0.0.1:8145/tht-a/":pathToFileURL(path.join(path.resolve(dir), 'index.html')).href;
 const selector = '#aTheme';
 const pick = (p,mode)=>p.locator(selector).evaluate((el,m)=>{el.click();document.querySelector('[data-mode-choice='+m+']').click();},mode);
 const output = process.env.TEST_OUTPUT;
