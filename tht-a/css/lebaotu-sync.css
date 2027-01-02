@@ -74,3 +74,6 @@ html[data-tht-student][data-theme=dark]:root:not([data-paper]) #studentBackdrop.
  linear-gradient(160deg,#07142c,#0b1e42 52%,#1d1838)!important}
 html[data-tht-student]:root:not([data-paper]) body.a-grid .site-head.a-head,html[data-tht-student]:root[data-paper=circuit] body.a-grid .site-head.a-head{background-color:transparent!important;background-image:none!important}
 html[data-tht-student][data-theme=dark]:root:not([data-paper]) body.a-grid .site-head.a-head,html[data-tht-student][data-theme=dark]:root[data-paper=circuit] body.a-grid .site-head.a-head{background-color:transparent!important;background-image:none!important}
+/* Hộp thoại nổi trên nội dung: không dùng làm mờ nền, nên nền hộp thoại phải đặc để chữ phía sau không lộ qua. */
+dialog,.modal,.product-dialog,.a-appearance{background:linear-gradient(150deg,#f7fbff,#e8f1fc)!important;color:var(--g-ink)}
+html[data-theme=dark] dialog,html[data-theme=dark] .modal,html[data-theme=dark] .product-dialog,html[data-theme=dark] .a-appearance{background:linear-gradient(150deg,#14264a,#0e1c38)!important}
