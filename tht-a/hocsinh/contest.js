@@ -26,8 +26,8 @@ function rank(rows,room,filter,rule,policy,tiers){
  return selected;
 }
 const cells=r=>[r.place,r.candidate,r.studentName,r.className,r.score,r.award];
-function node(parent,tag,text){
- const n=parent.ownerDocument.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n;
+function node(parent,tag,text,cls){
+ const n=parent.ownerDocument.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;
 }
 function events(){return JSON.parse(localStorage.getItem(key)||'[]')}
 const format='tht-a-hoi-thi';
@@ -107,7 +107,7 @@ function table(parent,project=false,actions=false){
  for(const i of columns)node(tr,'th',fields[i]);
  if(actions)node(tr,'th','Bản nộp và in');
  for(const r of selected){
-  const row=node(body,'tr');
+  const row=node(body,'tr');row.dataset.flipId=String(r.candidate||r.studentName||'');
   for(const i of columns)node(row,'td',cells(r)[i]);
   if(actions){
    const td=node(row,'td'),d=node(td,'details');node(d,'summary',r.versions.length+' bản nộp');
@@ -139,7 +139,6 @@ async function printSheet(row,award=false){
   if(!award)row.report.forEach((p,i)=>node(doc.body,'p','Bài '+(i+1)+' · '+p.score+' điểm'));
   node(doc.body,'p','Tổng điểm '+row.score+' / '+row.max);
  }
- node(doc.body,'p','158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng');
  await img.decode().catch(()=>{});frame.contentWindow.onafterprint=()=>frame.remove();frame.contentWindow.print();
 }
 function setup(history,add){
@@ -152,7 +151,28 @@ function setup(history,add){
    room=events().find(r=>r.id===$('events').value);if(!room)throw Error('Hãy tạo kỳ thi khi phát mã phòng.');
    selected=rank(history().flatMap(r=>r.rows),room,$('classFilter').value.trim(),$('duplicates').value,$('policy').value,$('tiers').value.trim().split(/\s+/).map(Number));
    if(!selected.length)throw Error('Chưa có bài đã chấm phù hợp.');
-   table($('rankTable'),false,true);Motion4.slide($('rankTable'));
+   const renderRankSorted=(by)=>{
+    const sortFn=by==='time'?(a,b)=>(a.finished-b.finished)||(b.score-a.score):by==='class'?(a,b)=>String(a.className||'').localeCompare(String(b.className||''),'vi')||(b.score-a.score):(a,b)=>(a.place-b.place)||(b.score-a.score);
+    const draw=()=>{
+     selected=[...selected].sort(sortFn);
+     const host=$('rankTable');
+     const existingBar=host.querySelector('.m5-rank-sort');
+     host.querySelector('table')?.remove();
+     if(!existingBar){
+      const bar=node(host,'div',null,'m5-rank-sort');bar.setAttribute('role','group');bar.setAttribute('aria-label','Sắp xếp');
+      for(const [k,lbl] of [['score','Theo điểm'],['time','Theo thời gian'],['class','Theo lớp']]){
+       const b=node(bar,'button',lbl,'m5-sort-btn');b.type='button';b.dataset.rankSort=k;b.setAttribute('aria-pressed',String(k===by));
+       b.onclick=()=>{
+        bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+        renderRankSorted(k);
+       };
+      }
+     }
+     table(host,false,true);
+    };
+    if(root.Motion5?.flip)root.Motion5.flip($('rankTable'),draw); else draw();
+   };
+   renderRankSorted('score');
    $('contestStatus').textContent=selected.length+' học sinh · Chưa duyệt.';
    for(const id of ['approve','rankCsv','rankPrint'])$(id).disabled=false;
   }catch(e){$('contestStatus').textContent=e.message}

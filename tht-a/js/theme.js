@@ -2,9 +2,11 @@
 (function(root){
   'use strict';
   const key=root.THTPreview?.key('tht-a1-theme')||'tht-a1-theme', legacyKey=root.THTPreview?.key('tht-a-student:theme')||'tht-a-student:theme';
+  const langKey=root.THTPreview?.key('tht-a1-language')||'tht-a1-language';
   const modes=Object.freeze(['auto','light','dark']);
   const names=Object.freeze(['Tự động','Sáng','Tối']);
   const glyph=value=>['auto','light','dark'].includes(value)?value:'auto';
+  const nextMode=value=>modes[(modes.indexOf(normalize(value))+1)%modes.length];
   const media=root.matchMedia?.('(prefers-color-scheme: dark)');
   const normalize=value=>modes.includes(value)?value:'auto';
   const resolve=value=>normalize(value)==='auto'?(media?.matches?'dark':'light'):normalize(value);
@@ -13,10 +15,8 @@
     try{return normalize(root.localStorage.getItem(key)??root.localStorage.getItem(legacyKey)??fallback);}
     catch{return fallback;}
   }
-  // Hai trang có không gian lưu trữ khác nhau trong chế độ xem thử.
-  // Chỉ gửi lựa chọn giao diện, không đọc kho dữ liệu của trang kia.
   const channel=typeof root.BroadcastChannel==='function'?new root.BroadcastChannel('tht-a:appearance'):null;
-  function save(value){channel?.postMessage({mode:normalize(value)});try{root.localStorage.setItem(key,normalize(value));}catch{/* Theme still works for this page. */}}
+  function save(value){channel?.postMessage({mode:normalize(value)});try{root.localStorage.setItem(key,normalize(value));}catch{}}
   function paint(value){
     value=normalize(value);
     document.documentElement.dataset.theme=resolve(value);
@@ -29,15 +29,15 @@
     if(typeof media?.addEventListener==='function')media.addEventListener('change',onSystem);
     else media?.addListener?.(onSystem);
   }
-  const paperKey=root.THTPreview?.key('tht-a-paper-v1')||'tht-a-paper-v1';
-  const papers=[['circuit','Bảng mạch','Circuit'],['notebook','Vở ô li','Notebook'],['blueprint','Bản thiết kế','Blueprint'],['pixels','Điểm ảnh','Pixels']];
-  const paper=id=>papers.some(p=>p[0]===id)?id:'circuit';
-  function paintPaper(id){document.documentElement.dataset.paper=paper(id);}
-  function loadPaper(){try{return paper(localStorage.getItem(paperKey));}catch{return 'circuit';}}
-  function menu(button,changeMode){
+  function currentLang(){
+    try{return root.localStorage.getItem(langKey)==='en'?'en':'vi';}
+    catch{return document.documentElement.lang==='en'?'en':'vi';}
+  }
+  function menu(button,onLangChange){
+    if(!button)return;
     const panel=document.createElement('div');
     panel.id='appearancePanel';panel.className='a-appearance';panel.hidden=true;
-    panel.setAttribute('role','group');
+    panel.setAttribute('role','dialog');
     button.after(panel);
     button.setAttribute('aria-controls',panel.id);
     button.setAttribute('aria-expanded','false');
@@ -45,47 +45,59 @@
       panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus();
     };
     function render(){
-      const en=document.documentElement.lang==='en';
-      panel.setAttribute('aria-label',en?'Appearance settings':'Cài đặt giao diện');
-      panel.replaceChildren();root.Motion4?.options(panel);
-      for(const [label,items,type,current] of [
-        [en?'Background':'Chủ đề nền',papers,'paper',document.documentElement.dataset.paper],
-        [en?'Color mode':'Chế độ',modes.map((m,i)=>[m,names[i],['Auto','Light','Dark'][i]]),'mode',document.documentElement.dataset.themePref]
-      ]){
-        const title=document.createElement('b');title.textContent=label;panel.append(title);
-        const row=document.createElement('div');row.className='a-appearance-'+type;panel.append(row);
-        for(const [id,vi,eng] of items){
-          const item=document.createElement('button');item.type='button';item.dataset[type+'Choice']=id;
-          item.setAttribute('aria-pressed',String(id===current));
-          if(type==='paper'){const swatch=document.createElement('span');swatch.dataset.swatch=id;item.append(swatch);}
-          item.append(en?eng:vi);
-          item.onclick=()=>{
-            if(type==='paper'){
-              paintPaper(id);channel?.postMessage({paper:id});try{localStorage.setItem(paperKey,id);}catch{}
-              row.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===item)));
-            }else{changeMode(id);close(true);}
-          };
-          row.append(item);
-        }
+      const lang=currentLang(), en=lang==='en';
+      panel.setAttribute('aria-label',en?'Appearance & language':'Giao diện & ngôn ngữ');
+      panel.replaceChildren();
+
+      const head=document.createElement('div');head.className='a-appearance-head';
+      const title=document.createElement('strong');title.textContent=en?'Appearance & 4 themes':'Giao diện & 4 chủ đề';
+      const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='a-appearance-close';
+      const closeLbl=en?'Close theme panel':'Đóng bảng chủ đề';
+      closeBtn.setAttribute('aria-label',closeLbl);closeBtn.title=closeLbl;
+      closeBtn.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+      closeBtn.onclick=()=>close(true);
+      head.append(title,closeBtn);
+      panel.append(head);
+
+      // Bộ chọn ngôn ngữ VI / EN thay cho vị trí Tự động / Sáng / Tối trùng lặp
+      const langSec=document.createElement('div');langSec.className='a-appearance-sec';
+      const langTitle=document.createElement('b');
+      langTitle.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg><span>'+(en?'Language':'Ngôn ngữ')+'</span>';
+      const langRow=document.createElement('div');langRow.className='a-lang-row';langRow.setAttribute('role','group');langRow.setAttribute('aria-label',en?'Language':'Ngôn ngữ');
+      for(const [code,badge,label] of [['vi','VI','Tiếng Việt'],['en','EN','English']]){
+        const btn=document.createElement('button');btn.type='button';btn.className='a-opt-btn';btn.dataset.lang=code;
+        btn.setAttribute('lang',code);btn.setAttribute('aria-pressed',String(lang===code));
+        btn.setAttribute('data-no-i18n','');
+        btn.innerHTML='<span class="a-lang-code">'+badge+'</span><span>'+label+'</span>';
+        btn.onclick=()=>{
+          if(typeof onLangChange==='function')onLangChange(code);
+          render();
+        };
+        langRow.append(btn);
       }
+      langSec.append(langTitle,langRow);
+      panel.append(langSec);
+
+      // 4 chủ đề tùy chọn + Mặc định + Giảm chuyển động
+      const palSec=document.createElement('div');palSec.className='a-appearance-sec';
+      root.Motion4?.options(palSec);
+      panel.append(palSec);
     }
-    button.addEventListener('click',()=>{
+    button.addEventListener('click',e=>{
       if(!panel.hidden){close();return;}
       render();panel.hidden=false;button.setAttribute('aria-expanded','true');
-
+      if(e.detail===0){
+        const first=panel.querySelector('[data-lang][aria-pressed="true"]')||panel.querySelector('button');
+        first?.focus();
+      }
     });
     document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))close();});
     document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){e.preventDefault();close(true);}});
-    document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target)&&e.target!==button)close();});
-    channel?.addEventListener('message',e=>{if(papers.some(p=>p[0]===e.data?.paper))paintPaper(e.data.paper)});
-    window.addEventListener('storage',e=>{if(e.key===paperKey||e.key===null){paintPaper(e.newValue);if(!panel.hidden)close();}});
-    window.addEventListener('resize',()=>{if(!panel.hidden)close();});
-    window.addEventListener('pageshow',()=>paintPaper(loadPaper()));
+    window.addEventListener('storage',e=>{if(e.key===langKey&&!panel.hidden)render();});
   }
   const scrollLine=()=>document.querySelectorAll('.a-head').forEach(el=>el.toggleAttribute('data-scrolled',window.scrollY>2));
   window.addEventListener('scroll',scrollLine,{passive:true});
   window.addEventListener('pageshow',scrollLine);
-  paintPaper(loadPaper());
-  root.THTAppearance=Object.freeze({key,modes,names,glyph,normalize,resolve,load,save,paint,watch,menu});
-  paint(load()); // Before CSS: no flash of the other palette.
+  root.THTAppearance=Object.freeze({key,modes,names,glyph,nextMode,normalize,resolve,load,save,paint,watch,menu});
+  paint(load());
 })(window);

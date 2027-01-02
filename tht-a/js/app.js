@@ -5,7 +5,7 @@
   const U = global.THTUtils;
   const G = global.THTGrader;
   const M = global.THT_META;
-  const { t, label, paint: translate, toggle, locale } = global.THTI18n;
+  const { t, label, paint: translate, toggle, setLang, locale } = global.THTI18n;
   const X=global.THTExternal, XUI=global.THTExternalUI;
   const sampleExam=X.sample(global.THT_SAMPLE_0312);
   const external=exam=>exam?.source==='sample'||exam?.source==='external';
@@ -550,6 +550,7 @@
     });
     html += '</div>';
     wrap.innerHTML = html;
+    global.Motion5?.inkMarks(wrap);
   }
 
   function renderExamPaper() {
@@ -616,6 +617,7 @@
       (global.THT_QR_DATA_URL ? '<div class="ep-qr-screen no-print" title="Khi in, mã QR nằm ở góc phải chân trang cuối"><img alt="QR tác giả" src="' + global.THT_QR_DATA_URL + '"></div>' : '') +
       '</div>';
     wrap.innerHTML = html;
+    global.Motion5?.inkMarks(wrap);
   }
 
   function renderAnswerKey() {
@@ -786,7 +788,7 @@
         onlyExamples: onlyExamples,
         points: pts,
         timeLimitMs: Number(state.settings.timeLimitMs) || 1500,
-        onTestDone: (passes,total)=>Motion4.progress(resBox,passes.length,total,passes),
+        onTestDone: (passes,total)=>{ Motion4.progress(resBox,passes.length,total,passes); if(total>0&&passes.length===total&&passes.every(Boolean)) global.Motion5?.confetti(resBox); },
         onProgress: function (cur, tot) {
           const el = document.getElementById('gradeProgress');
           if (el) el.textContent = t('Đang chấm {0}/{1} test...',cur,tot);
@@ -1371,9 +1373,11 @@
   }
 
   function bindEvents() {
-    appearance.menu($('aTheme'), switchTheme);
-    $('aLanguage').addEventListener('click',()=>{
-      toggle();applyTheme(document.documentElement.dataset.themePref);updateLockUI();
+    $('aTheme').addEventListener('click', () => {
+      switchTheme(appearance.nextMode(document.documentElement.dataset.themePref));
+    });
+    appearance.menu($('aPaletteBtn'), (code) => {
+      setLang(code);applyTheme(document.documentElement.dataset.themePref);updateLockUI();
       renderAll(); sync.paint();
     });
     $('aHistorySearch').addEventListener('input',()=>{renderHistory();translate()});
