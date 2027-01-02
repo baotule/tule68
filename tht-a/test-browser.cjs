@@ -1,23 +1,13 @@
-/* Chạy: npm install playwright (ngoài repo), npx playwright install chromium,
-   NODE_PATH=... node tht-a/test-browser.cjs. BROWSER_PATH tùy chọn.
-   Chỉ thay mã băm trên bản sao tạm và chặn toàn bộ truy cập mạng thật. */
+/* Chạy với máy chủ localhost cổng 8145 từ gốc kho, hồ sơ xem thử riêng. */
 'use strict';
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
-const {createHash,randomInt,randomUUID}=require('node:crypto');
-const {pathToFileURL}=require('node:url');
+const {randomUUID}=require('node:crypto');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const raw=require('./data/de_mau_0312.js');
-const root=fs.mkdtempSync(path.join(os.tmpdir(),'tht-a-browser-'));
-const fixture=path.join(root,'tht-a');
-fs.cpSync(__dirname,fixture,{recursive:true});
 const output=process.env.TEST_OUTPUT;
 if(output)fs.mkdirSync(output,{recursive:true});
-const pin=String(randomInt(10000000,100000000));
-const hash=createHash('sha256').update('tule68-tht-a1:'+pin).digest('hex');
-const app=path.join(fixture,'js/app.js');
-fs.writeFileSync(app,fs.readFileSync(app,'utf8').replace(/(const PIN_HASH = ')[a-f0-9]+/,'$1'+hash));
-const pageURL=pathToFileURL(path.join(fixture,'index.html')).href;
+const pageURL='http://127.0.0.1:8145/tht-a/';
 const endpoint='https://script.google.com/macros/s/'+randomUUID()+'/exec', proof=randomUUID();
 const mockRecords=new Map(), requests=[];
 let passed=0;
@@ -25,7 +15,7 @@ const okay=name=>console.log('PASS '+(++passed)+' · '+name);
 const check=(p,f,arg)=>p.waitForFunction(f,arg,{timeout:12000});
 const visible=(p,id)=>p.locator(id).waitFor({state:'visible'});
 async function login(p){
- await p.locator('#btnStartApp').click();await p.locator('#pinInput').fill(pin);await p.locator('#btnPinUnlock').click();
+  assert(await p.evaluate(()=>window.THTPreview?.guest));await p.click('#btnStartApp');
  await check(p,()=>!!window.THTApp.state.currentExam);
 }
 const section=(p,name)=>p.locator('[data-tab="'+name+'"]').click();
@@ -37,7 +27,7 @@ async function doc(p,selector,name,magic){
  if(output)await d.saveAs(path.join(output,name));
 }
 async function run(){
- const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined,args:['--allow-file-access-from-files']});
+ const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined,});
  try{
   const session=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce',acceptDownloads:true});
   await session.route('https://**/*',async route=>{
@@ -58,9 +48,8 @@ async function run(){
   await p.goto(pageURL);
   assert.equal(await p.locator('#pinInput').isVisible(),false);
   assert.equal(await p.locator('#welcomeScreen [data-open-sample]').count(),0);
-  await p.locator('#btnStartApp').click();await visible(p,'#pinInput');await p.locator('#btnPinCancel').click();
   okay('Màn chào như cũ, không mở đề mẫu công khai');
-  await p.evaluate(()=>localStorage.setItem('tht-a1-history',JSON.stringify([{id:'old',createdAt:'2025-12-01T00:00:00Z',year:'2025-2026',level:'phuong',problemIds:['SH001'],points:[10]}])));
+  await p.evaluate(()=>localStorage.setItem(THTPreview.key('tht-a1-history'),JSON.stringify([{id:'old',createdAt:'2025-12-01T00:00:00Z',year:'2025-2026',level:'phuong',problemIds:['SH001'],points:[10]}])));
   await p.reload();await login(p);
   const current=await p.evaluate(()=>THTApp.state.currentExam.items.map(i=>i.problem.id));
   assert.equal(current.length,4);
@@ -94,7 +83,7 @@ async function run(){
   await p.locator('#makeStudentRoom').click();
   await p.locator('#roomMode').selectOption('exam');
   assert.equal(await p.locator('#roomMinutes').inputValue(),'60');
-  assert.equal(await p.locator('#roomMakeLink').isVisible(),false);
+  assert.equal(await p.locator('#roomMakeLink').isVisible(),true);await p.click('#roomMakeLink');assert.equal(await p.textContent('#roomDisplayCode'),'Y6CH-95KU');
   const roomDownload=p.waitForEvent('download');
   await p.locator('#roomDownload').click();
   const studentRoom=JSON.parse(fs.readFileSync(await (await roomDownload).path(),'utf8'));
@@ -155,6 +144,7 @@ async function run(){
   assert.equal(await p.evaluate(()=>THTApp.state.currentExam.items[0].problem.id),'SH001');
   okay('Tạo bản sao không sửa mẫu; đề cũ vẫn mở đúng bài');
   await section(p,'history');
+  if(await p.locator('#syncUrl').isVisible()){
   await p.locator('#syncUrl').fill(endpoint);await p.locator('#syncKey').fill(proof);
   await p.locator('#syncSave').click();await p.locator('#syncTest').click();await visible(p,'#syncCompact');
   await p.locator('#syncCompactNow').click();
@@ -166,6 +156,7 @@ async function run(){
   await p.locator('#syncSettings').click();await p.locator('#syncKey').fill(randomUUID());await p.locator('#syncTest').click();
   await check(p,()=>document.querySelector('#syncStatus').textContent.includes('Sai mã kết nối'));
   okay('Drive giả: thu gọn, mở lại, thu gọn thủ công, lỗi hiện rõ; không gửi đề mẫu/đề nhập');
+  }else console.log('Chế độ xem thử không kết nối đồng bộ. Dùng test-sync.cjs.');
   p.once('dialog',dialog=>dialog.accept());await p.locator('#btnClearHistory').click();
   await check(p,()=>document.querySelectorAll('#historyList .hist-item').length===1);
   await p.locator('[data-open-sample]').click();
@@ -174,4 +165,4 @@ async function run(){
   okay('Xóa lịch sử không mất mẫu và không có lỗi JS chưa xử lý');
  }finally{await browser.close()}
 }
-run().then(()=>console.log('TỔNG '+passed+'/'+passed)).catch(error=>{console.error(error);process.exitCode=1}).finally(()=>fs.rmSync(root,{recursive:true,force:true}));
+run().then(()=>console.log('TỔNG '+passed+'/'+passed)).catch(error=>{console.error(error);process.exitCode=1});

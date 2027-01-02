@@ -1,21 +1,21 @@
-/* Browser smoke test and documentation captures. Synthetic PIN and pupil only. */
+/* Chỉ sử dụng chế độ xem thử và dữ liệu giả. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const {createHash,randomInt}=require('node:crypto');
 const {chromium,webkit}=require('playwright');
 const C=require('./short-room.js'),R=require('./room.js');
 const root=path.dirname(__dirname),base='/tule68/tht-a/';
-const pin=String(randomInt(10000000,100000000));
-const hash=createHash('sha256').update('tule68-tht-a1:'+pin).digest('hex');
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpeg':'image/jpeg','.woff2':'font/woff2','.ttf':'font/ttf','.pdf':'application/pdf'};
 const server=http.createServer((req,res)=>{
  try{
-  const url=new URL(req.url,'http://localhost');if(!url.pathname.startsWith(base))return res.writeHead(404).end();
+  const url=new URL(req.url,'http://localhost');if(url.pathname==='/tule68/motion-ui3/preview-access.js'){
+   res.setHeader('Content-Type','application/javascript');
+   return res.end(fs.readFileSync(path.join(root,'../motion-ui3/preview-access.js')));
+  }
+  if(!url.pathname.startsWith(base))return res.writeHead(404).end();
   const name=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
   const file=path.resolve(root,name.slice(base.length));
   if(!file.startsWith(root+path.sep))return res.writeHead(404).end();
   let content=fs.readFileSync(file);
-  if(file.endsWith('/js/app.js'))content=content.toString('utf8').replace(/(const PIN_HASH = ')[a-f0-9]+/,'$1'+hash);
   res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
   res.end(content);
  }catch{res.writeHead(404).end();}
@@ -74,7 +74,7 @@ async function run(){
     await s.locator('#demo').click();await s.locator('#gate').waitFor();
     assert(await s.locator('#candidate').isVisible());
     await s.locator('#gateName').fill('Nguyễn An');await s.locator('#gateClass').fill('5A');
-    await s.locator('#start').click();await s.locator('#workspace').waitFor();await safeWidth(s);await header(s,'.site-head');
+    await s.locator('#start').click();await s.locator('#workspace').waitFor();await safeWidth(s);if(width<900)await s.click('[data-view=write]');
     await checkContrast(s);
     await s.locator('#code').fill(sampleCode);await s.locator('#code').blur();
     assert.equal(await s.locator('#codeInk').textContent(),sampleCode);
@@ -88,8 +88,8 @@ async function run(){
     await s.locator('#doneBack').click();await s.locator('#lobby').waitFor();await s.evaluate(()=>scrollTo(0,0));
    }
    if(testout)await capture(s,'hs-header-'+tag);
-   await p.locator('#btnStartApp').click();await p.locator('#pinInput').waitFor();await safeWidth(p);
-   await p.locator('#pinInput').fill(pin);await p.locator('#btnPinUnlock').click();await p.waitForFunction(()=>!!THTApp.state.currentExam);
+  assert(await p.evaluate(()=>window.THTPreview?.guest));await p.click('#btnStartApp');
+   await p.waitForFunction(()=>!!THTApp.state.currentExam);
    await header(p,'.topbar');if(testout)await capture(p,'gv-header-'+tag);
    for(const paper of ['circuit','notebook','blueprint','pixels']){
     await p.locator('#aTheme').click();await p.locator('[data-paper-choice='+paper+']').click();await p.keyboard.press('Escape');
@@ -113,7 +113,7 @@ async function run(){
    if(testout&&width===390&&theme==='light'){
     await s.locator('#demo').click();await s.locator('#gateName').fill('Nguyễn An');await s.locator('#gateClass').fill('5A');await s.locator('#start').click();
     for(const [key,code] of [['dung',sampleCode],['sai','print(0)'],['loi','a = 1\nif a > 0\n    print(a)']]){
-     await s.locator('#code').fill(code);await s.locator('#run').click();await s.locator('#cases summary').first().waitFor({timeout:60000});
+     await s.click('[data-view=write]');await s.locator('#code').fill(code);await s.locator('#run').click();await s.locator('#cases summary').first().waitFor({timeout:60000});
      assert((await s.locator('#cases').innerText()).includes({dung:'Đúng',sai:'Kết quả mong đợi',loi:'Dòng 2: thiếu dấu hai chấm ở cuối lệnh if'}[key]));
      await s.evaluate(()=>scrollTo(0,document.querySelector('.result-section').getBoundingClientRect().top+scrollY-320));
      await capture(s,'ket-qua-'+key);
