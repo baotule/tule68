@@ -58,3 +58,8 @@ Dùng sự kiện ủy quyền cho phần tử tạo sau. Vào 320 ms, ra 190 ms
 - gv 390 px [Sáng](docs/theme-motion/gv390light.jpg) · [Tối](docs/theme-motion/gv390dark.jpg)
 - gv 820 px [Sáng](docs/theme-motion/gv820light.jpg) · [Tối](docs/theme-motion/gv820dark.jpg)
 - gv 1440 px [Sáng](docs/theme-motion/gv1440light.jpg) · [Tối](docs/theme-motion/gv1440dark.jpg)
+
+## Hội thi · bản nháp
+Tạo kỳ thi trong Phát đề cho học sinh. Chọn Vào thi, nhập giờ Việt Nam, tên và các khối/lớp. Phòng quyết định đề và giờ, bộ lọc lớp chỉ áp dụng khi tổng hợp. Chấm và duyệt trên máy giáo viên. Tên kỳ thi, lớp tham gia lưu cục bộ, chưa kèm theo bản sao lưu sổ điểm. Mỗi lần đổi quy tắc phải tổng hợp và duyệt lại. Cùng điểm cùng giải, thứ tự 1, 1, 3 khi hai em đứng đầu bằng điểm.
+
+QR dùng BA1, mã kiểm tra toàn bài, số phần, tổng phần, dữ liệu gzip dạng Base64 và mã kiểm tra phần. Một phần tối đa 2.025 byte nén. Quá 16 phần dùng JSON. Mã kiểm tra phát hiện lỗi truyền, không xác thực danh tính. Chỉ giáo viên xem QR vì dữ liệu chứa tên và bài làm. Không có BarcodeDetector thì nạp tệp JSON. Dùng lại qrcode-generator của Kazuhiko Arase, MIT, kèm giấy phép trong ZIP.

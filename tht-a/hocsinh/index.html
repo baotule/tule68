@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light dark"><title>Phòng làm bài - Tin học trẻ Bảng A</title>
 <script src="../js/theme.js?v=dot-3"></script><link rel="stylesheet" href="../css/theme.css?v=dot-3">
 <link rel="icon" href="../assets/logo-truong.png"><link rel="stylesheet" href="student.css?v=dot-3">
-<script defer src="../js/code-edit.js"></script><script defer src="room.js"></script><script defer src="../js/exam.js"></script><script defer src="room-ids.js"></script><script defer src="short-room.js"></script><script defer src="public-room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js?v=dot-3"></script><script defer src="words.js"></script><script defer src="explain.js"></script><script defer src="student.js?v=dot-3"></script>
+<script defer src="../js/code-edit.js"></script><script defer src="room.js"></script><script defer src="../js/exam.js"></script><script defer src="room-ids.js"></script><script defer src="short-room.js"></script><script defer src="public-room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js?v=dot-3"></script><script defer src="words.js"></script><script defer src="explain.js"></script><script defer src="../js/vendor/qrcode-generator.js"></script><script defer src="qr-transfer.js"></script><script defer src="student.js?v=dot-3"></script>
 <script src="../js/motion4.js"></script><link rel="stylesheet" href="../css/motion4.css"></head>
 <body class="a-grid">
 <div id="studentBackdrop" class="welcome a-grid a-student-backdrop" aria-hidden="true">
@@ -113,7 +113,7 @@
       </article>
     </div>
   </section>
-  <section id="finished" class="tile gate" hidden><div class="eyebrow">PHÒNG LÀM BÀI · BẢNG A</div><h1 id="finishHeading">Đã chốt bài</h1><p>Phần soạn thảo đã khóa. Tải bài để gửi cho giáo viên; trang này chưa gửi bài qua mạng.</p><p id="receipt"></p><button id="exportFinal" class="primary">Tải bài làm (.json)</button><p class="muted">Tệp chứa mã học sinh và toàn bộ mã Python của lần làm bài này.</p><button id="doneBack" class="soft">Về phòng làm bài</button></section>
+  <section id="finished" class="tile gate" hidden><div class="eyebrow">PHÒNG LÀM BÀI · BẢNG A</div><h1 id="finishHeading">Đã chốt bài</h1><p>Phần soạn thảo đã khóa. Tải bài để gửi cho giáo viên; trang này chưa gửi bài qua mạng.</p><p id="receipt"></p><button id="exportFinal" class="primary">Tải bài làm (.json)</button><p class="muted">Tệp chứa mã học sinh và toàn bộ mã Python của lần làm bài này.</p><button id="showTransfer">Hiện QR nộp bài</button><dialog class="product-dialog" id="transferDialog"><form method="dialog"><button>Đóng</button></form><div id="transferBody"></div></dialog><button id="doneBack" class="soft">Về phòng làm bài</button></section>
   <p id="message" role="alert"></p>
 </main>
 <dialog id="confirmSubmit" class="product-dialog"><h2>Chốt bài làm?</h2><p>Sau bước này em không sửa được bài trong lần làm hiện tại.</p><p id="submitMissing"></p><form method="dialog" class="actions"><button class="soft" value="cancel" autofocus>Tiếp tục làm</button><button class="primary" value="submit">Chốt bài</button></form></dialog>

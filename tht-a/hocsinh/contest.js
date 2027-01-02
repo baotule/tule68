@@ -1,0 +1,141 @@
+(function(root){
+'use strict';
+const $=id=>document.getElementById(id),key=root.THTPreview?.key('tht-a:v1:contests')||'tht-a:v1:contests';
+const prizes=['Nhất','Nhì','Ba','Khuyến khích'];
+const fields=['Hạng','Mã học sinh','Họ tên','Lớp','Điểm','Giải'];
+const matches=(c,f)=>!f||c.toUpperCase()===f.toUpperCase()||(/^[345]$/.test(f)&&c.startsWith(f));
+function rank(rows,room,filter,rule,policy,tiers){
+ if(tiers.length!==4||tiers.some((n,i)=>!Number.isFinite(n)||n<0||(policy==='count'?!Number.isInteger(n):i>0&&n>tiers[i-1])))throw Error('Kiểm tra lại bốn mức giải. Ngưỡng điểm cần giảm dần.');
+ const groups=new Map();
+ for(const row of rows){
+  if(row.roomId!==room.id||!row.report||row.error||!room.classes.some(f=>matches(row.className,f))||!matches(row.className,filter))continue;
+  const id=row.candidate.toUpperCase(),score=Math.round(row.report.reduce((s,p)=>s+p.score,0)*100)/100;
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push({...row,score});
+ }
+ const selected=[...groups.values()].map(list=>{
+  list.sort((a,b)=>(rule==='best'?b.score-a.score:0)||b.finished-a.finished);
+  return {...list[0],versions:list};
+ }).sort((a,b)=>b.score-a.score||a.candidate.localeCompare(b.candidate));
+ let place=0;
+ selected.forEach((r,i)=>{
+  if(!i||r.score!==selected[i-1].score)place=i+1;
+  r.place=place;let sum=0;
+  r.award=prizes[tiers.findIndex(t=>policy==='count'?place<=(sum+=t):r.score>=t)]||'';
+ });
+ return selected;
+}
+const cells=r=>[r.place,r.candidate,r.studentName,r.className,r.score,r.award];
+function node(parent,tag,text){
+ const n=parent.ownerDocument.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n;
+}
+function events(){return JSON.parse(localStorage.getItem(key)||'[]')}
+function list(){
+ try{$('events').replaceChildren(...events().map(r=>new Option(r.name+' · '+r.code,r.id)))}
+ catch{$('contestStatus').textContent='Không đọc được kỳ thi trên máy.'}
+}
+let selected=[],room=null;
+function invalidate(){
+ selected=[];room=null;$('rankTable').replaceChildren();$('publicRanks').replaceChildren();
+ for(const id of ['displayRanks','approve','rankCsv','rankPrint'])$(id).disabled=true;
+}
+function register(r,name,groups){
+ const classes=groups.trim().split(/[,;\s]+/);
+ if(classes.some(f=>!/^([345])([/]?[0-9A-Za-z]{1,8})?$/.test(f)))throw Error('Nhập khối hoặc lớp, ví dụ 3, 4/2, 5A.');
+ const all=events(),old=all.find(x=>x.id===r.id);
+ if(old&&(old.name!==name||String(old.classes)!==String(classes)))throw Error('Phòng đã dùng cho kỳ thi khác. Hãy đổi mã đề hoặc giờ thi.');
+ if(!old)localStorage.setItem(key,JSON.stringify([{id:r.id,name,classes,starts:r.starts,code:r.code},...all]));
+ list();invalidate();$('events').value=r.id;
+}
+function table(parent,project=false,actions=false){
+ const t=node(parent,'table');t.className='data-table';const tr=node(node(t,'thead'),'tr'),body=node(t,'tbody');
+ const columns=project?[0,1,4,5]:[0,1,2,3,4,5];
+ for(const i of columns)node(tr,'th',fields[i]);
+ if(actions)node(tr,'th','Bản nộp và in');
+ for(const r of selected){
+  const row=node(body,'tr');
+  for(const i of columns)node(row,'td',cells(r)[i]);
+  if(actions){
+   const td=node(row,'td'),d=node(td,'details');node(d,'summary',r.versions.length+' bản nộp');
+   for(const v of r.versions){
+    const record=node(d,'details');node(record,'summary',new Date(v.finished).toLocaleString('vi-VN')+' · '+v.score+' điểm');
+    for(const a of v.answers)node(record,'pre',a.code);
+   }
+   node(td,'button','Phiếu điểm').onclick=()=>printSheet(r);
+   if(r.award){
+    const certificate=node(td,'button','Giấy khen');certificate.disabled=$('displayRanks').disabled;certificate.className='certificate';
+    certificate.onclick=()=>printSheet(r,true);
+   }
+  }
+ }
+}
+async function printSheet(row,award=false){
+ if(!room||award&&$('displayRanks').disabled)return;
+ const frame=node(document.body,'iframe');frame.style.cssText='position:fixed;width:0;height:0;border:0';frame.title='Bản in hội thi';
+ const doc=frame.contentDocument;
+ node(doc.head,'style','@page{size:A4 '+(award?'landscape':'portrait')+';margin:14mm}body{font:14pt Georgia;text-align:center;color:#16244a;padding:10mm;border:4px double #956524}table{border-collapse:collapse;width:100%}th,td{border:1px solid;padding:4px}tr{break-inside:avoid}');
+ const img=node(doc.body,'img');img.width=90;img.src=new URL('assets/logo-truong.png',location.href).href;
+ node(doc.body,'p','TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ');
+ node(doc.body,'h1',award?'GIẤY KHEN':row?'PHIẾU ĐIỂM':'BẢNG TỔNG HỢP');
+ node(doc.body,'h2',room.name);
+ if(!row)table(doc.body);
+ else{
+  node(doc.body,'h2',row.studentName+' · Lớp '+row.className);
+  node(doc.body,'p',award?'Đạt giải '+row.award:'Mã học sinh '+row.candidate+' · Đề '+row.examCode);
+  if(!award)row.report.forEach((p,i)=>node(doc.body,'p','Bài '+(i+1)+' · '+p.score+' điểm'));
+  node(doc.body,'p','Tổng điểm '+row.score+' / '+row.max);
+ }
+ node(doc.body,'p','158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng');
+ await img.decode().catch(()=>{});frame.contentWindow.onafterprint=()=>frame.remove();frame.contentWindow.print();
+}
+function setup(history,add){
+ list();invalidate();
+ for(const id of ['events','classFilter','duplicates','policy','tiers'])$(id).oninput=invalidate;
+ $('rank').onclick=()=>{
+  invalidate();
+  try{
+   room=events().find(r=>r.id===$('events').value);if(!room)throw Error('Hãy tạo kỳ thi khi phát mã phòng.');
+   selected=rank(history().flatMap(r=>r.rows),room,$('classFilter').value.trim(),$('duplicates').value,$('policy').value,$('tiers').value.trim().split(/\s+/).map(Number));
+   if(!selected.length)throw Error('Chưa có bài đã chấm phù hợp.');
+   table($('rankTable'),false,true);Motion4.slide($('rankTable'));
+   $('contestStatus').textContent=selected.length+' học sinh · Chưa duyệt.';
+   for(const id of ['approve','rankCsv','rankPrint'])$(id).disabled=false;
+  }catch(e){$('contestStatus').textContent=e.message}
+ };
+ $('approve').onclick=()=>{
+  if(!confirm('Duyệt kết quả hiện tại để trình chiếu và in giấy khen?'))return;
+  $('displayRanks').disabled=false;$('contestStatus').textContent='Đã duyệt trên máy này.';
+  document.querySelectorAll('.certificate').forEach(b=>b.disabled=false);
+ };
+ $('displayRanks').onclick=()=>{
+  $('publicRanks').replaceChildren();table($('publicRanks'),true);$('rankingDialog').showModal();
+ };
+ $('rankCsv').onclick=()=>THTUtils.downloadBlob(new Blob([THTBatchFormat.csv(fields,selected.map(cells))],{type:'text/csv;charset=utf-8'}),'ket-qua-hoi-thi.csv');
+ $('rankPrint').onclick=()=>printSheet();
+ const collect=THTTransfer.collector(),status=$('scanStatus');
+ if(!root.BarcodeDetector)status.textContent='Máy chưa hỗ trợ đọc QR. Hãy dùng Chọn tệp JSON.';
+ for(const id of ['scanFiles','scanCamera']){
+  $(id).disabled=!root.BarcodeDetector;
+  $(id).onchange=async e=>{
+   const files=[...e.target.files];e.target.value='';
+   for(const file of files){
+    let image;
+    try{
+     const detector=new BarcodeDetector({formats:['qr_code']});
+     image=await createImageBitmap(file);
+     const codes=await detector.detect(image);if(!codes.length)throw Error('Không thấy mã QR.');
+     for(const code of codes){
+      const result=await collect(code.rawValue);
+      if(result.missing)status.textContent='Còn thiếu phần '+result.missing.join(', ');
+      else{
+       if($('batchFiles').disabled)throw Error('Đang chấm, hãy quét lại sau.');
+       await add([new File([result.json],'qr.json')]);status.textContent=$('batchStatus').textContent;
+      }
+     }
+    }catch(e){status.textContent=e.message+' Có thể nạp tệp JSON.'}finally{image?.close()}
+   }
+  };
+ }
+}
+root.THTContest={rank,setup,register,invalidate};
+})(globalThis);

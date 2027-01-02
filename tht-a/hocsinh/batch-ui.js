@@ -27,6 +27,7 @@ function refresh(){
  if(roundId)$('roundList').value=roundId;
 }
 function write(){
+ window.THTContest.invalidate();
  refresh();
  try{
   if(unreadable)throw Error();
@@ -63,6 +64,7 @@ $('importRounds').onchange=async e=>{
  e.target.value='';
 };
 refresh();
+window.THTContest.setup(()=>rounds,add);
 function duration(row){return row.started?String(Math.floor((row.finished-row.started)/60000))+' phút '+Math.floor((row.finished-row.started)%60000/1000)+' giây':'Chưa bắt đầu';}
 const note=row=>rows.filter(r=>r.roomId===row.roomId&&r.candidate.toUpperCase()===row.candidate.toUpperCase()).length>1?'Trùng mã học sinh':'';
 const stage=row=>row.reason==='submitted'?'Đã chốt':'Hết giờ';
