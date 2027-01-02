@@ -29,7 +29,9 @@ Giao diện E kết hợp hai trục đã được duyệt từ bản mẫu:
   - Nút bảng màu (`#aPaletteBtn` / `#themeMenuBtn`): mở bảng **Giao diện & 4 chủ đề**.
 - **Bên trong bảng Chủ đề (`#appearancePanel`):**
   - **Bộ chọn ngôn ngữ VI / EN** (`Tiếng Việt` mặc định, `English`, lưu chung khóa `tht-a1-language`) thay thế cho bộ nút Tự động/Sáng/Tối trùng lặp trước đây.
-  - **Mặc định (Vở ô li E) + 4 chủ đề tùy chọn:** `Bình minh` (`dawn`), `Rừng tre` (`bamboo`), `Biển xanh` (`sea`), `Bảng đen phấn trắng` (`chalk`).
+  - **Mặc định (Vở ô li E) + 4 chủ đề tùy chọn:** `Mặc định` (`original`), `Bình minh` (`dawn`), `Rừng tre` (`bamboo`), `Biển xanh` (`sea`), `Bảng đen` (`chalk`).
+  - English: Default, Dawn, Bamboo, Sea, Blackboard. Nhãn ngắn để hiển thị trên một dòng; Bảng đen ở hàng cuối trải rộng cả hai cột. Dấu tích SVG nằm trong phần đệm của nút đang chọn; khi chữ lớn, nhãn xuống dòng bên trong nút.
+  - Biểu tượng nút chủ đề, nút đóng bảng và tiêu đề từng mục dùng SVG nội tuyến ghi trực tiếp fill="none" và stroke="currentColor".
   - Đã gỡ `Giấy kẻ ô học trò` (`grid`) vì giao diện mặc định E đã là vở ô li, và gỡ `Ngân hà dịu mắt` (`stars`). Người dùng cũ từng lưu `grid` hoặc `stars` trong `localStorage` (`tht-a:palette-v1`) được tự động chuyển về mặc định `original`.
   - Công tắc **Giảm chuyển động** (`tht-a:reduce-v1`, kết hợp `prefers-reduced-motion`).
 
@@ -59,3 +61,9 @@ Giao diện E kết hợp hai trục đã được duyệt từ bản mẫu:
 - Không `backdrop-filter`, không `transition: all`, chỉ animate `transform` và `opacity`.
 - Vùng chạm tối thiểu `46×46px`, tương phản đạt chuẩn WCAG AA ở cả Sáng và Tối, vòng focus bàn phím `3px`, không emoji, không từ ngữ bị cấm.
 - Giữ nguyên ngân hàng bài, mã phòng v1/v2, chấm hàng loạt, lịch sử điểm, hội thi, QR nhiều mảnh + đọc QR ảnh, nhân vật gốc, câu tôn sư trọng đạo và dòng ghi công tác giả.
+
+## Thanh chức năng ổn định trên điện thoại — 02/01/2027
+
+- Trên màn hình đến 980px, thanh chức năng giáo viên luôn hiển thị ngay dưới đầu trang. Vị trí bám theo chiều cao thực của đầu trang; thanh có sẵn trong HTML và giữ nguyên chiều cao.
+- Các nút chủ đề được tái sử dụng khi đổi lựa chọn, giữ nguyên hiệu ứng quạt thẻ của Motion UI 5. Nhãn thẻ xuống dòng đầy đủ, không dùng dấu ba chấm; tất cả tên thẻ chức năng viết theo kiểu câu.
+- Phần cuối trang dành thêm khoảng trống cho thanh địa chỉ Safari và vùng an toàn phía dưới. Khi đóng bảng chủ đề, tiêu điểm trở về nút mở bảng mà không cuộn trang.

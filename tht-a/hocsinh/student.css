@@ -6,7 +6,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);background:var(--body-bg);font:16px/1.55 system-ui,sans-serif;min-height:100vh;isolation:isolate}
+body{margin:0;color:var(--ink);background:var(--body-bg);font:16px/1.55 system-ui,sans-serif;min-height:100vh; min-height:100dvh;isolation:isolate}
 .a-student-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--welcome-bg)}
 button,input,textarea{font:inherit}
 a{color:var(--pri);font-weight:650;text-underline-offset:3px}
@@ -257,12 +257,12 @@ body{padding-bottom:max(32px,env(safe-area-inset-bottom))}
 .short-join input::placeholder,.candidate input::placeholder{color:var(--muted);opacity:1}
 body:has(#workspace:not([hidden])) :is(.site-head,#insideCredit,footer){display:none}
 body:has(#workspace:not([hidden])) #main{margin:auto;padding:0}
-#workspace:not([hidden]){height:100vh;height:var(--viewport,100dvh);display:flex;flex-direction:column;gap:4px;padding:4px 0}
+#workspace:not([hidden]){height:100vh; height:100dvh;height:var(--viewport,100dvh);display:flex;flex-direction:column;gap:4px;padding:4px 0}
 #workspace button{min-height:46px;min-width:46px;padding:6px 10px}
 #workspace .work-top,#tasks,#workspace .edit-tools,.runBar,.testModes,#quick:not([hidden]){
  display:flex;align-items:center;flex-wrap:nowrap;overflow:auto;gap:5px;margin:0;flex-shrink:0;white-space:nowrap}
 #workspace .work-top>div:first-of-type{min-width:0;flex:1}
-#workspace #roomTitle{font-size:17px;overflow:hidden;text-overflow:ellipsis}
+#workspace #roomTitle{font-size:17px;overflow:hidden;text-overflow: clip}
 #mode,#roomMeta,#views{display:none}
 #workspace .work-grid{flex:1;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
 #workspace .panel{min-height:0;display:flex;flex-direction:column;overflow:hidden}
