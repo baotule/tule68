@@ -648,7 +648,34 @@
         <section class="card batch-grader" id="batchGrader" aria-labelledby="batchTitle">
           <h2 class="card-title" id="batchTitle">Chấm bài Phòng làm bài</h2>
           <p class="sub-note">Phòng dùng mã được nhận tự động. Với đề riêng, mở đề và nạp thêm tệp phòng. Điểm lưu trên máy này, hãy sao lưu sau mỗi đợt.</p>
-          <button class="btn" id="zipCommon">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="commonProgress"></span><div id="gradePath"></div><div id="classPath"></div><div id="classChart" class="chart4"></div><div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
+          <button class="btn" id="zipCommon">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="commonProgress"></span><details class="card" id="contest">
+ <summary>Hội thi cấp trường</summary>
+ <p>Đặt tên và lớp khi phát phòng có giờ mở chung. Chấm các bài trước khi xếp giải.</p>
+ <div class="toolbar-group">
+ <button class="btn" id="exportEvents">Sao lưu kỳ thi</button>
+ <label class="btn">Nhập kỳ thi<input type="file" class="a-file-input" id="importEvents" accept=".json,application/json"></label>
+ <p id="metadataStatus" role="status">Khi chuyển máy, mang cả tệp kỳ thi và tệp sổ điểm.</p>
+ <label>Kỳ thi <select class="select" id="events"></select></label>
+ <label>Khối hoặc lớp <input class="input" id="classFilter" placeholder="5 hoặc 5/1"></label>
+ <label>Bài trùng <select class="select" id="duplicates"><option value="last">Mới nhất</option><option value="best">Cao điểm nhất</option></select></label>
+ <label>Xếp theo <select id="policy" class="select"><option value="score">Ngưỡng điểm</option><option value="count">Số lượng</option></select></label>
+ <label>Nhất, Nhì, Ba, Khuyến khích <input id="tiers" class="input" value="9 8 7 6"></label>
+ </div>
+ <p>Nhập bốn số cách nhau bằng dấu cách. Cùng điểm cùng hạng, hạng sau tính theo số em đứng trước. Đồng điểm ở ranh giới được cùng giải.</p>
+ <div class="toolbar-group">
+ <button class="btn" id="rank">Tổng hợp từ sổ điểm</button>
+ <button class="btn" id="approve">Duyệt kết quả</button><button class="btn" id="displayRanks" disabled>Chiếu mã học sinh</button>
+ <button class="btn" id="rankCsv">CSV</button><button class="btn" id="rankPrint">In / PDF A4</button>
+ </div>
+ <p id="contestStatus" role="status"></p><div id="rankTable" class="test-table-wrap"></div>
+ <dialog id="rankingDialog" class="product-dialog"><form method="dialog"><button class="btn">Đóng</button></form><div id="publicRanks"></div></dialog>
+</details>
+<details class="card"><summary>Nạp bài bằng QR</summary>
+ <label class="btn">Chọn ảnh QR<input class="a-file-input" type="file" accept="image/*" multiple id="scanFiles"></label>
+ <label class="btn">Chụp QR<input class="a-file-input" type="file" accept="image/*" capture="environment" id="scanCamera"></label>
+ <p id="scanStatus" role="status"></p>
+</details>
+<div id="gradePath"></div><div id="classPath"></div><div id="classChart" class="chart4"></div><div id="batchDrop"><label class="btn" for="batchFiles">Chọn tệp JSON</label> hoặc kéo các tệp vào đây.
           <input class="a-file-input" id="batchFiles" type="file" multiple accept=".json,application/json" aria-label="Chọn bài làm và đề học sinh"></div>
           <div class="toolbar-group">
             <button type="button" class="btn" id="batchHistory">Chọn đề trong Lịch sử</button>
@@ -963,7 +990,11 @@
     <p class="sub-note">Chỉ phát đề và ví dụ. Không phát lời giải, bộ test chấm cuối hay thông tin đồng bộ.</p>
     <div class="room-fields">
       <label>Chế độ<select id="roomMode" class="select"><option value="practice">Luyện tập</option><option value="exam">Vào thi</option></select></label>
-      <div id="roomTiming" class="room-fields" hidden><label>Số phút<input class="input" type="number" id="roomMinutes" min="1" max="240" value="60"></label><label>Giờ mở đề (chỉ dùng cho tệp JSON)<input class="input" type="datetime-local" id="roomStarts"></label></div>
+      <details><summary>Hội thi cấp trường · tùy chọn</summary>
+<label>Tên kỳ thi<input id="contestName" class="input" maxlength="90"></label>
+<label>Khối hoặc lớp tham gia<input id="contestClasses" class="input" placeholder="3, 4/2, 5/1"></label>
+<p>Chọn Vào thi và giờ Việt Nam để phát mã chung.</p></details>
+<div id="roomTiming" class="room-fields" hidden><label>Số phút<input class="input" type="number" id="roomMinutes" min="1" max="240" value="60"></label><label>Giờ mở chung (giờ Việt Nam)<input class="input" type="datetime-local" id="roomStarts"></label></div>
       <label>Mã phiên của tệp JSON<input class="input" id="roomKey" readonly></label>
     </div>
     <div class="room-controls"><button type="button" class="btn btn-pri" id="roomMakeLink">Tạo mã phòng</button><button type="button" class="btn" id="roomDownload">Tải tệp đề học sinh</button><button type="button" class="btn" id="zipExam">Tải gói chạy không cần mạng (ZIP)</button><span role="status" id="zipProgress"></span><button type="button" class="btn" id="roomNewKey">Đổi mã phiên JSON</button></div>
@@ -986,7 +1017,7 @@
   <script src="hocsinh/batch-runner.js"></script>
   <script src="hocsinh/explain.js"></script><script src="hocsinh/manifest.js"></script>
   <script src="hocsinh/teacher-room.js"></script>
-  <script src="hocsinh/batch-ui.js"></script>
+  <script src="hocsinh/qr-transfer.js"></script><script src="hocsinh/qr-reader.js"></script><script src="hocsinh/contest.js"></script><script src="hocsinh/batch-ui.js"></script>
   <script src="js/select-bank.js"></script>
   <script src="ban-chay-python.js?v=review-20261231" defer></script>
 </body>

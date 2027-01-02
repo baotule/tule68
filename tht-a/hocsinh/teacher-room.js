@@ -12,11 +12,12 @@ const timing=()=>{
  $('roomMinutes').disabled=$('roomStarts').disabled=field.value==='practice';
  clear();
 };
-for(const id of ['roomMinutes','roomStarts'])$(id).addEventListener('input',clear);
+for(const id of ['roomMinutes','roomStarts','contestName','contestClasses'])$(id).addEventListener('input',clear);
 field.addEventListener('change',timing);
 $('makeStudentRoom').onclick=()=>{
  const exam=window.THTApp?.state?.currentExam;
  $('roomKey').value=makeKey();$('roomMinutes').value=Math.min(240,Math.max(1,Number(exam?.duration)||60));
+ $('contestName').value='';$('contestClasses').value='';
  field.value=exam?.source==='sample'?'exam':'practice';$('roomStarts').value='';timing();
  $('roomMakeLink').hidden=location.protocol==='file:';
  dialog.showModal();
@@ -88,6 +89,10 @@ $('roomMakeLink').onclick=()=>{
   }
   if(!code)throw Error(externalError);
   const short=new URL('hs/',location.href);const direct=new URL(short.href);direct.hash='ma='+code;
+  if($('contestName').value.trim()){
+   if(starts===null)throw Error('Hội thi cần chế độ Vào thi và giờ mở chung.');
+   THTContest.register(actual,$('contestName').value.trim(),$('contestClasses').value);
+  }
   published={room:actual,code,short,direct};window.THTBatchFormat?.register(actual);
   $('roomDisplayCode').textContent=code;
   $('roomShort').href=short.href;$('roomShort').textContent=short.host+short.pathname;

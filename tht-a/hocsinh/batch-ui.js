@@ -54,6 +54,7 @@ function refresh(){
  if(roundId)$('roundList').value=roundId;
 }
 function write(){
+ window.THTContest.invalidate();
  refresh();
  try{
   if(unreadable)throw Error();
@@ -90,6 +91,7 @@ $('importRounds').onchange=async e=>{
  e.target.value='';
 };
 refresh();
+window.THTContest.setup(()=>rounds,add);
 function duration(row){return row.started?String(Math.floor((row.finished-row.started)/60000))+' phút '+Math.floor((row.finished-row.started)%60000/1000)+' giây':'Chưa bắt đầu';}
 const note=row=>rows.filter(r=>r.roomId===row.roomId&&r.candidate.toUpperCase()===row.candidate.toUpperCase()).length>1?'Trùng mã học sinh':'';
 const stage=row=>row.reason==='submitted'?'Đã chốt':'Hết giờ';
@@ -171,10 +173,11 @@ files.addEventListener('change',()=>{add([...files.files]);files.value='';});
 drop.addEventListener('dragover',e=>{e.preventDefault();if(!working)e.dataTransfer.dropEffect='copy';});
 drop.addEventListener('drop',e=>{e.preventDefault();add([...e.dataTransfer.files]);});
 $('batchHistory').onclick=()=>document.querySelector('[data-tab="history"]').click();
-$('batchClear').onclick=()=>{roundId=null;$('roundName').value='';rows=[];loadedRooms.clear();max=0;count=0;say('Đã xóa bài và kết quả khỏi phiên này.');render();};
+$('batchClear').onclick=()=>{if(window.THTContest.isScanning()){say('Đang đọc QR. Hãy chờ đọc xong.');return;}roundId=null;$('roundName').value='';rows=[];loadedRooms.clear();max=0;count=0;say('Đã xóa bài và kết quả khỏi phiên này.');render();};
 $('batchStop').onclick=()=>{working=false;worker?.close();say('Đã dừng. Các kết quả đã chấm vẫn còn.');};
 $('batchRun').onclick=async()=>{
   if(working)return;
+  if(window.THTContest.isScanning()){say('Đang đọc QR. Hãy chờ đọc xong rồi chấm.');return;}
   const state=window.THTApp?.state, exam=state?.currentExam;
   // Giữ nguyên đợt có kết quả, kể cả khi lần mới bị dừng giữa bài.
   if(rows.some(r=>r.report)){

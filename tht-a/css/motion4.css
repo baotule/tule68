@@ -64,6 +64,10 @@ html[data-still] :is(.rise,.reveal){opacity:1!important;transform:none!important
 #classChart section>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 html[data-still] .dots4 i{display:none}html[data-still] .dots4:before{content:'●'}
 @media(prefers-reduced-motion:reduce){.dots4 i{display:none}.dots4:before{content:'●'}}
+#batchGrader details.card>summary{display:list-item;position:relative;min-height:46px;line-height:46px;cursor:pointer;font-weight:700;z-index:1}
+#batchGrader details.card:active,#batchGrader summary:active,#batchGrader:active{transform:none}
+#contest input,#contest select,#contest label{max-width:100%;min-width:0}
+#rankingDialog{max-height:95dvh;overflow:auto}
 html:root{--round-size:46px}
 body .a-controls>:is(a,button) svg.ic,body .a-controls .theme-round svg{width:22px;height:22px}
 body .a-head .brand,body .input,body .select,body .skip,body summary,body input:not([type=checkbox],[type=radio],[type=file],[type=hidden]),body select{min-height:46px}

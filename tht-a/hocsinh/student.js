@@ -372,11 +372,35 @@
     font=Math.max(12,Math.min(24,font+d));document.querySelector('.editor').style.setProperty('--editor-font',font+'px');syncEditorScroll();
   };
   $('downloadPy').onclick=()=>{tick();if(attempt.closed)return;syncDraft();saveBlob(attempt.drafts[active]||'',room.tasks[active].filename,'text/x-python');};
-  $('exportFinal').onclick=()=>{
+  function submission(){
     const data={format:'tht-a-bai-lam',version:1,roomId:room.id,examCode:room.code,candidate:attempt.candidate||'A',
       ...(person?{studentName:person.name,className:person.className}:{}),
       started:attempt.started||null,finished:attempt.closed,reason:attempt.reason,authority:'client',
       answers:room.tasks.map((t,i)=>({task:i+1,filename:t.filename,code:attempt.drafts[i]||''}))};
+    return data;
+  }
+  let qrSession=0;
+  $('showTransfer').onclick=async()=>{
+    const version=++qrSession,box=$('transferBody');
+    box.replaceChildren();$('transferDialog').showModal();
+    try{
+      const parts=await THTTransfer.encode(submission());
+      if(version!==qrSession||!$('transferDialog').open)return;
+      let page=0;
+      const title=append(box,'p',''),img=append(box,'img');
+      img.alt='Mã QR bài làm cho giáo viên';img.style.cssText='width:min(68vh,100%);image-rendering:pixelated';
+      const prev=append(box,'button','Phần trước'),next=append(box,'button','Phần sau');
+      function draw(){
+        const qr=window.qrcode(0,'L');qr.addData(parts[page]);qr.make();
+        img.src=qr.createDataURL(4,16);title.textContent='Phần '+(page+1)+' / '+parts.length+' · Chỉ đưa mã cho giáo viên.';
+        prev.disabled=!page;next.disabled=page===parts.length-1;
+      }
+      prev.onclick=()=>{page--;draw()};next.onclick=()=>{page++;draw()};draw();
+    }catch{box.textContent='Không tạo được QR hoặc bài quá dài. Em hãy tải tệp JSON.';}
+  };
+  $('transferDialog').onclose=()=>{qrSession++;$('transferBody').replaceChildren()};
+  $('exportFinal').onclick=()=>{
+    const data=submission();
     saveBlob(JSON.stringify(data,null,2),'bai-lam-'+room.id.slice(0,30)+'-'+data.candidate+'.json','application/json');
   };
   window.addEventListener('storage',ev=>{
