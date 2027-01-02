@@ -198,7 +198,7 @@
 
   function switchTheme(pref, persist = true) {
     const root = document.documentElement;
-    const canMove = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const canMove = !document.documentElement.hasAttribute('data-still') && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (themeSwap) {
       themeSwap.transition.skipTransition();
       themeSwap = null;

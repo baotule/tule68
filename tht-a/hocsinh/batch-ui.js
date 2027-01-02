@@ -103,6 +103,11 @@ function cells(row,format=false){
 function render(){
   $('ledger').disabled=working;
   out.replaceChildren();const has=rows.length>0;
+  if(!working){
+    $('gradePath').replaceChildren();$('classPath').replaceChildren();
+    const complete=rows.filter(r=>r.report&&!r.error);
+    if(complete.length)Motion4.progress($('classPath'),complete.length,rows.length,complete.map(r=>r.report.every(x=>x.results.length&&x.results.every(v=>v.verdict==='AC'))));
+  }else $('classChart').replaceChildren();
   $('batchRun').disabled=!has||working;$('batchStop').disabled=!working;
   $('batchClear').disabled=!has||working;files.disabled=working;
   $('batchCsv').disabled=working||!has;$('batchPrint').disabled=$('batchCsv').disabled;
@@ -177,6 +182,7 @@ $('batchRun').onclick=async()=>{
     $('roundName').value='Chấm lại · '+new Date().toLocaleString('vi-VN');
   }
   rows=rows.map(({report,max,error,...submission})=>({...submission,error:'Chưa chấm'}));
+  $('classPath').replaceChildren();Motion4.progress($('gradePath'),0,1,[],'load');
   working=true;save();render();say('Đang nạp Python và đối chiếu mã phòng…');
   try{
     const known=F.savedRooms(),cache=new Map();
@@ -209,7 +215,9 @@ $('batchRun').onclick=async()=>{
           if(!problem.tests?.length)throw Error('Bài '+(i+1)+' không có bộ test chấm cuối.');
           const result=await window.THTGrader.gradeProblem(problem,a.code,{points,timeLimitMs:Number(state.settings.timeLimitMs)||1500,run:worker.run,
             onTestDone:(passes,total)=>Motion4.progress($('gradePath'),passes.length,total,passes),
-            onProgress:(c,t)=>say('Đang chấm '+(ix+1)+'/'+rows.length+' · '+row.candidate+' · Bài '+(i+1)+' · Test '+c+'/'+t)});
+            onProgress:(c,t)=>{
+             if(c===1)Motion4.progress($('gradePath'),0,t,[],'read');
+             say('Đang chấm '+(ix+1)+'/'+rows.length+' · '+row.candidate+' · Bài '+(i+1)+' · Test '+c+'/'+t);}});
           if(!result.total)throw Error('Không nạp được bộ test bài '+(i+1)+'.');
           report.push({score:result.score,results:result.results.map(({label,subtest,verdict,error,actual,expected})=>({label,subtest,verdict,error:verdict==='WA'?window.explainOutput(label,actual,expected):error}))});
         }

@@ -125,7 +125,7 @@ async function run(){
   await p.reload();await p.locator('#workspace').waitFor();
   assert.match(await p.locator('#code').inputValue(),/a \+ b/);
   assert.deepEqual(outgoing,[]);
-  await p.locator('#submit').click();await p.locator('#confirmSubmit button[value=submit]').click();
+  await p.locator('#submit').click();await p.getByText('Xác nhận từng bước').click();await p.getByText('Chốt bài ngay').click();
   let pending=p.waitForEvent('download');await p.locator('#exportFinal').click();
   let saved=JSON.parse(fs.readFileSync(await (await pending).path(),'utf8'));
   assert.equal(saved.answers[1].code,'print(3)');assert.equal(saved.candidate,'A07');

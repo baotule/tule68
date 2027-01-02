@@ -48,7 +48,7 @@ function move(n,frames,ms=320){
  n._motion?.cancel();n._motion=n.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.85,.32,1.05)'});
 }
 function slide(n,d=1){move(n,[{transform:'translateX('+d*5+'px)',opacity:.35},{transform:'none',opacity:1}])}
-const selector='button,a.btn,.card,.panel,.tile,.level-opt,.cat-pill,.chip,.prob-card,.exam-card,.history-item,.w-author-card,.w-hero-box,.w-quote,.case,.badge,tr,summary,.seg-btn,[role=tab],[class$="-card"]';
+const selector='button,a.btn,.card,.panel,.tile,.level-opt,.cat-pill,.chip,.prob-card,.exam-card,.history-item,.hist-item,.w-pill,.bank-combo-option,.prob-mini,.a-file-label,.w-author-card,.w-hero-box,.w-quote,.case,.badge,tr,summary,.seg-btn,[role=tab],[class$="-card"]';
 function sweep(e,enter){
  const n=e.target.closest(selector);if(!n||n.contains(e.relatedTarget)||reduced()||e.pointerType==='touch')return;
  const r=n.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -88,7 +88,7 @@ function progress(parent,done,total,passes=[],stage='run'){
  if(done>1)move(svg.children[1],[{strokeDasharray:'190',strokeDashoffset:190-(done-2)*step},{strokeDasharray:'190',strokeDashoffset:190-(done-1)*step}],190);
 }
 function chart(parent,rows){
- parent.replaceChildren();const graded=rows.filter(r=>r.report);
+ parent.replaceChildren();const graded=rows.filter(r=>r.report&&!r.error);
  if(!graded.length){el(parent,'p','Chưa có điểm để tổng hợp.');return;}
  const table=el(parent,'table'),body=el(table,'tbody');
  function line(name,value){const tr=el(body,'tr');el(tr,'th',name);el(tr,'td',value);return tr}

@@ -177,9 +177,29 @@
     const names=['read','write','result'],old=names.indexOf($('workspace').dataset.pane);
     $('workspace').dataset.pane=key;
     if(old!==names.indexOf(key)&&innerWidth<900)Motion4.slide(document.querySelector('.work-grid'),Math.sign(names.indexOf(key)-old));
-    for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-selected',String(b.dataset.view===key));
+    for(const b of document.querySelectorAll('[data-view]')){
+      b.setAttribute('aria-selected',String(b.dataset.view===key));b.tabIndex=b.dataset.view===key?0:-1;
+    }
   }
-  for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>pane(b.dataset.view);
+  const viewTabs=[...document.querySelectorAll('[data-view]')];
+  const narrow=matchMedia('(max-width:899px)');
+  function tabRoles(){
+    for(const [i,selector] of ['.question','.editor','.result-section'].entries()){
+      const tab=viewTabs[i],panel=document.querySelector(selector);
+      panel.id='panel-'+tab.dataset.view;tab.id='tab-'+tab.dataset.view;tab.setAttribute('aria-controls',panel.id);
+      if(narrow.matches){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);}
+      else{panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');}
+    }
+  }
+  tabRoles();narrow.addEventListener('change',tabRoles);
+  viewTabs.forEach((b,i)=>{
+    b.onclick=()=>pane(b.dataset.view);
+    b.onkeydown=e=>{
+      const dest={Home:0,End:2,ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3}[e.key];
+      if(dest===undefined)return;
+      e.preventDefault();viewTabs[dest].click();viewTabs[dest].focus();
+    };
+  });
   function testMode(value){
     custom=value;$('customBox').hidden=!value;
     $('examplesMode').setAttribute('aria-pressed',String(!value));
@@ -242,7 +262,7 @@
           const trace=append(c,'details');append(trace,'summary','Chi tiết lỗi');append(trace,'pre',String(x.error).slice(0,2300),'run-hint');
         }
       });
-    }catch(e){if(ticket===runId&&room===current&&!attempt.closed)$('result').textContent=e.message;}
+    }catch(e){if(ticket===runId&&room===current&&!attempt.closed){$('path4').replaceChildren();$('result').textContent=e.message;}}
     finally{if(ticket===runId&&room===current){busy=false;$('halt').hidden=true;testMode(custom);}}
   };
   function finish(reason){
@@ -412,7 +432,7 @@
   let schoolTimer=null, quotePaused=false, quoteHover=false;
   function syncSchoolCycle(){
     clearTimeout(schoolTimer);schoolTimer=null;
-    const reduced=motion.matches;
+    const reduced=motion.matches||document.documentElement.hasAttribute('data-still');
     const control=$('pauseSchoolSaying');
     control.hidden=reduced;
     control.dataset.paused=String(quotePaused);
@@ -429,6 +449,7 @@
   $('pauseSchoolSaying').onclick=()=>{quotePaused=!quotePaused;syncSchoolCycle();};
   document.addEventListener('visibilitychange',syncSchoolCycle);
   motion.addEventListener?.('change',syncSchoolCycle);
+  new MutationObserver(syncSchoolCycle).observe(document.documentElement,{attributes:true,attributeFilter:['data-still']});
   renderSchoolSaying();syncSchoolCycle();
   const demoCode=['def so_sanh(a, b):','    if a == b:','        print("Hai số bằng nhau")','    else:','        print(max(a, b))','','so_sanh(7, 7)'].join('\n');
   let shown=demoCode.length, stay=0;
@@ -440,7 +461,7 @@
   project(shown);
   motion.addEventListener?.('change',()=>{shown=demoCode.length;stay=0;project(shown);});
   setInterval(()=>{
-    if(motion.matches||document.hidden||$('entryStage').hidden)return;
+    if(motion.matches||document.documentElement.hasAttribute('data-still')||document.hidden||$('entryStage').hidden)return;
     if(shown===demoCode.length){if(++stay<76)return;shown=0;stay=0;}
     else shown=Math.min(demoCode.length,shown+2);
     project(shown);

@@ -58,3 +58,16 @@ Dùng sự kiện ủy quyền cho phần tử tạo sau. Vào 320 ms, ra 190 ms
 - gv 390 px [Sáng](docs/theme-motion/gv390light.jpg) · [Tối](docs/theme-motion/gv390dark.jpg)
 - gv 820 px [Sáng](docs/theme-motion/gv820light.jpg) · [Tối](docs/theme-motion/gv820dark.jpg)
 - gv 1440 px [Sáng](docs/theme-motion/gv1440light.jpg) · [Tối](docs/theme-motion/gv1440dark.jpg)
+
+### Vòng kiểm tra bổ sung ở 360 × 740
+Chromium, hồ sơ trống, test-access.cjs đọc màu chữ và nền đặc từ getComputedStyle, gồm bảng gốc và sáu chủ đề, Sáng và Tối. Chỉ tính khi truy được nền đặc, không suy ra màu từ gradient hay ảnh.
+
+| Màn | Số phép đo | Tương phản thấp nhất |
+|---|---:|---:|
+| Sảnh giáo viên | 42 | 6,22 |
+| Soạn đề | 98 | 6,22 |
+| Sảnh học sinh | 70 | 6,04 |
+| Viết mã | 112 | 5,13 |
+| Kết quả | 98 | 5,50 |
+
+Nâng vùng chạm thanh trên từ 36 lên 46 px. Các nút, liên kết, trường văn bản, select và summary hiển thị được đo ở năm màn đều ít nhất 46 × 46. Chưa tính file input ẩn, checkbox, radio hoặc mọi hộp thoại. Kiểm phím mũi tên đổi tab, Escape rồi Tab rời trình soạn, giảm chuyển động hệ thống, công tắc và giữ phím chốt. Chạy Python, thấy kết quả ở tốc độ CPU giả lập 4× chậm hơn. Không suy ra tốc độ khung hình hay kết quả trên máy thật.
