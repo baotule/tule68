@@ -5,7 +5,7 @@
   const U = global.THTUtils;
   const G = global.THTGrader;
   const M = global.THT_META;
-  const { t, label, paint: translate, toggle, setLang, locale } = global.THTI18n;
+  const { t, label, paint: translate, toggle, locale } = global.THTI18n;
   const X=global.THTExternal, XUI=global.THTExternalUI;
   const sampleExam=X.sample(global.THT_SAMPLE_0312);
   const external=exam=>exam?.source==='sample'||exam?.source==='external';
@@ -496,22 +496,7 @@
         const on = state.cfg.cats.indexOf(c.id) !== -1;
         html += '<button type="button" class="cat-pill' + (on ? ' on' : '') + '" data-cat-pick="' + c.id + '">' + U.esc(c.name) + '</button>';
       });
-      // Giữ nguyên nút chủ đề để bảo toàn tiêu điểm, vị trí cuộn và chuyển động.
-      const existing = Array.from(catWrap.children);
-      const choices = [{id:'ALL',name:'Trộn tất cả',on:allOn}].concat(M.categories.map(function(c){
-        return {id:c.id,name:c.name,on:state.cfg.cats.indexOf(c.id)!==-1};
-      }));
-      const same = existing.length === choices.length && existing.every(function(b,i){
-        return b.getAttribute('data-cat-pick') === String(choices[i].id) && b._sourceName === choices[i].name;
-      });
-      if(same){
-        existing.forEach(function(b,i){
-          if(b.classList.contains('on') !== choices[i].on)b.classList.toggle('on',choices[i].on);
-        });
-      }else{
-        catWrap.innerHTML = html;
-        Array.from(catWrap.children).forEach(function(b,i){b._sourceName=choices[i].name;});
-      }
+      catWrap.innerHTML = html;
     }
   }
 
@@ -565,7 +550,6 @@
     });
     html += '</div>';
     wrap.innerHTML = html;
-    global.Motion5?.inkMarks(wrap);
   }
 
   function renderExamPaper() {
@@ -632,7 +616,6 @@
       (global.THT_QR_DATA_URL ? '<div class="ep-qr-screen no-print" title="Khi in, mã QR nằm ở góc phải chân trang cuối"><img alt="QR tác giả" src="' + global.THT_QR_DATA_URL + '"></div>' : '') +
       '</div>';
     wrap.innerHTML = html;
-    global.Motion5?.inkMarks(wrap);
   }
 
   function renderAnswerKey() {
@@ -803,7 +786,7 @@
         onlyExamples: onlyExamples,
         points: pts,
         timeLimitMs: Number(state.settings.timeLimitMs) || 1500,
-        onTestDone: (passes,total)=>{ Motion4.progress(resBox,passes.length,total,passes); if(total>0&&passes.length===total&&passes.every(Boolean)) global.Motion5?.confetti(resBox); },
+        onTestDone: (passes,total)=>Motion4.progress(resBox,passes.length,total,passes),
         onProgress: function (cur, tot) {
           const el = document.getElementById('gradeProgress');
           if (el) el.textContent = t('Đang chấm {0}/{1} test...',cur,tot);
@@ -1325,10 +1308,7 @@
     if (tabId === 'grade') {
       updateEditorGutter();
     }
-    if (window.scrollY > 0) {
-      const still = document.documentElement.hasAttribute('data-still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function enterApp(opts) {
@@ -1391,11 +1371,9 @@
   }
 
   function bindEvents() {
-    $('aTheme').addEventListener('click', () => {
-      switchTheme(appearance.nextMode(document.documentElement.dataset.themePref));
-    });
-    appearance.menu($('aPaletteBtn'), (code) => {
-      setLang(code);applyTheme(document.documentElement.dataset.themePref);updateLockUI();
+    appearance.menu($('aTheme'), switchTheme);
+    $('aLanguage').addEventListener('click',()=>{
+      toggle();applyTheme(document.documentElement.dataset.themePref);updateLockUI();
       renderAll(); sync.paint();
     });
     $('aHistorySearch').addEventListener('input',()=>{renderHistory();translate()});

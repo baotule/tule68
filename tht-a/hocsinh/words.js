@@ -28,13 +28,12 @@ const words={
 'Em đã viết mã cho tất cả các bài.':'You wrote code for every problem.',
 'Còn 1 phút hoặc ít hơn. Em kiểm tra và chốt bài nhé.':'One minute or less remains. Check and submit your work.',
 'Còn tối đa 5 phút. Em nhớ kiểm tra bài nhé.':'Five minutes or less remain. Remember to check your work.',
-'Phần soạn thảo đã khóa. Tải bài để gửi cho giáo viên; trang này chưa tự gửi bài lên Drive.':'Editing is locked. Download your work to give to your teacher; it is not sent to Drive automatically.',
-'Chủ đề':'Themes','Ngôn ngữ':'Language','Chọn nhanh lớp (hoặc tự gõ bên dưới)':'Quick class picker (or type below)','Chọn nhanh lớp':'Quick class picker','Đề bài':'Problem','Gợi ý & Lưu ý':'Hints & Notes','Lời nhắc làm bài':'Coding reminders','Đọc kỹ dữ liệu vào và kết quả ví dụ trước khi viết mã.':'Read the sample input and output carefully before writing code.','Dùng Chạy ví dụ để kiểm tra trước khi chốt bài.':'Use Run examples to test before finalizing.'
+'Phần soạn thảo đã khóa. Tải bài để gửi cho giáo viên; trang này chưa tự gửi bài lên Drive.':'Editing is locked. Download your work to give to your teacher; it is not sent to Drive automatically.'
 };
 const reverse=Object.fromEntries(Object.entries(words).map(([v,e])=>[e,v]));
 const key='tht-a1-language';
 let lang='vi';try{lang=root.localStorage.getItem(key)==='en'?'en':'vi';}catch(_){}
-const excluded='textarea,pre,code,.brand,[data-no-i18n],#question,#schoolNote,#gateTitle,#roomTitle,#filename,#points';
+const excluded='textarea,pre,code,#question,#schoolNote,#gateTitle,#roomTitle,#filename,#points';
 function translate(sub){
   const dictionary=lang==='en'?words:reverse;
   const patch=s=>{const x=s.trim();return dictionary[x]?s.replace(x,dictionary[x]):s;};
@@ -47,18 +46,14 @@ function translate(sub){
     const y=it.getAttribute(a);if(y!==null&&patch(y)!==y)it.setAttribute(a,patch(y));
   }
 }
-let onChange=null;
-function refresh(){document.documentElement.lang=lang;translate(document.body);onChange?.();}
-function setLang(code){lang=code==='en'?'en':'vi';try{root.localStorage.setItem(key,lang);}catch(_){}refresh();}
-function getLang(){return lang;}
 function setup(btn,changed){
-  onChange=changed||null;
-  if(btn)btn.onclick=()=>setLang(lang==='vi'?'en':'vi');
+  const refresh=()=>{document.documentElement.lang=lang;btn.textContent=lang.toUpperCase();translate(document.body);changed?.();};
+  btn.onclick=()=>{lang=lang==='vi'?'en':'vi';try{root.localStorage.setItem(key,lang);}catch(_){}refresh();};
   root.addEventListener('storage',e=>{if(e.key===key){lang=e.newValue==='en'?'en':'vi';refresh();}});
   new MutationObserver(list=>{if(lang!=='en')return;for(const r of list){
     if(r.type==='characterData')translate(r.target);else for(const n of r.addedNodes)translate(n);
   }}).observe(document.body,{childList:true,subtree:true,characterData:true});
   refresh();
 }
-root.THTStudentWords={setup,setLang,getLang,key};
+root.THTStudentWords={setup,key};
 })(window);
