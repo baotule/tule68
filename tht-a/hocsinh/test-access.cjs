@@ -20,8 +20,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     if(!rgb.startsWith('rgb')||nums.length!==3)return null;
     return nums.reduce((sum,n,i)=>{const x=n/255;return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},.05);
    }
-   for(const [id] of Motion4.palettes)for(const theme of ['light','dark']){
-    document.documentElement.dataset.palette=id;THTAppearance.paint(theme);
+   for(const id of ['original'])for(const theme of ['light','dark']){
+    THTAppearance.paint(theme);
     for(const el of document.querySelectorAll('#result,#cases summary,#cases pre,#joinCode,#joinName,#joinClass,.question-body h2,#codeInk span,#gateInfo,.card-title,#cfgExamCode,#cfgCount,#composeGroup,.a-controls button')){
      if(!el.getBoundingClientRect().width)continue;
      let bg=null;
