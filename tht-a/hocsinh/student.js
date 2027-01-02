@@ -91,15 +91,35 @@
     });
     append(body,'h2',p.title);
     if(typeof p.largeLimit==='boolean')append(body,'strong',p.largeLimit?'Đội tuyển nâng cao':'Tiểu học');
-    $('path4').replaceChildren();$('trial').value=trials.get(active)||'';$('outcome').textContent='';$('halt').hidden=true;append(body,'p',p.story);card(body,'Yêu cầu',p.requirement);card(body,'Dữ liệu vào',p.inputDesc);
-    card(body,'Kết quả',p.outputDesc);card(body,'Ràng buộc',p.constraints);
+    $('path4').replaceChildren();$('trial').value=trials.get(active)||'';$('outcome').textContent='';$('halt').hidden=true;
+    const xbar=append(body,'div',undefined,'m5-xfade-bar');xbar.setAttribute('role','tablist');
+    const tabDe=append(xbar,'button','Đề bài','m5-xfade-btn');tabDe.type='button';tabDe.setAttribute('role','tab');tabDe.setAttribute('aria-selected','true');
+    const tabNote=append(xbar,'button','Gợi ý & Lưu ý','m5-xfade-btn');tabNote.type='button';tabNote.setAttribute('role','tab');tabNote.setAttribute('aria-selected','false');
+    const paneDe=append(body,'div',undefined,'m5-xfade-pane');
+    const paneNote=append(body,'div',undefined,'m5-xfade-pane');paneNote.hidden=true;
+    const setTab=which=>{
+      const isDe=which==='de';
+      paneDe.hidden=!isDe;paneNote.hidden=isDe;
+      tabDe.setAttribute('aria-selected',String(isDe));
+      tabNote.setAttribute('aria-selected',String(!isDe));
+    };
+    tabDe.onclick=()=>setTab('de');tabNote.onclick=()=>setTab('note');
+    append(paneDe,'p',p.story);card(paneDe,'Yêu cầu',p.requirement);card(paneDe,'Dữ liệu vào',p.inputDesc);
+    card(paneDe,'Kết quả',p.outputDesc);card(paneDe,'Ràng buộc',p.constraints);
     p.examples.forEach((e,i)=>{
-      const d=append(body,'details');d.open=i===0;append(d,'summary','Ví dụ '+(i+1));
+      const d=append(paneDe,'details');d.open=i===0;append(d,'summary','Ví dụ '+(i+1));
       const g=append(d,'div',undefined,'example');
       for(const [title,val] of [['Dữ liệu vào',e.input],['Kết quả',e.output]]){const v=append(g,'div');append(v,'strong',title);append(v,'pre',val);}
       if(e.explanation)append(d,'p',e.explanation);
     });
-    if(room.notes.length){const d=append(body,'details');append(d,'summary','Yêu cầu chung');const ul=append(d,'ul');room.notes.forEach(n=>append(ul,'li',n));}
+    const noteCard=append(paneNote,'div',undefined,'card');
+    append(noteCard,'h3','Lời nhắc làm bài');
+    const ul=append(noteCard,'ul');
+    append(ul,'li','Đọc kỹ dữ liệu vào và kết quả ví dụ trước khi viết mã.');
+    append(ul,'li','Dùng Chạy ví dụ để kiểm tra trước khi chốt bài.');
+    if(room.notes.length){room.notes.forEach(n=>append(ul,'li',n));}
+    p.examples.forEach((e,i)=>{if(e.explanation)append(ul,'li','Ví dụ '+(i+1)+': '+e.explanation);});
+    window.Motion5?.inkMarks(paneDe);
     $('points').textContent=p.points+' điểm';$('filename').textContent=p.filename;
     $('code').value=attempt.drafts[active]||'';updateLines();
     testMode(custom);$('cases').replaceChildren();
@@ -243,6 +263,7 @@
       $('result').textContent=passed+'/'+results.length+' ví dụ đúng · Không phải điểm chấm cuối';
       const label={AC:'Đúng',WA:'Chưa đúng',TLE:'Quá thời gian (TLE)',RE:'Lỗi Python'};
       $('outcome').textContent=passed===results.length?'Đúng':'Chưa đúng';
+      if(results.length>0&&passed===results.length)window.Motion5?.confetti($('run'));
       results.forEach((x,i)=>{
         const c=append($('cases'),'details',undefined,'case '+(x.verdict==='AC'?'pass':'fail'));
         c.open=i===(passed===results.length?0:results.findIndex(v=>v.verdict!=='AC'));
@@ -419,12 +440,18 @@
     const label=(en?'Theme: ':'Giao diện: ')+labels[i];
     btn.setAttribute('aria-label',label);btn.title=label;
   }
-  appTheme.menu($('theme'),mode=>{
+  $('theme').addEventListener('click',()=>{
     $('theme').classList.add('theme-moving');
-    appearance=mode;
+    appearance=appTheme.nextMode(appearance);
     appTheme.save(appearance);
     renderTheme();
   });
+  appTheme.menu($('themeMenuBtn'),code=>{
+    window.THTStudentWords.setLang(code);
+    renderTheme();
+  });
+  window.Motion5?.classWheel($('joinClass'));
+  window.Motion5?.classWheel($('gateClass'));
   appTheme.watch(pref=>{if(appearance!==pref){appearance=pref;renderTheme();}},renderTheme);
   renderTheme();
 
@@ -491,7 +518,7 @@
     project(shown);
   },78);
   $('teacherLink').hidden=fromFile;
-  window.THTStudentWords.setup($('studentLang'),()=>{caretInfo();renderTheme();});
+  window.THTStudentWords.setup(null,()=>{caretInfo();renderTheme();});
   if(q.has('ma')&&!fromFile){$('joinCode').value=q.get('ma');$('joinName').focus();}
   else if(q.has('room')){try{load(R.decode(q.get('room')));}catch(e){err(e.message);}}
   else if(window.THT_PACK_ROOM)load(R.normalize(window.THT_PACK_ROOM));

@@ -1,20 +1,26 @@
 (function(){
 'use strict';
 const doc=document,html=doc.documentElement,$=id=>doc.getElementById(id);
+// Mặc định (Vở ô li E) + 4 chủ đề tùy chọn (đã bỏ Giấy kẻ ô học trò và Ngân hà dịu mắt).
 const palettes=[
- ['original','Giao diện gốc','f2f5fb ffffff 16244a 5a6989 1d4aa8','0f1729 17223a e8eef9 93a2c2 6ea0f5'],
- ['dawn','Bình minh','fff8ee fffdf8 3b281c 6e5344 a3410e','231911 35261e fff3df e3c3a8 ffb075'],
- ['bamboo','Rừng tre','f1f6e8 fcfdf5 1e3324 465e49 2d652d','101f16 1e3324 efffea b9d5b4 9ae08b'],
- ['sea','Biển xanh','ecf7f8 f8fefe 123442 3f5f6a 096775','09232d 123442 e4fbff acd4dc 74deed'],
- ['grid','Giấy kẻ ô học trò','fbf8ee fffef8 263657 4d5872 31528a','171f33 263657 fffef8 c4d3ec 99c9ff'],
- ['chalk','Bảng đen phấn trắng','f3f5ef ffffff 1f332d 465b53 254f43','102923 193d33 f3fff4 c0dbce 97eac8'],
- ['stars','Ngân hà dịu mắt','f3f2fb fdfcff 2c2b50 555475 4d458f','191833 2c2b50 f5f3ff d1cfee c2baff']
+ ['original','Mặc định','faf4e6 fffdf7 16244a 525d76 19449e','181613 23201b f6efe2 c4b8a5 7eb0ff','Default'],
+ ['dawn','Bình minh','fff5e8 fffdf9 352115 6e4f3c a3410e','1f1610 2c2018 fff2df d4b698 ffb075','Sunrise'],
+ ['bamboo','Rừng tre','eef5e7 fbfdf7 1a3021 465e49 1f5e36','101d15 1a2c20 ecfaec accba9 8be09e','Bamboo'],
+ ['sea','Biển xanh','e9f5f7 f9fefe 11303d 3d5d69 0b6070','0b1e27 132d39 e4f8fc a1cdd7 72dce9','Blue sea'],
+ ['chalk','Bảng đen phấn trắng','f1f4ee fcfdf9 1b2f29 465b53 235043','10251f 18362e f0fbf2 b6d6c3 8ee5c2','Blackboard']
 ];
 const paletteKey='tht-a:palette-v1',reduceKey='tht-a:reduce-v1';
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 function load(){
- html.dataset.palette=palettes.find(p=>p[0]===read(paletteKey))?.[0]||'original';
+ const raw=read(paletteKey);
+ const found=palettes.find(p=>p[0]===raw)?.[0];
+ if(!found){
+  html.dataset.palette='original';
+  if(raw==='grid'||raw==='stars')save(paletteKey,'original');
+ }else{
+  html.dataset.palette=found;
+ }
  html.toggleAttribute('data-still',read(reduceKey)==='1');
 }
 load();
@@ -25,23 +31,39 @@ function el(parent,tag,label,cls){
  if(cls)n.className=cls;if(tag==='button')n.type='button';parent.append(n);return n;
 }
 function options(panel){
+ const en=html.lang==='en';
  const box=el(panel,'section',null,'paletteOptions');
- el(box,'b','Chủ đề màu');
+ el(box,'b',en?'4 optional themes':'4 chủ đề màu tùy chọn');
  const row=el(box,'div',null,'swatches');
- for(const [id,name,light,dark] of palettes){
+ for(const [id,name,light,dark,enName] of palettes){
   const btn=el(row,'button',null,'sample4');
+  btn.dataset.paletteChoice=id;
   const colors=(html.dataset.theme==='dark'?dark:light).split(' ');
-  const sw=el(btn,'i');sw.style.cssText='background-color:#'+colors[0]+';border-color:#'+colors[4]+';color:#'+colors[1];
-  el(btn,'span',id==='original'?'Về giao diện gốc':name);
+  const sw=el(btn,'i');sw.style.cssText='display:inline-block;width:18px;height:18px;border-radius:50%;flex:0 0 18px;border:1.5px solid #'+colors[2]+';background:linear-gradient(135deg,#'+colors[0]+' 48%,#'+colors[4]+' 52%)';
+  el(btn,'span',en?enName:name);
   btn.setAttribute('aria-pressed',String(html.dataset.palette===id));
   btn.onclick=()=>{
    save(paletteKey,id);html.dataset.palette=id;
    for(const b of row.children)b.setAttribute('aria-pressed',String(b===btn));
-   if(!reduced())sw.animate([{transform:({dawn:'translateY(8px)',sea:'translateX(-8px)',grid:'rotateY(80deg)',chalk:'scaleX(.1)',stars:'scale(.25)',bamboo:'rotate(-40deg)'})[id]||'scale(.9)',opacity:.4},{transform:'none',opacity:1}],350);
+   if(!reduced())sw.animate([{transform:'scale(.65)',opacity:.4},{transform:'none',opacity:1}],260);
   };
  }
- const label=el(box,'label'),input=el(label,'input');input.type='checkbox';input.checked=html.hasAttribute('data-still');
- input.onchange=()=>{html.toggleAttribute('data-still',input.checked);save(reduceKey,input.checked?'1':'0')};label.append(' Giảm chuyển động');
+ const rmBtn=el(box,'button',null,'a-opt-btn a-reduce-btn');
+ rmBtn.id='btnReduceMotion';
+ const syncRm=()=>{
+  const on=html.hasAttribute('data-still');
+  rmBtn.setAttribute('aria-pressed',String(on));
+  rmBtn.replaceChildren();
+  el(rmBtn,'span',en?'Reduce motion':'Giảm chuyển động');
+  el(rmBtn,'span',on?(en?'On':'Đang bật'):(en?'Off':'Tắt'));
+ };
+ rmBtn.onclick=()=>{
+  const on=!html.hasAttribute('data-still');
+  html.toggleAttribute('data-still',on);
+  save(reduceKey,on?'1':'0');
+  syncRm();
+ };
+ syncRm();
 }
 function move(n,frames,ms=320){
  if(!n||reduced()||doc.hidden)return;
@@ -53,7 +75,6 @@ function slide(n,d=1){
  if(reduced()||doc.hidden)return;
  const distance=Math.sign(d)*Math.min(44,Math.round(innerWidth*.075));
  move(n,[{transform:'translateX('+distance+'px)',opacity:.45},{transform:'none',opacity:1}]);
- // Clip only the moving panel's parent, including during rapid tab changes.
  const frame=n.parentElement,animation=n._motion;
  if(!frame||!animation)return;
  frame.classList.add('slideFrame4');
@@ -65,22 +86,6 @@ function slide(n,d=1){
  }
  animation.finished.then(release,release);
 }
-const selector='button,a.btn,.card,.panel,.tile,.level-opt,.cat-pill,.chip,.prob-card,.exam-card,.history-item,.hist-item,.w-pill,.bank-combo-option,.prob-mini,.a-file-label,.w-author-card,.w-hero-box,.w-quote,.case,.badge,tr,summary,.seg-btn,[role=tab],[class$="-card"]';
-function sweep(e,enter){
- const n=e.target.closest(selector);if(!n||n.contains(e.relatedTarget)||reduced()||e.pointerType==='touch')return;
- const r=n.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- const shift=Math.abs(x)>Math.abs(y)?'translateX('+Math.sign(x)*100+'%)':'translateY('+Math.sign(y)*100+'%)';
- n._wash?.remove();
- const layer=el(n.closest('dialog')||doc.body,'div',null,'wash4');n._wash=layer;
- Object.assign(layer.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(n).borderRadius});
- const a=el(layer,'i'),frames=[{transform:shift},{transform:'none'}];
- move(a,enter?frames:frames.reverse(),190);
- if(!enter)a._motion?.finished.then(()=>layer.remove(),()=>{});
-}
-doc.addEventListener('pointerover',e=>sweep(e,true));
-doc.addEventListener('pointerout',e=>sweep(e,false));
-function clean(){doc.querySelectorAll('.wash4').forEach(n=>n.remove())}
-doc.addEventListener('scroll',clean,true);doc.addEventListener('click',clean,true);
 function progress(parent,done,total,passes=[],stage='run'){
  if(!parent||!Number.isInteger(total)||total<1||!Number.isInteger(done)||done<0||done>total)return;
  let n=parent.querySelector('.track4');
@@ -96,7 +101,6 @@ function progress(parent,done,total,passes=[],stage='run'){
  n.children[1].textContent=last?(ok?'Hoàn tất':'Cần xem lại'):'Còn '+(total-done)+' lượt';
  n.querySelector('svg')?.remove();
  const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 210 24');n.append(svg);
- // The left endpoint represents zero tests. Test k occupies k/total of the track.
  const position=k=>10+190*k/total;
  svg.innerHTML='<path d="M10 12H200" stroke="currentColor" opacity=".2"/><path d="M10 12H'+position(done)+'" stroke="currentColor" stroke-width="3"/>';
  const stride=Math.ceil(total/24);

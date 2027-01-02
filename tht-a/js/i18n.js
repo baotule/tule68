@@ -343,7 +343,16 @@ Dừng chấm|Stop grading
 Xuất CSV|Export CSV
 In / Lưu PDF|Print / Save PDF
 Xóa bài và kết quả|Clear submissions and results
-Cấp trường|School level`;
+Cấp trường|School level
+Chủ đề|Themes
+Ngôn ngữ|Language
+Hồ sơ soạn đề|Exam builder folder
+Tin học trẻ Bảng A|Youth Informatics · Division A
+Theo điểm|By score
+Theo thời gian|By time
+Theo lớp|By class
+Vẽ lại nét nhấn|Redraw highlights
+Giảm chuyển động|Reduce motion`;
  const dictionary=new Map(entries.split('\n').map(line=>line.split('|')));
  const key=window.THTPreview?.key('tht-a1-language')||'tht-a1-language', textNodes=new WeakMap(), attributes=new WeakMap();
  let en=false;
@@ -355,7 +364,7 @@ Cấp trường|School level`;
  }
  const label=(button,caption)=>{button.title=caption;button.setAttribute('aria-label',caption)};
  const locale=()=>en?'en-GB':'vi-VN';
- const excluded='script, style, pre, code, svg, blockquote, .exam-paper, #answerKeyContainer, .prob-story, [data-no-i18n], #printPages, [contenteditable]';
+ const excluded='script, style, pre, code, svg, blockquote, .brand, .exam-paper, #answerKeyContainer, .prob-story, [data-no-i18n], #printPages, [contenteditable]';
  const normalized=s=>s.trim().replace(/\s+/g,' ');
  function localize(value){
   const term=normalized(value);
@@ -396,6 +405,8 @@ Cấp trường|School level`;
    label(btn,en?'Switch to Vietnamese':'Chuyển sang tiếng Anh');
   }
  }
- function toggle(){en=!en;try{localStorage.setItem(key,en?'en':'vi')}catch{}paint()}
- global.THTI18n={t,label,locale,paint,toggle};
+ function setLang(code){en=(code==='en');try{localStorage.setItem(key,en?'en':'vi')}catch{}paint()}
+ function getLang(){return en?'en':'vi'}
+ function toggle(){setLang(en?'vi':'en')}
+ global.THTI18n={t,label,locale,paint,toggle,setLang,getLang};
 })(window);
