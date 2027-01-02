@@ -32,7 +32,7 @@ Các cặp chữ trên thẻ đạt 4,5:1, màu chính trên thẻ đạt 3:1 ch
 
 ### Bảy chuyển động
 1. Mười chấm báo trạng thái Python.
-2. Đường SVG và mốc từng test nhận kết quả qua iframe hoặc hàm gọi lại của bộ chấm. Lớp đông rút gọn số mốc hiển thị.
+2. Đường SVG và mốc từng test nhận kết quả qua iframe hoặc hàm gọi lại của bộ chấm. Điểm đầu biểu thị 0. Sau k trên n lượt, đường đi đến mốc k/n, kể cả 1/1. Lớp đông rút gọn số mốc hiển thị nhưng luôn giữ mốc vừa xong và mốc cuối.
 3. Phiếu xác nhận và phiếu điểm trượt từ khe.
 4. Giữ 900 ms, thả sớm hủy, hoặc xác nhận hai bước.
 5. Lớp màu vào và ra theo cạnh gần con trỏ.
@@ -46,7 +46,7 @@ Các cặp chữ trên thẻ đạt 4,5:1, màu chính trên thẻ đạt 3:1 ch
 | Bài, ngân hàng, lịch sử | .card, .panel, .prob-card, .exam-card, .history-item |
 | Điểm và kết quả | tr, summary, .case, .badge |
 
-Dùng sự kiện ủy quyền cho phần tử tạo sau. Vào 320 ms, ra 190 ms, lệch 40 ms, spring xấp xỉ bằng cubic-bezier. Giảm chuyển động qua hệ điều hành hoặc công tắc lưu cục bộ. Bài học từ thử nghiệm 360 px là hạ độ dịch ngang từ 18 xuống 5 px để tránh tràn khi hai lớp cùng chuyển. Không dùng thư viện mới. Ý tưởng phản hồi mềm và hệ token từ bản hướng dẫn thầy cung cấp về Emil và DESIGN.md. Chưa kiểm độc lập các kho tham khảo.
+Dùng sự kiện ủy quyền cho phần tử tạo sau. Vào 320 ms, ra 190 ms, lệch 40 ms, spring xấp xỉ bằng cubic-bezier. Giảm chuyển động qua hệ điều hành hoặc công tắc lưu cục bộ. Màn tới đi từ phải, màn trước từ trái. Dịch 7,5% chiều rộng cửa sổ, tối đa 44 px. Chỉ giới hạn phần tràn ngang của khung cha trong lúc chuyển, kể cả khi bấm liên tiếp. Không dùng thư viện mới. Ý tưởng phản hồi mềm và hệ token từ bản hướng dẫn thầy cung cấp về Emil và DESIGN.md. Chưa kiểm độc lập các kho tham khảo.
 
 ### Ảnh Chromium với dữ liệu giả
 - mau 390 px [Sáng](docs/theme-motion/mau390light.jpg) · [Tối](docs/theme-motion/mau390dark.jpg)
@@ -62,7 +62,7 @@ Dùng sự kiện ủy quyền cho phần tử tạo sau. Vào 320 ms, ra 190 ms
 ## Hội thi · bản nháp
 Tạo kỳ thi trong Phát đề cho học sinh. Chọn Vào thi, nhập giờ Việt Nam, tên và các khối/lớp. Phòng quyết định đề và giờ, bộ lọc lớp chỉ áp dụng khi tổng hợp. Chấm và duyệt trên máy giáo viên. Tên, lớp, mã đề, mã phòng và giờ mở được sao lưu riêng trong hoi-thi-v1.json. Khi chuyển máy, nhập cả tệp kỳ thi và tệp sổ điểm. Giữ nguyên định dạng sổ cũ. Không chuyển trạng thái duyệt, hãy tổng hợp và duyệt lại. Mỗi lần đổi quy tắc phải tổng hợp và duyệt lại. Cùng điểm cùng giải, thứ tự 1, 1, 3 khi hai em đứng đầu bằng điểm.
 
-QR dùng BA1, mã kiểm tra toàn bài, số phần, tổng phần, dữ liệu gzip dạng Base64 và mã kiểm tra phần. Một phần tối đa 2.025 byte nén. Quá 16 phần dùng JSON. Mã kiểm tra phát hiện lỗi truyền, không xác thực danh tính. Chỉ giáo viên xem QR vì dữ liệu chứa tên và bài làm. Không có BarcodeDetector thì nạp tệp JSON. Dùng lại qrcode-generator của Kazuhiko Arase, MIT, kèm giấy phép trong ZIP.
+QR dùng BA1, mã kiểm tra toàn bài, số phần, tổng phần, dữ liệu gzip dạng Base64 và mã kiểm tra phần. Một phần tối đa 2.025 byte nén. Quá 16 phần dùng JSON. Mã kiểm tra phát hiện lỗi truyền, không xác thực danh tính. Chỉ giáo viên xem QR vì dữ liệu chứa tên và bài làm. Nếu không có BarcodeDetector hoặc không tìm thấy BA1, dùng bộ đọc QR JavaScript nội bộ (byte mode, mức L, phiên bản 4–40 của chính hệ thống). Ảnh cần rõ, tương phản tốt và chụp gần thẳng; ảnh nghiêng phối cảnh mạnh, thiếu góc hoặc nhòe có thể không đọc được. Không gửi ảnh ra mạng; khi không đọc được dùng tệp JSON. Dùng lại qrcode-generator của Kazuhiko Arase, MIT, kèm giấy phép trong ZIP.
 ### Vòng kiểm tra bổ sung ở 360 × 740
 Chromium, hồ sơ trống, test-access.cjs đọc màu chữ và nền đặc từ getComputedStyle, gồm bảng gốc và sáu chủ đề, Sáng và Tối. Chỉ tính khi truy được nền đặc, không suy ra màu từ gradient hay ảnh.
 

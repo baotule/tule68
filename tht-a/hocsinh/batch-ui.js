@@ -173,10 +173,11 @@ files.addEventListener('change',()=>{add([...files.files]);files.value='';});
 drop.addEventListener('dragover',e=>{e.preventDefault();if(!working)e.dataTransfer.dropEffect='copy';});
 drop.addEventListener('drop',e=>{e.preventDefault();add([...e.dataTransfer.files]);});
 $('batchHistory').onclick=()=>document.querySelector('[data-tab="history"]').click();
-$('batchClear').onclick=()=>{roundId=null;$('roundName').value='';rows=[];loadedRooms.clear();max=0;count=0;say('Đã xóa bài và kết quả khỏi phiên này.');render();};
+$('batchClear').onclick=()=>{if(window.THTContest.isScanning()){say('Đang đọc QR. Hãy chờ đọc xong.');return;}roundId=null;$('roundName').value='';rows=[];loadedRooms.clear();max=0;count=0;say('Đã xóa bài và kết quả khỏi phiên này.');render();};
 $('batchStop').onclick=()=>{working=false;worker?.close();say('Đã dừng. Các kết quả đã chấm vẫn còn.');};
 $('batchRun').onclick=async()=>{
   if(working)return;
+  if(window.THTContest.isScanning()){say('Đang đọc QR. Hãy chờ đọc xong rồi chấm.');return;}
   const state=window.THTApp?.state, exam=state?.currentExam;
   // Giữ nguyên đợt có kết quả, kể cả khi lần mới bị dừng giữa bài.
   if(rows.some(r=>r.report)){

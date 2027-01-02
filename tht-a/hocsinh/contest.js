@@ -88,7 +88,7 @@ function list(){
  try{$('events').replaceChildren(...events().map(r=>new Option([r.name,r.code,r.classes.join(', '),new Date(r.starts).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})].join(' · '),r.id)))}
  catch{$('contestStatus').textContent='Không đọc được kỳ thi trên máy.'}
 }
-let selected=[],room=null;
+let selected=[],room=null,scanning=false;
 function invalidate(){
  selected=[];room=null;$('rankTable').replaceChildren();$('publicRanks').replaceChildren();
  for(const id of ['displayRanks','approve','rankCsv','rankPrint'])$(id).disabled=true;
@@ -168,37 +168,52 @@ function setup(history,add){
  $('rankCsv').onclick=()=>THTUtils.downloadBlob(new Blob([THTBatchFormat.csv(fields,selected.map(cells))],{type:'text/csv;charset=utf-8'}),'ket-qua-hoi-thi.csv');
  $('rankPrint').onclick=()=>printSheet();
  const collect=THTTransfer.collector(),status=$('scanStatus');
- async function capability(){
-  let available=false;
-  try{available=!!root.BarcodeDetector&&(await root.BarcodeDetector.getSupportedFormats()).includes('qr_code');}catch{}
-  for(const id of ['scanFiles','scanCamera']){
-   $(id).disabled=!available;$(id).parentElement.hidden=!available;
-  }
-  status.textContent=available?'Chụp hoặc chọn ảnh từng phần QR.':'Máy chưa hỗ trợ đọc QR. Hãy dùng Chọn tệp JSON.';
+ const scanIds=['scanFiles','scanCamera'];
+ const supported=!!root.THTQRReader&&typeof root.DecompressionStream==='function'&&!!root.crypto?.subtle;
+ let native=null;const pending=new Map();
+ function setScanDisabled(disabled){for(const id of scanIds)$(id).disabled=disabled;}
+ setScanDisabled(!supported);
+ status.textContent=supported?'Chụp thẳng hoặc chọn ảnh rõ nét từng phần QR.':'Máy chưa hỗ trợ đọc QR. Hãy dùng Chọn tệp JSON.';
+ async function nativeReader(){
+  if(native)return native;
+  try{if(root.BarcodeDetector&&(await root.BarcodeDetector.getSupportedFormats()).includes('qr_code'))native=new root.BarcodeDetector({formats:['qr_code']});}catch{}
+  return native;
  }
- capability();
- for(const id of ['scanFiles','scanCamera']){
-  $(id).disabled=!root.BarcodeDetector;
-  $(id).onchange=async e=>{
-   const files=[...e.target.files];e.target.value='';
-   for(const file of files){
+ for(const id of scanIds)$(id).onchange=async e=>{
+  const files=[...e.target.files];e.target.value='';
+  if(!supported||scanning||!files.length)return;
+  if($('batchFiles').disabled){status.textContent='Đang chấm, hãy quét lại sau.';return;}
+  scanning=true;setScanDisabled(true);
+  status.textContent='Đang đọc ảnh QR…';const notes=[];
+  try{
+   for(const file of files.slice(0,64)){
     let image;
     try{
-     const detector=new BarcodeDetector({formats:['qr_code']});
-     image=await createImageBitmap(file);
-     const codes=await detector.detect(image);if(!codes.length)throw Error('Không thấy mã QR.');
-     for(const code of codes){
-      const result=await collect(code.rawValue);
-      if(result.missing)status.textContent='Còn thiếu phần '+result.missing.join(', ');
+     if(file.size>24*1024*1024)throw Error('Ảnh quá lớn. Hãy cắt lấy riêng mã QR.');
+     const detector=await nativeReader();
+     let raws=[];
+     if(detector)try{
+      image=await root.createImageBitmap(file);
+      raws=(await detector.detect(image)).map(code=>code.rawValue).filter(raw=>raw?.startsWith('BA1:'));
+     }catch{}finally{image?.close?.();}
+     if(!raws.length)raws=[await root.THTQRReader.readFile(file)];
+     if($('batchFiles').disabled)throw Error('Đang chấm, hãy quét lại sau.');
+     for(const raw of raws){
+      const result=await collect(raw);
+      const key=raw.split(':')[1];
+      if(result.missing)pending.set(key,result.missing);
       else{
+       pending.delete(key);
        if($('batchFiles').disabled)throw Error('Đang chấm, hãy quét lại sau.');
-       await add([new File([result.json],'qr.json')]);status.textContent=$('batchStatus').textContent;
+       await add([new File([result.json],'qr.json')]);notes.push($('batchStatus').textContent);
       }
      }
-    }catch(e){status.textContent=e.message+' Có thể nạp tệp JSON.'}finally{image?.close()}
+    }catch(err){notes.push(String(err.message||'Không đọc được ảnh QR.')+' Có thể nạp tệp JSON.');}
+    const missing=[...pending.values()].map(parts=>'Còn thiếu phần '+parts.join(', '));
+    status.textContent=[...missing.slice(0,3),...(missing.length>3?['Còn '+(missing.length-3)+' bài chưa đủ phần.']:[]),...notes.slice(-4),...(files.length>64?['Mỗi lượt đọc tối đa 64 ảnh. Hãy chọn lại '+(files.length-64)+' ảnh còn lại.']:[])].join(' | ');
    }
-  };
- }
+  }finally{scanning=false;setScanDisabled(!supported);}
+ };
 }
-root.THTContest={restoreMetadata,rank,setup,register,invalidate};
+root.THTContest={restoreMetadata,rank,setup,register,invalidate,isScanning:()=>scanning};
 })(globalThis);

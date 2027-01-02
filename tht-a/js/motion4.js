@@ -47,7 +47,24 @@ function move(n,frames,ms=320){
  if(!n||reduced()||doc.hidden)return;
  n._motion?.cancel();n._motion=n.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.85,.32,1.05)'});
 }
-function slide(n,d=1){move(n,[{transform:'translateX('+d*5+'px)',opacity:.35},{transform:'none',opacity:1}])}
+function slide(n,d=1){
+ if(!n||!d)return;
+ n._motion?.cancel();
+ if(reduced()||doc.hidden)return;
+ const distance=Math.sign(d)*Math.min(44,Math.round(innerWidth*.075));
+ move(n,[{transform:'translateX('+distance+'px)',opacity:.45},{transform:'none',opacity:1}]);
+ // Clip only the moving panel's parent, including during rapid tab changes.
+ const frame=n.parentElement,animation=n._motion;
+ if(!frame||!animation)return;
+ frame.classList.add('slideFrame4');
+ frame._slide4=animation;
+ function release(){
+  if(frame._slide4!==animation)return;
+  frame.classList.remove('slideFrame4');
+  delete frame._slide4;
+ }
+ animation.finished.then(release,release);
+}
 const selector='button,a.btn,.card,.panel,.tile,.level-opt,.cat-pill,.chip,.prob-card,.exam-card,.history-item,.hist-item,.w-pill,.bank-combo-option,.prob-mini,.a-file-label,.w-author-card,.w-hero-box,.w-quote,.case,.badge,tr,summary,.seg-btn,[role=tab],[class$="-card"]';
 function sweep(e,enter){
  const n=e.target.closest(selector);if(!n||n.contains(e.relatedTarget)||reduced()||e.pointerType==='touch')return;
@@ -65,7 +82,7 @@ doc.addEventListener('pointerout',e=>sweep(e,false));
 function clean(){doc.querySelectorAll('.wash4').forEach(n=>n.remove())}
 doc.addEventListener('scroll',clean,true);doc.addEventListener('click',clean,true);
 function progress(parent,done,total,passes=[],stage='run'){
- if(!parent)return;
+ if(!parent||!Number.isInteger(total)||total<1||!Number.isInteger(done)||done<0||done>total)return;
  let n=parent.querySelector('.track4');
  if(!n){n=el(parent,'div',null,'track4');const dots=el(n,'div',null,'dots4');for(let i=0;i<10;i++)el(dots,'i');el(n,'span');}
  const last=done===total,ok=passes.every(Boolean);
@@ -79,13 +96,19 @@ function progress(parent,done,total,passes=[],stage='run'){
  n.children[1].textContent=last?(ok?'Hoàn tất':'Cần xem lại'):'Còn '+(total-done)+' lượt';
  n.querySelector('svg')?.remove();
  const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 210 24');n.append(svg);
- const step=190/Math.max(total-1,1);
- svg.innerHTML='<path d="M10 12H200" stroke="currentColor" opacity=".2"/><path d="M10 12H'+(10+Math.max(done-1,0)*step)+'" stroke="currentColor" stroke-width="3"/>';
- for(let i=0;i<total;i+=Math.ceil(total/24)){
-  const mark=doc.createElementNS(svg.namespaceURI,'text');mark.setAttribute('x',10+i*step);mark.setAttribute('y',17);mark.setAttribute('text-anchor','middle');mark.setAttribute('fill','currentColor');
-  mark.textContent=i>=done?'·':passes[i]?'✓':'×';svg.append(mark);
+ // The left endpoint represents zero tests. Test k occupies k/total of the track.
+ const position=k=>10+190*k/total;
+ svg.innerHTML='<path d="M10 12H200" stroke="currentColor" opacity=".2"/><path d="M10 12H'+position(done)+'" stroke="currentColor" stroke-width="3"/>';
+ const stride=Math.ceil(total/24);
+ for(let k=1;k<=total;k++){
+  if(k%stride&&k!==total&&k!==done)continue;
+  const mark=doc.createElementNS(svg.namespaceURI,'text');
+  mark.setAttribute('x',position(k));mark.setAttribute('y',17);
+  mark.setAttribute('text-anchor','middle');mark.setAttribute('fill','currentColor');
+  mark.setAttribute('paint-order','stroke');mark.setAttribute('stroke','var(--card)');mark.setAttribute('stroke-width',3);
+  mark.textContent=k>done?'·':passes[k-1]?'✓':'×';svg.append(mark);
  }
- if(done>1)move(svg.children[1],[{strokeDasharray:'190',strokeDashoffset:190-(done-2)*step},{strokeDasharray:'190',strokeDashoffset:190-(done-1)*step}],190);
+ if(done>0)move(svg.children[1],[{strokeDasharray:'190',strokeDashoffset:190/total},{strokeDasharray:'190',strokeDashoffset:0}],190);
 }
 function chart(parent,rows){
  parent.replaceChildren();const graded=rows.filter(r=>r.report&&!r.error);

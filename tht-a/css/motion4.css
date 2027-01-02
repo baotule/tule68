@@ -92,3 +92,4 @@ body a:not(.btn,.round,.theme-round,.brand){display:inline-flex;align-items:cent
 html[data-palette]:not([data-palette=original]){--py-keyword:var(--pri);--py-builtin:var(--pri);--py-fg:var(--ink)}
 #workspace .result-section:focus-visible{outline-offset:-3px}
 .tht-review-mode a{min-height:46px!important}
+.slideFrame4{overflow-x:hidden;overflow-x:clip}
