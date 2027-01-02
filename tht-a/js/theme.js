@@ -54,7 +54,7 @@
       const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='a-appearance-close';
       const closeLbl=en?'Close theme panel':'Đóng bảng chủ đề';
       closeBtn.setAttribute('aria-label',closeLbl);closeBtn.title=closeLbl;
-      closeBtn.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+      closeBtn.innerHTML='<svg class="ic a-ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12"/></svg>';
       closeBtn.onclick=()=>close(true);
       head.append(title,closeBtn);
       panel.append(head);
@@ -62,7 +62,7 @@
       // Bộ chọn ngôn ngữ VI / EN thay cho vị trí Tự động / Sáng / Tối trùng lặp
       const langSec=document.createElement('div');langSec.className='a-appearance-sec';
       const langTitle=document.createElement('b');
-      langTitle.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg><span>'+(en?'Language':'Ngôn ngữ')+'</span>';
+      langTitle.innerHTML='<svg class="ic a-ui-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 12h18"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg><span>'+(en?'Language':'Ngôn ngữ')+'</span>';
       const langRow=document.createElement('div');langRow.className='a-lang-row';langRow.setAttribute('role','group');langRow.setAttribute('aria-label',en?'Language':'Ngôn ngữ');
       for(const [code,badge,label] of [['vi','VI','Tiếng Việt'],['en','EN','English']]){
         const btn=document.createElement('button');btn.type='button';btn.className='a-opt-btn';btn.dataset.lang=code;

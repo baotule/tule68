@@ -29,7 +29,9 @@ Giao diện E kết hợp hai trục đã được duyệt từ bản mẫu:
   - Nút bảng màu (`#aPaletteBtn` / `#themeMenuBtn`): mở bảng **Giao diện & 4 chủ đề**.
 - **Bên trong bảng Chủ đề (`#appearancePanel`):**
   - **Bộ chọn ngôn ngữ VI / EN** (`Tiếng Việt` mặc định, `English`, lưu chung khóa `tht-a1-language`) thay thế cho bộ nút Tự động/Sáng/Tối trùng lặp trước đây.
-  - **Mặc định (Vở ô li E) + 4 chủ đề tùy chọn:** `Bình minh` (`dawn`), `Rừng tre` (`bamboo`), `Biển xanh` (`sea`), `Bảng đen phấn trắng` (`chalk`).
+  - **Mặc định (Vở ô li E) + 4 chủ đề tùy chọn:** `Mặc định` (`original`), `Bình minh` (`dawn`), `Rừng tre` (`bamboo`), `Biển xanh` (`sea`), `Bảng đen` (`chalk`).
+  - English: Default, Dawn, Bamboo, Sea, Blackboard. Nhãn ngắn để hiển thị trên một dòng; Bảng đen ở hàng cuối trải rộng cả hai cột. Dấu tích SVG nằm trong phần đệm của nút đang chọn; khi chữ lớn, nhãn xuống dòng bên trong nút.
+  - Biểu tượng nút chủ đề, nút đóng bảng và tiêu đề từng mục dùng SVG nội tuyến ghi trực tiếp fill="none" và stroke="currentColor".
   - Đã gỡ `Giấy kẻ ô học trò` (`grid`) vì giao diện mặc định E đã là vở ô li, và gỡ `Ngân hà dịu mắt` (`stars`). Người dùng cũ từng lưu `grid` hoặc `stars` trong `localStorage` (`tht-a:palette-v1`) được tự động chuyển về mặc định `original`.
   - Công tắc **Giảm chuyển động** (`tht-a:reduce-v1`, kết hợp `prefers-reduced-motion`).
 

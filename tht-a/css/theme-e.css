@@ -752,3 +752,219 @@ html[data-still] .btn {
   transition: none !important;
   animation: none !important;
 }
+
+/* Bảng chủ đề: nhãn nằm trong nút, biểu tượng SVG nét đồng bộ (giáo viên & học sinh). */
+html body #appearancePanel .a-appearance-head strong {
+ min-width: 0;
+ overflow-wrap: anywhere;
+}
+html body #appearancePanel .a-appearance-close {
+ flex: 0 0 46px;
+ box-sizing: border-box;
+ padding: 0;
+}
+html body :is(#aPaletteBtn, #themeMenuBtn) > svg {
+ position: static;
+ inset: auto;
+ display: block;
+ width: 22px;
+ height: 22px;
+ margin: 0;
+ flex: none;
+ opacity: 1;
+ visibility: visible;
+ transform: none;
+ fill: none;
+ stroke: currentColor;
+ stroke-width: 1.9;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+}
+html body #appearancePanel svg.a-ui-icon {
+ position: static;
+ inset: auto;
+ display: block;
+ flex: none;
+ width: 16px;
+ height: 16px;
+ margin: 0;
+ opacity: 1;
+ visibility: visible;
+ transform: none;
+ fill: none;
+ stroke: currentColor;
+ stroke-width: 1.9;
+}
+html body #appearancePanel .a-appearance-close svg.a-ui-icon {
+ width: 20px;
+ height: 20px;
+}
+html body #appearancePanel .a-appearance-sec > b,
+html body #appearancePanel .paletteOptions > b {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ margin: 0 0 8px;
+ font-size: 13px;
+ line-height: 1.4;
+ font-weight: 700;
+ color: var(--ink2);
+}
+html body #appearancePanel :is(.a-opt-btn, .sample4) {
+ box-sizing: border-box;
+ min-width: 0;
+ max-width: 100%;
+ min-height: 46px;
+ height: auto;
+ padding: 6px 8px;
+ line-height: 1.3;
+ white-space: normal;
+ overflow-wrap: anywhere;
+ text-align: left;
+}
+html body #appearancePanel .a-opt-btn > span,
+html body #appearancePanel .sample4 > span {
+ min-width: 0;
+ max-width: 100%;
+ white-space: normal;
+ overflow-wrap: anywhere;
+}
+html body #appearancePanel .a-opt-btn > .a-lang-code {
+ flex: none;
+ height: auto;
+ min-height: 22px;
+ white-space: nowrap;
+}
+html body #appearancePanel .a-lang-row .a-opt-btn {
+ justify-content: center;
+ text-align: center;
+ padding: 5px 6px;
+ gap: 5px;
+}
+html body #appearancePanel .paletteOptions {
+ display: block;
+ min-width: 0;
+}
+html body #appearancePanel .swatches {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 8px;
+}
+html body #appearancePanel .sample4 {
+ display: grid;
+ grid-template-columns: 24px minmax(0, 1fr);
+ align-items: center;
+ gap: 5px;
+ padding: 6px;
+}
+html body #appearancePanel .sample4[aria-pressed="true"] {
+ grid-template-columns: 24px minmax(0, 1fr) 13px;
+}
+html body #appearancePanel .sample4:last-child {
+ grid-column: 1 / -1;
+}
+html body #appearancePanel .a-theme-check {
+ position: static;
+ inset: auto;
+ display: none;
+ width: 13px;
+ height: 13px;
+ margin: 0;
+ flex: none;
+ opacity: 1;
+ visibility: visible;
+ transform: none;
+ fill: none;
+ stroke: currentColor;
+ pointer-events: none;
+}
+html body #appearancePanel .sample4[aria-pressed="true"] > .a-theme-check {
+ display: block;
+}
+@media (max-width: 350px) {
+ html body #appearancePanel.a-appearance {
+ padding: 12px !important;
+ }
+ html body #appearancePanel .swatches,
+ html body #appearancePanel .a-lang-row {
+ gap: 6px;
+ }
+ html body #appearancePanel .sample4 {
+ padding: 5px 4px;
+ gap: 4px;
+ font-size: 12.5px;
+ }
+}
+
+/* Các nút khác có chữ tràn ở một số kích thước: cho nhãn xuống dòng trong nút. */
+html body #btnResetUsed,
+html body .app-shell > .nav-wrap .tab-btn,
+html body .entry-grid .tile :is(#demo, #join),
+html body .seg-row > [data-diff-opt] {
+ box-sizing: border-box;
+ max-width: 100%;
+ min-width: 46px;
+ height: auto;
+ min-height: 46px;
+ white-space: normal;
+ overflow-wrap: anywhere;
+}
+html body #btnResetUsed,
+html body .entry-grid .tile :is(#demo, #join) {
+ flex-wrap: wrap;
+ padding-top: 6px;
+ padding-bottom: 6px;
+ line-height: 1.3;
+ text-align: center;
+}
+html body .entry-grid .tile #demo {
+ gap: 2px;
+}
+html body .entry-grid .tile button > span {
+ flex: none;
+}
+html body div:has(> #btnResetUsed) {
+ flex-wrap: wrap;
+}
+html body div:has(> #btnResetUsed) > #builderUsedText {
+ min-width: 0;
+ overflow-wrap: anywhere;
+}
+html body .app-shell > .nav-wrap .tab-btn {
+ padding-top: 6px;
+ padding-bottom: 6px;
+ line-height: 1.3;
+}
+html body .app-shell > .nav-wrap .tab-btn svg {
+ flex: none;
+}
+html body .app-shell > .nav-wrap .tab-btn span:not(.cnt) {
+ min-width: 0;
+ max-width: 100%;
+ white-space: normal;
+ overflow: visible;
+ overflow-wrap: anywhere;
+ text-overflow: clip;
+}
+html body div:has(> .seg-row > [data-diff-opt]) {
+ container-type: inline-size;
+}
+html body .seg-row:has(> [data-diff-opt]) {
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@container (max-width: 420px) {
+ html[lang="en"] body .seg-row:has(> [data-diff-opt]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+}
+
+/* Giữ dải chọn lớp cuộn ngang bên trong thẻ vào phòng. */
+html body .short-join {
+ grid-template-columns: minmax(0, 1fr);
+ min-width: 0;
+}
+html body .m5-wheel-wrap,
+html body .m5-wheel {
+ min-width: 0;
+ max-width: 100%;
+}
